@@ -1,0 +1,72 @@
+# Step 6: Measure an AI Worker
+
+**Defence 1 recording:** *(founder: put the link here before tagging)*
+
+**Done when:** `venture/toolkit/tiny-worker/golden/cases.jsonl` has twenty made-up bank lines with right answers set by me and my founding partner, five held out; Promptfoo runs the worker on two models side by side, checks the category with code and only the reason with a judge; `eval-report.md` gives each model's score, its failures, its held-out score on its own, and the cost per case and per job; this file says which model I'd choose and why; and Defence 1 is recorded and a second AI has reviewed the work.
+
+> **Status: the eval is built and its wiring is proven; the measurement itself is the founder's.** Claude wrote the cases (without answers), the eval, a free route and the report script, and checked everything with no key and no network (10 December 2026). No real model has been called: there is no API credit, and the right answers must come from you and your partner. Both are on `FOUNDER-TODO.md`.
+
+## Cost: zero on the free route
+
+The step expects two Claude models. With no Anthropic credit, Claude added a **free route** that runs the *same* worker loop on any OpenAI-compatible API, set up for **Groq's free tier** (no card) with two sizes of the same open model (`gpt-oss-120b` vs the cheaper `gpt-oss-20b`), and Groq's bigger model as the free judge. On a free tier you pay $0, so the report also has an "at list price" column: what the same tokens would cost once you pay. Groq's list prices are **not filled in** (Claude couldn't read them from Groq's site): fill them in `src/prices.ts` with the date. The paid Claude route (`promptfooconfig.yaml`: Opus 5.5 vs Haiku 5.5, Sonnet 5.5 as judge) is ready for when you have credit; twenty cases would cost a few US cents. Your decision on route is in the decision log.
+
+Free-route caveat to say out loud in the defence: the judge is from the same family as one of the models it grades, which can flatter that model. The category score is not affected (code checks it).
+
+## The README's prompts, one by one
+
+**1. Start a new session.** *Asked:* read the brief and the step 5 notes, list what each of us does and the commands needing permission. *Did:* read them. Commands needing your permission: `npm install` (adds Promptfoo), `npx promptfoo eval` (calls a model API: free on Groq, paid on Anthropic). *Why:* an eval calls models in a loop, so it's where an unnoticed bill can start. *Say:* "An eval spends money on every run, so I know which route it's on before I press enter."
+
+**2. Write the golden set with your expert.** *Asked:* twenty cases for categorizing a bank line (fifteen common, three awkward, two costly), all made up, `expected` left empty, five held out; the founder and expert fill every answer. *Did:* `golden/cases.jsonl`: c01 to c15 common (flour, ghee, rice, sugar and pulse suppliers, rent, helper's pay, electricity and gas, bags, transport, card sales, small running costs), a01 to a03 awkward (cash deposited from the galla, an udhaar customer paying back, a line with no name), k01 and k02 costly (an ATM withdrawal that may be for home, a school fee). Each says why it's there. Held out: c04, c10, c14, a03, k01. **Every `expected` is empty.** `golden/EXPERT-SHEET.md` lists the codes and six questions for your partner, because the made-up chart has real gaps: no card sales, no "customers owe us", no drawings account. *Why:* the expert's answers are the standard; if the AI wrote them it would be grading itself. *Say:* "The cases are made up, but every right answer came from my partner and me, not from the AI."
+
+**3. Build the eval.** *Asked:* Promptfoo with `promptfooconfig.yaml` and `provider.ts` (the worker as a TypeScript provider), the visible cases from `cases.jsonl`, a code assertion for the category, a model-graded rubric (sound, weak, wrong) only for the reason, cost from tokens and published prices in one `prices.ts` with the date, a script that writes `eval-report.md`, one run and the results view. *Did:*
+- `provider.ts` runs the whole step 2 loop per case (tool call, answer, caps) and returns tokens, cost and why it stopped.
+- The prompt asks the worker to start with the 4-digit code, or **ASK** if it would need to ask the owner. ASK is a valid right answer, so a case like the school fee can expect "ask first".
+- Code check: `golden/check-category.mjs` (exact code or ASK). Judge: an `llm-rubric` on the reason only, SOUND / WEAK / WRONG, pass only on SOUND.
+- `golden/tests.mjs` loads the cases, skips held-out ones unless `HELD_OUT=1`, and **refuses to run while any answer is empty**.
+- `src/prices.ts` (one price list, read 9 December 2026; `cost.ts` now uses it), `scripts/report.mjs` (score, held-out score in its own column, every failure with the worker's answer and the right one, tokens and cost per case, cost per job, list price).
+- Tests (`test/eval.test.ts`, 12 new, no key): the code check, that an amount mid-answer isn't read as a code, the loader's refusal and held-out split, that the judge is used only for the reason, the free route's translation, and cost. **16 of 16 pass; typecheck clean.**
+- **Wiring check** (`promptfooconfig.wiring.yaml`, a fake model and four *synthetic* cases): Promptfoo ran both "models", the report came out with the held-out column separate. Synthetic, so it proves the plumbing, not the worker.
+- The real run and `npx promptfoo view` are yours, after the answers are filled in.
+*Why:* code where code can decide (cheap, exact, never moody); a judge only for what code can't. *Say:* "Code checks the category; a judge only grades the reason, because a reason can't be checked with an equals sign."
+
+**4. Compare a cheaper model.** *Asked:* a cheaper model side by side, then the held-out cases for both, and a comparison in the report; Claude says what it would choose and what would change its mind, the founder decides. *Did:* both configs already run two models side by side; the report has the comparison table and a blank "Comparison and choice" section for you. *Claude's view, to argue with once the numbers exist:* for categorizing a bank line I'd expect the cheaper model to be close on the common cases and worse on the awkward and costly ones. If the cheaper one gets **any** costly case wrong (books a school fee as a shop expense), I'd pay for the bigger one, because one wrong entry costs more trust than the price gap. Evidence that would change my mind: the cheaper model getting both costly cases right and the held-out score within one case of the bigger model. **You decide.** *Say:* "I chose the model on the costly cases, not on the average."
+
+**5. Prepare your defence.** *Asked:* up to five minutes: the worker runs; one call from its trace with its cost worked out aloud; one test or case that failed and what you changed; one thing Claude wrote that you changed or refused. *Did:* a script outline is below; the recording is yours.
+
+**6. Talk it through with your co-founder.** *Asked:* which number worries an investor and which a customer; what quality bar before charging. *Claude's opening position (to challenge you with, in the session):* an investor worries about cost per job times jobs per shop per month against Rs 500 a month; a customer worries about the costly cases only. Don't set the bar at whatever score you get: set it before the run. A bar Claude would argue for: **every costly case right (or ASK), and at least 13 of 15 common cases right**, because the owner says yes before anything is posted, so a wrong common suggestion costs a tap but a wrong costly one costs trust. *Say:* "I set the quality bar before I saw the score."
+
+**7. Improve, check and commit.** End-of-step round below. Second-AI review, committing, tagging and pushing are yours.
+
+## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
+
+1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
+2. **One call, its cost aloud** (1 min): pick one case in `eval-report.md`: "this case used X input and Y output tokens; at $A and $B per million that's X×A/1,000,000 + Y×B/1,000,000 = $Z; on the free tier I paid nothing, at list price it would be $Z."
+3. **A failure and what I changed** (1.5 min): one failed case from the report and what you did (changed the chart? the prompt? the expected answer after asking your partner?).
+4. **Something Claude wrote that I changed or refused** (1 min): for example "Claude wanted two Claude models; I chose a free route" or a right answer your partner changed from what Claude's sheet suggested.
+5. **What I'd charge for** (30 s): your quality bar.
+
+## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7 | 16 of 16 tests pass with no key; the wiring check ran both providers and wrote the report. Loses a lot until the real run: no right answers yet, no model called, list prices for the free route unknown. |
+| Safety and privacy | 9.5 | All twenty lines made up (no real supplier or shop); keys only in `.env` (placeholder in `.env.example`); `results/` git-ignored; the loader refuses AI-filled or empty answers by design. |
+| Clarity | 8.5 | One file per job, the free and paid routes side by side, a run guide in PowerShell. The step 2 worker itself is unchanged. |
+
+## Which model I would choose, and why
+
+*(founder writes, after the real run)*
+
+## Practice questions
+
+Not taken. I chose to skip the practice questions for now.
+
+## What I would do differently
+
+*(founder writes one line)*
+
+## Reflection
+
+- **What I learned:** *(founder writes)*
+- **What was hard and how I got past it:** *(founder writes)*
+- **What I will learn next on my own:** *(founder writes)*
