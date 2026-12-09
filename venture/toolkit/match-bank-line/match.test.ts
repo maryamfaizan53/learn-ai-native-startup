@@ -107,6 +107,13 @@ describe("matchBankLines (SPEC.md cases)", () => {
     ]);
   });
 
+  // Added after the co-founder talk (prompt 6): the monthly close is where lines and entries straddle two months.
+  it("15. a payment across the year end still matches (31 Dec line, 2 Jan entry)", () => {
+    expect(matchBankLines([line("L1", "2026-12-31", 3000)], [tx("T1", "2027-01-02", 3000)], "PKR")).toEqual([
+      { lineId: "L1", status: "matched", txId: "T1" },
+    ]);
+  });
+
   it("12. no bank lines gives an empty result", () => {
     expect(matchBankLines([], [tx("T1", "2026-12-01", 500)], "PKR")).toEqual([]);
   });

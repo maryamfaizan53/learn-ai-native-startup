@@ -54,6 +54,7 @@ Amounts are in rupees here for reading; the tests use paisa. The business curren
 | 12 | Empty input | none | T1 | [] |
 | 13 | Nothing recorded yet | out Rs 500, 1 Dec | none | no_match |
 | 14 | Bad input | amount 0, or date 2026-02-30 | any | throws, naming the id |
+| 15 | Across the month and year end | out Rs 3,000, 31 Dec 2026 | T1 out Rs 3,000, 2 Jan 2027 | matched T1 (2 days) |
 
 ## Out of scope for this function
 
