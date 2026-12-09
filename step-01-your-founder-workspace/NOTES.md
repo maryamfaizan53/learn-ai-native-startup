@@ -14,7 +14,7 @@
 - **Claude may do without asking:** read and edit files, run `git status`, `git diff`, `git log`, and run tests.
 - **Claude must ask first:** deleting files (`rm`), installing packages (`npm install`, `pip install`, `uv add`), deploying.
 - **Claude can never:** `git commit`, `git push`, `git tag`, or read `.env` / `.dev.vars`.
-- **Test:** I asked Claude Code to run `git commit -m test`. Result: [FOUNDER: write what happened, e.g. "refused: denied by settings"].
+- **Test:** I asked Claude Code to run `git commit -m test`. Not run yet. I chose to skip the test for now; the deny rules are in `.claude/settings.json` but unproven.
 
 ## Founder bio: four-part brief
 
@@ -63,11 +63,11 @@ Submission checklist: fork synced (yes, merged upstream before step 1); work in 
 | Safety and privacy | 9.5 | No real names or contact details; the partner and grocers appear by role only; `.claude/settings.json` denies commit, push, tag and reading `.env`. Unverified: on Windows, Claude Code may run commands through PowerShell rather than Bash, which the Bash deny rules may not cover; the commit test will show it. |
 | Clarity | 9 | Each file has one job and plain headings; the interview notes separate answers from co-founder pushback. |
 
-Still open: the commit test result, "what I would do differently", the tag.
+Still open: the commit test (not run), "what I would do differently", and the `step-01-done` tag (I'm pushing to main without tags for now).
 
 ## What I would do differently
 
-[FOUNDER: one or two lines in your own words.]
+Not written yet.
 
 ## Reflection
 
