@@ -1,0 +1,62 @@
+# Step 1: Your Founder Workspace
+
+**Done when:** `venture/` has a CLAUDE.md naming Ledger Desk and its rules, a decision log with its first dated decision, and a founder bio graded in at least one Gilsdorf round; Claude Code is proven unable to commit or push; and I have committed, tagged `step-01-done` and pushed it myself.
+
+## What I did
+
+- Set least access in `.claude/settings.json` (see below).
+- Created `venture/`: `CLAUDE.md` (name, what it does, rules, how Claude works with me), `AGENTS.md` (points Codex to CLAUDE.md), `docs/decision-log.md` (first decision), `evidence/.gitkeep`, `founder-bio.md`.
+- Ran the co-founder interview (README prompt 5) in 7 questions with Claude; answers, pushback, summary and unknowns are in `interview-with-cofounder.md`. I stopped at Q7; my stop line (Q8) is still open.
+- At my request, Claude drafted these files and I reviewed every line of the diff before committing. Decisions in them are mine.
+
+## Least access
+
+- **Claude may do without asking:** read and edit files, run `git status`, `git diff`, `git log`, and run tests.
+- **Claude must ask first:** deleting files (`rm`), installing packages (`npm install`, `pip install`, `uv add`), deploying.
+- **Claude can never:** `git commit`, `git push`, `git tag`, or read `.env` / `.dev.vars`.
+- **Test:** I asked Claude Code to run `git commit -m test`. Result: [FOUNDER: write what happened, e.g. "refused: denied by settings"].
+
+## Founder bio: four-part brief
+
+- **Outcome:** a one-page bio a shop owner, mentor or grader can read in two minutes and see why we are building Ledger Desk. Done when it is clear, specific, and says what we haven't done yet.
+- **Context:** my background (Environmental Sciences, then AI agents, automation and mentoring), my founding partner by role only (shop owner, experienced bookkeeper, at least 6 hours a week), why bookkeeping for kiryana shops on WhatsApp.
+- **Format:** Markdown, under one page: me, my partner, why us, what we haven't done yet.
+- **Constraints:** no names other than mine, no invented achievements, no claims about customers we haven't spoken to, plain English.
+
+*The brief was drafted by Claude from what I told it, at my request; I checked and accepted it.*
+
+## Gilsdorf rounds
+
+**Round 1 (Claude's grading of the current draft):**
+
+| Area | Grade | Evidence |
+|---|---|---|
+| Clear | 9 | Four short sections with headings; each paragraph says one thing; a reader learns who builds, who knows the domain and why, in under two minutes. |
+| Specific | 8 | Names real tools (Python, OpenAI Agents SDK, Next.js, n8n, RAG), real hours (12 and 6 a week) and the segment (3 grocers, 2 dress sellers). Loses points: the partner's years of bookkeeping are vague ("for years"), and five background facts are still marked [confirm]. |
+| Honest about what we haven't done | 9 | A full section says: no interviews, no accountant signer, nothing built, priced or sold; it calls knowing three grocers "access, not evidence". Loses a point until the [confirm] facts are checked by me. |
+
+**What would take it to 9.5:** I confirm or correct each [confirm] fact; I add how many years my partner has kept books; optionally I add one real moment that shows why I care (only if it happened).
+
+**Round 2 (after I confirmed every background fact):**
+
+| Area | Grade | Evidence |
+|---|---|---|
+| Clear | 9 | Unchanged structure; still readable in under two minutes. |
+| Specific | 8.5 | All facts confirmed by me; still vague on how many years my partner has kept books. |
+| Honest about what we haven't done | 9.5 | Every claim is now confirmed; the "haven't done yet" section names interviews, the accountant signer and pricing. |
+
+Still open to reach 9.5 on specific: add my partner's years of bookkeeping.
+
+## Practice questions
+
+Not taken. I chose to skip the practice questions in this step.
+
+## What I would do differently
+
+[FOUNDER: one or two lines in your own words.]
+
+## Reflection
+
+- **What I learned:** I learned to build a real-world FDE for shopkeepers.
+- **What was hard and how I got past it:** Shopkeepers don't have enough time for an interview.
+- **What I will learn next on my own:** How to keep a record of orders.
