@@ -54,7 +54,7 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(to fill in)*
+I would set up API credit or a free API before starting, so the real run doesn't get stuck.
 
 ## Reflection
 
