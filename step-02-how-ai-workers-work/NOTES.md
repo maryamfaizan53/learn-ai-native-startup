@@ -1,0 +1,58 @@
+# Step 2: How AI Workers Work
+
+**Done when:** `venture/toolkit/tiny-worker/` runs one tool (`lookupCategories`) in a loop that stops on the model's answer, at five turns or at five cents; one real run's `trace.json` is committed with no key in it; and the tests pass from recorded answers with no key, including one that proves the turn cap stops the loop.
+
+## What I did
+
+- Built `venture/toolkit/tiny-worker/` (TypeScript strict, Vitest, the official Anthropic SDK) with Claude as my developer, at my request:
+  - **Tool:** `lookupCategories` returns the chart of accounts of a made-up shop ("Demo Kiryana Store"). Its description says what it does and *when* to call it, with a typed, strict input schema (`kind`: expense, income, asset, liability or all).
+  - **Loop** (`src/worker.ts`): sends the task and the tool list; if the model asks for the tool, runs it and sends the result back; stops on the model's answer (`answered`), after five turns (`turn_cap`), when the run's cost reaches five cents (`dollar_cap`), or on any other stop reason (`unexpected_stop`, never treated as an answer).
+  - **Trace:** every call's turn, stop reason, tools requested, input and output tokens, cost and time.
+  - **Model:** `claude-opus-5-5` at low effort ($4 / $20 per million input / output tokens, checked 9 December 2026). Changeable in one line; the price list is in `src/cost.ts`.
+- **Tests** (`test/worker.test.ts`), 4 passing, no key: the tool is called once with a valid input and the loop stops on the answer; the turn cap stops a model that keeps asking for the tool after exactly 5 calls; the dollar cap stops it earlier (2 calls at a one-cent cap); the trace's tokens and cost match the answers.
+- **Failing first:** I broke both caps (loop ran to 8 turns, dollar check switched off). The turn-cap test failed ("expected length 5 but got 8") and the dollar-cap test failed ("expected 'turn_cap' to be 'dollar_cap'"). Restored, all 4 pass.
+- Until the real run, tests replay `test/fixtures/synthetic-run.json`, which is **hand-written** (labelled synthetic inside the file). The real run saves `recorded-run.json` and the tests switch to it automatically.
+
+## The real run
+
+**Not done yet.** It needs my API key, which lives only in a git-ignored `.env` on my laptop. Task: "Suggest a category for the bank line 'METRO FLOUR SUPPLY 4,250.00 DR' and say why."
+
+Trace summary: *(to fill in after `npm start`: calls, whether the tool was asked for, stop reason, total cost)*
+
+## Console workspace and key
+
+- Workspace for this academy: *(confirm: created, yes/no)*
+- Monthly spending limit: *(confirm the amount)*
+- Key only in `venture/toolkit/tiny-worker/.env`, which `.gitignore` ignores (`.env` and `.env.*`, with `.env.example` allowed). Checked with `git check-ignore`.
+
+## The six words, in my own words
+
+*(to write in my own words: model, token, tool, agent loop, MCP server, AI Worker)*
+
+## What my worker will and won't do on its own
+
+It **will** look up the shop's categories and *suggest* one, with a reason. It **won't** post anything to the books: it has no tool that writes, and in Ledger Desk the owner says yes before any entry is posted (decision log, step 1). Its categories are a made-up draft until a qualified accountant checks a real chart.
+
+## Gilsdorf round (Claude's end-of-step check, 2026-12-09)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 8 | 4 tests pass and 2 were seen failing when the caps were broken; typecheck is clean. Loses points until a real run's trace exists: so far the happy path is proven only against a hand-written answer. |
+| Safety and privacy | 9.5 | No key in any file (`.env` ignored, placeholder in `.env.example`); made-up shop only; both caps are enforced in code, not asked of the model; the worker can only suggest, never write. |
+| Clarity | 9 | Each file has one job and a comment on why each part exists; the loop is about 90 lines. |
+
+Still open: the real run and `trace.json`, the workspace limit, the six words in my own words, the reflection.
+
+## Practice questions
+
+Not taken. I chose to skip the practice questions for now.
+
+## What I would do differently
+
+*(to fill in)*
+
+## Reflection
+
+- **What I learned:** *(in my own words)*
+- **What was hard and how I got past it:** *(in my own words)*
+- **What I will learn next on my own:** *(in my own words)*
