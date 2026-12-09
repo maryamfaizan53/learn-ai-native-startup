@@ -15,9 +15,9 @@
 
 ## The real run
 
-**Not done yet.** On 9 December 2026 I ran `npm start` on my laptop with my key in the git-ignored `.env`. The API refused the first call: "400 Your credit balance is too low to access the Anthropic API" (no credits on the account yet), so no call was billed and no trace was written. `npm test` passed 4 of 4 on my laptop the same day. Next: add credits in Console, Plans & Billing, and run again. After that first failure, Claude made `src/run.ts` print a short error and exit with code 1 instead of a stack trace. Task: "Suggest a category for the bank line 'METRO FLOUR SUPPLY 4,250.00 DR' and say why."
+**Not done yet.** On 9 December 2026 I ran `npm start` on my laptop with my key in the git-ignored `.env`. The API refused the first call: "400 Your credit balance is too low to access the Anthropic API" (no credits on the account yet), so no call was billed and no trace was written. `npm test` passed 4 of 4 on my laptop the same day. **Postponed (my decision, 9 December 2026):** I am working the free way for now and won't buy API credit yet. Until the real run, the tests replay the hand-written answer in `test/fixtures/synthetic-run.json`, which is labelled synthetic. When I do the real run (with credit, or a free API through the academy's zero-cost route), `recorded-run.json` replaces it automatically. After that first failure, Claude made `src/run.ts` print a short error and exit with code 1 instead of a stack trace. Task: "Suggest a category for the bank line 'METRO FLOUR SUPPLY 4,250.00 DR' and say why."
 
-Trace summary: *(to fill in after `npm start`: calls, whether the tool was asked for, stop reason, total cost)*
+Trace summary: none yet (real run postponed). `trace.json` is not committed.
 
 ## Console workspace and key
 
