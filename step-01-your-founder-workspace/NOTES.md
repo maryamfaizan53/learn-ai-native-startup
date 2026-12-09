@@ -51,7 +51,19 @@ Still open to reach 9.5 on specific: add my partner's years of bookkeeping.
 
 ## Practice questions
 
-Not taken. I chose to skip the practice questions in this step.
+Not taken. I chose to skip the practice questions for now.
+
+## End-of-step check (Claude, 2026-12-09)
+
+Submission checklist: fork synced (yes, merged upstream before step 1); work in `venture/` and notes here (yes); no secrets, personal details or customer data (checked: no names, phone numbers, emails or keys in any step-1 file); CLAUDE.md has name, two sentences and rules (yes, 28 lines); decision log has its first dated decision (yes, three rows); bio went through Gilsdorf rounds (yes, three); least access listed (yes); commit test (open); practice questions (not taken, my choice); reflection (yes); tag (open).
+
+| Area | Grade | Evidence |
+|---|---|---|
+| Correctness (claims backed by evidence) | 9 | Every decision-log row names its evidence or says "none yet"; interview claims are labelled by source (partner, insider; second-hand where it is about other grocers). Loses a point until the commit test result is recorded. |
+| Safety and privacy | 9.5 | No real names or contact details; the partner and grocers appear by role only; `.claude/settings.json` denies commit, push, tag and reading `.env`. Unverified: on Windows, Claude Code may run commands through PowerShell rather than Bash, which the Bash deny rules may not cover; the commit test will show it. |
+| Clarity | 9 | Each file has one job and plain headings; the interview notes separate answers from co-founder pushback. |
+
+Still open: the commit test result, "what I would do differently", the tag.
 
 ## What I would do differently
 
