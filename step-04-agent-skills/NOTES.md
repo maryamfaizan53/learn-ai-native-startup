@@ -59,7 +59,7 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(my words)*
+If I did this step again, I would think as a shopkeeper first for the real problems first.
 
 ## Reflection
 
