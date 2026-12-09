@@ -96,7 +96,7 @@ Co-founder notes:
 
 **Decided (Claude's suggestion, accepted by the founder):** "If fewer than 3 of 5 independent grocers (not the founding partner) say they would send entries on WhatsApp, or not one would pay Rs 500 a month after a one-month free trial, I switch to dress sellers or rethink."
 
-The founder adds that grocers have already said they need this and would pay after 1 to 2 months free. Not recorded as evidence yet: who said it, and how, is still to be written down (anonymized) before it counts.
+The founder adds that the founding partner said grocers need this and would pay after 1 to 2 months free, and that the real decision will come only after they use the tool. Recorded as the partner's view (insider, second-hand about other grocers), not customer evidence.
 
 Q9 and Q10 were not asked.
 
