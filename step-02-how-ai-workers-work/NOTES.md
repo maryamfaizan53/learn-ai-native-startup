@@ -15,7 +15,7 @@
 
 ## The real run
 
-**Not done yet.** It needs my API key, which lives only in a git-ignored `.env` on my laptop. Task: "Suggest a category for the bank line 'METRO FLOUR SUPPLY 4,250.00 DR' and say why."
+**Not done yet.** On 9 December 2026 I ran `npm start` on my laptop with my key in the git-ignored `.env`. The API refused the first call: "400 Your credit balance is too low to access the Anthropic API" (no credits on the account yet), so no call was billed and no trace was written. `npm test` passed 4 of 4 on my laptop the same day. Next: add credits in Console, Plans & Billing, and run again. After that first failure, Claude made `src/run.ts` print a short error and exit with code 1 instead of a stack trace. Task: "Suggest a category for the bank line 'METRO FLOUR SUPPLY 4,250.00 DR' and say why."
 
 Trace summary: *(to fill in after `npm start`: calls, whether the tool was asked for, stop reason, total cost)*
 

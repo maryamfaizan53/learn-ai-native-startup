@@ -15,14 +15,27 @@ const callModel: CallModel = async (params) => {
   return response;
 };
 
-const result = await runWorker({ task: TASK, callModel });
-
-writeFileSync("trace.json", JSON.stringify({ task: TASK, ranAt: new Date().toISOString(), ...result }, null, 2));
-writeFileSync("test/fixtures/recorded-run.json", JSON.stringify(recorded, null, 2));
-
-for (const t of result.trace) {
-  const tools = t.toolsRequested.map((x) => `${x.name}(${JSON.stringify(x.input)})`).join(", ") || "none";
-  console.log(`turn ${t.turn}: stop=${t.stopReason} tools=${tools} in=${t.inputTokens} out=${t.outputTokens} $${t.costUsd.toFixed(5)} ${t.ms}ms`);
+// A failed call (no credit, bad key, network) ends the run with a short message and
+// exit code 1, instead of a long stack trace.
+let result;
+try {
+  result = await runWorker({ task: TASK, callModel });
+} catch (err) {
+  if (err instanceof Anthropic.APIError) {
+    console.error(`The API refused the call (${err.status}): ${err.message}`);
+  } else {
+    console.error("The run failed:", err);
+  }
+  process.exitCode = 1;
 }
-console.log(`stopped because: ${result.stoppedBecause}; total $${result.totalCostUsd.toFixed(5)}`);
-console.log(`answer:\n${result.answer ?? "(none)"}`);
+if (result) {
+  writeFileSync("trace.json", JSON.stringify({ task: TASK, ranAt: new Date().toISOString(), ...result }, null, 2));
+  writeFileSync("test/fixtures/recorded-run.json", JSON.stringify(recorded, null, 2));
+
+  for (const t of result.trace) {
+    const tools = t.toolsRequested.map((x) => `${x.name}(${JSON.stringify(x.input)})`).join(", ") || "none";
+    console.log(`turn ${t.turn}: stop=${t.stopReason} tools=${tools} in=${t.inputTokens} out=${t.outputTokens} $${t.costUsd.toFixed(5)} ${t.ms}ms`);
+  }
+  console.log(`stopped because: ${result.stoppedBecause}; total $${result.totalCostUsd.toFixed(5)}`);
+  console.log(`answer:\n${result.answer ?? "(none)"}`);
+}
