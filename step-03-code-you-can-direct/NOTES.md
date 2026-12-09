@@ -37,7 +37,7 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(If I did this step again, what would I change? One line in my own words.)*
+I'd write some of the spec cases myself before letting Claude draft them.
 
 ## Reflection
 
