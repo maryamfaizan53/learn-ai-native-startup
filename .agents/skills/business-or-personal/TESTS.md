@@ -2,7 +2,7 @@
 
 **How these were run (honest):** each request went to a fresh AI session (a new Claude subagent) that saw only the skills' names and descriptions, plus decoys (xlsx, pdf, docx), and played the shop's bookkeeping worker. If it loaded the skill, it read the full `SKILL.md` and answered by it. Dates: 2026-12-09.
 
-**Inputs: synthetic, not real.** No real owner's message exists yet (the hour with the founding partner hasn't happened, and customer interviews start in step 11). These are made-up messages in the style the partner described in step 1. **Replace them with three real, anonymized messages from the partner's shop** after the expert hour.
+**Inputs: synthetic, not real.** No real owner's message exists yet (the hour with the founding partner hasn't happened, and customer interviews start in step 11). These are made-up messages in the style the partner described in step 1. On 2026-12-10 the partner gave five real examples (now in `SKILL.md`), but without the owner's actual messages, so they are not used as test inputs yet. **Next: three real, anonymized WhatsApp-style messages from the partner's shop** to replace these. Test 1 now expects the rule-5 change: ask for the basis of the split, never a guessed share.
 
 | # | Input (synthetic) | Should | Round 1 (description v1) | Round 2 (description v2) |
 |---|---|---|---|---|

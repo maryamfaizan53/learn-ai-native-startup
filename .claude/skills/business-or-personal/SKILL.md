@@ -5,38 +5,40 @@ description: Decides whether ONE payment, cash withdrawal or stock withdrawal in
 
 # Business or personal?
 
-> **STATUS: DRAFT, NOT APPROVED.** Written by Claude on 2026-12-09 from the founding partner's step 1 interview and general bookkeeping practice, *before* the hour with the founding partner. Every rule marked **[INFERRED]** is Claude's, not the expert's, and must be checked by the founding partner. No rule may reach a customer until a qualified accountant (CA, ACCA or ICMA) signs it. Approval record: `step-04-agent-skills/NOTES.md`.
+> **STATUS: DRAFT. Method approved by the founding partner; rule text not yet shown to him; not signed by an accountant.** Claude drafted it on 2026-12-09. On 2026-12-10 the founder explained the rules to the founding partner verbally on WhatsApp; he approved the method from his experience, changed rule 5, and said the final rules must be checked by a qualified accountant. He has **not** read this written text yet. **[PARTNER]** marks what he confirmed; **[INFERRED]** marks what is still Claude's and must be checked. No rule may reach a customer until a qualified accountant (CA, ACCA or ICMA) signs it. Record: `step-04-agent-skills/NOTES.md`.
 
 ## Why it matters
 
-The shop and the owner's household often share one cash drawer, one phone and one meter. If personal spending is booked as a shop expense, the month's profit looks smaller than it is, and the owner can't trust the number. Personal spending is still recorded, as **drawings** (money or goods the owner takes out), never deleted.
+The shop and the owner's household often share one cash drawer, one phone and one meter. If personal spending is booked as a shop expense, the month's profit looks smaller than it is, and the owner can't trust the number. Personal spending is still recorded, as **drawings** (money or goods the owner takes out), never deleted. The founding partner names the most common beginner's mistake as exactly this: mixing household and shop spending. **[PARTNER]**
 
 ## How to decide
 
 Check in this order, and stop at the first rule that decides it.
 
-1. **Ask before guessing.** If the message doesn't say what the payment was for, ask one short question in the owner's language. Never post a guess. A wrong entry costs trust; a question costs a tap. *Source: the founding partner's biggest fear, "AI ki ghalat entry" (step 1 interview, Q7); decision log 2026-12-09.*
-2. **Shop stock or shop running cost = business.** Supplier bills for goods to sell, shop rent, shop electricity and gas bills, staff wages, shop repairs, shopping bags and packing. **[INFERRED]** *Source: the partner's list of shop expenses, "electricity, rent, labour and other costs" (step 1, Q1); business entity concept (the shop's books record only the shop's transactions). Accountant to confirm.*
-3. **The household's own costs = personal (drawings).** Home rent, school fees, family medical bills, family groceries bought elsewhere, wedding or Eid shopping for the family. **[INFERRED]** *Source: business entity concept; under Pakistan's Income Tax Ordinance 2001, only expenses incurred wholly and exclusively for the business are deductible, and personal expenses are not (sections 20 and 21; [the Ordinance on the FBR site](https://download1.fbr.gov.pk/Docs/202412215123222278IncomeTaxOrdinanceAmendedupto30.06.2022.pdf)). Accountant to confirm.*
-4. **Goods taken from the shelf for home = drawings, at cost.** When the family takes atta, oil or milk from the shop, record it as drawings at the price the shop paid, not the selling price, so it is not counted as a sale. If the cost price isn't known, ask the owner for it rather than using the selling price. **[INFERRED]** *Source: common bookkeeping practice for owner's goods withdrawals. Partner: how is this done today? Accountant to confirm the valuation.*
-5. **One bill for shop and home = split, if the owner can say how.** A single electricity meter, one mobile package or one motorbike used for supplier runs and family trips. Ask the owner for a fixed share (for example "70 percent shop") and use the same share every month until the owner changes it. If they can't say, record it all as personal and flag it. **[INFERRED]** *Source: Claude's draft. Partner: is a fixed share how owners think about it? Accountant to confirm what is acceptable.*
-6. **Owner's own pay = drawings, not wages.** Money the owner takes for himself, including cash from the galla for home, is never a staff wage, even if he "pays himself a salary". A son's or relative's pay is a wage only if he works in the shop and is paid for that work; if the message doesn't say so, ask (rule 1). **[INFERRED]** *Source: sole-proprietor practice: the owner is not an employee of his own shop. Accountant to confirm.*
+1. **Check the bill, then ask before guessing.** Look at the bill or parchi first. If it still isn't clear whether the payment is for the shop or the home, ask one short question in the owner's language. Never post a guess. A wrong entry costs trust; a question costs a tap. **[PARTNER]** *Source: the partner checks "bill ya parchi" first and asks "jab samajh na aaye ke kharcha personal hai ya business ka" (WhatsApp, 2026-12-10); his biggest fear, "AI ki ghalat entry" (step 1 interview, Q7).*
+2. **Shop stock or shop running cost = business.** Supplier bills for goods to sell, shop rent, shop electricity and gas bills, staff wages, shop repairs, shopping bags and packing, shop deliveries. **[PARTNER]** for shop electricity, staff wages and deliveries (his examples, 2026-12-10); **[INFERRED]** for the rest. *Source: the partner's list of shop expenses, "electricity, rent, labour and other costs" (step 1, Q1); business entity concept (the shop's books record only the shop's transactions). Accountant to confirm.*
+3. **The household's own costs = personal (drawings).** Home rent, school fees, family medical bills, family groceries bought elsewhere, wedding or Eid shopping for the family. **[PARTNER]**: "personal aur business expenses alag rakhna", approved 2026-12-10; he records household spending from the galla as personal, not as a shop expense. *Source: his 16 years' experience and an accountant he consulted; business entity concept; under Pakistan's Income Tax Ordinance 2001, only expenses incurred wholly and exclusively for the business are deductible, and personal expenses are not (sections 20 and 21; [the Ordinance on the FBR site](https://download1.fbr.gov.pk/Docs/202412215123222278IncomeTaxOrdinanceAmendedupto30.06.2022.pdf)). Accountant to confirm.*
+4. **Goods taken from the shelf for home = drawings, at cost.** When the family takes atta, oil or milk from the shop, record it as drawings at the price the shop paid, not the selling price, so it is not counted as a sale. If the cost price isn't known, ask the owner for it rather than using the selling price. **[PARTNER]**: "main purchase rate par entry karta hoon, selling rate par nahi", approved 2026-12-10. *Source: his experience; common bookkeeping practice. Accountant to confirm the valuation.*
+5. **One bill for shop and home = split by a calculation, not a guess.** A single electricity meter, one mobile package or one motorbike used for supplier runs and family trips. **[PARTNER] changed this rule on 2026-12-10:** today he splits by estimate ("andazay se"), but says a proper calculation is needed. Ask the owner for the basis of the split and record the working with the entry, so the same calculation is used each month until the owner changes it. If there is no basis yet, ask; don't invent a share. **[INFERRED], to agree with the partner and the accountant:** what counts as a proper calculation, for example a sub-meter reading, or each appliance's load in the shop and in the home. *Source: partner's change; accountant to confirm what is acceptable.*
+6. **Owner's own pay = drawings, not wages.** Money the owner takes for himself, including cash from the galla for home, is never a staff wage, even if he "pays himself a salary". A son's or relative's pay is a wage if he works in the shop **regularly**; otherwise it may be a household cost. If the message doesn't say, ask (rule 1). Staff pay is always recorded separately. **[PARTNER]** for the relative's pay and staff pay ("agar regular kaam karta hai to tankhwah, warna ghar ka kharcha ho sakta hai"; "staff ki salary alag likhna", approved 2026-12-10); **[INFERRED]** for the owner's own pay being drawings. *Source: his experience; sole-proprietor practice. Accountant to confirm.*
 7. **Loans and udhaar are neither.** Money lent to a relative, or a customer's udhaar, is not an expense at all: send it to the udhaar or loan record. **[INFERRED]** *Source: step 1, Q1 (udhaar kept in a separate copy). Accountant to confirm.*
 
 ## How to answer
 
 Reply in one or two lines: **Business**, **Personal (drawings)**, **Split (x% business)** or **Need to ask**, the rule number, and the reason. Then show the entry for the owner's yes. Never record without the yes.
 
-## Worked examples (illustrative, made up by Claude; to be replaced with the partner's real, anonymized ones)
+## Worked examples (the founding partner's, from his shop last month, anonymized; amounts not given)
 
-| # | Owner sends | Answer | Rule |
+| # | What happened | His answer | Rule |
 |---|---|---|---|
-| 1 | Photo of a flour supplier's bill, Rs 12,400, "maal aaya" | Business: stock for sale | 2 |
-| 2 | "School fees Rs 6,000" | Personal (drawings) | 3 |
-| 3 | "Ghar ke liye 2 packet doodh aur 5 kg atta liya" | Personal (drawings), at the shop's cost price | 4 |
-| 4 | Electricity bill Rs 9,800, one meter for the shop and the flat above | Split: ask the share, then for example 70% business | 5 |
-| 5 | Easypaisa line "Rs 3,000 sent", no note | Need to ask: "Yeh Rs 3,000 kis cheez ke liye the?" | 1 |
+| 1 | Groceries (rashan) for the home | Personal | 3 |
+| 2 | The shop's electricity bill (shop meter) | Business | 2 |
+| 3 | Milk taken from the shop for the home | Personal, at purchase rate | 4 |
+| 4 | Staff salary | Business, recorded separately | 6 |
+| 5 | The shop's delivery cost | Business | 2 |
+
+Not yet covered by a real example: a shared bill (rule 5), a payment with no purpose (rule 1), a relative's pay (rule 6), a loan or udhaar (rule 7). Ask the partner for one of each.
 
 ## What this skill does not decide
 
-The category (rent, wages), tax, and whether a split is acceptable to the tax office. Those need a qualified accountant.
+Hard tax and accounting questions: the partner says "accountant decides". Also the category (rent, wages), tax, and whether a split is acceptable to the tax office. Those need a qualified accountant.
