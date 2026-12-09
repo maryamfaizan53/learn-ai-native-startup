@@ -63,6 +63,6 @@ If I did this step again, I would think as a shopkeeper first for the real probl
 
 ## Reflection
 
-- **What I learned:** *(my words)*
-- **What was hard and how I got past it:** *(my words)*
-- **What I will learn next on my own:** *(my words)*
+- **What I learned:** I learned that a skill turns an expert's judgment into something Claude can reuse, or that the description decides when a skill loads.
+- **What was hard and how I got past it:** It was hard getting my partner's rules in details.
+- **What I will learn next on my own:** Next I'll learn how to get the rules signed by an accountant, or how to test a skill with real shop messages.
