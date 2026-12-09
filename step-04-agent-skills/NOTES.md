@@ -38,11 +38,11 @@ Not taken. I chose to skip the practice questions for now.
 
 ## Key words, in my own words
 
-- **Skill:** *(my words)*
-- **Description:** *(my words)*
-- **Progressive disclosure:** *(my words)*
-- **Expert skill:** *(my words)*
-- **Trust decision:** *(my words)*
+- **Skill:** A folder with reusable steps that Claude loads only when match.
+- **Description:** The one line Claude reads to decide to act.
+- **Progressive disclosure:** Claude reads meta tags first and uploads all files only when needed.
+- **Expert skill:** An expert's skill, written with examples and sources.
+- **Trust decision:** Before installing someone's skill I recheck because it can not be useful for me.
 
 ## What I would do differently
 
