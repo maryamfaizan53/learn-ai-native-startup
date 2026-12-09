@@ -24,9 +24,9 @@ A founding pair is still welcome: two founders and AI are stronger than one. You
 
 ## How AI makes solo scale possible, and where you practise it
 
-- **Execution leverage.** AI now does routine coding, testing, customer support, writing and operations that used to need a team. Claude Code or Codex builds your product in the build steps (16 to 24), and your own AI Workers run your company's back office in step 45.
-- **Lower overhead.** Cloud infrastructure that costs nothing when idle, usage-based models and digital payments let one person launch and serve customers worldwide with small fixed costs. You deploy in step 5, know your numbers in step 35, get paid in step 36 and sell across borders with [Founding across borders](founding-across-borders.md).
-- **Founder focus.** You spend your time on product direction, decisions, trust and key relationships, not on managing headcount. Step 41 builds your founder operating system, and every step's **Talk it through with your co-founder** prompt is where you make decisions.
+- **Execution leverage.** AI now does routine coding, testing, customer support, writing and operations that used to need a team. Claude Code or Codex builds your product in the build steps (16 to 24), and your own AI Workers run your company's back office in step 46.
+- **Lower overhead.** Cloud infrastructure that costs nothing when idle, usage-based models and digital payments let one person launch and serve customers worldwide with small fixed costs. You deploy in step 5, know your numbers in step 36, get paid in step 37 and sell across borders with [Founding across borders](founding-across-borders.md).
+- **Founder focus.** You spend your time on product direction, decisions, trust and key relationships, not on managing headcount. Step 42 builds your founder operating system, and every step's **Talk it through with your co-founder** prompt is where you make decisions.
 
 ## From a profitable company to a unicorn
 
@@ -35,9 +35,9 @@ A profitable AI-native company and a unicorn need many of the same things, but n
 | Question | Where you answer it |
 | --- | --- |
 | Is the market big enough? Work back from the valuation you want to the revenue and customers it needs, and plan the adjacent markets if one isn't enough | Step 10, the road to scale |
-| Does growth compound? Name your growth loops and network effects with a measure for each, or say there are none yet | Step 44, growth loops |
-| Would you survive losing your biggest platform? | Step 44, the platform cut-off test |
-| What does outside money cost? A cap table, dilution over several rounds, and when not to raise | Step 48, raising |
+| Does growth compound? Name your growth loops and network effects with a measure for each, or say there are none yet | Step 45, growth loops |
+| Would you survive losing your biggest platform? | Step 45, the platform cut-off test |
+| What does outside money cost? A cap table, dilution over several rounds, and when not to raise | Step 49, raising |
 
 "A strong, profitable company in a smaller market" is a good outcome, and the academy grades it the same as a venture-scale plan when the evidence is honest.
 
@@ -45,10 +45,10 @@ A profitable AI-native company and a unicorn need many of the same things, but n
 
 | Risk | Why it matters | Where the academy answers it |
 | --- | --- | --- |
-| **The bottlenecks stay human** | Finding a high-value problem, earning customer trust and handling regulation and compliance still need human judgment and domain expertise | Real interviews and a gate before you build (steps 9 to 15); a qualified professional signs the rules (step 8); security and compliance as product work (steps 24, 32 and 46) |
-| **Generic output** | Relying on generic AI output makes a product feel like everyone else's, without human taste and oversight | Your expert's rules and skills (steps 4 and 8), the review contract (step 8), evals against a golden set (step 6) and your moat (step 44) |
-| **Burnout and isolation** | Running a high-stakes company alone is heavy work, without the built-in checks of a founding team | A human advisory circle you meet each quarter (an experienced founder, a technical reviewer, a professional in your field, cohort peers; see [the README](../README.md#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert)); your AI as the co-founder who is always available; Dr. Gilsdorf rounds and a review by the other company's AI before each commit; project defences; a founder operating system (step 41); and a company that runs on workers while you are away (step 45) |
-| **No one checks the founder** | One person can fool themselves | Stage gates passed only with real evidence (steps 15, 27, 41 and 50); "hear the case against" prompts; a decision log; honest exits pass and fabrication fails |
+| **The bottlenecks stay human** | Finding a high-value problem, earning customer trust and handling regulation and compliance still need human judgment and domain expertise | Real interviews and a gate before you build (steps 9 to 15); a qualified professional signs the rules (step 8); security and compliance as product work (steps 24, 33 and 47) |
+| **Generic output** | Relying on generic AI output makes a product feel like everyone else's, without human taste and oversight | Your expert's rules and skills (steps 4 and 8), the review contract (step 8), evals against a golden set (step 6) and your moat (step 45) |
+| **Burnout and isolation** | Running a high-stakes company alone is heavy work, without the built-in checks of a founding team | A human advisory circle you meet each quarter (an experienced founder, a technical reviewer, a professional in your field, cohort peers; see [the README](../README.md#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert)); your AI as the co-founder who is always available; Dr. Gilsdorf rounds and a review by the other company's AI before each commit; project defences; a founder operating system (step 42); and a company that runs on workers while you are away (step 46) |
+| **No one checks the founder** | One person can fool themselves | Stage gates passed only with real evidence (steps 15, 27, 42 and 51); "hear the case against" prompts; a decision log; honest exits pass and fabrication fails |
 
 ## What stays yours
 
