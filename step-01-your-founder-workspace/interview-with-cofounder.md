@@ -98,7 +98,20 @@ Co-founder notes:
 
 The founder adds that the founding partner said grocers need this and would pay after 1 to 2 months free, and that the real decision will come only after they use the tool. Recorded as the partner's view (insider, second-hand about other grocers), not customer evidence.
 
-Q9 and Q10 were not asked.
+## Q9. Time in the busy season (founder)
+
+- In Ramzan, Eid and wedding season, the founding partner (the shop owner) has less time.
+
+Co-founder notes:
+- The domain expert is least available exactly when shops are busiest, which is also when interviews and pilot feedback are hardest to get. Plan interviews and rule reviews (step 8) outside those weeks, and agree a minimum for busy weeks in the step 8 partnership agreement.
+
+## Q10. The qualified accountant (founder)
+
+- If the pharmaceutical-company contact doesn't lead to an accountant by step 8, the founder will search for another.
+
+Co-founder notes:
+- Academy rail: no accounting rule reaches a customer until a qualified professional (CA, ACCA or ICMA) signs it. Without a signer the product can still be built and tested on synthetic data, but no rule goes live.
+- Start a second route now rather than at step 8 (e.g. an ICMA or ACCA member through a professional body or a university contact), so one "no" doesn't stall the venture.
 
 ## Summary (five lines)
 
