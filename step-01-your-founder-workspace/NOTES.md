@@ -6,7 +6,7 @@
 
 - Set least access in `.claude/settings.json` (see below).
 - Created `venture/`: `CLAUDE.md` (name, what it does, rules, how Claude works with me), `AGENTS.md` (points Codex to CLAUDE.md), `docs/decision-log.md` (first decision), `evidence/.gitkeep`, `founder-bio.md`.
-- Ran the co-founder interview (README prompt 5) in 7 questions with Claude; answers, pushback, summary and unknowns are in `interview-with-cofounder.md`. I stopped at Q7; my stop line (Q8) is still open.
+- Ran the co-founder interview (README prompt 5) in 7 questions with Claude; answers, pushback, summary and unknowns are in `interview-with-cofounder.md`. My stop line (Q8) is set and logged.
 - At my request, Claude drafted these files and I reviewed every line of the diff before committing. Decisions in them are mine.
 
 ## Least access
@@ -46,6 +46,8 @@
 | Honest about what we haven't done | 9.5 | Every claim is now confirmed; the "haven't done yet" section names interviews, the accountant signer and pricing. |
 
 Still open to reach 9.5 on specific: add my partner's years of bookkeeping.
+
+**Round 3 (after adding 16 years of bookkeeping):** clear 9.5 (unchanged structure, one more concrete fact), specific 9.5 (every claim now has a number or a name of a tool: 16 years, 12 and 6 hours a week, 3 grocers, 2 dress sellers), honest 9.5 (unchanged). Final: 9.5 in all three areas.
 
 ## Practice questions
 

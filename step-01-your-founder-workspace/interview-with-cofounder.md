@@ -94,7 +94,9 @@ Co-founder notes:
 
 ## Q8. What would make you stop or switch to dress sellers?
 
-Open: the founder chose to stop the interview at Q7. Claude's suggestion, **not yet accepted**: set the line before step 12, e.g. "if fewer than 3 of 5 independent grocers say they would send entries on WhatsApp, or none would pay Rs 500/month after a one-month trial, I switch to dress sellers or rethink."
+**Decided (Claude's suggestion, accepted by the founder):** "If fewer than 3 of 5 independent grocers (not the founding partner) say they would send entries on WhatsApp, or not one would pay Rs 500 a month after a one-month free trial, I switch to dress sellers or rethink."
+
+The founder adds that grocers have already said they need this and would pay after 1 to 2 months free. Not recorded as evidence yet: who said it, and how, is still to be written down (anonymized) before it counts.
 
 Q9 and Q10 were not asked.
 
