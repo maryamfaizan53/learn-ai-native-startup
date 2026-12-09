@@ -29,11 +29,11 @@ Not taken. I chose to skip the practice questions for now.
 
 ## Key words, in my own words
 
-- **Spec:** *(write in your own words)*
-- **Failure test:** *(write in your own words)*
-- **Type:** *(write in your own words)*
-- **async / await:** *(write in your own words)*
-- **Review:** *(write in your own words)*
+- **Spec:** specs are the plans before code.
+- **Failure test:** a test that fails when the code or check doesn't run successfully.
+- **Type:** number.
+- **async / await:** code that waits for something to render.
+- **Review:** to check something.
 
 ## What I would do differently
 
@@ -41,6 +41,6 @@ Not taken. I chose to skip the practice questions for now.
 
 ## Reflection
 
-- **What I learned:** *(your words)*
-- **What was hard and how I got past it:** *(your words)*
-- **What I will learn next on my own:** *(your words)*
+- **What I learned:** I learned that the test comes before the code, so that we learn to think like a real bug tester.
+- **What was hard and how I got past it:** it was hard to read TypeScript because I studied it a year ago.
+- **What I will learn next on my own:** I will learn to build a new FDE step by step.
