@@ -63,11 +63,11 @@ Submission checklist: fork synced (yes, merged upstream before step 1); work in 
 | Safety and privacy | 9.5 | No real names or contact details; the partner and grocers appear by role only; `.claude/settings.json` denies commit, push, tag and reading `.env`. Unverified: on Windows, Claude Code may run commands through PowerShell rather than Bash, which the Bash deny rules may not cover; the commit test will show it. |
 | Clarity | 9 | Each file has one job and plain headings; the interview notes separate answers from co-founder pushback. |
 
-Still open: the commit test (not run), "what I would do differently", and the `step-01-done` tag (I'm pushing to main without tags for now).
+Still open: the commit test (not run), and the `step-01-done` tag (I'm pushing to main without tags for now).
 
 ## What I would do differently
 
-Not written yet.
+Talk to the grocers directly, not only my founding partner, before writing about their problems, because it will give me the real problems they face every day.
 
 ## Reflection
 
