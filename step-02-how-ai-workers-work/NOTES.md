@@ -27,7 +27,12 @@ Trace summary: none yet (real run postponed). `trace.json` is not committed.
 
 ## The six words, in my own words
 
-*(to write in my own words: model, token, tool, agent loop, MCP server, AI Worker)*
+- **Model:** the raw LLM behind the tools.
+- **Token:** the numbers found in any words.
+- **Tool:** the functions.
+- **Agent loop:** the cycle an agent runs; it stops when the task is done.
+- **MCP server:** the Model Context Protocol, for any app.
+- **AI Worker:** has a role, limits, tools, limitations and a named owner.
 
 ## What my worker will and won't do on its own
 
@@ -41,7 +46,7 @@ It **will** look up the shop's categories and *suggest* one, with a reason. It *
 | Safety and privacy | 9.5 | No key in any file (`.env` ignored, placeholder in `.env.example`); made-up shop only; both caps are enforced in code, not asked of the model; the worker can only suggest, never write. |
 | Clarity | 9 | Each file has one job and a comment on why each part exists; the loop is about 90 lines. |
 
-Still open: the real run and `trace.json`, the workspace limit, the six words in my own words, the reflection.
+Still open: the real run and `trace.json` (postponed, my decision), the workspace limit (not set: no paid key in use).
 
 ## Practice questions
 
@@ -53,6 +58,6 @@ Not taken. I chose to skip the practice questions for now.
 
 ## Reflection
 
-- **What I learned:** *(in my own words)*
-- **What was hard and how I got past it:** *(in my own words)*
-- **What I will learn next on my own:** *(in my own words)*
+- **What I learned:** I learned to build a real-world FDE for small shopkeepers.
+- **What was hard and how I got past it:** It was hard for me to find original clients.
+- **What I will learn next on my own:** Next I will learn the steps to build a proper system.
