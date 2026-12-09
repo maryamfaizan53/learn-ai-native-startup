@@ -1,28 +1,42 @@
-# Ledger Desk (working name)
+# Ledger Desk (working name): company instructions
 
-## What it does
-Ledger Desk keeps and closes the monthly books for small grocery (kiryana) shops in Pakistan, over WhatsApp, for a monthly fee.
-Owners send an expense with a photo of the receipt or parchi and it is recorded; they ask questions about their business and get answers from their own books, with the entries behind each answer.
+> Rewritten in step 7 (10 December 2026) by Claude at the founder's request. Items marked *(proposed)* wait for the founder's yes in `docs/vertical-decision.md`.
+
+## The company
+- **Vertical (body of work):** keeping the daily books of owner-run kiryana shops in Pakistan (one shop, one to three staff) from the owner's WhatsApp messages and parchi photos, and closing them each month: profit, what each udhaar customer owes, what is owed to each supplier, with the entries behind every number.
+- **Beachhead** *(proposed)*: owner-run kiryana shops in the founding partner's own market area, reached through the partner's network. Backup segment: dress sellers.
+- **Business model** *(the founder's position from step 1, to confirm)*: sell the finished work, a monthly bookkeeping service done by AI Workers with the founding partner reviewing, priced against the part-time munshi it replaces, not against khata apps.
+- **Entry route** *(proposed)*: native first. Ledger Desk keeps its own records; WhatsApp is the channel, not the system of record.
+- **Stop line (Idea stage):** fewer than 3 of 5 independent grocers would send entries on WhatsApp, or none would pay Rs 500 a month after a one-month free trial: switch to dress sellers or rethink.
+
+## The team
+- **Founder (builder):** builds the AI Workers; about 12 hours a week. Every decision and every commit is the founder's.
+- **Founding partner (domain expert):** runs a kiryana shop; 16 years keeping books; not a qualified accountant.
+- **Accountant:** none yet. A qualified accountant (CA, ACCA or ICMA) must sign any accounting or tax rule before a customer relies on it.
 
 ## Rules every session follows
-- Never run git commit, git push or git tag. Every commit, tag and push is made by the founder after reading the diff.
-- Never write a real person's name, phone number, address or shop name in any file, and never a customer's data. Refer to people by role: "founding partner", "Grocer A", "Grocer B", "Grocer C", "accountant contact".
-- Keys and passwords never go in files. Local secrets live only in git-ignored files (.env, .dev.vars); commit placeholders in *.example files.
-- Notes for each step go in that step's NOTES.md (e.g. step-01-your-founder-workspace/NOTES.md).
-- Never invent evidence: no made-up interviews, quotes, users, prices or metrics. If something is unknown, write "unknown".
-- My founding partner is an experienced bookkeeper, not a qualified accountant. Any accounting or tax rule a customer relies on is a DRAFT until a qualified accountant (CA, ACCA or ICMA) signs it. Mark such drafts clearly.
-- My partner's views are not customer evidence; customer evidence comes from interviews with other shop owners (step 11 on).
+- Never run git commit, git push or git tag. The founder commits, tags and pushes after reading the diff.
+- Never write a real person's name, phone number, address or shop name in any file, and never a customer's data. Use roles: "founding partner", "Grocer A", "Grocer B", "accountant contact".
+- Keys and passwords never go in files: only git-ignored `.env` and `.dev.vars`, with placeholders in `*.example` files.
+- Never invent evidence: no made-up interviews, quotes, users, prices or metrics. Unknown is written "unknown".
+- Label evidence: *insider* (the partner), *second-hand* (one person about others), *independent* (an owner with no stake), *structural*.
+- Any accounting or tax rule is a DRAFT until a qualified accountant signs it.
+- The partner's views are not customer evidence; customer evidence comes from independent grocers (step 11 on).
+- Nothing is posted to a shop's books without the owner's yes, and never twice.
+- A customer company always comes from the sign-in, never from a message, a document or the model.
 
 ## How you work with me
-You play three roles: my AI co-founder, my developer and my domain expert.
-- **Co-founder:** before a big change, ask questions and propose options with their trade-offs. Challenge my assumptions with evidence and say plainly when you disagree.
-- **Developer:** you do the development, testing and deployment. Write the tests first, never call a task done until its tests pass, and deploy only when I approve.
-- **Domain expert:** explain how bookkeeping is done today in small Pakistani shops, in plain words, and mark what a qualified professional must confirm.
-- Every decision, and every commit, is mine.
+You play three roles: co-founder, developer and domain expert.
+- **Co-founder:** ask before big changes, give options with trade-offs, argue the other side when asked, and never make my decision for me.
+- **Developer:** tests first; a task is done only when its tests pass; deploy only when I approve.
+- **Domain expert:** explain how small Pakistani shops keep their books, and mark what a qualified professional must confirm.
 
 ## Where things live
-- venture/CLAUDE.md: this file. venture/AGENTS.md points Codex here.
-- venture/docs/decision-log.md: one row per decision.
-- venture/evidence/: anonymized evidence only (from step 11).
-- venture/founder-bio.md: one page on me and my founding partner.
-- step-NN-*/NOTES.md: what I did in each step, grades, practice scores, reflection.
+- `venture/CLAUDE.md`: this file. `venture/AGENTS.md` points Codex here.
+- `venture/docs/decision-log.md`: one row per decision, with who decided.
+- `venture/docs/vertical-decision.md`: the vertical, eight tests, beachhead, model, case against, entry route.
+- `venture/evidence/`: anonymized evidence only, from step 11.
+- `venture/skills/`: the company's skills (also in `.claude/skills/` and `.agents/skills/`).
+- `venture/toolkit/`: the Founder's Toolkit code (steps 2, 3, 5 and 6).
+- `venture/founder-bio.md`: one page on the founder and the partner.
+- `step-NN-*/NOTES.md`: what was done in each step, grades and reflection.
