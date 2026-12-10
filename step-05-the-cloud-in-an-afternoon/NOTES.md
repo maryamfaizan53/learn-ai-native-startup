@@ -2,14 +2,15 @@
 
 **Done when:** a billing notification is set in Cloudflare and Neon's free-plan limits are written here before anything is deployed; `ledger-desk-toolkit` is deployed with `/hello`, `/count/<company>` (one Durable Object per company) and `/rows` (Neon, forced row-level security); tests prove company A can't see company B's rows even when it asks, and that no company set means no rows, each seen failing without FORCE; `cloud.png` shows `/rows`; and every resource is deleted, as `CLEANUP.md` records.
 
-> **Status: built and tested locally by Claude; the cloud part is the founder's.** Claude wrote the Worker, the migration and the tests, and ran them against a local Postgres 16 and `wrangler dev` in its cloud workspace (10 December 2026). Nothing has been created in Cloudflare or Neon. The billing notification, deploy, screenshot and deletion are on `FOUNDER-TODO.md`.
+> **Status: deployed, proven and deleted on 10 December 2026.** Claude wrote the Worker, the migration and the tests and ran them on a local Postgres 16; I ran them on my laptop and against Neon, deployed to Cloudflare, took the screenshots, and cleaned up (see the sections below).
 
 ## Cost: zero, if both accounts stay on the free plan
 
 - **Cloudflare Workers Free:** 100,000 requests a day; Durable Objects allowed on the free plan only with the SQLite backend (that is why `wrangler.jsonc` uses `new_sqlite_classes`). Over a limit, requests fail with an error; nothing is billed. Source: [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing), checked 10 December 2026.
 - **Neon Free:** 100 projects, 100 CU-hours per project per month, 1 GB storage per project, 10 branches. Over a limit, compute is suspended until next month; Neon says no data is deleted. Source: [Neon free plan](https://neon.com/docs/introduction/free-plan), checked 10 December 2026.
-- **Billing notification (Cloudflare):** *(founder fills in: which notification, set on what date, before the first deploy: yes/no)*
-- **Neon plan limits noted:** above. *(founder confirms the plan on the account is Free)*
+- **Billing notification (Cloudflare):** **not set, and not set before the deploy.** I first looked under Notifications and in Cloudflare's help chat; Cloudflare's alerts are under Billing → Billable Usage → Create budget alert, and budget alerts are for pay-as-you-go accounts. My account is on the free plan with no card, so it can't be billed (over a limit, requests fail). Still to do: check that page and either create a $1 budget alert or write here that none is available on my plan.
+- **Neon plan limits noted:** above. The project showed a 1 GB branch size limit, the Free plan's.
+- **Neon project:** `ledger-desk-toolkit`, region AWS Singapore (`aws-ap-southeast-1`), Postgres 18, created 10 December 2026 by Claude through the Neon connector at my request.
 
 ## The README's prompts, one by one
 
@@ -43,6 +44,26 @@
 
 **8. Improve, check and commit.** End-of-step round below. Committing, tagging `step-05-done` and pushing are yours; nothing was committed.
 
+## On my laptop (Windows, Node v24.18.0)
+
+- 10 December 2026: `npm install`, `npm run typecheck` (clean), `npm test`: 3 passed, 1 skipped (the RLS tests skip until the Neon connection strings are set).
+
+## On Neon
+
+- 10 December 2026: Claude ran both migrations as `neondb_owner` through the Neon connector (table, ENABLE and FORCE, policy, role `ledger_desk_worker` made in SQL, two made-up shops).
+- **Confirmed on Neon what the note above warned about:** `neondb_owner` has `BYPASSRLS = true`, so the owner sees all 3 rows even with FORCE on and no company set. FORCE can't hold a role that bypasses RLS. `ledger_desk_worker` has `BYPASSRLS = false`. So on Neon the RLS tests run as the worker role only, and the Worker must never connect as the owner.
+- **The test caught it on my laptop too:** my first Neon run used the owner's connection string by mistake. All 5 RLS tests failed, and the first one said why: `rolbypassrls: true`. The owner saw all three made-up rows with no company set. The role check is the test that stops a Worker from being wired to the wrong role. (The owner password was pasted in a chat. I chose not to reset it: this is a demo project with made-up rows only, and it is deleted at the end of this step.)
+- **On Neon as `ledger_desk_worker` (10 December 2026): 8 of 8 pass** (3 company-id, 5 RLS).
+- **Local Worker (`npm run dev`) against Neon:** `/hello` answered; `/rows` as `demo-kiryana-a` returned only A's notes; `/rows?company=demo-kiryana-b` as A returned `{}` (empty). The wall holds through the Worker, not only in the tests.
+
+## Deployed
+
+- **10 December 2026:** `npx wrangler deploy` (free plan) to `https://ledger-desk-toolkit.kiryana-ai.workers.dev` (workers.dev subdomain `kiryana-ai` registered during the deploy); `DATABASE_URL` set as a Worker secret from the worker role's string, never shown on screen.
+- **Live checks:** `/hello` answered; `/count/demo-kiryana-a` returned 1; `/rows` as `demo-kiryana-a` returned A's notes. `/rows?company=demo-kiryana-b` as A returned `{}`; `/count/demo-kiryana-b` returned 1 (its own counter).
+- **Honest note:** the deploy ran before any billing alert was set (see Cost, above). It stayed free: no card on the account.
+- **Cleanup, 10 December 2026:** every row of `venture/toolkit/cloud-afternoon/CLEANUP.md` ticked. Neon project deleted by Claude through the connector at my request (no longer in the project list); the Worker was already gone when `npx wrangler delete` ran and `/hello` now returns Cloudflare error 1042; `.dev.vars` not on the laptop. Billing notification kept.
+- **Screenshots:** `cloud.png` (A asks for B and gets `{}`; B's counter) and `cloud1.png` (`/hello`, A's counter, `/rows` as A).
+
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
 | Area | Grade | Evidence |
@@ -51,16 +72,26 @@
 | Safety and privacy | 9.5 | Made-up shops only; no secret in any file (`.dev.vars` ignored, placeholder committed); worker role created without BYPASSRLS and checked by a test; company ids cleaned before use; the test header is marked toolkit-only. |
 | Clarity | 9 | Every policy line commented; `CLEANUP.md` has one row per resource with a check. |
 
+## Gilsdorf round 2 (Claude, after the cloud run, 2026-12-10)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 9 | 8 of 8 pass on Neon as the worker role; the owner run failed on the role check, as it should; local and live `/rows` return `{}` when A asks for B (`cloud.png`); every resource deleted and ticked. Loses a point: no billing alert before the deploy. |
+| Safety and privacy | 9 | Made-up shops only; worker secret never on screen; `.dev.vars` ignored; the demo project, with the owner password that was pasted in chat, is deleted. Loses half a point for the pasted owner string. |
+| Clarity | 9 | NOTES says what ran where and what went wrong, in order. |
+
+Still open: the billing alert check (see Cost).
+
 ## Practice questions
 
 Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+I do keep worker and owner passwords at diffrent places that they not mixed up..
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** i learned in this step that how to build cloudflare account and deploy on it ...
+- **What was hard and how I got past it:** it was hard for me because it give error again and again then i get over it now.
+- **What I will learn next on my own:** next i will learn new steps and excited for it.
