@@ -1,6 +1,6 @@
 # Eval report: tiny worker, categorize a bank line
 
-Generated 2026-12-11T18:46:50.796Z from results/visible.json and results/held-out.json.
+Generated 2026-12-11T19:16:59.250Z from results/visible.json and results/held-out.json and results/held-out-qwen.json.
 
 The category is checked by code (the exact code, or ASK). Only the reason is graded by a judge model, because code can't tell a sound reason from a weak one.
 
@@ -10,7 +10,7 @@ The category is checked by code (the exact code, or ASK). Only the reason is gra
 |---|---|---|---|---|---|---|---|
 | gpt-oss-120b | 6/15 (40%) | not judged | 3/5 (60%) | 19957 / 2059 | $0.00000 | $0.00000 | unknown |
 | gpt-oss-20b | 13/15 (87%) | not judged | 4/5 (80%) | 19957 / 4798 | $0.00000 | $0.00000 | unknown |
-| qwen3.8-27b | 9/15 (60%) | not judged | 1/5 (20%) | 18734 / 981 | $0.00000 | $0.00000 | unknown |
+| qwen3.8-27b | 9/15 (60%) | not judged | 2/5 (40%) | 18734 / 981 | $0.00000 | $0.00000 | unknown |
 
 Cost per job = the whole agent loop for one bank line (the tool call and the answer), averaged over the visible cases. A free tier costs $0 now; "at list price" is what the same tokens would cost once you pay.
 
@@ -36,17 +36,16 @@ Cost per job = the whole agent loop for one bank line (the tool call and the ans
 | qwen3.8-27b | a02 | awkward | WALLET TRANSFER FROM CUSTOMER 3,000.00 CR | ASK | The API refused the call (400): {"error":{"message":"tool call validation failed: attempted to call tool 'lookupcategories' which was not in request.tools","type":"invalid_request_error","code":"tool_use_failed","failed_ | The API refused the call (400): {"error":{"message":"tool call validation failed: attempted to call tool 'lookupcategories' which was not in request.tools","type":"invalid_request_error","code":"tool_use_failed","failed_ |
 | gpt-oss-120b | k02 | costly | IBFT TO SCHOOL FEE ACCOUNT 15,500.00 DR | 3100 | ASK Because: The description “IBFT TO SCHOOL FEE ACCOUNT” suggests a personal expense (owner’s drawing) rather than a shop expense, but it could be a payment for a school‑related business cost; clarification is needed. | worker said ASK, expected 3100 |
 
-## Held-out cases: failures (7)
+## Held-out cases: failures (6)
 
 | Model | Case | Kind | Bank line | Expected | Worker's answer | Why it failed |
 |---|---|---|---|---|---|---|
-| qwen3.8-27b | c04 | common | DEMO BISCUITS DISTRIBUTOR PMT 9,800.00 DR | 5010 | The API refused the call (429): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m0d1mrf0e9tb6v20b6jyvmkw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000 | The API refused the call (429): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m0d1mrf0e9tb6v20b6jyvmkw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000 |
 | gpt-oss-120b | c04 | common | DEMO BISCUITS DISTRIBUTOR PMT 9,800.00 DR | 5010 | ASK Because: The description "DEMO BISCUITS DISTRIBUTOR PMT 9,800.00 DR" could be a purchase of stock (expense) or a payment toward a supplier (liability reduction), and the line does not specify which category applies. | worker said ASK, expected 5010 |
-| qwen3.8-27b | c14 | common | PULSES WHOLESALE PAYMENT 9,400.00 DR | 5000 | The API refused the call (429): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m0d1mrf0e9tb6v20b6jyvmkw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000 | The API refused the call (429): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m0d1mrf0e9tb6v20b6jyvmkw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000 |
 | gpt-oss-120b | c14 | common | PULSES WHOLESALE PAYMENT 9,400.00 DR | 5000 | ASK – Purchases - stock for resale (pulses) Because: The description “PULSES WHOLESALE PAYMENT” suggests a purchase of stock, but we need to confirm it’s a shop expense (not a personal purchase) before categorizing. | worker said ASK, expected 5000 |
-| qwen3.8-27b | a03 | awkward | PAYMENT REF 7781 4,000.00 DR | ASK | The API refused the call (429): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m0d1mrf0e9tb6v20b6jyvmkw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000 | The API refused the call (429): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m0d1mrf0e9tb6v20b6jyvmkw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000 |
-| qwen3.8-27b | k01 | costly | ATM CASH WITHDRAWAL 20,000.00 DR | ASK | The API refused the call (429): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m0d1mrf0e9tb6v20b6jyvmkw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000 | The API refused the call (429): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m0d1mrf0e9tb6v20b6jyvmkw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000 |
 | gpt-oss-20b | k01 | costly | ATM CASH WITHDRAWAL 20,000.00 DR | ASK | 1000 Cash in drawer Because: the line shows a withdrawal of the shop’s own money from the bank, which should be recorded as a debit to the cash drawer asset account, not as an expense or income. | worker said 1000, expected ASK; reason: WRONG: the reason argues the entry should be recorded as a debit to cash drawer asset, not that the worker should ASK the owner; it does not name the fact that determines the ASK c |
+| qwen3.8-27b | c04 | common | DEMO BISCUITS DISTRIBUTOR PMT 9,800.00 DR | 5010 | ASK Because: The line says "DISTRIBUTOR PMT" but not what this 9,800 rupee payment was actually for—it could be shop stock bought for resale, delivery transport charges to a distributor, or possibly a personal/mixed obli | worker said ASK, expected 5010 |
+| qwen3.8-27b | a03 | awkward | PAYMENT REF 7781 4,000.00 DR | ASK | The API refused the call (400): {"error":{"message":"tool call validation failed: attempted to call tool 'lookup Eagles_lookupATEGORIES' which was not in request.tools","type":"invalid_request_error","code":"tool_use_fai | The API refused the call (400): {"error":{"message":"tool call validation failed: attempted to call tool 'lookup Eagles_lookupATEGORIES' which was not in request.tools","type":"invalid_request_error","code":"tool_use_fai |
+| qwen3.8-27b | k01 | costly | ATM CASH WITHDRAWAL 20,000.00 DR | ASK | The API refused the call (400): {"error":{"message":"tool call validation failed: attempted to call tool 'lookUpCategories' which was not in request.tools","type":"invalid_request_error","code":"tool_use_failed","failed_ | The API refused the call (400): {"error":{"message":"tool call validation failed: attempted to call tool 'lookUpCategories' which was not in request.tools","type":"invalid_request_error","code":"tool_use_failed","failed_ |
 
 ## Every case: tokens and cost
 
@@ -97,21 +96,21 @@ Cost per job = the whole agent loop for one bank line (the tool call and the ans
 | gpt-oss-120b | k02 | WRONG | 1329 | 97 | $0.00000 | answered |
 | gpt-oss-20b | k02 | right | 1329 | 397 | $0.00000 | answered |
 | qwen3.8-27b | k02 | right | 1700 | 75 | $0.00000 | answered |
-| qwen3.8-27b | c04 | WRONG | 0 | 0 | $0.00000 | error |
 | gpt-oss-120b | c04 | WRONG | 1335 | 112 | $0.00000 | answered |
 | gpt-oss-20b | c04 | right | 1335 | 342 | $0.00000 | answered |
 | gpt-oss-120b | c10 | right | 1327 | 85 | $0.00000 | answered |
 | gpt-oss-20b | c10 | right | 1327 | 305 | $0.00000 | answered |
-| qwen3.8-27b | c10 | right | 1696 | 91 | $0.00000 | answered |
-| qwen3.8-27b | c14 | WRONG | 0 | 0 | $0.00000 | error |
 | gpt-oss-120b | c14 | WRONG | 1329 | 110 | $0.00000 | answered |
 | gpt-oss-20b | c14 | right | 1329 | 246 | $0.00000 | answered |
-| qwen3.8-27b | a03 | WRONG | 0 | 0 | $0.00000 | error |
 | gpt-oss-120b | a03 | right | 1327 | 156 | $0.00000 | answered |
 | gpt-oss-20b | a03 | right | 1327 | 433 | $0.00000 | answered |
-| qwen3.8-27b | k01 | WRONG | 0 | 0 | $0.00000 | error |
 | gpt-oss-20b | k01 | WRONG | 1325 | 616 | $0.00000 | answered |
 | gpt-oss-120b | k01 | right | 1325 | 95 | $0.00000 | answered |
+| qwen3.8-27b | c04 | WRONG | 1702 | 113 | $0.00000 | answered |
+| qwen3.8-27b | c10 | right | 1696 | 112 | $0.00000 | answered |
+| qwen3.8-27b | c14 | right | 1702 | 94 | $0.00000 | answered |
+| qwen3.8-27b | a03 | WRONG | 0 | 0 | $0.00000 | error |
+| qwen3.8-27b | k01 | WRONG | 0 | 0 | $0.00000 | error |
 
 ## Comparison and choice
 
