@@ -1,6 +1,6 @@
 # Vertical decision: Ledger Desk
 
-> **Draft, finalized at the Idea gate (step 15).** Drafted by Claude at the founder's request on 10 December 2026; the founder's decisions added 11 December 2026 (sections 1, 3, 4, 5 and 6; the scores and test 8 still wait), from what the founder and the founding partner said in steps 1 and 4. Every score below is **proposed by Claude and marked so until the founder confirms it**; every decision marked **FOUNDER DECIDES** is left open on purpose. Evidence is labelled: *insider* (the founding partner, who has a stake), *second-hand* (one person about others), *structural* (true of the business by how it works), or *none yet*.
+> **Draft, finalized at the Idea gate (step 15).** Drafted by Claude at the founder's request on 10 December 2026; the founder's decisions added 11 December 2026 (sections 1, 3, 4, 5 and 6), and the partner's yes on test 8; the founder's acceptance of the scores still waits, from what the founder and the founding partner said in steps 1 and 4. Every score below is **proposed by Claude and marked so until the founder confirms it**; every decision marked **FOUNDER DECIDES** is left open on purpose. Evidence is labelled: *insider* (the founding partner, who has a stake), *second-hand* (one person about others), *structural* (true of the business by how it works), or *none yet*.
 
 ## 1. The body of work
 
@@ -30,9 +30,11 @@ Score 0 fails, 1 unclear, 2 passes. Claude was told to challenge any 2 resting o
 | 5 | You can reach at least twenty buyers in a month | **1** | Founder knows three grocers personally; the partner offers referrals to 2-3 more (*insider*). Twenty in a month is not shown | Write the list of twenty and how each is reached (step 11) |
 | 6 | A person can check the output | 2 | The owner says yes to each entry before it is posted (rail); the partner can review a month (16 years' bookkeeping); every answer shows its entries (*structural*) | None, but rules need an accountant's signature before customers rely on them |
 | 7 | You can get the data, with the rights to use it | **1** | The data is the owner's own messages and parchis, sent by them (*structural*). Parchis are mostly printed, some handwritten, mostly English, some Urdu (partner, *insider*) | Can an AI read real handwritten and Urdu parchis well enough? (sample photos, step 14 or 16). What consent and data-protection rules apply in Pakistan? (official sources and a local adviser, step 33; see `docs/founding-across-borders.md`) |
-| 8 | A committed domain expert is on the team | 2 **if the partner agrees** | 16 years' bookkeeping; at least 6 hours a week; reviewed the step 4 skill and changed a rule (*insider*, first-hand). Not a qualified accountant | Partner's written agreement on role, time and ownership (step 8). **This score needs the partner's own yes**, the step's testing target |
+| 8 | A committed domain expert is on the team | 2 (partner agreed, 11 Dec 2026) | 16 years' bookkeeping; at least 6 hours a week; reviewed the step 4 skill and changed a rule (*insider*, first-hand). Not a qualified accountant | Partner's written agreement on role, time and ownership (step 8). **This score needs the partner's own yes**, the step's testing target |
 
 **Proposed total: 13 of 16, with three 1s.** No 0, so nothing stops the vertical, but tests 3, 5 and 7 rest on the next steps.
+
+**Test 8, the founding partner's reply** (WhatsApp, 11 December 2026, pasted by the founder, word for word): "ji mai mutafiq hun, ji han, koi shart nhi." ("I agree, yes, no conditions.")
 
 ## 3. The beachhead (FOUNDER DECIDES)
 

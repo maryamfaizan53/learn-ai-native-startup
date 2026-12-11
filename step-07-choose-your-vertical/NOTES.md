@@ -30,7 +30,9 @@
 4. **Work or software, and the entry route:** I first answered "b, b" (an app, piggyback first). Claude pointed out that this contradicts the venture idea, and I changed it: "a hi sahi hai" (sell the finished work, native first).
 5. **My answer to the strongest objection (free khata apps):** "free app mein khud entry karni padti hai, lakin is me just image se hi kaam hojaiga whatsapp pe".
 
-Still open: whether I accept the eight scores, Altaf bhai's yes on test 8, and my reflection lines.
+6. **Test 8, Altaf bhai's reply** (WhatsApp, pasted by me, word for word): "ji mai mutafiq hun, ji han, koi shart nhi."
+
+Still open: whether I accept the eight scores, and my reflection lines.
 
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
