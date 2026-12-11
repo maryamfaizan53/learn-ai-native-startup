@@ -106,6 +106,8 @@ Formula: **number of buyers × what each would pay a year**. The price used is t
 
 What the arithmetic says: at Rs 500 a month, even a $10 million company needs about one kiryana in eight in Pakistan. A larger company needs a higher price per shop (selling the work, not an app), more kinds of shop, or more countries.
 
+**The founder's target (11 December 2026): $10 million at 5x** (her guess beforehand: "pata nahi"). So Ledger Desk needs **$2 million a year ≈ Rs 560 million a year ≈ Rs 46.7 million a month**. At Rs 500 a month that is **about 93,000 shops**, 13% of the 700,000 kiryana figure. At Rs 2,000 a month it is **about 23,000 shops**, 3.3%. Against the example SOM of 200 shops, that is roughly 470 times more shops at Rs 500, or 117 times more at Rs 2,000. The $10M target looks reachable only at the higher price, or with more kinds of shops.
+
 **Expansion path (candidates to size bottom-up once the founder chooses a target):**
 1. **Same job, new buyer:** other small shops (dress sellers, the backup segment; pharmacies; general stores) within the 2.9 million wholesale and retail establishments.
 2. **Same buyer, new job:** stock and expiry alerts (the partner's item 4, step 1); supplier ordering.

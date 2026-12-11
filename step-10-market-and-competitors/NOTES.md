@@ -6,9 +6,9 @@
 
 ## My road-to-scale guess (written before reading section 6)
 
-- Target valuation: *(founder)*
-- Revenue multiple I assume, and why: *(founder)*
-- My guess: can the kiryana market in Pakistan carry it? *(founder)*
+- Target valuation: **$10 million** (option A; Claude offered A $10M, B $100M and C $1B, and recommended A or B)
+- Revenue multiple I assume, and why: **5x** (Claude offered 3x for a service, 5x for an AI-run service as a common guess, and 10x for software; I picked 5x and gave no reason of my own)
+- My guess: can the kiryana market in Pakistan carry it? "pata nahi"
 
 ## Links checked
 
