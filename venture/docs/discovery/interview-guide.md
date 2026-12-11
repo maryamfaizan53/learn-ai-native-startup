@@ -4,7 +4,15 @@
 
 ## 1. My guide, written by hand (founder)
 
-*(write about ten questions here first, from A1, A2 and A3 in `problem.md`, before reading parts 2 and 3; then paste them into Claude Code with README prompt 3 for a real audit of your own words)*
+Written 11 December 2026 in the project chat, with honest sources:
+
+1. "Kal raat hisaab mein kitna waqt laga?" *(Claude's example question; the founder adopted it)*
+2. "Pichli baar udhaar bhoola to kya hua?" *(Claude's example question; the founder adopted it)*
+3. "Hisaab likhne mein sab se bura kya lagta hai?" *(The founder's idea, "manualy likhna bht jhanjhat lagta hai", reworded by Claude so it doesn't lead; she said ok)*
+
+Only three, not the ten the step asks for. **The guide to use in interviews is part 3**, Claude's draft audited against part 2.
+
+**A risk the founder raised herself:** when first asked, she answered question 2 as a shopkeeper might: "bhoolte nahi hain q k regester me likha hota hai". That is her guess, not evidence, but if owners say the same, the udhaar pain in `problem.md` is weaker. Listen for it in step 12.
 
 ## 2. Audit of typical first-draft questions (Claude)
 

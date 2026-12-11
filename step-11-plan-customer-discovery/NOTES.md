@@ -20,7 +20,7 @@
 
 ## Main decision of this step
 
-Whom to reach first, and whether at least two of the first five are strangers. Logged as PENDING in the decision log.
+Whom to reach first, and whether at least two of the first five are strangers. Logged as PENDING in the decision log. **Decided 11 December 2026: (b), at least two strangers in the first five.** I first said (a), then switched after Claude's warning about polite friends: "b karlo".
 
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
