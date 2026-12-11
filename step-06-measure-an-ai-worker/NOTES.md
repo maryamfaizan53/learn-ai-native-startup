@@ -77,6 +77,13 @@ For the AI worker, against my partner's answers:
 - **Against my bar:** 20b passes the costly case and the ASK case in the visible set, but not 15 of 15 common (c08). 120b fails clearly. So, as I decided, a third model comes next.
 - **a01 note:** a bank line is already the bank account's side, so its category is the *other* account; my partner said the money moves "1000 se nikal ke 1010 mein", so the other side is 1000 (cash) and the key stays 1000. 20b answered with the bank account itself.
 
+## Run 3: three models, instructions v2, category only (11 December 2026)
+
+- **gpt-oss-20b: 13 of 15** again, but different misses: c12 sugar dealer → ASK, a01 → 1010 (last run it was c08). Costly k02 (3100) and ASK case a02 right again.
+- **gpt-oss-120b: 6 of 15.** ASK on most supplier lines and on k02; 4010 on c13 and a02; 1010 on a01.
+- **qwen3.8-27b: 9 of 15.** c03 → ASK, c13 → 4010, and 4 cases (c06, c15, a01, a02) errored: Qwen misspelled the tool's name ("lookCategor...", "lookupcateg..."), and Groq refused the call. Counted as failures.
+- **What this shows:** none meets my bar. gpt-oss-20b is the best and the most consistent on what matters most (the costly case and the ASK case), but its common-case misses move from run to run, so one run is not a measurement; a model's answers vary. Qwen isn't reliable at calling tools here.
+
 ## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
 
 1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
