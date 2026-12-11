@@ -37,6 +37,10 @@ Free-route caveat to say out loud in the defence: the judge is from the same fam
 
 **7. Improve, check and commit.** End-of-step round below. Second-AI review, committing, tagging and pushing are yours.
 
+## On my laptop (Windows, Node v24.18.0)
+
+- 11 December 2026: `npm install`, `npm test`: **16 of 16 pass** (4 worker, 12 eval), no key.
+
 ## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
 
 1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
