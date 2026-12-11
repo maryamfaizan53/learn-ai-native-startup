@@ -99,6 +99,13 @@ From `venture/toolkit/tiny-worker/eval-report.md` (committed by me):
 - **One call's cost, worked out (for the defence):** gpt-oss-20b on c01 used 1,331 tokens in and 324 out. At list price: 1,331 × 0.17 / 1,000,000 + 324 × 0.36 / 1,000,000 = $0.000226 + $0.000117 = **$0.00034** (about Rs 0.1). Averaged over the 15 visible cases, 20b costs about $0.00034 per bank line, 120b about $0.00054. On the free tier I paid $0. (The report table was generated before these prices were filled in, so its "at list price" column says unknown.)
 - The reason judge ran only on the held-out set (the visible runs were category-only, to avoid the free-tier timeouts).
 
+## Fixing what was really broken (11 December 2026)
+
+Looking at the held-out run in `promptfoo view`, I separated real mistakes from setup errors:
+- **Setup error (fixed):** Qwen's 4 held-out "errors" were Groq refusing the call (429) because the worker asked for up to 4,000 output tokens and Qwen's free limit is 1,000 a minute. Claude made the limit configurable (`maxTokens`, 600 for Qwen) with a test (17 of 17 pass). Qwen's held-out cases are rerun because they were never answered; this is not tuning.
+- **Real model mistakes (not changed):** 120b said ASK on c04 biscuits and c14 pulses; 20b guessed 1000 on k01 ATM. Changing the worker to pass these would spoil the held-out test, so they stay as the result.
+- Still a model problem, not fixed: Qwen sometimes misspells the tool's name in the visible run.
+
 ## Which model I would choose, and why
 
 No. gpt-oss-20b was the best model, but it got the ATM case wrong, and my bar was 0 wrong on costly cases.

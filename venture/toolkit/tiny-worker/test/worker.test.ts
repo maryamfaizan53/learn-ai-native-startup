@@ -79,3 +79,14 @@ describe("tiny worker", () => {
     }
   });
 });
+
+describe("output token limit per call", () => {
+  it("sends 4000 by default and the configured limit when one is set (free tiers cap output tokens a minute)", async () => {
+    const a = replay(happyPath);
+    await runWorker({ task: TASK, callModel: a.callModel });
+    expect(a.sent[0].max_tokens).toBe(4000);
+    const b = replay(happyPath);
+    await runWorker({ task: TASK, callModel: b.callModel, maxTokens: 600 });
+    expect(b.sent.every((p) => p.max_tokens === 600)).toBe(true);
+  });
+});

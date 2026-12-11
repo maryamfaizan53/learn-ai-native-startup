@@ -35,6 +35,7 @@ export type RunOptions = {
   model?: string;
   maxTurns?: number; // turn cap: five, from the step brief
   maxCostUsd?: number; // dollar cap: five cents, from the step brief
+  maxTokens?: number; // per call; default 4000. Lower it for free tiers that cap output tokens per minute (Groq Qwen: 1,000)
 };
 
 // v2 (11 Dec 2026, step 6 run 1): the founder chose to fix the instructions after both models missed her bar.
@@ -66,7 +67,7 @@ export async function runWorker(opts: RunOptions): Promise<RunResult> {
     const started = Date.now();
     const response = await opts.callModel({
       model,
-      max_tokens: 4000,
+      max_tokens: opts.maxTokens ?? 4000,
       system: SYSTEM_PROMPT,
       tools: [lookupCategoriesTool],
       output_config: { effort: "low" }, // a small task: less thinking, fewer tokens

@@ -14,9 +14,10 @@ providers:
     label: gpt-oss-20b (cheaper)
     config: { name: gpt-oss-20b, backend: openai-compatible, model: openai/gpt-oss-20b, baseUrl: "https://api.groq.com/openai/v1", apiKeyEnv: GROQ_API_KEY }
   # Third model, a different family, added 11 Dec 2026 after run 2 (decision log).
+  # maxTokens 600: Groq's free tier allows Qwen 1,000 output tokens a minute; 4,000 per call was refused (429).
   - id: file://provider.ts
     label: qwen3.8-27b (other family)
-    config: { name: qwen3.8-27b, backend: openai-compatible, model: qwen/qwen3.8-27b, baseUrl: "https://api.groq.com/openai/v1", apiKeyEnv: GROQ_API_KEY }
+    config: { name: qwen3.8-27b, backend: openai-compatible, model: qwen/qwen3.8-27b, baseUrl: "https://api.groq.com/openai/v1", apiKeyEnv: GROQ_API_KEY, maxTokens: 600 }
 defaultTest:
   options:
     # The judge. Free too. It is the same family as the bigger model: note that bias in the report.

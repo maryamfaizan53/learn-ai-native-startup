@@ -9,7 +9,7 @@ import { runWorker, type CallModel } from "./src/worker.js";
 import { openAiCompatibleCallModel } from "./src/openai-compatible.js";
 import { listCostUsd } from "./src/cost.js";
 
-type Config = { name?: string; backend: "anthropic" | "openai-compatible" | "fake"; model: string; baseUrl?: string; apiKeyEnv?: string };
+type Config = { name?: string; backend: "anthropic" | "openai-compatible" | "fake"; model: string; baseUrl?: string; apiKeyEnv?: string; maxTokens?: number };
 
 function fakeCallModel(): CallModel {
   let turn = 0;
@@ -50,7 +50,7 @@ export default class LedgerDeskWorkerProvider {
 
   async callApi(prompt: string) {
     try {
-      const result = await runWorker({ task: prompt, callModel: this.callModel(), model: this.config.model });
+      const result = await runWorker({ task: prompt, callModel: this.callModel(), model: this.config.model, maxTokens: this.config.maxTokens });
       const input = result.trace.reduce((s, t) => s + t.inputTokens, 0);
       const output = result.trace.reduce((s, t) => s + t.outputTokens, 0);
       return {
