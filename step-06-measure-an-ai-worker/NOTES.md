@@ -41,6 +41,13 @@ Free-route caveat to say out loud in the defence: the judge is from the same fam
 
 - 11 December 2026: `npm install`, `npm test`: **16 of 16 pass** (4 worker, 12 eval), no key.
 
+## The right answers (11 December 2026)
+
+- I sent the twenty made-up lines and six questions to my founding partner on WhatsApp. His reply (real, from his phone, pasted unchanged, confirmed by me) is now in `golden/cases.jsonl`: each `expected` is his code or ASK, each `expert_note` quotes his reason.
+- Before that, I tried answers from an AI agent I built and named after him. I set those aside: an AI can't set the standard an AI is graded on. The agent guessed codes on a02 (customer wallet payment), a03 (payment with no name) and k01 (ATM cash), where my partner said **ASK**. That gap is the reason the expert sets the answers.
+- His chart answers (card sales are sales, 4000; cash deposit moves 1000 to 1010, not income; add a receivables account; ATM has no rule, ask; add a drawings account; keep packaged goods separate) are a PENDING decision in the decision log.
+- Claude fixed one test that had depended on the real answers being empty: it now uses its own synthetic file. 16 of 16 pass; the loader gives 15 visible and 5 held-out cases.
+
 ## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
 
 1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.

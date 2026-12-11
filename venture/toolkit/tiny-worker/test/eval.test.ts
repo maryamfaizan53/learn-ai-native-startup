@@ -33,8 +33,9 @@ describe("code check: the category", () => {
 
 describe("golden set loader", () => {
   it("refuses to run while any expected answer is empty", async () => {
-    delete process.env.GOLDEN_FILE;
+    process.env.GOLDEN_FILE = "test/fixtures/synthetic-empty-golden.jsonl";
     await expect(loadTests()).rejects.toThrow(/Fill "expected" with your expert/);
+    delete process.env.GOLDEN_FILE;
   });
   it("keeps held-out cases out of the normal run, and runs only them with HELD_OUT=1", async () => {
     process.env.GOLDEN_FILE = "test/fixtures/synthetic-golden.jsonl";
