@@ -19,7 +19,7 @@ Written 11 December 2026, one question at a time in the project chat (her words;
 
 - **Who:** muhallay ke local stores jo khud register mein hisaab likhte hain.
 - **How often:** Har roz, shaam ko galla band karte waqt. daily ka hisab rakhna. *(The first sentence is from Claude's example.)*
-- **How badly:** roz ke 2 ghantay lag jatay hain, kbhi garbar bhi ho jati hai. *(Unverified: whether "2 ghantay" comes from Altaf bhai or is her estimate isn't recorded yet. Step 12 tests it.)*
+- **How badly:** roz ke 2 ghantay lag jatay hain, kbhi garbar bhi ho jati hai. *(Unverified: whether "2 ghantay" comes from Altaf bhai or is her estimate isn't recorded yet. Step 12 tests it.)* Her explanation of what the 2 hours covers: "amount total krna , reconcilate krna , in sub me 2 ghantay max lag jate hain". The source is still not named.
 - **What they do now:** Register mein khud likhte hain. *(Claude's example wording, which she accepted.)*
 
 Compared with version 4: hers adds a number for how badly (2 hours a day, unverified), and leaves out the munshi and the month-end profit.
@@ -79,4 +79,4 @@ Ranked by what being wrong would cost: **A1** (the whole idea), **A3** (the busi
 - We kept "month-end profit" in the statement. The partner named it first-hand, and step 12 tests it directly; dropping it before testing would be deciding on the devil's advocate's opinion instead of evidence.
 - We kept WhatsApp as the channel for now, because the partner already orders from suppliers on it (*insider*); A2 tests it.
 
-*(founder: confirm or change both lists after reading the argument yourself)*
+**Founder (11 December 2026):** confirmed both lists. Asked whether the interview question "pichle mahine ka profit kitna tha, aur aapko kaise pata?" is right, she answered "han", and to how owners know: "calculate kar k".
