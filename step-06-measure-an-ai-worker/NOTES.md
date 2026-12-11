@@ -1,6 +1,6 @@
 # Step 6: Measure an AI Worker
 
-**Defence 1 recording:** *(founder: put the link here before tagging)*
+**Defence 1 recording:** https://youtu.be/5sY_8p6_B4U (unlisted, recorded 11 December 2026)
 
 **Done when:** `venture/toolkit/tiny-worker/golden/cases.jsonl` has twenty made-up bank lines with right answers set by me and my founding partner, five held out; Promptfoo runs the worker on two models side by side, checks the category with code and only the reason with a judge; `eval-report.md` gives each model's score, its failures, its held-out score on its own, and the cost per case and per job; this file says which model I'd choose and why; and Defence 1 is recorded and a second AI has reviewed the work.
 
