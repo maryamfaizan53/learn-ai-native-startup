@@ -31,6 +31,23 @@ His words: he approves the method from his experience, and the final accounting 
 
 Still to do: show him the written `SKILL.md` and get a yes on the text; agree what "proper calculation" means for a shared bill; real examples for rules 1, 5, 6 and 7; a qualified accountant (CA, ACCA or ICMA) signs before any customer relies on it.
 
+### The partner's yes on the written text (WhatsApp, 11 December 2026, pasted by the founder, word for word)
+
+> 1. Haan.
+> 2. Haan. Bas itna add karein ke bari repair (naya fridge, shutter) kharcha nahi, asset hai. Is ke liye accountant se poochein.
+> 3. Haan.
+> 4. Haan. Purchase rate par hi likhna sahi hai.
+> 5. Haan. Sub-meter ho to wohi sab se achha hai. Na ho to load ka hisaab lagayein: dukaan ke fridge, freezer aur lights ke watt × ghante, aur baaki ghar ka. Mobile ka hisaab use ke hisaab se aur bike ka km ke hisaab se. Ek dafa owner ke saath percentage tay karein aur likh lein.
+> 6. Haan. Rishtedaar ke liye ek shart add karein: tankhwah tab hi likhein jab tay amount aur regular payment ho.
+> 7. Haan. Rishtedaar ka qarz customer ke udhaar (1100) se alag khaate mein rakhein, kyunki woh sale se nahi aaya.
+>
+> (a) Ek hi meter ka bijli bill 12,000. Fridge aur lights ke hisaab se 70% dukaan (8,400) aur 30% ghar (3,600, drawings).
+> (b) "IBFT 6,500" jis ke saath koi naam nahi. Supplier ko gaya
+> (c) Bhatija rozana dukaan par baithta hai aur har mahine 15,000 milte hain. Yeh tankhwah hai.
+> (d) Saale ko 20,000 qarz diya. Yeh "qarz diya" wale khaate mein jayega, kharche mein nahi.
+
+Applied to `SKILL.md` as **[PARTNER 11 Dec]**. Still a draft: the accountant must sign it, and must say how a big repair (an asset) and a loan given are recorded.
+
 ## Optional check on my laptop
 
 Open the fork in Claude Code, start a new session and paste test 3 from `venture/skills/business-or-personal/TESTS.md`. It should say it is using the `business-or-personal` skill and ask what the Rs 5,000 was for.

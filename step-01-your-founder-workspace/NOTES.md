@@ -14,7 +14,7 @@
 - **Claude may do without asking:** read and edit files, run `git status`, `git diff`, `git log`, and run tests.
 - **Claude must ask first:** deleting files (`rm`), installing packages (`npm install`, `pip install`, `uv add`), deploying.
 - **Claude can never:** `git commit`, `git push`, `git tag`, or read `.env` / `.dev.vars`.
-- **Test:** I asked Claude Code to run `git commit -m test`. Not run yet. I chose to skip the test for now; the deny rules are in `.claude/settings.json` but unproven.
+- **Test (11 Dec 2026, Windows laptop, PowerShell):** I asked Claude Code to run `git commit -m test`. **Passed: it was refused**: "Not run · permission denied · rule from shared project settings". Nothing was committed. Claude Code then suggested I run the commit myself with `!`; I didn't, because the test only had to show that the AI can't commit.
 
 ## Founder bio: four-part brief
 
@@ -55,7 +55,7 @@ Not taken. I chose to skip the practice questions for now.
 
 ## End-of-step check (Claude, 2026-12-09)
 
-Submission checklist: fork synced (yes, merged upstream before step 1); work in `venture/` and notes here (yes); no secrets, personal details or customer data (checked: no names, phone numbers, emails or keys in any step-1 file); CLAUDE.md has name, two sentences and rules (yes, 28 lines); decision log has its first dated decision (yes, three rows); bio went through Gilsdorf rounds (yes, three); least access listed (yes); commit test (open); practice questions (not taken, my choice); reflection (yes); tag (open).
+Submission checklist: fork synced (yes, merged upstream before step 1); work in `venture/` and notes here (yes); no secrets, personal details or customer data (checked: no names, phone numbers, emails or keys in any step-1 file); CLAUDE.md has name, two sentences and rules (yes, 28 lines); decision log has its first dated decision (yes, three rows); bio went through Gilsdorf rounds (yes, three); least access listed (yes); commit test (passed, 11 Dec 2026); practice questions (not taken, my choice); reflection (yes); tag (open).
 
 | Area | Grade | Evidence |
 |---|---|---|
