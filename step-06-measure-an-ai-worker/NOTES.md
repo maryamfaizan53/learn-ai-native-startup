@@ -107,13 +107,13 @@ What would change my mind: if Altaf bhai reviews 50 real entries and the model m
 
 *(My choice, 11 December 2026. I picked these three lines from options Claude suggested in the project chat; the wording is Claude's, the choice is mine.)*
 
-## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
+## Defence 1 outline (draft by Claude from what happened; say it in your own words, up to 5 minutes)
 
-1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
-2. **One call, its cost aloud** (1 min): pick one case in `eval-report.md`: "this case used X input and Y output tokens; at $A and $B per million that's X×A/1,000,000 + Y×B/1,000,000 = $Z; on the free tier I paid nothing, at list price it would be $Z."
-3. **A failure and what I changed** (1.5 min): one failed case from the report and what you did (changed the chart? the prompt? the expected answer after asking your partner?).
-4. **Something Claude wrote that I changed or refused** (1 min): for example "Claude wanted two Claude models; I chose a free route" or a right answer your partner changed from what Claude's sheet suggested.
-5. **What I'd charge for** (30 s): your quality bar.
+1. **It runs** (1 min): `npx promptfoo view` in `tiny-worker`; show the three models side by side and the report's summary table.
+2. **One call, its cost aloud** (1 min): c01 on gpt-oss-20b: 1,331 tokens in, 324 out; 1,331 × $0.17 + 324 × $0.36, each per million = $0.00034, about Rs 0.1. On Groq's free tier I paid $0.
+3. **A failure and what I changed** (1.5 min): run 1, gpt-oss-20b booked the school fee as "Other shop expenses", the mistake my partner warned about. I added a drawings account (3100) on his advice and changed the worker's instructions (v2: ASK when unsure, never default to 6090). Run 2 got the school fee right. Then the held-out ATM case showed my new rules only fit what I'd seen.
+4. **Something an AI wrote that I refused** (1 min): the first answer key came from an AI agent I'd built; I threw it out and got the real answers from my partner. He said ASK on four lines where the agent had guessed.
+5. **What I'd charge for** (30 s): my bar was 0 wrong on costly cases, set before the run. No model met it, so the AI only suggests and the owner confirms every entry.
 
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
