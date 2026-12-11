@@ -108,7 +108,8 @@ Looking at the held-out run in `promptfoo view`, I separated real mistakes from 
 
 ## Which model I would choose, and why
 
-No. gpt-oss-20b was the best model, but it got the ATM case wrong, and my bar was 0 wrong on costly cases.
+No model met my bar. The ranking changed when the key was corrected, so one run is not enough to pick a winner.
+*(Replaces my earlier line "gpt-oss-20b was the best model..." after the expert correction of 11 Dec 2026. I picked this wording from options Claude offered.)*
 The AI only suggests. The owner confirms every entry before it's saved.
 What would change my mind: if Altaf bhai reviews 50 real entries and the model matches him on all the costly ones.
 
