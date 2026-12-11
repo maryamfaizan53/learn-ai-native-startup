@@ -15,7 +15,14 @@
 
 ### v1-hand (the founder's own, written by hand)
 
-*(founder: write four sentences here before reading the versions below, then compare)*
+Written 11 December 2026, one question at a time in the project chat (her words; where she accepted Claude's example wording, it says so):
+
+- **Who:** muhallay ke local stores jo khud register mein hisaab likhte hain.
+- **How often:** Har roz, shaam ko galla band karte waqt. daily ka hisab rakhna. *(The first sentence is from Claude's example.)*
+- **How badly:** roz ke 2 ghantay lag jatay hain, kbhi garbar bhi ho jati hai. *(Unverified: whether "2 ghantay" comes from Altaf bhai or is her estimate isn't recorded yet. Step 12 tests it.)*
+- **What they do now:** Register mein khud likhte hain. *(Claude's example wording, which she accepted.)*
+
+Compared with version 4: hers adds a number for how badly (2 hours a day, unverified), and leaves out the munshi and the month-end profit.
 
 ### Version 1 (assembled by Claude from the founder's step 1 words)
 
