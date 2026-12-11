@@ -22,6 +22,15 @@
 
 Whom to reach first, and whether at least two of the first five are strangers. Logged as PENDING in the decision log. **Decided 11 December 2026: (b), at least two strangers in the first five.** I first said (a), then switched after Claude's warning about polite friends: "b karlo".
 
+## Rehearsal with simulated shopkeepers (11 December 2026). NOT EVIDENCE
+
+I rehearsed my interview questions on two AI-simulated shopkeepers: persona 1, "a friend of the partner", and persona 2, "a stranger". One of them says outright "main simulated dukaandaar hoon". **These are practice, not interviews:** they are not in the discovery tracker, they don't count for step 12 or the Idea gate, and nothing in `problem.md` changes because of them.
+
+What the rehearsal taught me about my guide, to try with real owners:
+- "Last night" questions get concrete answers (30-40 minutes), while profit questions get ranges or a refusal ("sahi sahi number nahi bataunga"). Ask how they know, then let it go.
+- Owners may refuse to show the register. Ask only for the top page of the udhaar copy, without names.
+- Data trust ("mere data ka kya karte hain") and "pehle kaam karke dikhao" came up. Have an answer ready, and don't pitch.
+
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
 | Area | Grade | Evidence |
