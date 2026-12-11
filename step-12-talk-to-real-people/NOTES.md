@@ -6,7 +6,7 @@
 
 ## Outreach (11 December 2026)
 
-The founding partner's reply to my WhatsApp, pasted by me: "haan beta kyun nahi meri jaan pehchan ka ek dukaandar hai , or ek dusra bhi hai isi line me bs is se slaam dua hai". Two interviews arranged (G01, G02 in the tracker), no date yet, **none held**. G02 is a loose acquaintance of the partner, not a full stranger, so my choice (b) still needs at least one grocer nobody on the team knows.
+The founding partner's reply to my WhatsApp, pasted by me: "haan beta kyun nahi meri jaan pehchan ka ek dukaandar hai , or ek dusra bhi hai isi line me bs is se slaam dua hai". Two interviews arranged (G01, G02 in the tracker), no date yet, **none held**. G02 is a loose acquaintance of the partner, not a full stranger, so my choice (b) still needs at least one grocer nobody on the team knows. My clarification: "salam dua se ye matlab nahi k jante hain bs name wagera pata hai". **My judgment: I count G02 as a near-stranger for (b).** I still aim for one full stranger.
 
 ## Interviews held
 

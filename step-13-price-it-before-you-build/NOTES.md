@@ -20,6 +20,10 @@
 
 **6. Improve, check and commit.** Yours.
 
+## Confirmation design (decided 11 December 2026)
+
+I chose (b): one daily summary, with one "haan" from the owner (about Rs 260 a month in WhatsApp fees, versus about Rs 1,600 for a reply per entry). My reason: "ye sasta option hai islye". Still to check: Meta's Pakistan rate on Meta's own rate card, and one real day's parchis and messages from the partner's shop.
+
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
 | Area | Grade | Evidence |
