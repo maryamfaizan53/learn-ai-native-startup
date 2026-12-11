@@ -140,10 +140,10 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+mai dubara karti to jin steps me masla hua usko clearly pooch lete
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** ye seekha k ledger kese bnaya jata hai data ko kese compile kia jata hai
+- **What was hard and how I got past it:** eval test bht moshkil lag rhe the *(how I got past it: to add)*
+- **What I will learn next on my own:** pehle sari cheezain smajh lungi then start krungi
