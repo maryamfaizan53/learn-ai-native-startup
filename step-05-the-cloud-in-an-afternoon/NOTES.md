@@ -8,7 +8,7 @@
 
 - **Cloudflare Workers Free:** 100,000 requests a day; Durable Objects allowed on the free plan only with the SQLite backend (that is why `wrangler.jsonc` uses `new_sqlite_classes`). Over a limit, requests fail with an error; nothing is billed. Source: [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing), checked 10 December 2026.
 - **Neon Free:** 100 projects, 100 CU-hours per project per month, 1 GB storage per project, 10 branches. Over a limit, compute is suspended until next month; Neon says no data is deleted. Source: [Neon free plan](https://neon.com/docs/introduction/free-plan), checked 10 December 2026.
-- **Billing notification (Cloudflare):** **not set, and not set before the deploy.** I first looked under Notifications and in Cloudflare's help chat; Cloudflare's alerts are under Billing → Billable Usage → Create budget alert, and budget alerts are for pay-as-you-go accounts. My account is on the free plan with no card, so it can't be billed (over a limit, requests fail). Checked 10 December 2026 with Cloudflare's dashboard assistant: the account is on the **Free plan with no paid subscriptions**, so nothing can be billed. Still to do: open Billing → Billable Usage and either create a $1 budget alert or write here that the button isn't offered on my plan.
+- **Billing notification (Cloudflare):** **not set, and not set before the deploy.** I first looked under Notifications and in Cloudflare's help chat; Cloudflare's alerts are under Billing → Billable Usage → Create budget alert, and budget alerts are for pay-as-you-go accounts. My account is on the free plan with no card, so it can't be billed (over a limit, requests fail). Checked 10 December 2026 with Cloudflare's dashboard assistant: the account is on the **Free plan with no paid subscriptions**, so nothing can be billed. **Budget alert page not checked:** I moved on to step 6 on 11 December 2026 without opening Billing → Billable Usage. Before step 16 (the first real deploy) I will check it and add an alert if it's offered.
 - **Neon plan limits noted:** above. The project showed a 1 GB branch size limit, the Free plan's.
 - **Neon project:** `ledger-desk-toolkit`, region AWS Singapore (`aws-ap-southeast-1`), Postgres 18, created 10 December 2026 by Claude through the Neon connector at my request.
 
@@ -80,7 +80,7 @@
 | Safety and privacy | 9 | Made-up shops only; worker secret never on screen; `.dev.vars` ignored; the demo project, with the owner password that was pasted in chat, is deleted. Loses half a point for the pasted owner string. |
 | Clarity | 9 | NOTES says what ran where and what went wrong, in order. |
 
-Still open: the billing alert check (see Cost).
+Still open: the budget alert page, before step 16 (see Cost).
 
 ## Practice questions
 
