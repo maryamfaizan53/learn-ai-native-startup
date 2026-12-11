@@ -22,7 +22,9 @@ One of the codes of the made-up shop's chart (`src/tools.ts`), or `ASK`:
 | 6090 | Other shop expenses |
 | 1000 | Cash in drawer |
 | 1010 | Bank account |
+| 1100 | Customers owe us (udhaar receivables), added 11 Dec 2026 |
 | 2000 | Suppliers owed (payables) |
+| 3100 | Owner's drawings, added 11 Dec 2026 |
 | ASK | The worker should not record this without asking the owner first |
 
 ## Questions to ask the founding partner while filling them in

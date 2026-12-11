@@ -4,7 +4,7 @@
 // accountant must check any chart of accounts a real customer relies on.
 import type Anthropic from "@anthropic-ai/sdk";
 
-export type Category = { code: string; name: string; kind: "expense" | "income" | "asset" | "liability" };
+export type Category = { code: string; name: string; kind: "expense" | "income" | "asset" | "liability" | "equity" };
 
 // A fictional shop: "Demo Kiryana Store". Nothing here comes from a real business.
 const DEMO_CHART_OF_ACCOUNTS: Category[] = [
@@ -20,7 +20,11 @@ const DEMO_CHART_OF_ACCOUNTS: Category[] = [
   { code: "6090", name: "Other shop expenses", kind: "expense" },
   { code: "1000", name: "Cash in drawer", kind: "asset" },
   { code: "1010", name: "Bank account", kind: "asset" },
+  // Added 11 Dec 2026 on the founding partner's advice (decision log): without it, udhaar is only crossed out in a notebook.
+  { code: "1100", name: "Customers owe us (udhaar receivables)", kind: "asset" },
   { code: "2000", name: "Suppliers owed (payables)", kind: "liability" },
+  // Added 11 Dec 2026 on the founding partner's advice: household spending is never a shop expense.
+  { code: "3100", name: "Owner's drawings (money or goods taken for home)", kind: "equity" },
 ];
 
 // What the model sees: a name that says what it does, a description that says WHEN
@@ -36,7 +40,7 @@ export const lookupCategoriesTool: Anthropic.Tool = {
     properties: {
       kind: {
         type: "string",
-        enum: ["expense", "income", "asset", "liability", "all"],
+        enum: ["expense", "income", "asset", "liability", "equity", "all"],
         description: "Which kind of category to return. Use 'all' if unsure.",
       },
     },
@@ -56,7 +60,7 @@ export function lookupCategories(input: { kind: Category["kind"] | "all" }): Cat
 export function runTool(name: string, input: unknown): { content: string; isError: boolean } {
   if (name === "lookupCategories") {
     const kind = (input as { kind?: unknown })?.kind;
-    const allowed = ["expense", "income", "asset", "liability", "all"];
+    const allowed = ["expense", "income", "asset", "liability", "equity", "all"];
     if (typeof kind !== "string" || !allowed.includes(kind)) {
       return { content: `Invalid input: kind must be one of ${allowed.join(", ")}`, isError: true };
     }
