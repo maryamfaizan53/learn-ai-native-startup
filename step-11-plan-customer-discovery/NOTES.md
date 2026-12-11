@@ -36,10 +36,12 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+pehle khud sawal likhti, phir misaal dekhti
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** pichli baat ke baare mein poochna, future ke baare mein nahi
+- **What was hard and how I got past it:** maine seekha k dukandaro ki problem ko smajhte hue unse agla sawal karna
+- **What I will learn next on my own:** *(not written)*
+
+*(The first two lines are Claude's examples, which the founder adopted; the third is her own, 11 December 2026.)*
