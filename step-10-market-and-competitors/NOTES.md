@@ -12,7 +12,7 @@
 
 ## Links checked
 
-*(founder: tick each link in `market.md` after opening it, and write "all opened and checked on [date]" here)*
+The founder reports the links were checked on 11 December 2026: "links check kar lye hain maine". There are no per-link notes; the message came about a minute after the list of 10 was sent.
 
 ## The README's prompts, one by one
 

@@ -113,4 +113,4 @@ What the arithmetic says: at Rs 500 a month, even a $10 million company needs ab
 2. **Same buyer, new job:** stock and expiry alerts (the partner's item 4, step 1); supplier ordering.
 3. **New country:** a country with similar shops and WhatsApp habits. *Not sized: no source checked.*
 
-**Verdict (founder's own words):** *(venture-scale, a strong profitable company in a smaller market, or a reason to change market; the evidence decides)*
+**Verdict (founder, 11 December 2026):** "Haan, agar hum Rs 2,000 mahina le saken aur 23,000 dukaanon tak pahunchen." *(Wording from an example Claude offered, which she accepted.)* Neither condition is shown yet: the price is tested in step 13, and reach starts with step 12.
