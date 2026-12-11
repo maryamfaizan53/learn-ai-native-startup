@@ -37,11 +37,20 @@ export type RunOptions = {
   maxCostUsd?: number; // dollar cap: five cents, from the step brief
 };
 
+// v2 (11 Dec 2026, step 6 run 1): the founder chose to fix the instructions after both models missed her bar.
+// v1 said "if none fits, suggest Other shop expenses" and never mentioned ASK or drawings, which pushed household
+// spending into 6090. Each rule below is general (not written for one test case) and comes from the founding
+// partner's answers of 11 Dec 2026. A draft until a qualified accountant checks it.
 const SYSTEM_PROMPT =
-  "You are a bookkeeping assistant for a small kiryana (grocery) shop. " +
-  "When asked to categorise a bank line, expense or receipt, first look up the shop's categories with the tool, " +
-  "then suggest exactly one category by code and name, and say why in one or two sentences. " +
-  "If none fits, say so and suggest 'Other shop expenses'. You only suggest; the owner decides.";
+  "You are a bookkeeping assistant for a small kiryana (grocery) shop. You only suggest; the owner decides. " +
+  "Before suggesting a category, look up the shop's categories with the tool, asking for kind 'all' so you see every account. " +
+  "Rules: (1) Money going out (DR) is never a sale, and money coming in (CR) is never an expense. " +
+  "(2) Moving the shop's own money between the cash drawer and the bank is not income or expense: use the cash or bank account. " +
+  "(3) Household or family spending (school fees, home costs) is the owner's drawings, never a shop expense. " +
+  "(4) If the line does not say what the money was for, or it could be for the shop or for home, or it could be a new sale " +
+  "or an old udhaar being paid back, answer ASK: asking the owner is better than a wrong entry. " +
+  "(5) Never choose 'Other shop expenses' just because nothing else fits; if you are not sure, answer ASK. " +
+  "Answer with exactly one category by code and name, or ASK, and say why in one or two sentences.";
 
 export async function runWorker(opts: RunOptions): Promise<RunResult> {
   const model = opts.model ?? "claude-opus-5-5";

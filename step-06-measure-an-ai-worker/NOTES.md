@@ -66,6 +66,10 @@ For the AI worker, against my partner's answers:
 - **Against my bar:** both fail. Costly k02 wrong on both (20b booked it as a shop expense; 120b asked instead of 3100); common cases not 15/15 on 120b (c03, c15); 20b's common misses c13; both guessed a code on a02 where the answer is ASK.
 - **Claude's reading of why (a hypothesis to test, not a finding):** the worker's instructions say "if none fits, suggest Other shop expenses" and never mention ASK or drawings, and the model may look up only one kind of account (expense) and never see 1100 or 3100. That points at the worker's instructions, not only the model.
 
+## What I changed after run 1
+
+- I chose to fix the worker's instructions first, then add a third model only if still below the bar (decision log). Claude rewrote the system prompt in `src/worker.ts` (v2) as five general rules from my partner's answers; v1 is described in a comment above it. Risk I accept: rules written after seeing the visible failures can fit those cases only; the held-out run at the end will show it.
+
 ## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
 
 1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
