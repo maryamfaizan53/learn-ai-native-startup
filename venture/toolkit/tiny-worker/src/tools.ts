@@ -22,6 +22,8 @@ const DEMO_CHART_OF_ACCOUNTS: Category[] = [
   { code: "1010", name: "Bank account", kind: "asset" },
   // Added 11 Dec 2026 on the founding partner's advice (decision log): without it, udhaar is only crossed out in a notebook.
   { code: "1100", name: "Customers owe us (udhaar receivables)", kind: "asset" },
+  // Added 11 Dec 2026 on the founding partner's correction: card sales are recorded at the counter, so the bank settlement only clears this.
+  { code: "1200", name: "Card money due from the POS company (card settlements)", kind: "asset" },
   { code: "2000", name: "Suppliers owed (payables)", kind: "liability" },
   // Added 11 Dec 2026 on the founding partner's advice: household spending is never a shop expense.
   { code: "3100", name: "Owner's drawings (money or goods taken for home)", kind: "equity" },
