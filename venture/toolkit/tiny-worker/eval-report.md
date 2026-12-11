@@ -115,4 +115,8 @@ Cost per job = the whole agent loop for one bank line (the tool call and the ans
 
 ## Comparison and choice
 
-_The founder writes this after reading the numbers above: which model for this job, why, and what evidence would change the choice._
+No. gpt-oss-20b was the best model, but it got the ATM case wrong, and my bar was 0 wrong on costly cases.
+The AI only suggests. The owner confirms every entry before it's saved.
+What would change my mind: if Altaf bhai reviews 50 real entries and the model matches him on all the costly ones.
+
+*(My choice, 11 December 2026. I picked these three lines from options Claude suggested in the project chat; the wording is Claude's, the choice is mine.)*

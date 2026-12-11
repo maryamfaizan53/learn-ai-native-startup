@@ -98,6 +98,14 @@ From `venture/toolkit/tiny-worker/eval-report.md` (committed by me):
 - Cost on Groq's free tier: $0 for every run; about 1,330 tokens in and 100 to 750 out per bank line. List prices for when we pay are still not filled in (`src/prices.ts`).
 - The reason judge ran only on the held-out set (the visible runs were category-only, to avoid the free-tier timeouts).
 
+## Which model I would choose, and why
+
+No. gpt-oss-20b was the best model, but it got the ATM case wrong, and my bar was 0 wrong on costly cases.
+The AI only suggests. The owner confirms every entry before it's saved.
+What would change my mind: if Altaf bhai reviews 50 real entries and the model matches him on all the costly ones.
+
+*(My choice, 11 December 2026. I picked these three lines from options Claude suggested in the project chat; the wording is Claude's, the choice is mine.)*
+
 ## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
 
 1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
