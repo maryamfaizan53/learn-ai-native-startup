@@ -1,7 +1,7 @@
 // Turns Promptfoo's results JSON into eval-report.md.
 //   node scripts/report.mjs results/visible.json [results/held-out.json] [--out eval-report.md]
 // The held-out score is always reported in its own column, never mixed into the main score.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
 const outIdx = args.indexOf("--out");
@@ -53,7 +53,14 @@ function byProvider(rows) {
 }
 
 const visible = load(files[0]);
-const heldOut = files[1] ? load(files[1]) : [];
+// Extra files after the held-out one are reruns of one provider's held-out cases that never got an
+// answer (for example refused by a rate limit): their rows replace that provider's rows, nothing else.
+let heldOut = files[1] ? load(files[1]) : [];
+for (const extra of files.slice(2)) {
+  const rows = load(extra);
+  const names = new Set(rows.map((r) => r.provider));
+  heldOut = heldOut.filter((r) => !names.has(r.provider)).concat(rows);
+}
 const vis = byProvider(visible);
 const ho = byProvider(heldOut);
 const lines = [];
@@ -101,7 +108,18 @@ lines.push("## Every case: tokens and cost", "", "| Model | Case | Category | To
 for (const r of [...visible, ...heldOut]) {
   lines.push(`| ${r.provider} | ${r.id} | ${r.categoryPass ? "right" : "WRONG"} | ${r.tokensIn} | ${r.tokensOut} | ${usd(r.cost)} | ${r.stopped} |`);
 }
-lines.push("", "## Comparison and choice", "", "_The founder writes this after reading the numbers above: which model for this job, why, and what evidence would change the choice._", "");
+// Keep the founder's own words if the report already has them: regenerating must never erase her choice.
+const PLACEHOLDER = "_The founder writes this after reading the numbers above: which model for this job, why, and what evidence would change the choice._";
+let choice = PLACEHOLDER;
+if (existsSync(out)) {
+  const prev = readFileSync(out, "utf8");
+  const at = prev.indexOf("## Comparison and choice");
+  if (at >= 0) {
+    const kept = prev.slice(at + "## Comparison and choice".length).trim();
+    if (kept && kept !== PLACEHOLDER) choice = kept;
+  }
+}
+lines.push("", "## Comparison and choice", "", choice, "");
 
 writeFileSync(out, lines.join("\n"));
 console.log(`wrote ${out}`);
