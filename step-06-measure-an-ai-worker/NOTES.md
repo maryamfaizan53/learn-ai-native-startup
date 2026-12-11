@@ -156,6 +156,20 @@ I pasted the step into ChatGPT for a strict second review. Its findings, and wha
 
 What it means for the answer key: c13 (expected 4000 Sales) is wrong by his own rule, because the sale was already recorded at the counter. The supplier payments c01, c03, c04, c09, c11, c12 and c14 (expected 5000 or 5010, buying stock) are usually paying old dues (2000 Suppliers owed), and only the bill settles it. **Pending the founder's decision; no expected answer changed yet.** Any change is an expert correction: the old key and old scores stay in these notes, and every model is re-scored against the new key. These treatments are still a draft until a qualified accountant checks and signs them.
 
+### Expert correction applied (founder's choice on a card, 11 December 2026)
+
+Changed in `golden/cases.jsonl` (old answer kept in `expected_before_correction`): c01, c03, c04, c09, c11, c12, c14 from 5000/5010 to **ASK** (no bill on the line); c13 from 4000 to **1200**, a new account "Card money due from the POS company" added to the chart. The worker's instructions were not changed.
+
+**Re-score of the recorded answers** (same runs, new key; computed by Claude from the answers in `eval-report.md`, no model called again):
+
+| Model | Visible, old key | Visible, new key | Held out, old key | Held out, new key | Costly cases wrong |
+| --- | --- | --- | --- | --- | --- |
+| gpt-oss-120b | 6/15 | 7/15 | 3/5 | 5/5 | k02 (school fee) |
+| gpt-oss-20b | 13/15 | 9/15 | 4/5 | 2/5 | k01 (ATM) |
+| qwen3.8-27b | 9/15 | 6/15 | 2/5 | 2/5 | none wrong, but k01 was an API error |
+
+Limits: no model could answer c13 right, because 1200 wasn't in the chart when they ran, so a fresh run is needed for a fair c13. The held-out cases are no longer clean evidence, because a correction was made after they were seen (the correction came from the expert, not from tuning). The bar result doesn't change: no model has 0 wrong on costly cases, so the AI only suggests. My earlier line "gpt-oss-20b was the best model" was written on the old key; on the new key, 120b scores 12/20 and 20b 11/20.
+
 ## Practice questions
 
 Not taken. I chose to skip the practice questions for now.
