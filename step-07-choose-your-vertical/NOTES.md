@@ -22,6 +22,16 @@
 
 **8. Improve, check and commit.** End-of-step round below. Committing, tagging and pushing are yours.
 
+## Founder's decisions (11 December 2026, answered one question at a time in the project chat)
+
+1. **Sentence:** Ledger Desk keeps the books of "Karachi ke chhote kiryana dukaandaaron ki", from "WhatsApp par parchi ki photo aur bank line", every "roz", and each month gives them "kharche aur udhaar ka simple hisaab". The wording came from Claude's examples, and I accepted it. The monthly part is my own edit.
+2. **Scope:** one shop only, tax out, stock in. Claude challenged stock as a big scope, and I kept it.
+3. **Beachhead:** A, "Altaf bhai ke ilaqe ki dukaanein, kyunki woh unhe jaante hain".
+4. **Work or software, and the entry route:** I first answered "b, b" (an app, piggyback first). Claude pointed out that this contradicts the venture idea, and I changed it: "a hi sahi hai" (sell the finished work, native first).
+5. **My answer to the strongest objection (free khata apps):** "free app mein khud entry karni padti hai, lakin is me just image se hi kaam hojaiga whatsapp pe".
+
+Still open: whether I accept the eight scores, Altaf bhai's yes on test 8, and my reflection lines.
+
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
 | Area | Grade | Evidence |

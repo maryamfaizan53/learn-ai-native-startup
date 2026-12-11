@@ -1,6 +1,6 @@
 # Vertical decision: Ledger Desk
 
-> **Draft, finalized at the Idea gate (step 15).** Drafted by Claude at the founder's request on 10 December 2026, from what the founder and the founding partner said in steps 1 and 4. Every score below is **proposed by Claude and marked so until the founder confirms it**; every decision marked **FOUNDER DECIDES** is left open on purpose. Evidence is labelled: *insider* (the founding partner, who has a stake), *second-hand* (one person about others), *structural* (true of the business by how it works), or *none yet*.
+> **Draft, finalized at the Idea gate (step 15).** Drafted by Claude at the founder's request on 10 December 2026; the founder's decisions added 11 December 2026 (sections 1, 3, 4, 5 and 6; the scores and test 8 still wait), from what the founder and the founding partner said in steps 1 and 4. Every score below is **proposed by Claude and marked so until the founder confirms it**; every decision marked **FOUNDER DECIDES** is left open on purpose. Evidence is labelled: *insider* (the founding partner, who has a stake), *second-hand* (one person about others), *structural* (true of the business by how it works), or *none yet*.
 
 ## 1. The body of work
 
@@ -12,6 +12,10 @@
 - **What the buyer gets:** a month they can trust: real profit, who owes them, whom they owe.
 
 *Founder: confirm or rewrite in your words.* Not an industry ("AI for accounting"), not a tool ("a khata app").
+
+**Founder's sentence (11 December 2026):** Ledger Desk keeps the books of *Karachi ke chhote kiryana dukaandaaron ki*, from *WhatsApp par parchi ki photo aur bank line*, every *roz*, and each month gives them *kharche aur udhaar ka simple hisaab*. *(The Roman Urdu parts were picked from example wordings Claude offered; the monthly part is the founder's own edit.)*
+
+**Scope (founder, 11 December 2026):** one shop only; tax out; stock **in**. Claude challenged stock as a big scope (the step 1 scope trap); the founder kept it.
 
 ## 2. The eight tests
 
@@ -32,6 +36,8 @@ Score 0 fails, 1 unclear, 2 passes. Claude was told to challenge any 2 resting o
 
 ## 3. The beachhead (FOUNDER DECIDES)
 
+**Founder's choice (11 December 2026): A**, "Altaf bhai ke ilaqe ki dukaanein, kyunki woh unhe jaante hain."
+
 Three candidate groups, each inside the vertical:
 
 | Candidate | How to reach twenty in a month | Why they'd buy first | Risk |
@@ -45,6 +51,8 @@ Claude's note, not a decision: A is the only one where the founder can reach twe
 **Founder's choice:** *(write it, with your reason)*
 
 ## 4. Work or software (FOUNDER DECIDES)
+
+**Founder's choice (11 December 2026): (a), sell the finished work.** She first answered (b), an app; Claude pointed out that this contradicts the venture idea, and she changed it: "a hi sahi hai."
 
 | | Sell the finished work (a bookkeeping service done by AI Workers, the partner reviewing) | Sell software (a khata/bookkeeping app the owner runs) |
 |---|---|---|
@@ -70,7 +78,11 @@ Claude argued against the vertical before any score was written (README prompt 3
 
 **Answer (drafted by Claude at the founder's request; rewrite in your words):** Ledger Desk is not competing with a khata app; it is competing with the munshi, the son and the night at the register. A khata app still needs the owner to type every entry; Ledger Desk takes a photo and a sentence and does the entry, the udhaar, the supplier dues and the month's profit. We don't know yet that owners will pay for that, which is exactly what the stop line tests in step 12: one independent grocer paying Rs 500 after a free month, or we switch to dress sellers or rethink.
 
+**The founder's answer, in her words (11 December 2026):** "free app mein khud entry karni padti hai, lakin is me just image se hi kaam hojaiga whatsapp pe."
+
 ## 6. The entry route: piggyback first or native first (FOUNDER DECIDES)
+
+**Founder's choice (11 December 2026): native first**, WhatsApp as the channel. Changed from piggyback first in the same correction as section 4 ("a hi sahi hai").
 
 Systems these buyers run today (partner, *insider*; check in steps 10 and 12): a paper register and a separate udhaar copy; WhatsApp with suppliers and customers; sometimes a son's Excel; some shops may use a khata or POS app (which ones and how many: step 10).
 

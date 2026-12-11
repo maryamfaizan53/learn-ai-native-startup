@@ -1,12 +1,12 @@
 # Ledger Desk (working name): company instructions
 
-> Rewritten in step 7 (10 December 2026) by Claude at the founder's request. Items marked *(proposed)* wait for the founder's yes in `docs/vertical-decision.md`.
+> Rewritten in step 7 (10 December 2026) by Claude at the founder's request. Beachhead, model and entry route confirmed by the founder on 11 December 2026.
 
 ## The company
-- **Vertical (body of work):** keeping the daily books of owner-run kiryana shops in Pakistan (one shop, one to three staff) from the owner's WhatsApp messages and parchi photos, and closing them each month: profit, what each udhaar customer owes, what is owed to each supplier, with the entries behind every number.
-- **Beachhead** *(proposed)*: owner-run kiryana shops in the founding partner's own market area, reached through the partner's network. Backup segment: dress sellers.
-- **Business model** *(the founder's position from step 1, to confirm)*: sell the finished work, a monthly bookkeeping service done by AI Workers with the founding partner reviewing, priced against the part-time munshi it replaces, not against khata apps.
-- **Entry route** *(proposed)*: native first. Ledger Desk keeps its own records; WhatsApp is the channel, not the system of record.
+- **Vertical (body of work):** keeping the daily books of small owner-run kiryana shops in Karachi (one shop, one to three staff) from parchi photos and bank lines sent on WhatsApp, every day, and closing them each month: profit, what each udhaar customer owes, what is owed to each supplier, with the entries behind every number. Scope: one shop; tax out; stock in.
+- **Beachhead:** owner-run kiryana shops in the founding partner's own market area, reached through the partner's network. Backup segment: dress sellers.
+- **Business model:** sell the finished work, a monthly bookkeeping service done by AI Workers with the founding partner reviewing, priced against the part-time munshi it replaces, not against khata apps.
+- **Entry route:** native first. Ledger Desk keeps its own records; WhatsApp is the channel, not the system of record.
 - **Stop line (Idea stage):** fewer than 3 of 5 independent grocers would send entries on WhatsApp, or none would pay Rs 500 a month after a one-month free trial: switch to dress sellers or rethink.
 
 ## The team
