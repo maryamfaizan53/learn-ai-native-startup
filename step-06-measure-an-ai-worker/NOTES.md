@@ -49,6 +49,15 @@ Free-route caveat to say out loud in the defence: the judge is from the same fam
 - After I added 1100 (customers owe us) and 3100 (drawings) to the made-up chart, he answered a follow-up: k02 (school fee) is now **3100**; a02 stays **ASK** ("galat jagah daalne se poochna behtar hai, warna sale do dafa gin li jayegi").
 - Claude fixed one test that had depended on the real answers being empty: it now uses its own synthetic file. 16 of 16 pass; the loader gives 15 visible and 5 held-out cases.
 
+## My quality bar (set 11 December 2026, 17:14 Pakistan time, before any real run)
+
+For the AI worker, against my partner's answers:
+1. Costly cases (k01 ATM, k02 school fee): **0 wrong**.
+2. Common cases (c01 to c15): **15 of 15 right**.
+3. Where my partner said ASK, a guessed code is a **fail**.
+
+(Claude wrote these three lines from my short reply and I confirmed each one with "yes". No model had been run on the real answers yet.)
+
 ## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
 
 1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
