@@ -4,6 +4,10 @@
 
 > **Status: NOT STARTED. No interview has taken place, and none has been written.** Claude prepared the tools only: an interview file template, a synthesis template, and an evidence checker that flags personal details, matches the tracker to the files and counts the stop line. Every interview must be real; invented interviews fail the step, and Claude will never write one.
 
+## Outreach (11 December 2026)
+
+The founding partner's reply to my WhatsApp, pasted by me: "haan beta kyun nahi meri jaan pehchan ka ek dukaandar hai , or ek dusra bhi hai isi line me bs is se slaam dua hai". Two interviews arranged (G01, G02 in the tracker), no date yet, **none held**. G02 is a loose acquaintance of the partner, not a full stranger, so my choice (b) still needs at least one grocer nobody on the team knows.
+
 ## Interviews held
 
 | ID | Date | Role | Segment | Independent | Debriefed |
