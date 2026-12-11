@@ -21,8 +21,8 @@ Trace summary: none yet (real run postponed). `trace.json` is not committed.
 
 ## Console workspace and key
 
-- Workspace for this academy: *(confirm: created, yes/no)*
-- Monthly spending limit: *(confirm the amount)*
+- Workspace for this academy: not created (I used the free route; confirmed 11 Dec 2026)
+- Monthly spending limit: none set, because no paid Console account is used (free route)
 - Key only in `venture/toolkit/tiny-worker/.env`, which `.gitignore` ignores (`.env` and `.env.*`, with `.env.example` allowed). Checked with `git check-ignore`.
 
 ## The six words, in my own words

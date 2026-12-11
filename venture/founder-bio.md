@@ -12,7 +12,7 @@ In Ledger Desk I am the builder: I design and build the WhatsApp worker that rec
 
 ## My founding partner: the domain expert
 
-My founding partner runs a shop and has kept books for small businesses for 16 years. They have no professional accounting qualification. They help daily and give at least 6 hours a week; ownership, roles and time will be agreed in writing in step 8. They teach me how small shops actually keep their books: the register, the parchi, the credit customers.
+My founding partner runs a shop and has run a shop and kept its books for 16 years (both, confirmed 11 Dec 2026). They have no professional accounting qualification. They help daily and give at least 6 hours a week; ownership, roles and time will be agreed in writing in step 8. They teach me how small shops actually keep their books: the register, the parchi, the credit customers.
 
 ## Why this, why us
 
