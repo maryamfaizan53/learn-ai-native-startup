@@ -91,9 +91,9 @@ describe("cost", () => {
   it("prices a call from tokens", () => {
     expect(callCostUsd("claude-haiku-5-5", 1_000_000, 1_000_000)).toBeCloseTo(0.6);
   });
-  it("a free tier costs $0 now, and its list price stays unknown until filled", () => {
+  it("a free tier costs $0 now, and its list price is what it would cost once we pay", () => {
     expect(callCostUsd("openai/gpt-oss-120b", 5000, 500)).toBe(0);
-    expect(listCostUsd("openai/gpt-oss-120b", 5000, 500)).toBeNull();
+    expect(listCostUsd("openai/gpt-oss-120b", 5000, 500)).toBeCloseTo(5000 * 0.33 / 1e6 + 500 * 0.71 / 1e6);
   });
   it("refuses an unknown model instead of calling it free", () => {
     expect(() => callCostUsd("mystery-model", 1, 1)).toThrow();
