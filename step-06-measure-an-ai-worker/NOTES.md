@@ -147,6 +147,15 @@ I pasted the step into ChatGPT for a strict second review. Its findings, and wha
 | 5 | Overfitting risk: held-out cases are near-neighbours of visible ones, so held-out scores flatter the worker. | Accept as a limit. Next step: a fresh set of 30 to 50 cases from real (anonymized) entries, answered by Altaf bhai before any run. |
 | 6 | Implied: tune the prompt on the held-out failures (k01 ATM). | Reject. Tuning on held-out cases would make them visible cases; the held-out result stays as measured. |
 
+
+### Altaf bhai's answer to questions 3 and 4 (WhatsApp, 11 December 2026, pasted by the founder, word for word)
+
+> Haan beti, card wali sale to counter par usi waqt likh leta hoon. Bank mein jo settlement aata hai woh wohi purana paisa hai jo machine wali company ne baad mein bheja. Nayi kamai nahi hai.
+>
+> Asal dukaan mein zyada tar supplier ka maal udhaar par aata hai aur payment baad mein hoti hai. Atta, cheeni aur cold drinks agency wale aksar hafte ya mahine ka hisaab lete hain. Isliye IBFT wali payment aam taur par purana udhaar chukana hoti hai, naya maal nahi. Pakka sirf supplier ki parchi ya bill dekh kar pata chalta hai.
+
+What it means for the answer key: c13 (expected 4000 Sales) is wrong by his own rule, because the sale was already recorded at the counter. The supplier payments c01, c03, c04, c09, c11, c12 and c14 (expected 5000 or 5010, buying stock) are usually paying old dues (2000 Suppliers owed), and only the bill settles it. **Pending the founder's decision; no expected answer changed yet.** Any change is an expert correction: the old key and old scores stay in these notes, and every model is re-scored against the new key. These treatments are still a draft until a qualified accountant checks and signs them.
+
 ## Practice questions
 
 Not taken. I chose to skip the practice questions for now.
