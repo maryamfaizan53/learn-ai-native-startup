@@ -58,6 +58,14 @@ For the AI worker, against my partner's answers:
 
 (Claude wrote these three lines from my short reply and I confirmed each one with "yes". No model had been run on the real answers yet.)
 
+## Run 1: visible cases, category only (11 December 2026)
+
+- First try with the judge on: 6 judge calls to `gpt-oss-120b` timed out (Groq free-tier limit at 4 calls at once), so some cases were marked failed even with the right code (c02). Rerun with `NO_JUDGE=1`, one case at a time, 1 s apart: no errors.
+- **gpt-oss-120b: 10 of 15.** Wrong: c03 ghee supplier → 4000 (a sale, for money going out); c15 bulbs and cleaning → 6010; a01 cash deposit → 4000; a02 customer wallet payment → 4000 (expected ASK); k02 school fee → ASK (expected 3100).
+- **gpt-oss-20b: 11 of 15.** Wrong: c13 card sale → 4010; a01 cash deposit → 6090; a02 customer wallet payment → 4010 (expected ASK); k02 school fee → 6090 (a household cost booked as a shop expense: the error my partner warned about).
+- **Against my bar:** both fail. Costly k02 wrong on both (20b booked it as a shop expense; 120b asked instead of 3100); common cases not 15/15 on 120b (c03, c15); 20b's common misses c13; both guessed a code on a02 where the answer is ASK.
+- **Claude's reading of why (a hypothesis to test, not a finding):** the worker's instructions say "if none fits, suggest Other shop expenses" and never mention ASK or drawings, and the model may look up only one kind of account (expense) and never see 1100 or 3100. That points at the worker's instructions, not only the model.
+
 ## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
 
 1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
