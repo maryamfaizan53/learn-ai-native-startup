@@ -17,7 +17,7 @@ export const PRICES = {
   } satisfies Record<ModelName, { in: Input; out: Input }>,
   // Meta charges for service messages (replies in the 24-hour window) from 1 Oct 2026, after 1,000 free a month per
   // business number. Pakistan rate as reported by ProPakistani, 15 Sep 2026; CHECK Meta's official rate card.
-  whatsappServiceUsd: { value: 0.015, label: "quoted", note: "ProPakistani 15 Sep 2026; confirm on Meta's rate card" } as Input,
+  whatsappServiceUsd: { value: 0.015, label: "quoted", note: "$0.0150 Pakistan service/utility from 1 Oct 2026: ProPakistani 15 Sep 2026 and ChatMaxima's copy of Meta's rate card (read 11 Dec 2026); Meta's own page lists no country figures in text" } as Input,
   // Interbank close, 7 Dec 2026 (Mettis Global).
   pkrPerUsd: { value: 276.32, label: "quoted", note: "interbank close 7 Dec 2026" } as Input,
 };
@@ -46,8 +46,12 @@ const g = (value: number, note?: string): Input => ({ value, label: "guessed", .
 /** A typical shop. Mostly GUESSED until step 6 measures tokens and step 12 interviews measure volumes. */
 export const TYPICAL_SHOP: Assumptions = {
   parts: [
-    { name: "parchi photo to entry", items: g(120, "8-10 regular suppliers, milk and drinks daily (partner, insider) ~ 4 a day"), tokensIn: g(3000, "image + prompt + chart, two turns"), tokensOut: g(300), model: "claude-haiku-5-5", whatsappRepliesPerItem: g(2, "what I understood + posted") },
-    { name: "text message to entry", items: g(60), tokensIn: g(2500), tokensOut: g(250), model: "claude-haiku-5-5", whatsappRepliesPerItem: g(2) },
+    // Volumes: typical daily ranges reported by the founding partner via the founder, 11 Dec 2026 (insider, not one counted day), x 26 trading days, midpoint.
+    // Confirmation: the founder's decision (b), one daily summary for the owner's yes, so entries get no reply of their own.
+    { name: "parchi photo to entry", items: { value: 117, label: "quoted", note: "partner via founder: 3-6 supplier parchis a day" }, tokensIn: g(3000, "image + prompt + chart, two turns"), tokensOut: g(300), model: "claude-haiku-5-5", whatsappRepliesPerItem: g(0, "decision (b): confirmed in the daily summary") },
+    { name: "text message to entry", items: { value: 611, label: "quoted", note: "partner via founder: 4-8 expenses without a parchi + 10-25 udhaar entries a day" }, tokensIn: g(2500), tokensOut: g(250), model: "claude-haiku-5-5", whatsappRepliesPerItem: g(0, "decision (b)") },
+    { name: "bank or wallet line to entry", items: { value: 169, label: "quoted", note: "partner via founder: 3-10 bank/wallet lines a day" }, tokensIn: g(2000), tokensOut: g(200), model: "claude-haiku-5-5", whatsappRepliesPerItem: g(0, "decision (b)") },
+    { name: "daily summary for the owner's yes", items: g(26, "one per trading day"), tokensIn: g(6000), tokensOut: g(800), model: "claude-haiku-5-5", whatsappRepliesPerItem: g(1) },
     { name: "business-or-personal question", items: g(10), tokensIn: g(3000), tokensOut: g(300), model: "claude-haiku-5-5", whatsappRepliesPerItem: g(1) },
     { name: "owner's question about the books", items: g(20), tokensIn: g(4000), tokensOut: g(400), model: "claude-haiku-5-5", whatsappRepliesPerItem: g(1) },
     { name: "month-end close summary", items: g(1), tokensIn: g(30000), tokensOut: g(3000), model: "claude-haiku-5-5", whatsappRepliesPerItem: g(2) },

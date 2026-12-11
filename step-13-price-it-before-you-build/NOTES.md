@@ -22,7 +22,11 @@
 
 ## Confirmation design (decided 11 December 2026)
 
-I chose (b): one daily summary, with one "haan" from the owner (about Rs 260 a month in WhatsApp fees, versus about Rs 1,600 for a reply per entry). My reason: "ye sasta option hai islye". Still to check: Meta's Pakistan rate on Meta's own rate card, and one real day's parchis and messages from the partner's shop.
+I chose (b): one daily summary, with one "haan" from the owner (about Rs 260 a month in WhatsApp fees, versus about Rs 1,600 for a reply per entry). My reason: "ye sasta option hai islye". **Volumes (partner via me, 11 Dec 2026; typical daily ranges, insider, not one counted day):** 3 se 6 supplier ki parchiyan; 4 se 8 baghair parchi ke kharche; 10 se 25 udhaar entries; 3 se 10 bank/wallet lines. Put into the cost model at the midpoints × 26 trading days.
+
+**WhatsApp rate (Claude looked it up, 11 Dec 2026):** Pakistan service and utility messages cost $0.0150 each from 1 October 2026, and the first 1,000 service messages a month per business number are free ([ProPakistani, 15 Sep 2026](https://propakistani.pk/2026/09/15/meta-charges-pakistan-11x-more-than-india-for-whatsapp-business-messages/); [ChatMaxima's copy of Meta's rate card](https://chatmaxima.com/whatsapp-api-pricing/pakistan/); [SendPulse on the 1,000 free](https://sendpulse.com/blog/whatsapp-service-message-pricing)). Meta's own [pricing page](https://developers.facebook.com/docs/whatsapp/pricing) gives no country figures in its text, so the rate is from secondary sources. The model already used $0.0150. The 1,000 free are for our one number, shared by every shop, so early pilots pay almost nothing.
+
+**Result (cost model, 6/6 tests pass):** with decision (b) and these volumes, a shop costs about **Rs 575 a month** (model Rs 105, WhatsApp 58 messages Rs 240, runtime Rs 30, the partner's review Rs 200). At Rs 500 that's **about −Rs 75 a month**, against −Rs 1,382 as first designed. Biggest swing: the number of entries. Rs 500 is still slightly below cost, so the price decision (after interviews) must be above about Rs 600, or the review must take less time. Still wanted: one real counted day.
 
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
