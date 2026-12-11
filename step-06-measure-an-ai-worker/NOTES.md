@@ -92,7 +92,7 @@ From `venture/toolkit/tiny-worker/eval-report.md` (committed by me):
 |---|---|---|---|
 | gpt-oss-20b | 13/15 | **4/5** | **k01 ATM withdrawal → 1000** (expected ASK: a costly case); the judge graded its reason WRONG |
 | gpt-oss-120b | 6/15 | 3/5 | c04 biscuits → ASK, c14 pulses → ASK |
-| qwen3.8-27b | 9/15 | 1/5 | 4 refused by Groq (429: Qwen's free limit is 1,000 output tokens a minute) |
+| qwen3.8-27b | 9/15 | 1/5, then 2/5 after the token-limit fix | first 4 refused by Groq (429); after the fix: c04 → ASK, a03 and k01 misspelled the tool's name |
 
 - **The held-out set caught what the visible set hid:** 20b got every visible costly and ASK case right after v2, but on an unseen costly case (ATM cash, shop or home?) it guessed "cash in drawer". The rules I added fit what I had seen, not the whole job.
 - Cost on Groq's free tier: $0 for every run; about 1,330 tokens in and 100 to 750 out per bank line. List prices (Groq's models page, read 11 December 2026, now in `src/prices.ts`): gpt-oss-20b $0.17 in / $0.36 out per million tokens; gpt-oss-120b $0.33 / $0.71; Qwen $0.80 / $4.00.
@@ -102,7 +102,7 @@ From `venture/toolkit/tiny-worker/eval-report.md` (committed by me):
 ## Fixing what was really broken (11 December 2026)
 
 Looking at the held-out run in `promptfoo view`, I separated real mistakes from setup errors:
-- **Setup error (fixed):** Qwen's 4 held-out "errors" were Groq refusing the call (429) because the worker asked for up to 4,000 output tokens and Qwen's free limit is 1,000 a minute. Claude made the limit configurable (`maxTokens`, 600 for Qwen) with a test (17 of 17 pass). Qwen's held-out cases are rerun because they were never answered; this is not tuning.
+- **Setup error (fixed):** Qwen's 4 held-out "errors" were Groq refusing the call (429) because the worker asked for up to 4,000 output tokens and Qwen's free limit is 1,000 a minute. Claude made the limit configurable (`maxTokens`, 600 for Qwen) with a test (17 of 17 pass). Qwen's held-out cases are rerun because they were never answered; this is not tuning. **Rerun result: Qwen 2 of 5 held out** (c10 and c14 right; c04 → ASK; a03 and k01 refused again because Qwen misspelled the tool's name, e.g. "lookUpCategories"). Final held-out: 20b 4/5, 120b 3/5, Qwen 2/5.
 - **Real model mistakes (not changed):** 120b said ASK on c04 biscuits and c14 pulses; 20b guessed 1000 on k01 ATM. Changing the worker to pass these would spoil the held-out test, so they stay as the result.
 - Still a model problem, not fixed: Qwen sometimes misspells the tool's name in the visible run.
 
