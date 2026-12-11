@@ -70,6 +70,13 @@ For the AI worker, against my partner's answers:
 
 - I chose to fix the worker's instructions first, then add a third model only if still below the bar (decision log). Claude rewrote the system prompt in `src/worker.ts` (v2) as five general rules from my partner's answers; v1 is described in a comment above it. Risk I accept: rules written after seeing the visible failures can fit those cases only; the held-out run at the end will show it.
 
+## Run 2: visible cases, instructions v2, category only (11 December 2026)
+
+- **gpt-oss-20b: 13 of 15.** Right now: k02 school fee → 3100, a02 wallet → ASK, c13 card sale. Wrong: c08 plastic shoppers → ASK (expected 6040: an extra question, costs the owner a tap); a01 cash deposit → 1010 (expected 1000).
+- **gpt-oss-120b: worse.** It now answers ASK on plain supplier and running-cost lines (c01, c03, c07, c08, c11, c15) and on k02, and gave 4010 on c13 and a02. v2's "ASK when unsure" made the bigger model over-ask.
+- **Against my bar:** 20b passes the costly case and the ASK case in the visible set, but not 15 of 15 common (c08). 120b fails clearly. So, as I decided, a third model comes next.
+- **a01 note:** a bank line is already the bank account's side, so its category is the *other* account; my partner said the money moves "1000 se nikal ke 1010 mein", so the other side is 1000 (cash) and the key stays 1000. 20b answered with the bank account itself.
+
 ## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
 
 1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
