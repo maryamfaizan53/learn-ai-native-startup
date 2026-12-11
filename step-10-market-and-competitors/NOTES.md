@@ -46,10 +46,12 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+Links aaram se ek ek karke parhti.
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** Company ki value kamai se aati hai, aur $10M ke liye ~23,000 paying dukaanein chahiye.
+- **What was hard and how I got past it:** Valuation aur multiple samajh nahi aa rahe the. Misaal aur options dekh kar samjhe.
+- **What I will learn next on my own:** *(not written)*
+
+*(The three lines above were picked from options Claude suggested, 11 December 2026.)*
