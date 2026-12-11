@@ -95,7 +95,8 @@ From `venture/toolkit/tiny-worker/eval-report.md` (committed by me):
 | qwen3.8-27b | 9/15 | 1/5 | 4 refused by Groq (429: Qwen's free limit is 1,000 output tokens a minute) |
 
 - **The held-out set caught what the visible set hid:** 20b got every visible costly and ASK case right after v2, but on an unseen costly case (ATM cash, shop or home?) it guessed "cash in drawer". The rules I added fit what I had seen, not the whole job.
-- Cost on Groq's free tier: $0 for every run; about 1,330 tokens in and 100 to 750 out per bank line. List prices for when we pay are still not filled in (`src/prices.ts`).
+- Cost on Groq's free tier: $0 for every run; about 1,330 tokens in and 100 to 750 out per bank line. List prices (Groq's models page, read 11 December 2026, now in `src/prices.ts`): gpt-oss-20b $0.17 in / $0.36 out per million tokens; gpt-oss-120b $0.33 / $0.71; Qwen $0.80 / $4.00.
+- **One call's cost, worked out (for the defence):** gpt-oss-20b on c01 used 1,331 tokens in and 324 out. At list price: 1,331 × 0.17 / 1,000,000 + 324 × 0.36 / 1,000,000 = $0.000226 + $0.000117 = **$0.00034** (about Rs 0.1). Averaged over the 15 visible cases, 20b costs about $0.00034 per bank line, 120b about $0.00054. On the free tier I paid $0. (The report table was generated before these prices were filled in, so its "at list price" column says unknown.)
 - The reason judge ran only on the held-out set (the visible runs were category-only, to avoid the free-tier timeouts).
 
 ## Which model I would choose, and why

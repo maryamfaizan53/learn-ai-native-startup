@@ -20,9 +20,10 @@ export const PRICES_PER_MILLION: Record<string, Price> = {
   "claude-sonnet-5-5": { input: 2.0, output: 10.0 },
   "claude-haiku-5-5": { input: 0.1, output: 0.5 },
   // Free route (OpenAI-compatible API). Founder fills the list prices.
-  "openai/gpt-oss-120b": { input: 0, output: 0, freeTier: true, listInput: null, listOutput: null },
-  "openai/gpt-oss-20b": { input: 0, output: 0, freeTier: true, listInput: null, listOutput: null },
-  "qwen/qwen3.8-27b": { input: 0, output: 0, freeTier: true, listInput: null, listOutput: null },
+  // List prices from https://console.groq.com/docs/models, read 11 December 2026 (Qwen is a preview model).
+  "openai/gpt-oss-120b": { input: 0, output: 0, freeTier: true, listInput: 0.33, listOutput: 0.71 },
+  "openai/gpt-oss-20b": { input: 0, output: 0, freeTier: true, listInput: 0.17, listOutput: 0.36 },
+  "qwen/qwen3.8-27b": { input: 0, output: 0, freeTier: true, listInput: 0.8, listOutput: 4.0 },
 };
 
 // Synthetic models used only by tests and the wiring check. Never a real price.
