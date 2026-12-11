@@ -15,10 +15,11 @@ export function matchBankLines(
 
   // Step 1: for each line, the candidates that pass rules 1 to 5.
   const candidatesByLine = lines.map((bankLine) => {
-    if (bankLine.currency !== businessCurrency) return null; // rule 1: foreign currency
+    const home = businessCurrency.toUpperCase(); // founder's decision 11 Dec 2026: currency ignores case
+    if (bankLine.currency.toUpperCase() !== home) return null; // rule 1: foreign currency
     let candidates = recorded.filter(
       (t) =>
-        t.currency === businessCurrency &&
+        t.currency.toUpperCase() === home &&
         t.direction === bankLine.direction && // rule 2
         t.amountPaisa === bankLine.amountPaisa && // rule 3
         Math.abs(dayNumber(t.date) - dayNumber(bankLine.date)) <= MAX_DAYS_APART && // rule 4
@@ -71,6 +72,11 @@ function validate(item: BankLine): void {
   const real = !Number.isNaN(parsed) && new Date(parsed).toISOString().slice(0, 10) === item.date;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !real) {
     throw new Error(`${item.id}: invalid date "${item.date}", expected YYYY-MM-DD`);
+  }
+  if (typeof item.amountPaisa !== "number") {
+    // founder's decision 11 Dec 2026: say what type arrived
+    const kind = typeof item.amountPaisa === "string" ? "text" : typeof item.amountPaisa;
+    throw new Error(`${item.id}: amount must be a number of paisa, got ${kind} "${String(item.amountPaisa)}"`);
   }
   if (!Number.isInteger(item.amountPaisa) || item.amountPaisa <= 0) {
     throw new Error(`${item.id}: amount must be a whole number of paisa greater than 0, got ${item.amountPaisa}`);

@@ -133,4 +133,15 @@ describe("matchBankLines (SPEC.md cases)", () => {
   it("14b. a date that doesn't exist throws, naming the transaction", () => {
     expect(() => matchBankLines([line("L1", "2026-02-28", 500)], [tx("T9", "2026-02-30", 500)], "PKR")).toThrow(/T9/);
   });
+  // Added 11 Dec 2026 from the founder's decisions on REVIEW.md findings 3 and 5 (written by Claude, failing first).
+  it("16. currency ignores case: a line in \"pkr\" still matches a PKR entry", () => {
+    expect(matchBankLines([line("L1", "2026-12-03", 4250, { currency: "pkr" })], [tx("T1", "2026-12-03", 4250)], "PKR")).toEqual([
+      { lineId: "L1", status: "matched", txId: "T1" },
+    ]);
+  });
+
+  it("17. an amount sent as text says it was text", () => {
+    const bad = { ...line("L7", "2026-12-01", 1), amountPaisa: "425000" as unknown as number };
+    expect(() => matchBankLines([bad], [], "PKR")).toThrow(/L7.*text/);
+  });
 });
