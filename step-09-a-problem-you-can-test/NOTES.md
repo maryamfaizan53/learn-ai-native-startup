@@ -34,10 +34,10 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+pehle Altaf bhai se ghanton ka pooch leti , lakin wo pichle conversations me ye baat confirm kar chuke hain
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** local business kese chalaya jata hai
+- **What was hard and how I got past it:** clear questions pooche altaf bhai se
+- **What I will learn next on my own:** mai ye sare steps seekh k different domain k lye fdes bana skti hun
