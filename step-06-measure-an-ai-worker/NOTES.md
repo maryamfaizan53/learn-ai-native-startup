@@ -134,6 +134,19 @@ What would change my mind: if Altaf bhai reviews 50 real entries and the model m
 
 *(founder writes, after the real run)*
 
+## Second AI review (ChatGPT, 11 December 2026)
+
+I pasted the step into ChatGPT for a strict second review. Its findings, and what I do with each (Claude proposed the decisions; **accept or change: founder**):
+
+| # | Finding | Decision |
+| --- | --- | --- |
+| 1 | The report's summary is inconsistent: cost shows $0 and the list price "unknown", although `prices.ts` now has Groq list prices; Qwen's held-out score shows 1/5 in one place and 2/5 in another (2/5 is the rerun after the 429 error). | Accept. Regenerate the report so the summary uses the list prices and the rerun result. |
+| 2 | The quality bar says "common 15/15", but c04, c10 and c14 are held out, so 15/15 on common cases can't be measured from the visible set alone. | Accept. Reword the bar: costly cases 0 wrong across visible and held-out together; common cases counted over all 20. |
+| 3 | c13 (POS card settlement booked as 4000 sales) may double-count a sale already recorded when it happened. | Question for Altaf bhai. No answer changed tonight. |
+| 4 | c03, c04 and c14: buying stock versus paying old supplier dues (rule r11) look alike; the right account depends on facts the line doesn't give. | Question for Altaf bhai. No answer changed tonight. |
+| 5 | Overfitting risk: held-out cases are near-neighbours of visible ones, so held-out scores flatter the worker. | Accept as a limit. Next step: a fresh set of 30 to 50 cases from real (anonymized) entries, answered by Altaf bhai before any run. |
+| 6 | Implied: tune the prompt on the held-out failures (k01 ATM). | Reject. Tuning on held-out cases would make them visible cases; the held-out result stays as measured. |
+
 ## Practice questions
 
 Not taken. I chose to skip the practice questions for now.
