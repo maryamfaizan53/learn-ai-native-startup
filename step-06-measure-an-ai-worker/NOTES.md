@@ -84,6 +84,20 @@ For the AI worker, against my partner's answers:
 - **qwen3.8-27b: 9 of 15.** c03 → ASK, c13 → 4010, and 4 cases (c06, c15, a01, a02) errored: Qwen misspelled the tool's name ("lookCategor...", "lookupcateg..."), and Groq refused the call. Counted as failures.
 - **What this shows:** none meets my bar. gpt-oss-20b is the best and the most consistent on what matters most (the costly case and the ASK case), but its common-case misses move from run to run, so one run is not a measurement; a model's answers vary. Qwen isn't reliable at calling tools here.
 
+## Held-out run, once, at the end (11 December 2026, judge on, one case at a time)
+
+From `venture/toolkit/tiny-worker/eval-report.md` (committed by me):
+
+| Model | Visible (run 3) | Held out | Held-out misses |
+|---|---|---|---|
+| gpt-oss-20b | 13/15 | **4/5** | **k01 ATM withdrawal → 1000** (expected ASK: a costly case); the judge graded its reason WRONG |
+| gpt-oss-120b | 6/15 | 3/5 | c04 biscuits → ASK, c14 pulses → ASK |
+| qwen3.8-27b | 9/15 | 1/5 | 4 refused by Groq (429: Qwen's free limit is 1,000 output tokens a minute) |
+
+- **The held-out set caught what the visible set hid:** 20b got every visible costly and ASK case right after v2, but on an unseen costly case (ATM cash, shop or home?) it guessed "cash in drawer". The rules I added fit what I had seen, not the whole job.
+- Cost on Groq's free tier: $0 for every run; about 1,330 tokens in and 100 to 750 out per bank line. List prices for when we pay are still not filled in (`src/prices.ts`).
+- The reason judge ran only on the held-out set (the visible runs were category-only, to avoid the free-tier timeouts).
+
 ## Defence 1 outline (draft by Claude at the founder's request; say it in your own words)
 
 1. **It runs** (1 min): `npx promptfoo view`, show both models and the score.
