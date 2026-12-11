@@ -81,6 +81,8 @@ describe("the free route translates the worker's calls", () => {
     expect(msg.stop_reason).toBe("tool_use");
     expect(msg.usage).toMatchObject({ input_tokens: 10, output_tokens: 5 });
     const done = fromChatResponse({ choices: [{ message: { content: "5000 x" }, finish_reason: "stop" }] }, "m");
+    const thought = fromChatResponse({ choices: [{ message: { content: "<think>maybe 6090?</think>\n5000 x" }, finish_reason: "stop" }] }, "m");
+    expect((thought.content[0] as { text: string }).text).toBe("5000 x");
     expect(done.stop_reason).toBe("end_turn");
   });
 });

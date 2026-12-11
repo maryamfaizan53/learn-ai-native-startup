@@ -22,6 +22,7 @@ export const PRICES_PER_MILLION: Record<string, Price> = {
   // Free route (OpenAI-compatible API). Founder fills the list prices.
   "openai/gpt-oss-120b": { input: 0, output: 0, freeTier: true, listInput: null, listOutput: null },
   "openai/gpt-oss-20b": { input: 0, output: 0, freeTier: true, listInput: null, listOutput: null },
+  "qwen/qwen3.8-27b": { input: 0, output: 0, freeTier: true, listInput: null, listOutput: null },
 };
 
 // Synthetic models used only by tests and the wiring check. Never a real price.

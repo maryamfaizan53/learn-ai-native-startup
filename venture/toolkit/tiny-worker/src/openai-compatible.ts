@@ -52,7 +52,9 @@ export function fromChatResponse(res: ChatResponse, model: string): Anthropic.Me
   const choice = res.choices[0];
   if (!choice) throw new Error("The API returned no choices");
   const content: Anthropic.ContentBlock[] = [];
-  if (choice.message.content) content.push({ type: "text", text: choice.message.content, citations: null } as Anthropic.TextBlock);
+  // Some open models (Qwen3) put their thinking in <think>...</think> before the answer; keep only the answer.
+  const text = (choice.message.content ?? "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  if (text) content.push({ type: "text", text, citations: null } as Anthropic.TextBlock);
   for (const call of choice.message.tool_calls ?? []) {
     let input: unknown;
     try {
