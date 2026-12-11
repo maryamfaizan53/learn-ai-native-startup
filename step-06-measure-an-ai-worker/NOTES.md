@@ -145,5 +145,5 @@ mai dubara karti to jin steps me masla hua usko clearly pooch lete
 ## Reflection
 
 - **What I learned:** ye seekha k ledger kese bnaya jata hai data ko kese compile kia jata hai
-- **What was hard and how I got past it:** eval test bht moshkil lag rhe the *(how I got past it: to add)*
+- **What was hard and how I got past it:** eval test bht moshkil lag rhe the; ek ek case chala kar aur error padh kar
 - **What I will learn next on my own:** pehle sari cheezain smajh lungi then start krungi
