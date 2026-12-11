@@ -9,7 +9,7 @@
 | **The problem** (how kiryana books are really kept, what hurts) | Founding partner (domain expert) | Says what is true in a shop; corrects the builder when a feature misreads the work |
 | **The judgment** (the rules of the work, in `venture/ksor/knowledge/rules/`) | Founding partner | Writes or approves every rule; the only approval authority in `.ksor/governance.yaml` |
 | **The review contract** (`review-contract.md`) | Founding partner | Signs it; decides what a reviewer checks before a month goes to a customer |
-| **Customer relationships** (the shopkeepers) | Founding partner | Introduces the founder to grocers; is the trusted face in the market *(to agree: who handles a complaint?)* |
+| **Customer relationships** (the shopkeepers) | Founding partner | Introduces the founder to grocers; is the trusted face in the market **Complaints go to the founder first** (partner, WhatsApp 11 Dec 2026: "ap directly baat karoge because app apne bnai hai maine just refer kia hai apko") |
 | **The stack, the specs, the tests** | Founder (builder) | Builds the AI Workers; writes failure tests first; deploys only after a review |
 | **The evidence** (interviews, pilot results) | Both | The founder runs and writes up interviews; the partner checks they were read right |
 | **The decisions** (the decision log) | Both | Each decision says who made it, honestly |
@@ -23,18 +23,20 @@
 | Alone, the founder | Founder | How the product is built; which model, tool or library; test design; what the AI is allowed to do |
 | Together | Both must agree | Price; who becomes a customer; the stop line (switch to dress sellers or rethink); spending any money; taking on a third person; anything said publicly about Ledger Desk |
 
-**When we disagree** *(to agree; Claude's suggestions, pick or replace)*:
+**When we disagree** (rules 2 to 4 agreed by the partner over WhatsApp on 11 December 2026; Claude suggested the wording):
 1. Each writes their view in two lines in the decision log, with the evidence behind it.
 2. If it's about **how the work is done in a shop**, the partner's view stands; if it's about **how the software is built**, the founder's view stands.
 3. If it's a "together" decision and we still disagree after a day, we test it the cheapest way (ask three grocers, run it in the partner's shop for a week) and let the evidence decide.
-4. *(to agree: what happens if it is still stuck)*
+4. If it's still stuck, we wait a week and talk again (the partner chose (a) over asking a trusted third person).
+
+*Partner's words, WhatsApp 11 December 2026, pasted by the founder, who confirmed they are his: rule 2 "haan"; rule 4 "a".*
 
 ## 3. Time and commitment
 
 | | Founder (builder) | Founding partner (expert) |
 |---|---|---|
-| Hours a week | About 12, in the evenings (step 1) | At least 6 (step 1) *(partner to confirm)* |
-| Busy weeks | *(to agree)* | Ramzan, Eid and wedding season: the shop is busiest. Minimum in those weeks: *(to agree, for example one rule review a week)* |
+| Hours a week | About 12, in the evenings (step 1) | 6 a week (partner confirmed: "6 ghantay /weekly") |
+| Busy weeks | *(to agree)* | Ramzan, Eid and wedding season: the shop is busiest. No fixed minimum: "Ramzan/Eid mai bhi mai time de skata hun lakin fix time nhi jab bhi farigh hua" (partner) |
 | If time changes | Tell the other within a week and write it in the decision log *(to agree)* | Same *(to agree)* |
 | What each brings | Builds the product; runs interviews and the academy | 16 years of keeping books; the shop for the first pilot; introductions to 2-3 grocers |
 

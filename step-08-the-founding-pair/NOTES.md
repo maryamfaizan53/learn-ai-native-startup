@@ -33,6 +33,10 @@
 
 *(founder fills in, per rule: how the partner gave the yes, on what date. Example: "r01-r08: WhatsApp, 12 Dec, the partner replied 'theek hai' to each rule's text.")*
 
+## Agreed with the partner (WhatsApp, 11 December 2026)
+
+Pasted by me, and his own words: disagreement rule 2 "haan"; if still stuck, "a" (wait a week, talk again); "6 ghantay /weekly"; complaints come to me ("ap directly baat karoge because app apne bnai hai maine just refer kia hai apko"); Ramzan and Eid: "Ramzan/Eid mai bhi mai time de skata hun lakin fix time nhi jab bhi farigh hua". Recorded in `founders.md`. Still open: his yes on the whole of `founders.md`, the 20 approved rules, and the signed review contract.
+
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
 | Area | Grade | Evidence |

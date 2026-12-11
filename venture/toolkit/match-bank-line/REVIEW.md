@@ -18,7 +18,7 @@ Reviewed against `SPEC.md` and `match.test.ts` on 9 December 2026, with the step
 
 ## Other findings (not changed: each is a decision for me)
 
-2. **Duplicate ids are not rejected.** Two recorded entries with the same id `T1` give `ambiguous` with candidates `["T1", "T1"]`. The owner can't tell them apart. Option: treat a repeated id as bad input (rule 9) and throw.
+2. **Duplicate ids are not rejected.** Two recorded entries with the same id `T1` give `ambiguous` with candidates `["T1", "T1"]`. The owner can't tell them apart. Option: treat a repeated id as bad input (rule 9) and throw. **Decided 11 Dec 2026: (b), leave it and ask the owner ("ambiguous").** Claude recommended (a). No code change.
 3. **Currency is case-sensitive.** A line in `"pkr"` is reported as `foreign_currency`. The spec doesn't say. Option: compare currencies ignoring case, or reject anything that isn't a three-letter upper-case code.
 4. **A reference doesn't protect a match from rule 7.** Line L1 has reference `IBFT-1` and entry T1 has the same reference; line L2 has no reference but the same amount and is a day later. Both become `ambiguous`, even though L1 is clearly T1. This is safe (nothing wrong is posted) but the owner gets asked about a match the reference already proves. Option: let a reference match win before rule 7 counts claims.
 5. **Error message for a wrong type.** An amount sent as text prints "got 425000" instead of saying it was text. Option: print the type as well.
