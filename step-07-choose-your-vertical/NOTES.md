@@ -32,7 +32,7 @@
 
 6. **Test 8, Altaf bhai's reply** (WhatsApp, pasted by me, word for word): "ji mai mutafiq hun, ji han, koi shart nhi."
 
-Still open: whether I accept the eight scores, and my reflection lines.
+7. **The eight scores:** I accept them (11 December 2026).
 
 ## Gilsdorf round (Claude's end-of-step check, 2026-12-10)
 
@@ -48,10 +48,10 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+mai pehle cheezon ko judge karti direct answer nahi
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** ye seekha k kese fte bnaya jate hai small local businesses k lye
+- **What was hard and how I got past it:** domian sochna or expert dhoondna mushkil tha
+- **What I will learn next on my own:** *(not written)*

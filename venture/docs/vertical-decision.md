@@ -1,6 +1,6 @@
 # Vertical decision: Ledger Desk
 
-> **Draft, finalized at the Idea gate (step 15).** Drafted by Claude at the founder's request on 10 December 2026; the founder's decisions added 11 December 2026 (sections 1, 3, 4, 5 and 6), and the partner's yes on test 8; the founder's acceptance of the scores still waits, from what the founder and the founding partner said in steps 1 and 4. Every score below is **proposed by Claude and marked so until the founder confirms it**; every decision marked **FOUNDER DECIDES** is left open on purpose. Evidence is labelled: *insider* (the founding partner, who has a stake), *second-hand* (one person about others), *structural* (true of the business by how it works), or *none yet*.
+> **Draft, finalized at the Idea gate (step 15).** Drafted by Claude at the founder's request on 10 December 2026; the founder's decisions added 11 December 2026 (sections 1, 3, 4, 5 and 6), and the partner's yes on test 8; the founder accepted the eight scores on 11 December 2026, from what the founder and the founding partner said in steps 1 and 4. Every score below is **proposed by Claude and marked so until the founder confirms it**; every decision marked **FOUNDER DECIDES** is left open on purpose. Evidence is labelled: *insider* (the founding partner, who has a stake), *second-hand* (one person about others), *structural* (true of the business by how it works), or *none yet*.
 
 ## 1. The body of work
 
