@@ -31,3 +31,6 @@ Faces: "wese to kaam whatsapp pe ho lakin jb zrurt pare to claude bhi use kar sk
 Trust: "a" (only the owner enters and sees balances).
 Approval: "b" (confirm each udhaar entry). The cost model needs a rerun because entries now get replies.
 Spec failure cases: "2, 3,4,5" (founder, verbatim). Case 1 (name spelling) was then added after Claude questioned leaving it out: "rakho". See `venture/product/docs/spec-slice-2.md`.
+Retention: "b". Permission requests: the founder starts sending them on 13 Dec ("mai kal se ye kaam shuru karna chahti hun"); the replies are pending.
+
+**Still open in step 17:** the founder's "Done when" line, her reflection, the 5 permission replies, the partner's approval of the udhaar rules, and the cost model rerun.
