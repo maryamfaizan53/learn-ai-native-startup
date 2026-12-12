@@ -31,6 +31,8 @@
 
 ## 4. The choice (founder)
 
-**A, Pi Durable** (the founder, 12 December 2026): "A, kyunki sasta hai aur crash ke baad dobara paisa nahi lagta. Agar Pi band ho gaya to B." *(This copies the example wording Claude offered, and she accepted it. Her own reasons after hearing the case against: pending.)*
+**A, Pi Durable** (the founder, 12 December 2026): "A, kyunki sasta hai aur crash ke baad dobara paisa nahi lagta. Agar Pi band ho gaya to B." *(This copies the example wording Claude offered, and she accepted it.)*
 
-**The co-founder's case against A (Claude, as the step asks):** *(below, with her answer)*
+**The co-founder's case against A (Claude, as the step asks), arguing for B:** (1) Pi Durable is experimental, so its API changes between releases, and a founder with 12 hours a week would fix breakages alone in the middle of a pilot; (2) the cost gap is about Rs 8 a month at 1,000 questions, too small to decide on; (3) resuming after a crash matters for long work, not a 2-second question.
+
+**Her answer, in her own words:** "free wala option sahi hai filhal k lye". When told that A and B are both free on Groq, she kept her choice: "a". **No deeper reason was given.** The choice stands as hers and keeps the academy default. The case against is unanswered: risk (1) is real and should be watched, with the versions pinned in `venture/product/CLAUDE.md`.
