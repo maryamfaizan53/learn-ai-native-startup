@@ -61,5 +61,6 @@
 ## Flags from Claude
 
 1. **Question: does each udhaar entry need the owner's yes?** The company rail says nothing is posted without the owner's yes. Step 13 chose (b), "a daily summary for the owner's yes". So by default an entry is held as pending until the owner says yes to the evening summary. Is that right?
+   - **Founder's answer: (b)** (12 Dec 2026). Right after each udhaar entry, the worker asks the owner "sahi hai?", and the entry is posted only on her yes. This replaces the step 13 daily-summary yes for udhaar entries. **Knock-on effect:** the step 13 cost model assumed entries get 0 replies. With about 10 to 25 udhaar entries a day, each now gets a reply, so the cost model must be rerun before the price is set.
 2. The udhaar rules are the partner's know-how, not yet signed. They are drafts until he approves them (and an accountant for anything regulated).
 3. Customers' names in udhaar entries are personal data. They stay in Neon, never in the repo or in logs.
