@@ -1,0 +1,21 @@
+# Scope: Ledger Desk MVP (slice 2, udhaar)
+
+> Draft, 12 December 2026. The decisions here are the founder's. Wording copied from Claude's examples is labelled as such.
+
+## What the MVP does (slice 2)
+
+The owner sends an udhaar entry by text: who took what, and how much. Ledger Desk records it in that shop's books and answers "kis ka kitna baaki hai", with the entries behind each number. Expenses and parchi photos are accepted in the pilot but are not required (see `idea-gate.md`, section 0).
+
+## What it deliberately does NOT do (yet)
+
+| # | Not in the MVP | Why it waits | Source |
+|---|---|---|---|
+| 1 | Send reminders to the shop's customers itself | *(founder's why pending)* | Claude's example, accepted by the founder word for word (12 Dec 2026) |
+| 2 | Charge interest or a late fee | *(founder's why pending)* | Claude's example, accepted word for word |
+| 3 | More than one shop per owner | *(founder's why pending)* | Claude's example, accepted word for word |
+| 4 | *(founder to add)* | | |
+| 5 | *(founder to add)* | | |
+
+## Evidence rule for adding anything
+
+*(founder to write: what a user must show before a feature is added.)*
