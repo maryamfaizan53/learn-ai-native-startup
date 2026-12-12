@@ -11,7 +11,7 @@
 
 Who may use it: only the owner (role contract "a"). The shop always comes from the sign-in or the linked number, never from the message.
 
-## Failure cases (founder's pick: 2, 3, 4, 5)
+## Failure cases (all five: the founder picked 2 to 5, then added 1 after Claude questioned leaving it out)
 
 | # | Case | What must happen | Test |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Who may use it: only the owner (role contract "a"). The shop always comes from t
 | 3 | The customer paid some money back | It is recorded as a repayment that lowers the balance, never as new udhaar | pending |
 | 4 | The same message arrives twice | Only one entry is posted (idempotency key per message) | pending |
 | 5 | The owner says "nahi" | Nothing is posted | pending |
-| 1 | The same name spelled two ways (Ahmed / Ahmad) | **Left out by the founder.** Her confirmation is pending | n/a |
+| 1 | The same name spelled two ways (Ahmed / Ahmad) | When the name is close to an existing customer, the worker asks "Ahmed wale hi?" and never creates a second customer without the owner's yes. Added on the co-founder's push: "rakho" | pending |
 
 ## Not in this slice
 
