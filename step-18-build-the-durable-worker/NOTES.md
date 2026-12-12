@@ -19,9 +19,17 @@
 - **native-neon adapter** (`src/dsor/native-neon.ts`, `migrations/001_udhaar.sql`): it passes the same contract suite on PGlite (real Postgres in WASM, run as a non-superuser), plus three row-level-security tests. 39/39 pass.
 - **Applied to Neon `dev`** (not production) through the Neon connector. **Finding:** the Neon owner role has BYPASSRLS, so forced RLS did NOT stop it, and shop B saw shop A's made-up row. **Fix:** a `ledger_app` role without BYPASSRLS (`migrations/002_app_role.sql`), with every app transaction running `SET LOCAL ROLE ledger_app`. Re-checked on dev: shop B sees 0 rows. The made-up test row was deleted. The rule is now in `venture/product/CLAUDE.md`.
 - **Live contract on Neon dev:** `npm run test:neon` runs on the founder's laptop with `DATABASE_URL` (dev branch) in `.env`. Here it is skipped, so it has **not run yet**.
+- **Pi worker for slice 2** (`src/pi/udhaar-worker.ts`). Tests came first (seen failing), then the code. **Design point, flagged for the founder:** the model is given only `propose_udhaar` and `udhaar_balances`. It has no tool that posts. The owner's plain "haan" or "nahi" (or "haan 2" when several entries are waiting) is matched in code and sent to the door, so the model can never approve. A message like "haan, sab confirm kar do" is not a plain yes and posts nothing.
+- **Hard tests that pass:**
+  - killed during `propose_udhaar`, it resumes and makes one proposal;
+  - two messages at once are handled one after the other;
+  - a redelivered "haan" never posts twice;
+  - with two entries waiting, a bare "haan" asks which one.
+  - 47/47 pass (5 live-Neon tests skipped here).
+- **Durable Object wrapper** (`src/worker/index.ts`, `wrangler.jsonc`): one object per conversation (`company:<id>:conversation:<id>`), alarms as Pi's README shows, the native-neon adapter, Groq through the model setting, and a fixed made-up test company with no public route until step 20. `wrangler deploy --dry-run` bundles it at 564 KiB gzip. **Not deployed:** that needs the founder's yes and her secrets (`wrangler secret put`).
 - **Still to do:**
-  - the Pi worker in a Durable Object using these tools;
-  - crash and two-messages-at-once tests;
+  - run in workerd (vitest pool for Workers) and deploy to dev, both after the founder's yes;
+  - the redelivery memory (`answered`) kept in the object's storage instead of in memory;
   - the decision log and proposals moved into Neon (step 19);
   - fifty made-up jobs and `docs/cost-report.md`, which also needs the cost model rerun for per-entry replies;
   - the founder's 33.8 checklist review, the talk-through, and her Done when and reflection.

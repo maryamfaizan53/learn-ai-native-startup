@@ -1,0 +1,80 @@
+// Cloudflare Worker entry with one Durable Object per conversation (step 18). NOT deployed yet:
+// deploying needs the founder's yes. Until step 20 the shop is a fixed made-up test company and the
+// route is not exposed to anyone; step 20 replaces TEST_CTX with the verified sign-in / linked number.
+import { DurableObject } from "cloudflare:workers";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { createModels } from "@earendil-works/pi-ai";
+import { groqProvider } from "@earendil-works/pi-ai/providers/groq";
+import type { Wake } from "@earendil-works/pi-durable";
+import { openDurableObjectSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/cloudflare";
+import { neonTenantDb } from "../db/neon.ts";
+import { createMemoryAuthority } from "../dsor/authority.ts";
+import { createDoor } from "../dsor/door.ts";
+import { createNativeNeonUdhaarPort } from "../dsor/native-neon.ts";
+import type { TenantContext } from "../dsor/types.ts";
+import { openUdhaarWorker } from "../pi/udhaar-worker.ts";
+
+export interface Env {
+  CONVERSATION: DurableObjectNamespace<Conversation>;
+  DATABASE_URL: string; // Neon dev branch, a secret (wrangler secret put), never in a file
+  GROQ_API_KEY: string; // read by pi-ai from process.env (nodejs_compat)
+  MODEL_ID: string; // e.g. openai/gpt-oss-120b
+}
+
+const TEST_CTX: TenantContext = { companyId: "test-shop-1", userId: "test-owner-1" }; // made-up, until step 20
+
+export class Conversation extends DurableObject<Env> {
+  #worker!: Awaited<ReturnType<typeof openUdhaarWorker>>;
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    void ctx.blockConcurrencyWhile(async () => {
+      const fallback = Date.now() + 60_000; // armed before anything can throw
+      const current = await ctx.storage.getAlarm();
+      if (current === null || current > fallback) await ctx.storage.setAlarm(fallback);
+      const models = createModels();
+      models.setProvider(groqProvider());
+      const door = createDoor({
+        port: createNativeNeonUdhaarPort(neonTenantDb(env.DATABASE_URL)),
+        authority: createMemoryAuthority({ [TEST_CTX.companyId]: { [TEST_CTX.userId]: "owner" } }),
+      });
+      this.#worker = await openUdhaarWorker({
+        storage: await openDurableObjectSqliteStorage(ctx.storage),
+        models,
+        model: { provider: "groq", modelId: env.MODEL_ID },
+        door,
+        ctx: TEST_CTX,
+        onWake: (wake: Wake) => void this.#arm(wake).catch(() => ctx.abort("Alarm write failed")),
+      });
+      await this.#arm(this.#worker.harness.wake());
+      this.#worker.resume();
+    });
+  }
+
+  override async alarm(): Promise<void> {
+    await this.#arm({ ...this.#worker.harness.wake(), active: true });
+    this.#worker.resume();
+  }
+
+  async message(text: string, messageId: string): Promise<string> {
+    await this.#arm({ ...this.#worker.harness.wake(), active: true });
+    return this.#worker.handle(text, messageId);
+  }
+
+  async #arm(wake: Wake): Promise<void> {
+    const heartbeat = wake.active ? Date.now() + 60_000 : undefined;
+    const at = heartbeat === undefined || wake.at === undefined ? (heartbeat ?? wake.at) : Math.min(heartbeat, wake.at);
+    if (at === undefined) await this.ctx.storage.deleteAlarm();
+    else await this.ctx.storage.setAlarm(at);
+  }
+}
+
+export default {
+  async fetch(_req: Request, _env: Env): Promise<Response> {
+    // No public route until step 20 (sign-in and the WhatsApp door). The object is named
+    // company:<companyId>:conversation:<conversationId>, with the company from the verified caller only.
+    return new Response("Ledger Desk: not open yet", { status: 404 });
+  },
+} satisfies ExportedHandler<Env>;
+
+export const conversationName = (ctx: TenantContext, conversationId: string) => `company:${ctx.companyId}:conversation:${conversationId}`;

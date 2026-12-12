@@ -9,9 +9,11 @@
     "test:neon": "node --env-file=.env ./node_modules/vitest/vitest.mjs run test/contract/neon-live.test.ts"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
     "@electric-sql/pglite": "^0.6.3",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0"
+    "vitest": "^3.2.0",
+    "wrangler": "^4.173.1"
   },
   "dependencies": {
     "@earendil-works/pi-ai": "1.8",

@@ -52,6 +52,8 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; now?:
 
   return {
     decisions: (ctx: TenantContext) => [...(decisions.get(ctx.companyId) ?? [])],
+    /** Entries waiting for the owner's answer, oldest first. Read-only. */
+    pending: (ctx: TenantContext) => [...proposalsOf(ctx.companyId).values()].filter((p) => p.state === "pending").map(describe),
 
     async proposeUdhaar(ctx: TenantContext, input: { messageId: string; customerName: string; kind: MovementKind; amount: string }) {
       await admit(ctx, "propose_udhaar");

@@ -105,6 +105,8 @@ describe("udhaar worker (Pi Durable)", () => {
     await w.handle("Customer Two 200 udhaar", "wa-2");
     expect(await w.handle("haan", "wa-3")).toMatch(/kaunsi/);
     expect(await port.listMovements(owner)).toEqual([]);
+    expect(await w.handle("haan 2", "wa-4")).toMatch(/record ho gaya/);
+    expect((await port.listMovements(owner)).map((x) => x.amount)).toEqual(["200.00"]);
     await w.close();
   });
 
