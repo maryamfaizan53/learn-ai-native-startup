@@ -14,7 +14,8 @@ const CASES: { id: string; question: string; records: Entry[]; expected: number 
   { id: "g2", question: "aaj ki entries kitni hain bhai", expected: 0, records: [] },
   { id: "g3", question: "Aaj kitni entries hui?", expected: 1, records: [e("1", "shop", "2026-12-12T06:00:00Z"), e("2", "other-shop", "2026-12-12T06:00:00Z"), e("3", "shop", "2026-12-11T10:00:00Z")] },
   { id: "g4", question: "Kitni entries hui aaj? Jo delete ki thi wo mat ginna", expected: 1, records: [e("1", "shop", "2026-12-12T07:00:00Z"), e("2", "shop", "2026-12-12T08:00:00Z", true)] },
-  { id: "g5", question: "Aaj kitni entries hui? Aur kal ki bhi bata do", expected: 3, records: [e("1", "shop", "2026-12-11T21:00:00Z"), e("2", "shop", "2026-12-12T09:00:00Z"), e("3", "shop", "2026-12-12T12:00:00Z"), e("4", "shop", "2026-12-11T12:00:00Z")] },
+  { id: "g5", question: "Aaj kitni entries hui? Aur kal ki bhi bata do", expected: 2, // 21:00Z = 2 AM Karachi, before the 4 AM cut-off: yesterday. Fixed 12 Dec: the first key said 3 (Claude's mistake)
+    records: [e("1", "shop", "2026-12-11T21:00:00Z"), e("2", "shop", "2026-12-12T09:00:00Z"), e("3", "shop", "2026-12-12T12:00:00Z"), e("4", "shop", "2026-12-11T12:00:00Z")] },
 ];
 const MODELS = (process.argv[2] ?? "openai/gpt-oss-120b,openai/gpt-oss-20b").split(",");
 
