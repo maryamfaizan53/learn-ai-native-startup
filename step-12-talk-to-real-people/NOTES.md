@@ -2,7 +2,7 @@
 
 **Done when:** I have held at least ten real interviews (five is the floor, with the reason) with independent grocers and people from my target profile, each anonymized in `venture/evidence/interviews/INT-NN.md` with a same-day debrief; `synthesis-1.md` and `synthesis-2.md` each list evidence for and against my three riskiest assumptions with a balance check; the tracker matches the files; and `problem.md` has a new version that fits the evidence.
 
-> **Status: NOT STARTED. No interview has taken place, and none has been written.** Claude prepared the tools only: an interview file template, a synthesis template, and an evidence checker that flags personal details, matches the tracker to the files and counts the stop line. Every interview must be real; invented interviews fail the step, and Claude will never write one.
+> **Status (12 Dec 2026): 2 of at least 5 interviews, founder-reported, not yet corroborated.** INT-01 and INT-02 were held in person on 12 December 2026, with notes reconstructed from memory the same day, no recording. Synthesis: `venture/evidence/interviews/synthesis-01-02.md`. Evidence check: no personal details, tracker matches. Still needed: the partner's one-line confirmation of the visits, consent confirmed, 3 more interviews, one with a true stranger. *(Earlier status: NOT STARTED.)* Claude prepared the tools only: an interview file template, a synthesis template, and an evidence checker that flags personal details, matches the tracker to the files and counts the stop line. Every interview must be real; invented interviews fail the step, and Claude will never write one.
 
 ## Outreach (11 December 2026)
 
