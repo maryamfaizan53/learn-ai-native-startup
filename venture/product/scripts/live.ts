@@ -31,6 +31,7 @@ const client = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: "https://
 const oa = openAgentsWorker({ model: new OpenAIChatCompletionsModel(client, MODEL), companyId: "demo-shop", readEntries: read });
 try {
   console.log(`OpenAI Agents SDK (${MODEL}): ${await oa.ask(Q)}`);
+  console.log("  usage:", JSON.stringify(oa.lastUsage()));
 } catch (e) {
   console.log(`OpenAI Agents SDK (${MODEL}) FAILED: ${(e as Error).message}`);
 }

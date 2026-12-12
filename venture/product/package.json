@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "live": "node --env-file=.env --experimental-strip-types scripts/live.ts"
+    "live": "node --env-file=.env --experimental-strip-types scripts/live.ts",
+    "golden": "node --env-file=.env --experimental-strip-types scripts/golden.ts"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

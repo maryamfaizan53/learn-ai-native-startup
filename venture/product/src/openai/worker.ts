@@ -24,9 +24,13 @@ export function openAgentsWorker(opts: {
   });
   const agent = new Agent({ name: "ledger-desk", instructions: INSTRUCTIONS, model: opts.model, tools: [countTool] });
   const runner = new Runner();
+  let last: unknown = null;
   return {
+    lastUsage: () => last,
     async ask(question: string, signal?: AbortSignal): Promise<string> {
       const result = await runner.run(agent, question, { maxTurns: 3, signal });
+      const u = result.state.usage;
+      last = { requests: u.requests, input: u.inputTokens, output: u.outputTokens, total: u.totalTokens };
       return String(result.finalOutput ?? "").trim();
     },
   };
