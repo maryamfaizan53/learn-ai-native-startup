@@ -11,4 +11,16 @@
 
 ## What counts as a wrong answer (failure tests)
 
-*(founder writes next)*
+The founder chose all five (12 December 2026, "sab"). The answer is wrong if the worker:
+
+1. counts yesterday's entries too;
+2. counts another shop's entries (**also an academy rail**: the company always comes from the sign-in);
+3. counts a deleted entry;
+4. says anything other than "0" when there are no entries;
+5. writes or changes anything while counting.
+
+Each becomes a failure test, written first and shown failing before any code.
+
+## What "aaj" (today) means
+
+*(founder decides next)*
