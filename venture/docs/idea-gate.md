@@ -13,6 +13,8 @@
 
 **What would reverse it:** fewer than 2 of the 5 owners actually send entries in week 1 of the pilot means **go back to step 12** (rethink the problem or the segment). Owners sending most days, and at least one paying after the free month, supports proceeding at the next gate.
 
+**Pilot aligned with the step 17 slice (the founder's yes, "han", 12 Dec 2026):** the pilot takes **udhaar entries by text** (who took what and how much). Expenses and parchi photos are welcome but not required. For the week-1 reversal test, **any entry an owner sends counts** (udhaar or expense).
+
 **Still open:** consent confirmed for all five; the partner's one line for INT-01/02; INT-03's raw notes; prototype sessions (step 14); the vertical decision checked against the interviews (section 4); Defence 2.
 
 ## 1. The four gates
