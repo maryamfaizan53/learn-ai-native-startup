@@ -21,3 +21,4 @@ Pilot alignment: she asked for a suggestion. The suggestion is that the pilot ac
 ## Scope (12 Dec 2026)
 
 What the MVP will NOT do, in the founder's answer: "customer ko khud reminder bhejna, interest ya late fee lagana, ek se zyada dukaan." **This is Claude's example list, copied word for word**, so it is recorded as the founder accepting the suggested list. Drafted in `venture/docs/scope.md`. Two more items, the reasons and the evidence rule are still to come.
+Items 4 and 5, verbatim: "dukaan ka stock ginna,  salary ka hisaab." ("stock" was one of Claude's prompts; salary is her own.)

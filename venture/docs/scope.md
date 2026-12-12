@@ -13,8 +13,8 @@ The owner sends an udhaar entry by text: who took what, and how much. Ledger Des
 | 1 | Send reminders to the shop's customers itself | *(founder's why pending)* | Claude's example, accepted by the founder word for word (12 Dec 2026) |
 | 2 | Charge interest or a late fee | *(founder's why pending)* | Claude's example, accepted word for word |
 | 3 | More than one shop per owner | *(founder's why pending)* | Claude's example, accepted word for word |
-| 4 | *(founder to add)* | | |
-| 5 | *(founder to add)* | | |
+| 4 | Counting the shop's stock (dukaan ka stock ginna) | *(founder's why pending)* | Founder, 12 Dec 2026 ("stock" was in Claude's prompt). Note: `venture/CLAUDE.md` puts stock *in* the company's long-term scope; this only says the MVP waits |
+| 5 | Staff salary accounts (salary ka hisaab) | *(founder's why pending)* | Founder, 12 Dec 2026, her own item |
 
 ## Evidence rule for adding anything
 
