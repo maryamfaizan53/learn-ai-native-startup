@@ -15,6 +15,12 @@
 - Founder, verbatim: "wese to kaam whatsapp pe ho lakin jb zrurt pare to claude bhi use kar skte hain".
 - Both faces call the same core: one set of tools and rules, two doors.
 
-## Core, trust check, data accounts
+## Trust: who can do what (role contract)
+
+- **(a) Only the owner** both makes udhaar entries and sees balances. Founder's choice: "a" (12 Dec 2026).
+- Options she didn't choose: (b) staff enter but only the owner sees balances; (c) staff do both.
+- This is checked in code on every call, in both faces. The shop always comes from the sign-in (for WhatsApp, the linked number), never from the message.
+
+## Core and data accounts
 
 *(pending)*
