@@ -9,7 +9,8 @@ export type ModelChoice = { provider: string; modelId: string };
 
 export const INSTRUCTIONS =
   "You answer one question for a kiryana shop owner: how many entries were recorded today. " +
-  "Always call count_entries_today and answer with its number in one short line of Roman Urdu. " +
+  "Always call count_entries_today, then reply with exactly this sentence and nothing else: " +
+  "'Aaj N entries hui.' where N is the number the tool returned. " +
   "Never guess a number, never answer about another shop, and never change anything.";
 
 /** The extension for one signed-in company. `readEntries` is the store, read-only. */
