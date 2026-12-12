@@ -1,6 +1,6 @@
 # Step 17: Architecture, Scope and CLAUDE.md (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when:** "MAINE EK SLICE CHOOSE KIA , 5 cheezon ko mana kia jo bahar rkhni the , 5 case chune mistakes ke or permission.md banaya" (founder, verbatim, 13 Dec 2026). *Note: Claude drafted `data-permission.md` from her choices; the permission replies are still pending, so that part of the step is not done.*
 
 ## Slice candidates (12 Dec 2026)
 
@@ -34,3 +34,9 @@ Spec failure cases: "2, 3,4,5" (founder, verbatim). Case 1 (name spelling) was t
 Retention: "b". Permission requests: the founder starts sending them on 13 Dec ("mai kal se ye kaam shuru karna chahti hun"); the replies are pending.
 
 **Still open in step 17:** the founder's "Done when" line, her reflection, the 5 permission replies, the partner's approval of the udhaar rules, and the cost model rerun.
+
+## Reflection (founder's words, verbatim, 13 Dec 2026)
+
+- What I learned / did: "maine pehle slice 1 choose kia tha lakin phir 2 change karlia ye zada suitable tha"
+- What was hard and how I got past it: "scope 3 wale swal mushkil the lakin maine solve kalye"
+- What I will learn next on my own: "agle step me iska agla part kese build kia jata hai wo hoga"

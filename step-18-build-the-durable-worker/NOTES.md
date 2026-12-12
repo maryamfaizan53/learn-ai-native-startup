@@ -24,3 +24,4 @@
   - fifty made-up jobs and `docs/cost-report.md`, which also needs the cost model rerun for per-entry replies;
   - the founder's 33.8 checklist review, the talk-through, and her Done when and reflection.
 - **Not in this slice (scope.md):** receipts in R2 and `record_expense` belong to slice 1, so they wait.
+- **Approval decision (founder, "a", 13 Dec 2026):** the owner's yes alone, at any amount; no reviewer threshold. So the signed, expiring reviewer link from the step README is not needed in this slice, and that is recorded as her choice.
