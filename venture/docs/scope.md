@@ -18,4 +18,4 @@ The owner sends an udhaar entry by text: who took what, and how much. Ledger Des
 
 ## Evidence rule for adding anything
 
-*(founder to write: what a user must show before a feature is added.)*
+Build something new only when **3 pilot shopkeepers ask for it unprompted** (without us suggesting it). Claude suggested this rule, and the founder accepted it: "han theek hai" (12 Dec 2026).
