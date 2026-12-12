@@ -16,8 +16,8 @@
 | a1_pain_last_3_months | unclear (no recent event: forgetting udhaar "zada nuksan nhi hua", stock counts with suppliers "aksar masla", 1 hour of manual checking) |
 | a2_whatsapp_business_today | unclear (uses the phone a lot while supervising; no business message described) |
 | a3_pays_today_rs_month | unknown (pays a worker whose job includes the register) |
-| after_pitch_would_send_entries | not asked |
-| after_pitch_would_pay_500_after_free_month | not asked |
+| after_pitch_would_send_entries | maybe (stated by phone, 12 Dec; hypothetical, no commitment) |
+| after_pitch_would_pay_500_after_free_month | yes (stated by phone, 12 Dec; hypothetical, no commitment) |
 
 ## What he told me (my notes, word for word)
 
@@ -33,6 +33,10 @@
 10. achi baat hojaigi , or hisab me bohat asani hojaigi
 
 *(Note: answer 2 says he has a worker for the register, and answer 7 says "manual hi kia hai": "manual" likely means paper, not "nobody paid". Ask next time.)*
+
+## After the pitch (phone follow-up, 12 December 2026, founder-reported)
+
+Answer as the founder wrote it (send entries on WhatsApp, pay Rs 500 after a free month): "haan, han + pakka nahi agr free time mila to". A hypothetical yes: no sign-up or commitment taken.
 
 ## Debrief
 

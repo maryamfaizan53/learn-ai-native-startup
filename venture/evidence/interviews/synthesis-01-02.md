@@ -30,4 +30,14 @@ Fits the INT-01/02 pattern: small shop, nobody paid (Rs 0), Rs 3,400 forgotten u
 
 **Count so far:** 5 interviews (INT-01 to 05), all independent owners; 2 strangers (INT-04, 05). Pain in the last 3 months: 4 of 5 described a real event. **Not yet asked of anyone:** would they send entries on WhatsApp, and pay Rs 500 after a free month. So the stop line in `venture/CLAUDE.md` can't be judged, and the gate stays **NOT PASSED** until those questions are asked (a return visit or a call to the same owners is enough).
 
-**About the evidence check:** with 5 owners, `npm run check` prints "STOP LINE CROSSED (send 0/5, pay 0)". That is because nobody was **asked** yet: "not asked" counts as not yes. It is not a finding that owners refused. The checker should count "not asked" separately (the founder's call whether to change it). Until the questions are asked, the honest reading is "stop line not tested".
+**About the evidence check:** with 5 owners, `npm run check` prints "STOP LINE CROSSED (send 0/5, pay 0)". That is because nobody was **asked** yet: "not asked" counts as not yes. It is not a finding that owners refused. The checker should count "not asked" separately (the founder's call whether to change it). *(Superseded below: the questions were asked by phone.)*
+
+## Added 12 December 2026: the after-pitch questions (phone follow-up, founder-reported)
+
+The founder called all five after a short pitch (reported within about ten minutes). Answers, as she wrote them (send entries / pay Rs 500 after a free month): INT-01 "haan, haan, lakin roz mushkil hai"; INT-02 "haan, haan, itna time nahi hota"; INT-03 "kabhi kbhi, haan"; INT-04 "haan, han + pakka nahi agr free time mila to"; INT-05 "haan, haan + ap khud remind karwa dena".
+
+**Count (stated, hypothetical):** would send entries 3 yes + 2 maybe; would pay Rs 500 after a free month 5 of 5. On paper the stop line (at least 3 of 5 send; at least 1 pays) is not crossed.
+
+**The key finding is the hedges, not the yeses.** Four of five qualify sending: "roz mushkil", "itna time nahi", "kabhi kabhi", "agar free time mila". One asks us to remind him. **Daily sending is the biggest risk** to the product as designed. Owners want reminders and less-than-daily input (for example, an end-of-day photo of the copy page, or Ledger Desk asking them).
+
+**Why this is weak evidence:** yes on the phone costs nothing, and owners tend to be polite. The stronger test, still to run: ask each to **sign up for the free pilot month now** (a date to start, a number to add), and count who actually sends entries in week 1. That is a signal; these are statements.

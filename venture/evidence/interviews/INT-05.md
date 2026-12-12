@@ -16,8 +16,8 @@
 | a1_pain_last_3_months | yes (entries often missed when people pay; a supplier count problem this morning) |
 | a2_whatsapp_business_today | unclear ("orders payments or bht sare kaam", 4-5 hours a day; no message shown) |
 | a3_pays_today_rs_month | over 10,000 (Rs 30,000 to a helper; share for the hisaab unknown) |
-| after_pitch_would_send_entries | not asked |
-| after_pitch_would_pay_500_after_free_month | not asked |
+| after_pitch_would_send_entries | yes (stated by phone, 12 Dec; hypothetical, no commitment) |
+| after_pitch_would_pay_500_after_free_month | yes (stated by phone, 12 Dec; hypothetical, no commitment) |
 
 ## What he told me (my notes, word for word)
 
@@ -31,6 +31,10 @@
 8. nahi proper koi app use nahi ki
 9. orders payments or bht sare kaam hote hain almost 4 to 5 hours
 10. kafi time mera bach jaiga
+
+## After the pitch (phone follow-up, 12 December 2026, founder-reported)
+
+Answer as the founder wrote it (send entries on WhatsApp, pay Rs 500 after a free month): "haan, haan + ap khud remind karwa dena". A hypothetical yes: no sign-up or commitment taken.
 
 ## Debrief
 

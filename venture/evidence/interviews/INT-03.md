@@ -16,8 +16,8 @@
 | a1_pain_last_3_months | yes (Rs 3,400 udhaar forgotten a month ago; a short-delivered carton two weeks ago) |
 | a2_whatsapp_business_today | unclear (described: supplier orders, customer lists, payment screenshots; no message shown) |
 | a3_pays_today_rs_month | 0 |
-| after_pitch_would_send_entries | not asked |
-| after_pitch_would_pay_500_after_free_month | not asked |
+| after_pitch_would_send_entries | maybe (stated by phone, 12 Dec; hypothetical, no commitment) |
+| after_pitch_would_pay_500_after_free_month | yes (stated by phone, 12 Dec; hypothetical, no commitment) |
 
 ## What he told me (AI-formatted from my notes; short extracts)
 
@@ -31,6 +31,10 @@
 8. Apps: DigiKhata tried; balance reminders by SMS or WhatsApp were useful, but typing during the rush is hard, so the register is main and the app is used for a few udhaar customers. **(The only owner so far still using an app, partly.)**
 9. WhatsApp: 1.5-2 hours a day: supplier orders and rates, customers' lists, payment screenshots.
 10. If the hisaab made itself: go home and sleep, fresh for the counter in the morning.
+
+## After the pitch (phone follow-up, 12 December 2026, founder-reported)
+
+Answer as the founder wrote it (send entries on WhatsApp, pay Rs 500 after a free month): "kabhi kbhi, haan". A hypothetical yes: no sign-up or commitment taken.
 
 ## Debrief
 
