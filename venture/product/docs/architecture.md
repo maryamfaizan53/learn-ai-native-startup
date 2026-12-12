@@ -10,7 +10,10 @@
 
 ## Faces
 
-*(pending: what each channel lets the shopkeeper do)*
+- **WhatsApp is the main face**: the daily work happens here (udhaar entries, "kis ka kitna baaki hai").
+- **Claude is the backup face**, for when it's needed.
+- Founder, verbatim: "wese to kaam whatsapp pe ho lakin jb zrurt pare to claude bhi use kar skte hain".
+- Both faces call the same core: one set of tools and rules, two doors.
 
 ## Core, trust check, data accounts
 

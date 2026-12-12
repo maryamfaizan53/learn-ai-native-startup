@@ -27,3 +27,4 @@ Reasons for the five exclusions, in the founder's own words (written after Claud
 ## Architecture sketch
 
 Channels: "whatsapp or claude dono option rakhne chahye" (founder, verbatim). See `venture/product/docs/architecture.md`.
+Faces: "wese to kaam whatsapp pe ho lakin jb zrurt pare to claude bhi use kar skte hain" (founder, verbatim).
