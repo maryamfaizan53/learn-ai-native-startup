@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "live": "node --env-file=.env --experimental-strip-types scripts/live.ts"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
