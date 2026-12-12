@@ -14,4 +14,6 @@ Her own pain signal, in her words: "manualy entry karna sub se dard wala kaam th
 
 Which slice goes first: **1**. Founder, verbatim, 12 Dec 2026: "ok 1 sahi hai". She gave no separate reason with this answer. The pain line above came earlier, as Claude asked her to choose with it in mind.
 
-**Changed to slice 2** (udhaar entries and balances), 12 Dec 2026. Founder, verbatim: "slice 2". She switched right after Claude, acting as co-founder, argued for slice 2. That argument was: money stuck in udhaar, 10 to 25 udhaar entries a day against 3 to 6 parchiyan (the partner's reported ranges), and the risk that owners won't send photos. So the decision log records this as the co-founder's suggestion she accepted. Her own reason: *(asked, pending)*
+**Changed to slice 2** (udhaar entries and balances), 12 Dec 2026. Founder, verbatim: "slice 2". She switched right after Claude, acting as co-founder, argued for slice 2. That argument was: money stuck in udhaar, 10 to 25 udhaar entries a day against 3 to 6 parchiyan (the partner's reported ranges), and the risk that owners won't send photos. So the decision log records this as the co-founder's suggestion she accepted. Her reason, verbatim: "agar dukaandaar roz photo na bheje to slice 1 ka faida hi nahi hota." (This repeats Claude's argument almost word for word.)
+
+Pilot alignment: she asked for a suggestion. The suggestion is that the pilot accepts udhaar entries by text (expenses too, no photo required), and the week-1 reversal counts any entry sent. *(Awaiting her yes; the pilot plan is unchanged until then.)*
