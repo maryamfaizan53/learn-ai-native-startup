@@ -31,4 +31,6 @@
 
 ## 4. The choice (founder)
 
-*(founder writes: A, B or C, the reason in her own words, and what would change it)*
+**A, Pi Durable** (the founder, 12 December 2026): "A, kyunki sasta hai aur crash ke baad dobara paisa nahi lagta. Agar Pi band ho gaya to B." *(This copies the example wording Claude offered, and she accepted it. Her own reasons after hearing the case against: pending.)*
+
+**The co-founder's case against A (Claude, as the step asks):** *(below, with her answer)*
