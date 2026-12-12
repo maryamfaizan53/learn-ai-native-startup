@@ -30,3 +30,4 @@ Channels: "whatsapp or claude dono option rakhne chahye" (founder, verbatim). Se
 Faces: "wese to kaam whatsapp pe ho lakin jb zrurt pare to claude bhi use kar skte hain" (founder, verbatim).
 Trust: "a" (only the owner enters and sees balances).
 Approval: "b" (confirm each udhaar entry). The cost model needs a rerun because entries now get replies.
+Spec failure cases: "2, 3,4,5" (founder, verbatim). Case 1 (name spelling) is left out, and her confirmation is pending. See `venture/product/docs/spec-slice-2.md`.
