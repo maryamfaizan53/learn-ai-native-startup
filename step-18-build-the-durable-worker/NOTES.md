@@ -16,8 +16,10 @@
   - `src/udhaar/names.ts` (Ahmed / Ahmad asks, never merges on its own);
   - `src/tools/udhaar.ts`: three tools defined once (`propose_udhaar`, `confirm_udhaar`, `udhaar_balances`), each with a strict zod schema, annotation and role.
 - **Result:** 31/31 tests pass, and strict TypeScript has no errors.
+- **native-neon adapter** (`src/dsor/native-neon.ts`, `migrations/001_udhaar.sql`): it passes the same contract suite on PGlite (real Postgres in WASM, run as a non-superuser), plus three row-level-security tests. 39/39 pass.
+- **Applied to Neon `dev`** (not production) through the Neon connector. **Finding:** the Neon owner role has BYPASSRLS, so forced RLS did NOT stop it, and shop B saw shop A's made-up row. **Fix:** a `ledger_app` role without BYPASSRLS (`migrations/002_app_role.sql`), with every app transaction running `SET LOCAL ROLE ledger_app`. Re-checked on dev: shop B sees 0 rows. The made-up test row was deleted. The rule is now in `venture/product/CLAUDE.md`.
+- **Live contract on Neon dev:** `npm run test:neon` runs on the founder's laptop with `DATABASE_URL` (dev branch) in `.env`. Here it is skipped, so it has **not run yet**.
 - **Still to do:**
-  - the `native-neon` adapter with forced row-level security on the `dev` branch, run through the same contract;
   - the Pi worker in a Durable Object using these tools;
   - crash and two-messages-at-once tests;
   - the decision log and proposals moved into Neon (step 19);

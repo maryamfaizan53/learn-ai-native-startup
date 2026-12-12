@@ -30,3 +30,4 @@ Read the installed docs first: `node_modules/@earendil-works/pi-durable/README.m
 - **Rules** come from the partner's approved KSoR documents. A draft rule never reaches the worker.
 - **Avoid:** the deprecated `McpAgent`; any new language, database, auth library or host; storing records in chat history; floats for money.
 - **Trade-offs accepted:** WhatsApp replies to every entry cost more (the cost model needs a rerun); the Groq free tier for now, which can change without notice.
+- **Never rely on the owner role for tenant walls:** Neon's owner role has BYPASSRLS. Every app transaction runs `SET LOCAL ROLE ledger_app` (see `migrations/002_app_role.sql`); a test or migration that skips it proves nothing about isolation.

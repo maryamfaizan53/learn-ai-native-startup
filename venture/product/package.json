@@ -5,15 +5,18 @@
   "scripts": {
     "test": "vitest run",
     "live": "node --env-file=.env --experimental-strip-types scripts/live.ts",
-    "golden": "node --env-file=.env --experimental-strip-types scripts/golden.ts"
+    "golden": "node --env-file=.env --experimental-strip-types scripts/golden.ts",
+    "test:neon": "node --env-file=.env ./node_modules/vitest/vitest.mjs run test/contract/neon-live.test.ts"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
   },
   "dependencies": {
     "@earendil-works/pi-ai": "1.8",
     "@earendil-works/pi-durable": "1.8",
+    "@neondatabase/serverless": "^1.2.2",
     "@openai/agents": "^0.23.2",
     "agents": "^0.35.1",
     "zod": "^4.6.7"
