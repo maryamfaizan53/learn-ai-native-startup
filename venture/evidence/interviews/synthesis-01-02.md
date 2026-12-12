@@ -1,4 +1,4 @@
-# Synthesis after 2 interviews (12 December 2026)
+# Synthesis of the interviews (12 December 2026)
 
 > **Two interviews, both through the partner's network, notes reconstructed from memory, not yet corroborated.** Two is too few to decide anything: this lists what to listen for in the next three. Step 15 stays **NOT PASSED** (needs 5 independent owners, at least one nobody on the team knows).
 
@@ -15,3 +15,11 @@
 **Challenges to watch:** both went back to paper because typing at the counter is awkward, which is exactly what WhatsApp photos must avoid; INT-02's munshi "hisaab aur bhi ganda nikla" means trust in a third party is low; both described WhatsApp use but showed no message; INT-02's day doesn't reconcile as written.
 
 **Ask next time:** show the last supplier message on WhatsApp; after the pitch, would they send entries for a month, and pay Rs 500 after a free month (stated); for INT-02-like owners, why the munshi failed.
+
+## Added 12 December 2026: INT-04 and INT-05 (walk-ins, strangers)
+
+**A different segment.** Both are bigger shops: profit about 1 lakh and about 2.5 lakh a month, against 38-70k for INT-01/02. Both already **pay someone** whose work includes the records (INT-05: a young man at Rs 30,000 a month), and **neither has ever used an app**. Their pain is less about lost udhaar and more about time and supplier counts: INT-04 spends 1 hour reconciling by calculator, INT-05 says "time bht zaya hojata hai", and both have stock-count problems with suppliers ("aksar").
+
+**What it means (to test, not concluded):** INT-01/02 can't pay Rs 8,000 and dropped free apps. INT-04/05 already spend money on a person, which matches the "priced against the munshi" model in `vertical-decision.md` and may be the better beachhead (option B there: shops already paying someone). The current beachhead (A, the partner's area) gave the smaller shops. Ask the next owners like INT-05: how much of the Rs 30,000 is for the hisaab, and what would make them trust a service instead.
+
+**Still missing in all four:** nobody has been asked the after-pitch questions (would send entries on WhatsApp, would pay Rs 500 after a free month), so the stop line can't be judged yet. INT-03 is on hold pending the founder's answer. Gate: **NOT PASSED**.
