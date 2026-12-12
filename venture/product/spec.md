@@ -23,4 +23,4 @@ Each becomes a failure test, written first and shown failing before any code.
 
 ## What "aaj" (today) means
 
-*(founder decides next)*
+**(b), the founder, 12 December 2026:** from the shop opening to its closing. An entry after midnight still counts as "aaj" until the shop closes. **Default cut-off: 4 AM Karachi time** (UTC+5). The day before 4 AM belongs to the previous business day. 4 AM comes from the example in the option she picked, so she can change it, and later each shop could set its own closing time.
