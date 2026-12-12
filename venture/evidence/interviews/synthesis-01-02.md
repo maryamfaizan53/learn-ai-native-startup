@@ -22,4 +22,12 @@
 
 **What it means (to test, not concluded):** INT-01/02 can't pay Rs 8,000 and dropped free apps. INT-04/05 already spend money on a person, which matches the "priced against the munshi" model in `vertical-decision.md` and may be the better beachhead (option B there: shops already paying someone). The current beachhead (A, the partner's area) gave the smaller shops. Ask the next owners like INT-05: how much of the Rs 30,000 is for the hisaab, and what would make them trust a service instead.
 
-**Still missing in all four:** nobody has been asked the after-pitch questions (would send entries on WhatsApp, would pay Rs 500 after a free month), so the stop line can't be judged yet. INT-03 is on hold pending the founder's answer. Gate: **NOT PASSED**.
+**Still missing in all four:** nobody has been asked the after-pitch questions (would send entries on WhatsApp, would pay Rs 500 after a free month), so the stop line can't be judged yet. Gate: **NOT PASSED**.
+
+## Added 12 December 2026: INT-03 (known to the founder; AI-formatted notes, weaker evidence)
+
+Fits the INT-01/02 pattern: small shop, nobody paid (Rs 0), Rs 3,400 forgotten udhaar, a supplier short-delivery, 45-50 minutes a night. One new point: **still uses DigiKhata for a few udhaar customers**, because it can send balance reminders on WhatsApp, while the register stays the main record. Weighted below INT-04/05, because the text was reformatted by AI and may contain details that weren't in her notes.
+
+**Count so far:** 5 interviews (INT-01 to 05), all independent owners; 2 strangers (INT-04, 05). Pain in the last 3 months: 4 of 5 described a real event. **Not yet asked of anyone:** would they send entries on WhatsApp, and pay Rs 500 after a free month. So the stop line in `venture/CLAUDE.md` can't be judged, and the gate stays **NOT PASSED** until those questions are asked (a return visit or a call to the same owners is enough).
+
+**About the evidence check:** with 5 owners, `npm run check` prints "STOP LINE CROSSED (send 0/5, pay 0)". That is because nobody was **asked** yet: "not asked" counts as not yes. It is not a finding that owners refused. The checker should count "not asked" separately (the founder's call whether to change it). Until the questions are asked, the honest reading is "stop line not tested".
