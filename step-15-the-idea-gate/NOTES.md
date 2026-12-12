@@ -4,7 +4,7 @@
 
 **Done when:** `venture/docs/idea-gate.md` puts real, linked evidence (including at least five independent grocers' interviews and five prototype sessions) through the four gates, answers the playbook's exit questions, and records my decision (proceed, pivot, start as a service first, or park) with what would reverse it; `vertical-decision.md` is final; a second AI reviewed the gate; the decision is in the decision log; and Defence 2 is recorded.
 
-> **GATE STATUS: NOT PASSED, AWAITING REAL INTERVIEWS.** Claude drafted `idea-gate.md` from the evidence that exists today, which is the founding partner's alone. All four gates are "not passed", and no decision has been written: that is yours, after steps 12 and 14. The academy passes an honest "not yet" argued from evidence, but this step can't be submitted until the interviews are in (step 12 says so).
+> **DECISION (12 Dec 2026, mine): START AS A SERVICE FIRST.** Not passed for "proceed". A free pilot month starts Mon 14 Dec with the owners who said yes; reverse if fewer than 2 send entries in week 1. Evidence and its weaknesses: `venture/docs/idea-gate.md` section 0. *(Earlier: NOT PASSED, awaiting interviews.)*
 
 ## The README's prompts, one by one
 

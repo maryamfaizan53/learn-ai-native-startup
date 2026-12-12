@@ -1,6 +1,19 @@
 # The Idea gate: Ledger Desk
 
-> **GATE NOT PASSED: AWAITING REAL INTERVIEWS.** Drafted by Claude at the founder's request on 10 December 2026, before any interview (step 12) or prototype session (step 14) has taken place. Every gate below is marked from the evidence that exists today, which is the founding partner's alone (insider). **No decision is written:** the decision is the founder's, after the interviews, and Claude has not chosen one. Rerun README prompts 2 to 4 once `venture/evidence/` has interviews in it.
+> **Decision 12 December 2026 (the founder's): START AS A SERVICE FIRST.** The gate is **not passed for "proceed"**: the evidence is 5 founder-reported interviews (provenance in each `INT-NN.md`; INT-03's text was AI-formatted), hedged phone yeses, and verbal pilot sign-ups from all 5 reported within about two minutes (**unverified, weak**). Service-first is an honest exit that turns those words into a real test: a free pilot month starting **Monday 14 December 2026**. The tables below are the 10 December draft; section 0 is the update.
+
+## 0. Update after the interviews (12 December 2026)
+
+| Gate | Status now | Why |
+|---|---|---|
+| 1. Problem real and specific | **Partly passed** | 4 of 5 owners described a real recent event: forgotten udhaar Rs 1,800 to 3,400, supplier disputes Rs 700 to 4,500, 30 to 90 minutes a night ([synthesis](../evidence/interviews/synthesis-01-02.md)). Founder-reported; INT-01/02 not yet confirmed by the partner, and consent not yet confirmed |
+| 2. Solution fits what we found | **Not passed** | No prototype session (step 14). New finding to fit: 4 of 5 hedge on **daily** sending ("roz mushkil", "itna time nahi"); one asks for reminders |
+| 3. Enough signal to build | **Not passed (weak signal)** | Statements only: send 3 yes + 2 maybe, pay 5 of 5, verbal sign-ups 5 of 5, all by phone. No action yet |
+| 4. A price that could leave a margin | **Partly** | With the daily summary, cost is about Rs 575 a month: Rs 500 is about −Rs 75. Two bigger shops already pay staff (one Rs 30,000 a month), so a higher price may hold; untested |
+
+**What would reverse it:** fewer than 2 of the 5 owners actually send entries in week 1 of the pilot means **go back to step 12** (rethink the problem or the segment). Owners sending most days, and at least one paying after the free month, supports proceeding at the next gate.
+
+**Still open:** consent confirmed for all five; the partner's one line for INT-01/02; INT-03's raw notes; prototype sessions (step 14); the vertical decision checked against the interviews (section 4); Defence 2.
 
 ## 1. The four gates
 
@@ -23,7 +36,7 @@
 
 ## 3. The decision
 
-**Not decided.** *(founder writes, after step 12 and step 14: proceed, pivot, start as a service first, or park, with reasons and what evidence would reverse it)*
+**Start as a service first** (the founder, 12 December 2026). Run a free pilot month by hand with AI help, from Monday 14 December, with the owners who said yes, and build only what the pilot needs. Reverse if fewer than 2 send entries in week 1 (see section 0).
 
 ### The strongest case for each exit, from today's evidence only (README prompt 3, Claude)
 
