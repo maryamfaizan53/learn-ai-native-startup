@@ -23,5 +23,5 @@
 
 - What I learned: "maine seekha k pi or openai sdk k sath kese worker build kia jata hai"
 - What was hard and how I got past it: "step ko smjhna mushkil tha lakin maine koshish ki"
-- What I will learn next on my own: *(not given yet)*
+- What I will learn next on my own: "aage mai seekhungi k next kia kaam hoga or kis tareeqe se"
 
