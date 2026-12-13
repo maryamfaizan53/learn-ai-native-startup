@@ -12,3 +12,5 @@
 | **Trust in the work** | share of entries confirmed on the first "haan" (no "nahi", no correction) | ❓ % | owners say "haan" without reading (the partner checks a sample against the register) |
 
 **Where the numbers come from:** `usage_events` (migration 009, one row per job, with a correlation id) and the weekly report (`npm run report`). The made-up baseline is in step 25's NOTES and is **not** evidence; the real numbers start in step 26.
+
+**Imported records (the founder's "11a", 13 Dec 2026):** earlier months' records (e.g. November) may be loaded as opening balances and to check accuracy, labelled "imported", and only with the owner's permission. They never count toward activation, retention or any gate number: those count only live entries the owner sent and confirmed.

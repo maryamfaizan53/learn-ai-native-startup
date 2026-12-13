@@ -4,13 +4,36 @@
 import { betterAuth } from "better-auth";
 import { bearer, organization } from "better-auth/plugins";
 import { Pool } from "@neondatabase/serverless";
+import { APIError } from "better-auth/api";
 import type { SessionSource } from "../tenant/tenant.ts";
 
-export type AuthEnv = { DATABASE_URL: string; BETTER_AUTH_SECRET: string; BETTER_AUTH_URL: string };
+export type AuthEnv = { DATABASE_URL: string; BETTER_AUTH_SECRET: string; BETTER_AUTH_URL: string; SIGNUP_ALLOWLIST?: string };
+
+/**
+ * Step 24 F5, the founder's "12a" (13 Dec 2026): during the pilot, only invited people can sign up.
+ * Allowed: an email on the founder's allowlist (a SECRET, comma-separated, never in the repo), or an
+ * email with a pending company invitation. Everyone else is refused before any account is created.
+ */
+export function signupAllowed(email: string, allowlist: string | undefined, hasPendingInvitation: boolean): boolean {
+  const e = email.trim().toLowerCase();
+  const list = (allowlist ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+  return hasPendingInvitation || list.includes(e);
+}
 
 export function createAuth(env: AuthEnv) {
+  const pool = new Pool({ connectionString: env.DATABASE_URL });
   return betterAuth({
-    database: new Pool({ connectionString: env.DATABASE_URL }),
+    database: pool,
+    databaseHooks: {
+      user: {
+        create: {
+          before: async (user) => {
+            const inv = await pool.query(`SELECT 1 FROM invitation WHERE lower(email) = lower($1) AND status = 'pending' AND "expiresAt" > now() LIMIT 1`, [user.email]);
+            if (!signupAllowed(user.email, env.SIGNUP_ALLOWLIST, inv.rows.length > 0)) throw new APIError("FORBIDDEN", { message: "Sign-up is by invitation during the pilot." });
+          },
+        },
+      },
+    },
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     emailAndPassword: { enabled: true },

@@ -91,6 +91,7 @@ export interface Env {
   WHATSAPP_TOKEN: string; // Cloud API access token
   WHATSAPP_PHONE_NUMBER_ID: string;
   WHATSAPP_GRAPH_VERSION: string; // e.g. the version shown in Meta's app dashboard; never guessed in code
+  SIGNUP_ALLOWLIST?: string; // step 24 F5: pilot owners' emails, comma-separated, a SECRET (never in the repo)
   MCP_SEAL_KEY: string; // step 23: seals confirmation state; 32+ characters, a secret
 }
 
