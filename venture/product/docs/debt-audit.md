@@ -1,0 +1,36 @@
+# Debt audit (step 28)
+
+> **The co-founder's audit, 14 Dec 2026. Nothing here is fixed yet**, apart from the type check and CI that step 28's instruction 5 asks for (they are listed at the end). Claude can be wrong about its own code, so the founder reads each finding and marks it **agree** or **reject (why)** before any of it goes into `debt-plan.md`. "10×" means about 50 shops instead of 5. Line numbers are as of commit `68c7123`.
+
+| # | Finding | Evidence | What happens at 10× | Her mark |
+| --- | --- | --- | --- | --- |
+| D1 | **Database pools are never closed in request paths.** Neon's rule for Workers is to create the Pool inside the request and end it before the response. Only `allShops` and `allOwners` end theirs. | `src/worker/index.ts` 150, 168, 207, 285, 298, 304, 326, 351 (`neonTenantDb(...)` with no `.end()`); `src/auth/better-auth.ts` 24 (a new Pool per `createAuth`) | Connections pile up until the isolate is recycled. Under load: "too many connections", or the Workers I/O-across-requests error, with failed messages. | |
+| D2 | **One daily token cap for all shops together.** The coordinator's 180,000-token cap is per worker, not per shop. | `src/worker/index.ts` 107 (`dailyCap`), `wrangler.jsonc` `DAILY_TOKEN_CAP` | One busy (or attacking) shop can use the whole day's budget, and every other shop stops getting answers. Groq's free 200K tokens a day is also below what 50 shops need. | |
+| D3 | **The outbox is written but never sent.** Postings write `udhaar.movement_posted` events, and no relay reads them. | `src/dsor/native-neon.ts` (`unsentEvents`, `markSent`); no caller in `src/worker/` | The outbox table grows forever, and anything meant to react to a posting never does. | |
+| D4 | **Owner messages from the close are stored, not sent to WhatsApp.** | `src/process/owner-messages.ts`; step 19 notes | Month-end summaries silently go nowhere. At 10× nobody notices by hand. | |
+| D5 | **Job events live in memory.** `JobEvents` is a `Map` in one isolate. | `src/process/jobs.ts` 23, 36 | With more traffic, Cloudflare runs more isolates. A subscriber on one never hears an event from another, so "status" looks stuck. | |
+| D6 | **No record of which migrations ran where.** Migrations were applied by hand (MCP) to dev. There is no `schema_migrations` table and no runner. | `migrations/` 001 to 011; `docs/deploy.md` keeps a hand-written table | Production gets a missing or doubled migration. Each new table is a manual step someone forgets. | |
+| D7 | **The WhatsApp webhook does all the work before answering Meta.** Signature, rate limit, link lookup and the model call all happen inside the request. | `src/worker/index.ts` 323 to 345 | Meta expects a quick 200 and retries slow ones. Accept-once stops double posting, but retries add load and cost exactly when the model is slow. | |
+| D8 | **Balances load every customer and every movement, every time.** | `src/dsor/door.ts` `balances()`; `src/dsor/native-neon.ts` 8 and 39 | Each "kis ka kitna" reads the shop's full history. That's fine in month 1, slow by month 12, and multiplied by every question. | |
+| D9 | **The scheduled run starts shops one after another.** | `src/worker/index.ts` 370 to 376 | At 50 shops the cron does 50 sequential `startOnce` calls plus one query, which is still fine. At 500 it nears the scheduled-handler time limit. | |
+| D10 | **Request bodies have no size limit.** `req.json()` reads any size. Only the import caps its CSV, at 100 KB. | `src/api/v1.ts` 32, 33, 36 | A large body costs CPU and memory before the schema refuses it. | |
+| D11 | **Usage is one row per job, not per model call.** This was already noted at step 25. | `src/usage/usage.ts`; step 25 NOTES | Cost per model and per activity (step 29's router) can't be split out. | |
+| D12 | **Test files and scripts aren't type-checked**, only `src/`. | `tsconfig.json` `include` | A wrong type in a test can make it prove nothing. | |
+| D13 | **The live Neon tests (18) never run in CI.** They need a real database URL. | `test/contract/neon-live.test.ts` | Differences between PGlite and real Neon (such as RLS or role grants) slip through. | |
+| D14 | **Drift from CLAUDE.md:** it says "Owner only: every tool checks the owner role (role contract a)", but the founder changed it to "b" (staff see balances) on 13 Dec. | `venture/product/CLAUDE.md` "Owner only"; `src/auth/roles.ts` | A new session reads the old rule and "fixes" the staff access back. | |
+| D15 | **A wallet account is hard-coded in code.** | `src/worker/index.ts` 117 (`WALLET_ACCOUNTS`) | Each new wallet means a deploy, and a mistake maps one shop's payment to another. | |
+| D16 | **`legacy-peer-deps=true`** hides peer conflicts for every package, not only Better Auth's optional SvelteKit one. | `venture/product/.npmrc` | A real peer conflict in a later upgrade is installed silently. | |
+| D17 | **The screen is about 421 KB**, mostly zod. | `src/screens/review.generated.ts` | Not a load problem. Slower first open on a weak mobile connection. | |
+| D18 | **`index.ts` holds every route, the two Durable Objects, two Workflows and the cron** (about 380 lines). | `src/worker/index.ts` | Each change risks another route, and reviews get harder. | |
+
+## Mistakes from the book's lists, checked
+
+- **Retries that repeat a side effect:** none found. Postings are keyed, Workflow steps use stable ids, and accept-once covers webhooks.
+- **Company from input:** none found. The cross-tenant suite covers the API, MCP, WhatsApp and the import.
+- **Model output trusted as an approval:** none found. Approvals happen only by "haan", a signed link or the sealed form.
+
+## Already done in this step (instruction 5)
+
+- `tsconfig.json` and `tsconfig.screens.json`, with `npm run typecheck` (strict mode, `src/` only). It passes.
+- `tool-selection` can record and replay. A live run saves `evals/recorded/tool-selection.json`, and `--replay` (with no key) scores the saved answers. It fails if the tool descriptions changed since the recording, or if the score is below 17.
+- `.github/workflows/ledger-desk.yml` runs the type check, the cross-tenant suite, all tests and the replayed eval on every push and pull request. CI will **fail on the eval step until the founder records once** on her laptop and commits the file.

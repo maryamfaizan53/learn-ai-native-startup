@@ -14,6 +14,8 @@ export const ROLE_CONTRACT = {
   approve_close: ["owner"],
   get_job_status: ["owner"],
   link_whatsapp: ["owner"],
+  import_opening_balances: ["owner"],
+  send_feedback: ["owner", "staff"], // step 26: feedback intake // step 26: a pilot shop's existing records, through the door
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Action = keyof typeof ROLE_CONTRACT;

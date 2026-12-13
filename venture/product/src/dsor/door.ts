@@ -5,6 +5,7 @@
 // Proposals, decisions and replies live in a DoorStore (Neon in production), so a restart loses nothing.
 import { fromPaisa, rupees, toPaisa } from "../money.ts";
 import { matchName } from "../udhaar/names.ts";
+import { batchIdOf, parseOpeningBalances } from "../import/opening-balances.ts";
 import type { Authority } from "./authority.ts";
 import { may } from "../auth/roles.ts";
 import { createMemoryDoorStore, type Decision, type DoorStore, type StoredProposal } from "./store.ts";
@@ -84,6 +85,43 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
         await log(ctx, { operation: "confirm_udhaar", outcome: "outcome_unknown", ref: p.id });
         return { status: "OUTCOME_UNKNOWN" as const };
       }
+    },
+
+    /**
+     * Step 26: a shop's opening balances (founder's 11a: never pilot metrics). Without confirmBatch it only
+     * previews; with the batch id from that preview it posts each row once (key "opening:<batch>:<n>").
+     * A malformed file, or a confirm for a different file than the one previewed, is refused and recorded.
+     */
+    async importOpeningBalances(ctx: TenantContext, input: { csv: string; confirmBatch?: string; asOf?: string }) {
+      await admit(ctx, "import_opening_balances");
+      const parsed = parseOpeningBalances(input.csv);
+      if (!parsed.ok) {
+        await log(ctx, { operation: "import_opening_balances", outcome: "refused", reason: parsed.errors.slice(0, 5).join("; ") });
+        throw new Refused(`file refused: ${parsed.errors.slice(0, 5).join("; ")}`);
+      }
+      const batchId = await batchIdOf(parsed.rows);
+      const total = fromPaisa(parsed.rows.reduce((s, r) => s + toPaisa(r.amount), 0n));
+      if (!input.confirmBatch) return { status: "preview" as const, batchId, rows: parsed.rows, total, currency: "PKR" as const };
+      if (input.confirmBatch !== batchId) {
+        await log(ctx, { operation: "import_opening_balances", outcome: "refused", reason: "batch does not match the preview", ref: input.confirmBatch });
+        throw new Refused("this file does not match the one you previewed");
+      }
+      await log(ctx, { operation: "import_opening_balances", outcome: "intent", ref: batchId });
+      const at = input.asOf ?? now().toISOString();
+      let posted = 0, duplicates = 0;
+      try {
+        for (const [i, row] of parsed.rows.entries()) {
+          const m = matchName(row.name, await port.listCustomers(ctx)); // fresh state each row
+          const customerId = m.kind === "exact" ? m.id : (await port.addCustomer(ctx, row.name)).id;
+          const r = await port.postMovement(ctx, { key: `opening:${batchId}:${i}`, customerId, kind: "udhaar", amount: row.amount, currency: "PKR", at });
+          if (r.status === "posted") posted++; else duplicates++;
+        }
+      } catch {
+        await log(ctx, { operation: "import_opening_balances", outcome: "outcome_unknown", ref: batchId });
+        return { status: "OUTCOME_UNKNOWN" as const, batchId, posted, duplicates }; // a person settles it; re-confirming is safe (keys)
+      }
+      await log(ctx, { operation: "import_opening_balances", outcome: posted ? "posted" : "duplicate", ref: batchId });
+      return { status: "imported" as const, batchId, posted, duplicates, total, currency: "PKR" as const };
     },
 
     async balances(ctx: TenantContext) {

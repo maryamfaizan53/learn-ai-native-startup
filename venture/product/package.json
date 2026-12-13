@@ -10,9 +10,11 @@
     "jobs": "node --env-file=.env --experimental-strip-types scripts/jobs.ts",
     "seed": "node --env-file=.env --experimental-strip-types scripts/seed-test-shop.ts",
     "close": "node --experimental-strip-types scripts/dev-close.ts",
-    "tool-selection": "node --env-file=.env --experimental-strip-types scripts/tool-selection.ts",
+    "tool-selection": "node --env-file-if-exists=.env --experimental-strip-types scripts/tool-selection.ts",
     "build:screens": "node --experimental-strip-types scripts/build-screens.mjs",
-    "report": "node --experimental-strip-types scripts/report.ts"
+    "report": "node --experimental-strip-types scripts/report.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.screens.json",
+    "delete-company": "node --env-file-if-exists=.env --experimental-strip-types scripts/delete-company.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261210.1",

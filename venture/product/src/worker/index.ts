@@ -25,6 +25,9 @@ import { createNeonAcceptOnce } from "../events/accept-once-neon.ts";
 import { createNeonAuthority } from "../tenant/authority-neon.ts";
 import { betterAuthSessions, createAuth } from "../auth/better-auth.ts";
 import { apiV1 } from "../api/v1.ts";
+import { createNeonFeedbackStore } from "../feedback/feedback.ts";
+import { poolTracker } from "../db/with-db.ts";
+import { forgetConversations } from "../deletion/forget-route.ts";
 import { verifyMetaSignature } from "../channels/whatsapp/verify.ts";
 import { parseInbound } from "../channels/whatsapp/parse.ts";
 import { handleInbound } from "../channels/whatsapp/handler.ts";
@@ -82,6 +85,7 @@ export interface Env {
   // Founder, 13 Dec 2026: "mjhe free me karna hai sub". Tokens a day, kept under Groq's free-plan 200K tokens/day
   // for gpt-oss-120b (checked 13 Dec 2026 on console.groq.com/docs/rate-limits), so nothing is ever paid.
   DAILY_TOKEN_CAP: string;
+  DAILY_TOKEN_CAP_PER_SHOP?: string; // D2 (step 28): one shop's share of the day; co-founder's default 36000 (180000 / 5 shops)
   // Step 20. All secrets (wrangler secret put), except the two URLs and the Graph version, which are vars.
   BETTER_AUTH_SECRET: string;
   BETTER_AUTH_URL: string; // this Worker's own URL
@@ -92,7 +96,8 @@ export interface Env {
   WHATSAPP_PHONE_NUMBER_ID: string;
   WHATSAPP_GRAPH_VERSION: string; // e.g. the version shown in Meta's app dashboard; never guessed in code
   SIGNUP_ALLOWLIST?: string; // step 24 F5: pilot owners' emails, comma-separated, a SECRET (never in the repo)
-  MCP_SEAL_KEY: string; // step 23: seals confirmation state; 32+ characters, a secret
+  MCP_SEAL_KEY: string;
+  ADMIN_TOKEN?: string; // step 30: founder-only deletion of conversations; a secret, 32+ characters; unset = route off // step 23: seals confirmation state; 32+ characters, a secret
 }
 
 /** One coordinator per worker: the day's budget, a lock per company and period, and a stop switch. */
@@ -103,10 +108,12 @@ export class WorkerCoordinator extends DurableObject<Env> {
       put: <T>(k: string, v: T) => this.ctx.storage.put(k, v),
       delete: async (k: string) => { await this.ctx.storage.delete(k); },
     } satisfies Kv,
-    { dailyCap: Number(this.env.DAILY_TOKEN_CAP || "180000") },
+    { dailyCap: Number(this.env.DAILY_TOKEN_CAP || "180000"), perCompanyCap: Number(this.env.DAILY_TOKEN_CAP_PER_SHOP || "36000") },
   );
   mayStart() { return this.#logic.mayStart(); }
   spend(day: string, amount: number) { return this.#logic.spend(day, amount); }
+  allow(day: string, companyId: string) { return this.#logic.allow(day, companyId); }
+  record(day: string, companyId: string, tokens: number) { return this.#logic.record(day, companyId, tokens); }
   lock(resource: string, holder: string) { return this.#logic.lock(resource, holder); }
   release(resource: string, holder: string) { return this.#logic.release(resource, holder); }
   stop(reason: string) { return this.#logic.stop(reason); }
@@ -157,7 +164,11 @@ export class UdhaarClose extends WorkflowEntrypoint<Env, CloseParams> {
       const t = await mintApprovalToken(env.APPROVAL_LINK_SECRET, { companyId, userId: owners[0], action: "approve_close", ref: instanceId }, 3 * 24 * 3600);
       return `${env.BETTER_AUTH_URL}/approve?t=${encodeURIComponent(t)}`;
     };
-    return runUdhaarClose(step as any, { door, authority, caseFile: createNeonCaseFile(db), notify: createNeonOwnerMessages(db).notify, approvalLink: env.APPROVAL_LINK_SECRET ? approvalLink : undefined, now: () => new Date() }, event.payload);
+    try {
+      return await runUdhaarClose(step as any, { door, authority, caseFile: createNeonCaseFile(db), notify: createNeonOwnerMessages(db).notify, approvalLink: env.APPROVAL_LINK_SECRET ? approvalLink : undefined, now: () => new Date() }, event.payload);
+    } finally {
+      await db.end(); // D1
+    }
   }
 }
 
@@ -165,7 +176,11 @@ export class UdhaarClose extends WorkflowEntrypoint<Env, CloseParams> {
 export class MorningReminder extends WorkflowEntrypoint<Env, { companyId: string; day: string }> {
   async run(event: Readonly<WorkflowEvent<{ companyId: string; day: string }>>, step: WorkflowStep) {
     const db = neonTenantDb(this.env.DATABASE_URL);
-    return runMorningReminder(step as any, { notify: createNeonOwnerMessages(db).notify }, event.payload);
+    try {
+      return await runMorningReminder(step as any, { notify: createNeonOwnerMessages(db).notify }, event.payload);
+    } finally {
+      await db.end(); // D1
+    }
   }
 }
 
@@ -183,6 +198,8 @@ async function startOnce<P>(wf: Workflow<P>, id: string, params: P) {
  * on the first message and stored; a later call for a different member or company is refused, so one
  * object can never serve two tenants.
  */
+const YES_NO = /^(haan|han|ha|haa|ji|ji haan|yes|nahi|nai|na|no)[.!]?$/i;
+
 export class Conversation extends DurableObject<Env> {
   #worker?: Awaited<ReturnType<typeof openUdhaarWorker>>;
   #ctx?: TenantContext;
@@ -243,6 +260,17 @@ export class Conversation extends DurableObject<Env> {
       const m = Object.values((await this.#worker!.usage()).models ?? {})[0] as { input?: number; output?: number; cost?: { total?: number } } | undefined;
       return { input: m?.input ?? 0, output: m?.output ?? 0, cost: m?.cost?.total ?? 0 };
     };
+    // D2 (step 28): ask the coordinator first, so one shop can't use up the day's free budget for every shop.
+    // A plain haan or nahi still goes through: it answers a waiting entry, and the owner must always be able to.
+    const day = new Date().toISOString().slice(0, 10);
+    const coordinator = this.env.COORDINATOR.get(this.env.COORDINATOR.idFromName("udhaar-worker"));
+    if (!YES_NO.test(text.trim())) {
+      const gate = await coordinator.allow(day, tenant.companyId);
+      if (!gate.ok) {
+        console.log(JSON.stringify({ at: "budget", companyId: tenant.companyId, correlationId, reason: gate.reason }));
+        return gate.reason === "stopped" ? "Ledger Desk abhi ruka hua hai. Thori der baad koshish karein." : "Aaj ki had poori ho gayi. Kal subah se phir likhein; aap ki entries mehfooz hain.";
+      }
+    }
     const before = await totals();
     const waitingBefore = new Set((await this.#door!.pending(tenant)).map((p) => p.proposalId));
     const reply = await this.#worker!.handle(text, messageId);
@@ -250,10 +278,22 @@ export class Conversation extends DurableObject<Env> {
     for (const p of created) await this.ctx.storage.put(`entry-job:${p.proposalId.slice(tenant.companyId.length + 1)}`, messageId);
     // Step 25: one usage row per job, with the correlation id the logs carry. Names and amounts never go in it.
     const d = usageDelta(before, await totals());
+    await coordinator.record(day, tenant.companyId, d.tokensIn + d.tokensOut);
     const kind = created.length > 0 ? "entry" : d.tokensIn === 0 ? "answer" : "question";
     await createNeonUsageLog(this.#db!).record(tenant, { jobId: messageId, correlationId, kind, model: d.tokensIn ? this.env.MODEL_ID : null, ...d });
     console.log(JSON.stringify({ at: "job", companyId: tenant.companyId, correlationId, kind }));
     return reply;
+  }
+
+  /** Step 30: deletes this member's conversation (every message, the worker's state, the alarm). */
+  async forget(tenant: TenantContext): Promise<"deleted" | "empty"> {
+    const pinned = await this.ctx.storage.get<TenantContext>("tenant");
+    if (!pinned) return "empty";
+    if (pinned.companyId !== tenant.companyId || pinned.userId !== tenant.userId) throw new Error("this conversation belongs to another member");
+    await this.ctx.storage.deleteAlarm();
+    await this.ctx.storage.deleteAll();
+    this.#worker = undefined; this.#ctx = undefined; this.#door = undefined;
+    return "deleted";
   }
 
   async #arm(wake: Wake): Promise<void> {
@@ -268,8 +308,7 @@ const page = (title: string, body: string, status = 200) =>
   new Response(`<!doctype html><meta name="viewport" content="width=device-width"><title>${title}</title><body style="font-family:system-ui;max-width:28rem;margin:2rem auto;padding:0 1rem">${body}</body>`, { status, headers: { "content-type": "text/html; charset=utf-8" } });
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracker>): Promise<Response> {
     const url = new URL(req.url);
     // A simulated wallet webhook: the signature is checked FIRST, then the event is accepted once and
     // recorded in the case file as observed (the wallet is the authority on its payments). It never posts
@@ -281,7 +320,7 @@ export default {
       const ev = JSON.parse(body) as { eventId: string; account: string; amount: string; currency: string };
       const companyId = WALLET_ACCOUNTS[ev.account]; // our own mapping of the sender's account, never the body's word
       if (!companyId) return new Response("unknown account", { status: 404 });
-      const db = neonTenantDb(env.DATABASE_URL);
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const ctx = { companyId, userId: "system:wallet" };
       await createNeonAcceptOnce(db).handle(ctx, "wallet-webhook", ev.eventId, async () => {
         const cf = createNeonCaseFile(db);
@@ -292,17 +331,21 @@ export default {
       return new Response("ok");
     }
     // Step 20: sign-in (Better Auth), the small API, the WhatsApp door and signed approval links.
-    if (url.pathname.startsWith("/api/auth/")) return createAuth(env).handler(req);
+    if (url.pathname === "/admin/forget-conversations") {
+      return forgetConversations(env.ADMIN_TOKEN, (companyId, userId) =>
+        env.CONVERSATION.get(env.CONVERSATION.idFromName(memberConversation({ companyId, userId }))).forget({ companyId, userId }), req);
+    }
+    if (url.pathname.startsWith("/api/auth/")) return pools.track(createAuth(env)).handler(req);
     if (url.pathname.startsWith("/api/v1/")) {
-      const db = neonTenantDb(env.DATABASE_URL);
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
-      return apiV1({ door, authority, sessions: betterAuthSessions(createAuth(env)), links: createNeonLinkStore(db) }, req);
+      return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db) }, req);
     }
     if (url.pathname === "/mcp") {
-      const db = neonTenantDb(env.DATABASE_URL);
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const t = await resolveTenant(betterAuthSessions(createAuth(env)), authority, req);
+      const t = await resolveTenant(betterAuthSessions(pools.track(createAuth(env))), authority, req);
       if (!t.ok) return new Response(t.reason, { status: t.status, headers: t.status === 401 ? { "www-authenticate": "Bearer" } : {} });
       const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
       const longWork = env.MCP_SEAL_KEY ? {
@@ -322,7 +365,7 @@ export default {
     if (url.pathname === "/webhook/whatsapp" && req.method === "POST") {
       const raw = await req.text();
       if (!(await verifyMetaSignature(env.WHATSAPP_APP_SECRET, req.headers.get("x-hub-signature-256"), raw))) return new Response("refused", { status: 401 });
-      const db = neonTenantDb(env.DATABASE_URL);
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const deps = {
         links: createNeonLinkStore(db),
         authority: authorityFor(db),
@@ -347,10 +390,10 @@ export default {
         return page("Ledger Desk", `<h1>Mahine ka udhaar hisaab</h1><p>Agar WhatsApp par bheja hisaab sahi hai to neeche dabayein. Pehle sign in hona zaroori hai.</p><form method="post" action="/approve?t=${encodeURIComponent(t)}"><button style="font-size:1.2rem;padding:.6rem 1.2rem">Theek hai</button></form>`);
       }
       if (req.method === "POST") {
-        const db = neonTenantDb(env.DATABASE_URL);
+        const db = pools.track(neonTenantDb(env.DATABASE_URL));
         const r = await useApprovalLink({
           secret: env.APPROVAL_LINK_SECRET,
-          sessions: betterAuthSessions(createAuth(env)),
+          sessions: betterAuthSessions(pools.track(createAuth(env))),
           authority: authorityFor(db),
           useOnce: async (companyId, nonce) => (await createNeonAcceptOnce(db).handle({ companyId, userId: "system:approval" }, "approval-link", nonce, async () => {})) === "handled",
           approve: async (c) => { await (await env.UDHAAR_CLOSE.get(c.ref)).sendEvent({ type: "owner-check", payload: { answer: "haan", userId: c.userId } }); },
@@ -359,6 +402,17 @@ export default {
       }
     }
     return new Response("not found", { status: 404 });
+}
+
+export default {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    // D1 (step 28): every pool this request opens is ended after the response, even when a route throws.
+    const pools = poolTracker();
+    try {
+      return await route(req, env, pools);
+    } finally {
+      ctx.waitUntil(pools.endAll());
+    }
   },
   // Two Cron Triggers (wrangler.jsonc): 18:00 UTC = 11 PM Karachi (month-end close, only on the last day),
   // 03:00 UTC = 8 AM Karachi (morning reminder).

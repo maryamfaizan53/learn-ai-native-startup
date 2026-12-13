@@ -22,7 +22,7 @@ export function signupAllowed(email: string, allowlist: string | undefined, hasP
 
 export function createAuth(env: AuthEnv) {
   const pool = new Pool({ connectionString: env.DATABASE_URL });
-  return betterAuth({
+  return Object.assign(betterAuth({
     database: pool,
     databaseHooks: {
       user: {
@@ -45,7 +45,7 @@ export function createAuth(env: AuthEnv) {
         // Founder's role contract "a": only the owner acts. Invitations are owner-only too.
       }),
     ],
-  });
+  }), { end: () => pool.end() }); // D1: the caller ends the pool after the request
 }
 
 /** The tenant module's session source, backed by Better Auth. */

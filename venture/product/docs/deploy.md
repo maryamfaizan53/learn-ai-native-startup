@@ -1,0 +1,45 @@
+# Deploy checklist (step 26)
+
+> Draft by the co-founder, 14 Dec 2026. **Nothing here has been run.** Every deploy needs the founder's yes, in her own words, at that moment. Secrets are typed on her own screen only, never pasted into a chat or a file.
+
+## The two Workers
+
+| Worker | Neon branch | Who uses it |
+| --- | --- | --- |
+| `ledger-desk-staging` | `dev` (`br-sparkling-cloud-bi6nckbs`) | the founder and the partner, with test shops only |
+| `ledger-desk-prod` | `production` | real pilot shops |
+
+`wrangler.jsonc` now has `env.staging` (`ledger-desk-staging`, no cron, smaller caps) and `env.production` (`ledger-desk-prod`), added 14 Dec 2026. A plain `wrangler deploy` still deploys only the dev Worker. The two new ones deploy only with `--env staging` or `--env production`, and only after her yes. All three pass `--dry-run`.
+
+## Before every deploy (all must pass, in this order)
+
+1. `git status` is clean, and the branch is the one she means to ship.
+2. `npm install`, then `npm test`: every test passes, including `test/tenant/` (the cross-tenant suite), `test/import/` and `test/feedback/`.
+3. `npm run tool-selection`: at or above the last accepted score (17/20 on 14 Dec; target 19/20).
+4. `npx wrangler deploy --dry-run`: it bundles, and the size is under the plan's limit.
+5. Migrations: every new file in `migrations/` is applied to **staging first**, checked, then to production. The list of what production has is kept below.
+6. `npm audit`: no high or critical.
+
+## Secrets (names only; values on her screen)
+
+`DATABASE_URL`, `GROQ_API_KEY`, `ADMIN_TOKEN` (step 30, 32+ characters, for deleting conversations), `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `APPROVAL_LINK_SECRET`, `MCP_SEAL_KEY`, `SIGNUP_ALLOWLIST`, and for WhatsApp `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_GRAPH_VERSION`.
+
+Each one is set with `npx wrangler secret put <NAME> --env production` (or `--env staging`), and she types the value when it asks. Staging and production never share a secret.
+
+## Migrations on each branch
+
+| Migration | dev (staging) | production |
+| --- | --- | --- |
+| 001 to 010 | applied 12 to 13 Dec 2026 | not yet |
+| 012_deletion | applied 14 Dec 2026 | not yet |
+| 011_feedback | applied 14 Dec 2026 | not yet |
+
+## After a deploy
+
+- Open `/api/v1/balances` without signing in: it must answer 401.
+- Send one test message from a test shop. It must get the "sahi hai?" question, and nothing gets posted until "haan".
+- Write the date, the commit and what was checked in step 26's NOTES.
+
+## Rolling back
+
+`npx wrangler rollback` returns to the previous version. A migration is never rolled back by hand: a new migration fixes it.
