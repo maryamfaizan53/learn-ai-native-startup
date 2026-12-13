@@ -1,0 +1,25 @@
+# Step 19: Workers delegate, Workflows execute (notes)
+
+**Done when:** *(founder writes the step's "Done when" sentence)*
+
+> Started 13 December 2026, while run 3 of `npm run jobs` (step 18) ran on the founder's laptop. Made-up data only.
+
+## Mechanism for each job (the founder decides first)
+
+*(Question sent, answer pending: 1. one entry and its yes; 2. the month-end udhaar close; 3. the morning reminder. Each goes to a), DO conversation, b) Workflow, c) Queue, or d) Cron that starts a Workflow.)*
+
+## Progress
+
+- **Case file (SSoR)**, built whatever she chooses. Tests came first and were seen failing (commit before the code).
+  - `src/ssor/case-file.ts` (memory) and `case-file-neon.ts`, with `migrations/004_case_file.sql` (`matters`, `case_records`), applied to Neon dev.
+  - Origins are assigned by the code from the source: `observed()` for DSoR evidence by ID, `confirmedByPerson()`, `reported()`, `inferred()`. A writer can't pass an origin.
+  - Two times on each record: `valid_at`, and `recorded_at` set by the database.
+  - Corrections supersede. Decisions carry what they read and the KSoR versions they relied on.
+  - Append-only is **enforced by the database**: `ledger_app` has no UPDATE or DELETE, and a test proves both are refused.
+  - 78/78 pass. The live-Neon contract now includes the case file (17 tests), and runs on the founder's laptop.
+- **Still to do (after her mechanism choice):**
+  - the Workflow for the month-end close with a stable ID, `waitForEvent` for the owner's check, and the case file written before each action;
+  - the outbox plus an accept-once consumer;
+  - a signed webhook (simulated) and a Cron Trigger;
+  - the coordinator DO (budget, lock, stop switch);
+  - one real run on dev (after her deploy yes), the talk-through, her Done when and reflection.

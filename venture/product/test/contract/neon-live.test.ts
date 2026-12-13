@@ -9,6 +9,9 @@ import { runUdhaarPortContract } from "./udhaar-port.contract.ts";
 import { runDoorStoreContract } from "./door-store.contract.ts";
 import { createNeonDoorStore } from "../../src/dsor/store-neon.ts";
 import type { DoorStore } from "../../src/dsor/store.ts";
+import { runCaseFileContract } from "./case-file.contract.ts";
+import { createNeonCaseFile } from "../../src/ssor/case-file-neon.ts";
+import type { CaseFile } from "../../src/ssor/case-file.ts";
 
 const url = process.env.DATABASE_URL;
 
@@ -30,7 +33,15 @@ function prefixedStore(store: DoorStore, run: string): DoorStore {
   ) as DoorStore;
 }
 
+function prefixedCase(cf: CaseFile, run: string): CaseFile {
+  const c = (ctx: TenantContext) => ({ ...ctx, companyId: `test-${run}-${ctx.companyId}` });
+  return Object.fromEntries(
+    Object.entries(cf).map(([k, f]) => [k, (ctx: TenantContext, ...rest: unknown[]) => (f as any)(c(ctx), ...rest)]),
+  ) as CaseFile;
+}
+
 describe.skipIf(!url)("live Neon dev", () => {
+  runCaseFileContract("neon (live Neon dev)", async () => prefixedCase(createNeonCaseFile(neonTenantDb(url!)), randomUUID().slice(0, 8)));
   runDoorStoreContract("neon (live Neon dev)", async () => prefixedStore(createNeonDoorStore(neonTenantDb(url!)), randomUUID().slice(0, 8)));
   runUdhaarPortContract("native-neon (live Neon dev)", async () =>
     prefixed(createNativeNeonUdhaarPort(neonTenantDb(url!)), randomUUID().slice(0, 8)),
