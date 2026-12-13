@@ -11,7 +11,7 @@ The founder's picks, verbatim: **"1a, 2a, 3d"** (13 Dec 2026).
 - 2. Month-end udhaar close: **(a)** in the worker's conversation.
 - 3. Morning reminder: **(d)** a Cron Trigger that starts a Workflow.
 
-Claude's challenge (on 2) was sent. Her answer is pending.
+Claude argued against 2-a (two doors could start the close twice; waiting days for the owner; no record of each step). **She changed 2 to (d): "2d"**, so a Cron at month end starts a Workflow. This is recorded as the co-founder's suggestion she accepted. Her reason: *(asked, pending)*
 
 ## Progress
 
