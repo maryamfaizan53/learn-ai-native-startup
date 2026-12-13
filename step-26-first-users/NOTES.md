@@ -1,0 +1,32 @@
+# Step 26: First users (notes)
+
+**Done when:** *(founder writes the step's "Done when" sentence)*
+
+> Prepared 14 Dec 2026 by the co-founder. The founder's choice on the card (14 Dec): build before the gate only what helps whatever the verdict says.
+
+## What is built (tests: 191 pass, 18 live Neon tests skipped here)
+
+- **Opening balances through the governed door** (`src/import/opening-balances.ts`, `door.importOpeningBalances`, `POST /api/v1/import/opening-balances`):
+  - a `name,amount` file, checked line by line, where one wrong line refuses the whole file;
+  - a preview posts nothing, and the confirm must name the batch id of the exact file previewed;
+  - each row is posted once, with key `opening:<batch>:<n>`, so the pilot numbers can leave it out (her "11a");
+  - owner only (role contract `import_opening_balances`), and every refusal is recorded as a decision.
+  - Tests in `test/import/` (18): malformed files (11 kinds), preview, confirm once, a wrong batch, staff refused, cross-tenant, and through the API with a company field refused. They were written first and failed before the code existed.
+- **Feedback intake** (`migrations/011_feedback.sql`, `src/feedback/feedback.ts`, `POST /api/v1/feedback`):
+  - each item is bug, request, praise or confusion, with an optional correlation id and a description of 280 letters at most;
+  - a phone number, email or ID-shaped number is refused, and the table is under forced RLS;
+  - owner and staff can send.
+  - Tests in `test/feedback/` (12). Migration 011 is **not applied** to Neon dev yet.
+- **Documents (co-founder drafts, for her to check):**
+  - `venture/product/docs/deploy.md`: the deploy checklist (nothing run yet);
+  - `venture/docs/contract-of-success.md`: a template, which a lawyer should read;
+  - `venture/docs/onboarding.md`: by hand now, and the full path later;
+  - `venture/evidence/pilots/` (renamed from `pilot/`): `log.md`, `iteration-log.md`, `week-01.md` (hers to write first).
+- **Permission:** all 5 shops said "haan" on 13 Dec (`data-permission.md`).
+
+## Still to do (only she can)
+
+- **Contracts of success:** at least 2 shops, each with a written reply (a WhatsApp "mutafiq hun" counts), with redacted copies in `evidence/pilots/`. A spoken yes doesn't count.
+- **Production deploy:** the step asks for it. The pilot runs by hand (her "18a"), so this is a choice to make with her (question sent).
+- **The pilot log** for 14 and 15 Dec, her `week-01.md`, and 3 iteration cycles.
+- Her "Done when" line, the practice questions, the talk-through and her reflection.
