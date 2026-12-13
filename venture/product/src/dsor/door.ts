@@ -15,7 +15,7 @@ export type Operation = Decision["operation"];
 const PERMISSIONS: Record<Operation, readonly Role[]> = {
   propose_udhaar: ["owner"],
   confirm_udhaar: ["owner"],
-  udhaar_balances: ["owner"],
+  udhaar_balances: ["owner", "system"], // the month-end close reads balances; it can never propose or confirm
 };
 
 export class Refused extends Error {}

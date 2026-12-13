@@ -11,7 +11,7 @@ The founder's picks, verbatim: **"1a, 2a, 3d"** (13 Dec 2026).
 - 2. Month-end udhaar close: **(a)** in the worker's conversation.
 - 3. Morning reminder: **(d)** a Cron Trigger that starts a Workflow.
 
-Claude argued against 2-a (two doors could start the close twice; waiting days for the owner; no record of each step). **She changed 2 to (d): "2d"**, so a Cron at month end starts a Workflow. This is recorded as the co-founder's suggestion she accepted. Her reason: *(asked, pending)*
+Claude argued against 2-a (two doors could start the close twice; waiting days for the owner; no record of each step). **She changed 2 to (d): "2d"**, so a Cron at month end starts a Workflow. This is recorded as the co-founder's suggestion she accepted. Her reason, verbatim: "hisaab do baar band ho sakta hai." (This is Claude's point 1.)
 
 ## Progress
 
@@ -26,6 +26,15 @@ Claude argued against 2-a (two doors could start the close twice; waiting days f
   - Each posting writes one `udhaar.movement_posted` event to `outbox` **in the same transaction** (native-neon) or the same step (fake). A duplicate posting writes none. This is now in the port contract, so every adapter must do it.
   - `src/events/accept-once*.ts` runs a handler once per company, consumer and event. A handler that throws isn't marked done, so it is redelivered.
   - `migrations/005_outbox.sql` is applied to Neon dev. 86/86 pass, with 18 live-Neon tests for the founder's laptop.
+- **Month-end close** (`src/process/udhaar-close.ts`): tests came first and were seen failing.
+  - It has a stable id `company:<id>:close:<yyyy-mm>`, and it runs only on the last day of the month in Karachi time.
+  - Steps: read balances (through the door as a read-only `system` role, which can never propose or confirm); record them as *observed*, with the DSoR evidence by id; record the decision **before** sending; send the summary, idempotent by key; wait for the owner's check (3 days, Claude's default); re-check that the sender is the owner; then record *confirmed* and send the report.
+  - Tested:
+    - a crash after sending never sends twice;
+    - a "nahi" stops it;
+    - no answer is recorded and sends no report;
+    - an event naming someone who isn't the owner is refused.
+  - 93/93 pass.
 - **Still to do (after her mechanism choice):**
   - the Workflow for the month-end close with a stable ID, `waitForEvent` for the owner's check, and the case file written before each action;
   - the Queue that carries outbox events to the consumer (its wiring depends on her choice);
