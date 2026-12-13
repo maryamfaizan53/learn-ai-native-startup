@@ -32,7 +32,6 @@
 
 ## Pending (needs the founder)
 
-- Her reflection.
 - Her own `docs/long-work.md`, and her decision on the fallback.
 - The talk-through (the customer who goes to lunch).
 - Staging deploy (her yes), with the Queue and the `MCP_SEAL_KEY` secret, then `claude.png` and `chatgpt.png`.
@@ -40,3 +39,11 @@
 ## Decisions
 
 - **13 Dec 2026:** the signed link is the fallback for apps without forms, on her "link wala theek hai" (the co-founder's suggestion, which she accepted).
+
+## Reflection
+
+*(founder, 13 Dec 2026, word for word; her lines follow the ideas the co-founder offered)*
+
+- What I learned: "ye seekha k AI khud hisaab band karne ki manzoori kyun nahi de sakta,"
+- What was hard and how I got past it: "masla ye aya k Status aur job ka kya matlab hai or Form na dikhe to link kaam aata hai."
+- What I will learn next on my own: "Aage ye seekhna hai k  Queues, ya hisaab band karne ke WhatsApp messages"

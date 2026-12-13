@@ -38,5 +38,13 @@
 
 ## Pending (needs the founder)
 
-- Her reflection.
+- The "what was hard" reflection line.
 - Check the survey wording.
+
+## Reflection
+
+*(founder, 13 Dec 2026, word for word; her lines follow the ideas the co-founder offered)*
+
+- What I learned: "ye seekha k targets aur apna andaza pilot se pehle kyun likha, aur November ka record kyun nahi ginta."
+- What was hard and how I got past it: *(not given yet)*
+- What I will learn next on my own: "aaege ye  seekhungi k pilot ke nateeje imaandaari se kaise padheinge"
