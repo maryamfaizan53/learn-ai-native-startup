@@ -28,7 +28,8 @@ import { apiV1 } from "../api/v1.ts";
 import { verifyMetaSignature } from "../channels/whatsapp/verify.ts";
 import { parseInbound } from "../channels/whatsapp/parse.ts";
 import { handleInbound } from "../channels/whatsapp/handler.ts";
-import { createNeonLinkStore } from "../channels/whatsapp/links.ts";
+import { createNeonLinkStore, createNeonRateLimit } from "../channels/whatsapp/links.ts";
+import { DAILY_INVITES, DAILY_MESSAGES } from "../channels/whatsapp/handler.ts";
 import { mintApprovalToken, useApprovalLink } from "../approvals/links.ts";
 import type { TenantDb } from "../db/types.ts";
 import { createMcpHandler } from "agents/mcp/server";
@@ -328,6 +329,7 @@ export default {
         converse: (t: TenantContext, text: string, messageId: string) =>
           env.CONVERSATION.get(env.CONVERSATION.idFromName(memberConversation(t))).message(t, text, messageId),
         send: (to: string, text: string) => sendWhatsApp(env, to, text),
+        allow: (waId: string, kind: "message" | "invite") => createNeonRateLimit(db, { message: DAILY_MESSAGES, invite: DAILY_INVITES })(waId, kind),
         balancesText: async (t: TenantContext) => {
           const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) });
           const b = await door.balances(t); // the door re-checks the role

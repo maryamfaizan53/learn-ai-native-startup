@@ -74,3 +74,12 @@ export function createNeonLinkStore(db: TenantDb, preTenant: TenantDb["withTenan
     },
   };
 }
+
+/** F6 rate limit in Postgres (migrations/010): one narrow pre-tenant function. Karachi day (UTC+5). */
+export function createNeonRateLimit(db: TenantDb, limits = { message: 100, invite: 1 }) {
+  return async (waId: string, kind: "message" | "invite", nowMs = Date.now()) => {
+    const day = new Date(nowMs + 5 * 3600 * 1000).toISOString().slice(0, 10);
+    const r = await db.withTenant("-", (q) => q(`SELECT whatsapp_hit($1, $2::date, $3, $4) AS ok`, [waId, day, kind, limits[kind]]));
+    return r.rows[0]?.ok === true;
+  };
+}

@@ -21,6 +21,7 @@ export const TEXTS = {
   staffHeader: "Aap sirf dekh sakte hain. Entry sirf owner likh sakta hai.",
   photo: "Photo abhi nahi samajh sakte. Udhaar likh kar bhejein, misaal: Akram 500 udhaar",
   other: "Abhi sirf likha hua paigham samajh sakte hain.",
+  overCap: "Aaj ke paighamaat ki had poori ho gayi. Kal phir likhein.",
 } as const;
 
 export type WhatsAppDeps = {
@@ -30,11 +31,16 @@ export type WhatsAppDeps = {
   /** The member's own worker conversation (one Durable Object per company and member). Returns the reply. */
   converse(ctx: TenantContext, text: string, messageId: string): Promise<string>;
   send(waId: string, text: string): Promise<void>;
+  /** F6 (founder's "fix"): counts this number's message or invitation for today; false once over the cap. */
+  allow?(waId: string, kind: "message" | "invite"): Promise<boolean>;
   /** Staff (founder's choice b): a read-only balances text, built in code with no model call. */
   balancesText?(ctx: TenantContext): Promise<string>;
 };
 
-export type Outcome = "invited" | "linked" | "bad_code" | "not_member" | "not_allowed" | "balances_shown" | "handled" | "duplicate" | "unsupported";
+export const DAILY_MESSAGES = 100; // founder's "9 fix" (13 Dec 2026): per linked number, per day
+export const DAILY_INVITES = 1; // per unlinked number, per day
+
+export type Outcome = "rate_limited" | "invited" | "linked" | "bad_code" | "not_member" | "not_allowed" | "balances_shown" | "handled" | "duplicate" | "unsupported";
 
 const LINK = /^\s*link\s+(\d{6})\s*$/i;
 
@@ -42,10 +48,19 @@ export async function handleInbound(deps: WhatsAppDeps, m: Inbound): Promise<Out
   const member = await deps.links.memberFor(m.from);
   if (!member) {
     const code = m.kind === "text" ? LINK.exec(m.text ?? "")?.[1] : undefined;
-    if (!code) { await deps.send(m.from, TEXTS.invite); return "invited"; }
+    if (!code) {
+      if (deps.allow && !(await deps.allow(m.from, "invite"))) return "rate_limited"; // silent: no reply, no cost
+      await deps.send(m.from, TEXTS.invite);
+      return "invited";
+    }
+    if (deps.allow && !(await deps.allow(m.from, "message"))) return "rate_limited";
     const linked = await deps.links.redeem(code, m.from);
     await deps.send(m.from, linked ? TEXTS.linked : TEXTS.badCode);
     return linked ? "linked" : "bad_code";
+  }
+  if (deps.allow && !(await deps.allow(m.from, "message"))) {
+    await deps.send(m.from, TEXTS.overCap).catch(() => undefined);
+    return "rate_limited";
   }
   const ctx: TenantContext = { companyId: member.companyId, userId: member.userId };
   const role = await deps.authority.roleOf(ctx.companyId, ctx.userId); // fresh, every message

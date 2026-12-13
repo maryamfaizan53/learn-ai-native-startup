@@ -7,7 +7,7 @@ import type { TenantDb } from "../../src/db/types.ts";
 export async function pgliteTenantDb(): Promise<TenantDb & { raw: PGlite }> {
   const pg = new PGlite();
   await pg.exec(readFileSync(new URL("../../migrations/001_udhaar.sql", import.meta.url), "utf8"));
-  for (const f of ["002_app_role.sql", "003_door.sql", "004_case_file.sql", "005_outbox.sql", "006_owner_messages.sql", "007_better_auth.sql", "008_whatsapp.sql", "009_usage.sql"]) await pg.exec(readFileSync(new URL(`../../migrations/${f}`, import.meta.url), "utf8"));
+  for (const f of ["002_app_role.sql", "003_door.sql", "004_case_file.sql", "005_outbox.sql", "006_owner_messages.sql", "007_better_auth.sql", "008_whatsapp.sql", "009_usage.sql", "010_whatsapp_rate.sql"]) await pg.exec(readFileSync(new URL(`../../migrations/${f}`, import.meta.url), "utf8"));
   return {
     raw: pg,
     withTenant: (companyId, work) =>

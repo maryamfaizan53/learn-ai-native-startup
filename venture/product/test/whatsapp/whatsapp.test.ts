@@ -130,3 +130,22 @@ describe("WhatsApp links in Postgres (migrations 007 and 008, forced RLS)", () =
     await expect(db.withTenant("shop-a", (q) => q(`SELECT password FROM "account"`))).rejects.toThrow();
   });
 });
+
+describe("F6: a daily cap per number (founder's fix, 13 Dec 2026)", () => {
+  it("a linked number past 100 messages a day is stopped before any model runs; an unlinked number gets one invitation a day", async () => {
+    const { createNeonRateLimit } = await import("../../src/channels/whatsapp/links.ts");
+    const db = await pgliteTenantDb();
+    const s = setup();
+    const allow = createNeonRateLimit(db, { message: 3, invite: 1 });
+    s.deps.allow = (w, k) => allow(w, k, Date.UTC(2026, 11, 14, 6));
+    await s.links.redeem(await s.links.issueCode({ companyId: "shop-a", userId: "owner-a" }), PHONE_A);
+    for (let i = 0; i < 3; i++) expect(await handleInbound(s.deps, text(PHONE_A, `m${i}`, "Akram 5 udhaar"))).toBe("handled");
+    expect(await handleInbound(s.deps, text(PHONE_A, "m9", "Akram 5 udhaar"))).toBe("rate_limited");
+    expect(s.ranAs).toHaveLength(3);
+    expect(await handleInbound(s.deps, text(PHONE_X, "x1", "hello"))).toBe("invited");
+    expect(await handleInbound(s.deps, text(PHONE_X, "x2", "hello"))).toBe("rate_limited");
+    s.deps.allow = (w, k) => allow(w, k, Date.UTC(2026, 11, 15, 6)); // the next Karachi day
+    expect(await handleInbound(s.deps, text(PHONE_A, "m10", "Akram 5 udhaar"))).toBe("handled");
+    await expect(db.withTenant("shop-a", (q) => q("SELECT * FROM whatsapp_rate"))).rejects.toThrow(); // not readable by the app
+  });
+});
