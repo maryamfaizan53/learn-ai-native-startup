@@ -22,7 +22,9 @@ export type CloseDeps = {
 export type CloseParams = { companyId: string; period: string }; // period: yyyy-mm
 export type OwnerCheck = { answer: string; userId: string };
 
-export const closeId = (companyId: string, period: string) => `company:${companyId}:close:${period}`;
+// Workflow instance ids allow only letters, digits, '-' and '_' (max 100), so no colons here
+// (checked 13 Dec 2026, developers.cloudflare.com/workflows/reference/limits).
+export const closeId = (companyId: string, period: string) => `company-${companyId}-close-${period}`;
 export const OWNER_CHECK_WAIT = "3 days"; // Claude's default; the founder may change it
 
 const KARACHI_MS = 5 * 3600 * 1000;

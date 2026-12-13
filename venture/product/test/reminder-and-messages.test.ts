@@ -7,8 +7,8 @@ import { pgliteTenantDb } from "./contract/pglite-db.ts";
 
 describe("morning reminder", () => {
   it("has a stable id per shop and Karachi day", () => {
-    expect(reminderId("shop-a", new Date("2026-12-14T03:00:00Z"))).toBe("company:shop-a:reminder:2026-12-14");
-    expect(reminderId("shop-a", new Date("2026-12-13T20:00:00Z"))).toBe("company:shop-a:reminder:2026-12-14"); // 1 AM Karachi
+    expect(reminderId("shop-a", new Date("2026-12-14T03:00:00Z"))).toBe("company-shop-a-reminder-2026-12-14");
+    expect(reminderId("shop-a", new Date("2026-12-13T20:00:00Z"))).toBe("company-shop-a-reminder-2026-12-14"); // 1 AM Karachi
   });
   it("sends one reminder however often the step reruns", async () => {
     const sent: string[] = [];
@@ -16,7 +16,7 @@ describe("morning reminder", () => {
     const deps = { notify: async (_c: unknown, key: string) => { if (!sent.includes(key)) sent.push(key); } };
     await runMorningReminder(step, deps, { companyId: "shop-a", day: "2026-12-14" });
     await runMorningReminder(step, deps, { companyId: "shop-a", day: "2026-12-14" });
-    expect(sent).toEqual(["company:shop-a:reminder:2026-12-14"]);
+    expect(sent).toEqual(["company-shop-a-reminder-2026-12-14"]);
   });
 });
 

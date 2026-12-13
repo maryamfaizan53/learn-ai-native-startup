@@ -11,6 +11,6 @@
     { "name": "ledger-desk-dev-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
   ],
   "triggers": { "crons": ["0 18 * * *", "0 3 * * *"] },
-  "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_BUDGET_USD": "0.5" }
+  "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000" }
   // Secrets, never in this file: wrangler secret put DATABASE_URL / GROQ_API_KEY / WALLET_WEBHOOK_SECRET
 }

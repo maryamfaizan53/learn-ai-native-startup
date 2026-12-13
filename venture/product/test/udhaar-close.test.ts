@@ -49,7 +49,7 @@ async function shop() {
 
 describe("month-end udhaar close", () => {
   it("has a stable id per shop and month, so a second start finds the first", () => {
-    expect(closeId("shop-a", "2026-12")).toBe("company:shop-a:close:2026-12");
+    expect(closeId("shop-a", "2026-12")).toBe("company-shop-a-close-2026-12");
   });
 
   it("runs only on the last day of the month in Karachi time", () => {
@@ -64,7 +64,7 @@ describe("month-end udhaar close", () => {
     step.events.set("owner-check", { answer: "haan", userId: "owner-a" });
     const out = await runUdhaarClose(step, deps, { companyId: "shop-a", period: "2026-12" });
     expect(out.status).toBe("closed");
-    expect(sent.map((s) => s.key)).toEqual(["company:shop-a:close:2026-12:summary", "company:shop-a:close:2026-12:report"]);
+    expect(sent.map((s) => s.key)).toEqual(["company-shop-a-close-2026-12:summary", "company-shop-a-close-2026-12:report"]);
     expect(sent[0].text).toContain("Akram");
     const h = await deps.caseFile.history(owner, "udhaar-close:2026-12");
     expect(h.map((r) => `${r.type}/${r.origin}`)).toEqual(["episode/observed", "decision/inferred", "claim/confirmed"]);
@@ -86,7 +86,7 @@ describe("month-end udhaar close", () => {
     const step = new FakeStep();
     step.events.set("owner-check", { answer: "nahi", userId: "owner-a" });
     expect((await runUdhaarClose(step, deps, { companyId: "shop-a", period: "2026-12" })).status).toBe("owner_said_no");
-    expect(sent.map((s) => s.key)).toEqual(["company:shop-a:close:2026-12:summary"]);
+    expect(sent.map((s) => s.key)).toEqual(["company-shop-a-close-2026-12:summary"]);
   });
 
   it("no answer before the deadline: recorded, no report", async () => {

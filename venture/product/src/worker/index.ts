@@ -31,7 +31,9 @@ export interface Env {
   MORNING_REMINDER: Workflow<{ companyId: string; day: string }>;
   COORDINATOR: DurableObjectNamespace<WorkerCoordinator>;
   WALLET_WEBHOOK_SECRET: string; // a secret, never in a file
-  DAILY_BUDGET_USD: string; // Claude's default 0.50 until the founder sets her own
+  // Founder, 13 Dec 2026: "mjhe free me karna hai sub". Tokens a day, kept under Groq's free-plan 200K tokens/day
+  // for gpt-oss-120b (checked 13 Dec 2026 on console.groq.com/docs/rate-limits), so nothing is ever paid.
+  DAILY_TOKEN_CAP: string;
 }
 
 /** One coordinator per worker: the day's budget, a lock per company and period, and a stop switch. */
@@ -42,10 +44,10 @@ export class WorkerCoordinator extends DurableObject<Env> {
       put: <T>(k: string, v: T) => this.ctx.storage.put(k, v),
       delete: async (k: string) => { await this.ctx.storage.delete(k); },
     } satisfies Kv,
-    { dailyBudgetUsd: Number(this.env.DAILY_BUDGET_USD || "0.5") },
+    { dailyCap: Number(this.env.DAILY_TOKEN_CAP || "180000") },
   );
   mayStart() { return this.#logic.mayStart(); }
-  spend(day: string, usd: number) { return this.#logic.spend(day, usd); }
+  spend(day: string, amount: number) { return this.#logic.spend(day, usd); }
   lock(resource: string, holder: string) { return this.#logic.lock(resource, holder); }
   release(resource: string, holder: string) { return this.#logic.release(resource, holder); }
   stop(reason: string) { return this.#logic.stop(reason); }

@@ -6,13 +6,13 @@ import { sign, verifyWebhook } from "../src/webhook/verify.ts";
 
 describe("coordinator", () => {
   it("refuses work once the day's budget is spent", async () => {
-    const c = new Coordinator(memoryKv(), { dailyBudgetUsd: 0.001 });
+    const c = new Coordinator(memoryKv(), { dailyCap: 0.001 });
     expect(await c.spend("2026-12-14", 0.0006)).toBe(true);
     expect(await c.spend("2026-12-14", 0.0006)).toBe(false);
     expect(await c.spend("2026-12-15", 0.0006)).toBe(true); // a new day
   });
   it("one lock per company and period: a second holder is refused until release", async () => {
-    const c = new Coordinator(memoryKv(), { dailyBudgetUsd: 1 });
+    const c = new Coordinator(memoryKv(), { dailyCap: 1 });
     expect(await c.lock("shop-a:2026-12", "close-1")).toBe(true);
     expect(await c.lock("shop-a:2026-12", "close-2")).toBe(false);
     expect(await c.lock("shop-b:2026-12", "close-3")).toBe(true);
@@ -23,9 +23,9 @@ describe("coordinator", () => {
   });
   it("the stop switch halts new work, and survives a restart", async () => {
     const kv = memoryKv();
-    const c = new Coordinator(kv, { dailyBudgetUsd: 1 });
+    const c = new Coordinator(kv, { dailyCap: 1 });
     await c.stop("founder pressed stop");
-    const again = new Coordinator(kv, { dailyBudgetUsd: 1 }); // same storage, new instance
+    const again = new Coordinator(kv, { dailyCap: 1 }); // same storage, new instance
     expect(await again.mayStart()).toEqual({ ok: false, reason: "founder pressed stop" });
     expect(await again.spend("2026-12-14", 0.0001)).toBe(false);
     await again.resume();

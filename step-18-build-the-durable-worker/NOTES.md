@@ -82,3 +82,9 @@ The script reported 44/50 right, but checking the output by hand shows that its 
 - (3) The made-up names are now name-like ("Akram", "Bilal" and so on, all made-up). Run 3 is next.
 
 **Product lesson for the founder:** a single "haan" to "X ne Rs N... Y wale hi? sahi hai?" both confirms the amount and merges the customer. That is two questions in one answer. A design choice for her: split them, or keep them together.
+
+## `npm run jobs`, run 3 (founder laptop, 13 Dec 2026, 06:11 Karachi): **50/50 right**, the counted measurement
+
+- Entry 30/30, repayment 10/10, balances 10/10 (checked by hand too: Akram 100+350+600+850+1100+1350, minus 50 and 100, is 4,200, as shown). Cost at list price is $0.000317 per entry and **$0.0167 for 50**. On Groq's free plan the paid cost is $0. See `venture/product/docs/cost-report.md`.
+- Before this run the founder's laptop ran 65 tests, all passing (the count at that commit).
+- **Budget (founder, verbatim, 13 Dec 2026): "mjhe free me karna hai sub".** The coordinator now caps **tokens** a day at 180,000, under Groq's free 200K a day for gpt-oss-120b. No dollar budget is set, and nothing is paid. Free-plan ceiling: about 300 jobs a day for the whole company.
