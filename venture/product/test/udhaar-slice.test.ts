@@ -103,17 +103,19 @@ describe("case 1: the same name spelled two ways", () => {
 });
 
 describe("door (named after DSoR requirements; not a conformance claim)", () => {
-  it("permission is denied by default: staff cannot propose or see balances (role contract a)", async () => {
+  it("permission is denied by default: staff may see balances but cannot propose or confirm (founder's choice b, 13 Dec 2026)", async () => {
     const { tools } = setup();
     await expect(tools.propose_udhaar.run(staff, { messageId: "m1", customerName: "C", kind: "udhaar", amount: "1" })).rejects.toThrow(/not allowed/);
-    await expect(tools.udhaar_balances.run(staff, {})).rejects.toThrow(/not allowed/);
+    const p = await tools.propose_udhaar.run(owner, { messageId: "m2", customerName: "C", kind: "udhaar", amount: "1" });
+    await expect(tools.confirm_udhaar.run(staff, { proposalId: p.proposalId, answer: "yes" })).rejects.toThrow(/not allowed/);
+    await expect(tools.udhaar_balances.run(staff, {})).resolves.toBeTruthy();
   });
 
   it("a refusal is recorded as a decision before the answer", async () => {
     const { tools, door } = setup();
-    await expect(tools.udhaar_balances.run(staff, {})).rejects.toThrow();
+    await expect(tools.propose_udhaar.run(staff, { messageId: "m1", customerName: "C", kind: "udhaar", amount: "1" })).rejects.toThrow();
     const log = await door.decisions(owner);
-    expect(log.at(-1)).toMatchObject({ operation: "udhaar_balances", outcome: "refused" });
+    expect(log.at(-1)).toMatchObject({ operation: "propose_udhaar", outcome: "refused" });
   });
 
   it("authority is re-checked: a user removed from the shop is refused", async () => {

@@ -21,7 +21,10 @@ export async function apiV1(deps: ApiDeps, req: Request): Promise<Response> {
   const tools = udhaarTools(deps.door);
   try {
     if (req.method === "GET" && url.pathname === "/api/v1/balances") return json(200, await tools.udhaar_balances.run(ctx, {}));
-    if (req.method === "GET" && url.pathname === "/api/v1/pending") return json(200, { pending: await deps.door.pending(ctx) });
+    if (req.method === "GET" && url.pathname === "/api/v1/pending") {
+      if (!may(role, "udhaar_pending")) return json(403, { error: "not allowed" });
+      return json(200, { pending: await deps.door.pending(ctx) });
+    }
     if (req.method === "POST" && url.pathname === "/api/v1/udhaar/propose") return json(200, await tools.propose_udhaar.run(ctx, await req.json()));
     if (req.method === "POST" && url.pathname === "/api/v1/udhaar/confirm") return json(200, await tools.confirm_udhaar.run(ctx, await req.json()));
     if (req.method === "POST" && url.pathname === "/api/v1/whatsapp/link-code" && deps.links) {

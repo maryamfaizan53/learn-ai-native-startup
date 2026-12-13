@@ -18,6 +18,7 @@ export const TEXTS = {
   badCode: "Ye code ghalat hai ya purana ho gaya. App se naya code lein.",
   notMember: "Ye number ab is dukaan ke kisi member se nahi jura. Dukaan ke owner se baat karein.",
   ownerOnly: "Abhi ye kaam sirf dukaan ka owner kar sakta hai.",
+  staffHeader: "Aap sirf dekh sakte hain. Entry sirf owner likh sakta hai.",
   photo: "Photo abhi nahi samajh sakte. Udhaar likh kar bhejein, misaal: Akram 500 udhaar",
   other: "Abhi sirf likha hua paigham samajh sakte hain.",
 } as const;
@@ -29,9 +30,11 @@ export type WhatsAppDeps = {
   /** The member's own worker conversation (one Durable Object per company and member). Returns the reply. */
   converse(ctx: TenantContext, text: string, messageId: string): Promise<string>;
   send(waId: string, text: string): Promise<void>;
+  /** Staff (founder's choice b): a read-only balances text, built in code with no model call. */
+  balancesText?(ctx: TenantContext): Promise<string>;
 };
 
-export type Outcome = "invited" | "linked" | "bad_code" | "not_member" | "not_allowed" | "handled" | "duplicate" | "unsupported";
+export type Outcome = "invited" | "linked" | "bad_code" | "not_member" | "not_allowed" | "balances_shown" | "handled" | "duplicate" | "unsupported";
 
 const LINK = /^\s*link\s+(\d{6})\s*$/i;
 
@@ -47,7 +50,15 @@ export async function handleInbound(deps: WhatsAppDeps, m: Inbound): Promise<Out
   const ctx: TenantContext = { companyId: member.companyId, userId: member.userId };
   const role = await deps.authority.roleOf(ctx.companyId, ctx.userId); // fresh, every message
   if (!role) { await deps.send(m.from, TEXTS.notMember); return "not_member"; }
-  if (!may(role, "propose_udhaar")) { await deps.send(m.from, TEXTS.ownerOnly); return "not_allowed"; }
+  if (!may(role, "propose_udhaar")) {
+    // Staff may only see balances (founder's choice b): any message gets the balances, read in code.
+    if (may(role, "udhaar_balances") && deps.balancesText) {
+      await deps.send(m.from, `${TEXTS.staffHeader}\n${await deps.balancesText(ctx)}`);
+      return "balances_shown";
+    }
+    await deps.send(m.from, TEXTS.ownerOnly);
+    return "not_allowed";
+  }
   if (m.kind === "other" || (m.kind === "image" && !m.text)) { await deps.send(m.from, m.kind === "image" ? TEXTS.photo : TEXTS.other); return "unsupported"; }
 
   let reply = "";

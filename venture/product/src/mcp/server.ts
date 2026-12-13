@@ -77,7 +77,7 @@ export function buildMcpServer(deps: McpDeps) {
     description: "Entries prepared but not yet confirmed by the owner, oldest first. Read-only.",
     inputSchema: z.strictObject({}),
     annotations: { readOnlyHint: true },
-  }, async () => guarded("udhaar_pending", "udhaar_balances", async () => {
+  }, async () => guarded("udhaar_pending", "udhaar_pending", async () => {
     const p = await door.pending(tenant.ctx);
     return { content: [text(p.map((x, i) => `${i + 1}. ${x.question} (id ${x.proposalId})`).join("\n") || "Nothing is waiting.")], structuredContent: { pending: p } };
   }));
@@ -118,7 +118,7 @@ export function buildMcpServer(deps: McpDeps) {
     inputSchema: z.strictObject({}),
     annotations: { readOnlyHint: true },
     _meta: { ui: { resourceUri: REVIEW_URI } },
-  }, async () => guarded("udhaar_review", "udhaar_balances", async () => {
+  }, async () => guarded("udhaar_review", "udhaar_pending", async () => {
     const [pending, b] = await Promise.all([door.pending(tenant.ctx), tools.udhaar_balances.run(tenant.ctx, {})]);
     const data = {
       asOf: b.asOf,

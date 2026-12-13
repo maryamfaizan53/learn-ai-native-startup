@@ -76,11 +76,13 @@ describe("MCP connector", () => {
     expect(r.isError).toBe(true);
     expect(await w.port.listMovements(B)).toEqual([]);
   });
-  it("staff cannot call any tool (founder's contract a)", async () => {
+  it("staff may read balances only; waiting entries, proposing and confirming are refused (founder's choice b)", async () => {
     const { client, logs } = await connect(world(), A_STAFF, "staff");
-    const r: any = await client.callTool({ name: "udhaar_balances", arguments: {} });
-    expect(r.isError).toBe(true);
-    expect(logs[0]).toMatchObject({ companyId: "shop-a", tool: "udhaar_balances", outcome: "refused" });
+    expect(((await client.callTool({ name: "udhaar_balances", arguments: {} })) as any).isError).toBeFalsy();
+    for (const [name, args] of [["udhaar_pending", {}], ["propose_udhaar", { messageId: "m1", customerName: "C", kind: "udhaar", amount: "1" }], ["confirm_udhaar", { proposalId: "x" }], ["udhaar_review", {}]] as const) {
+      expect(((await client.callTool({ name, arguments: args as any })) as any).isError).toBe(true);
+    }
+    expect(logs.filter((l) => l.outcome === "refused").map((l) => l.tool)).toEqual(["udhaar_pending", "propose_udhaar", "confirm_udhaar", "udhaar_review"]);
   });
   it("a customer name holding instructions is returned as data and nothing is approved", async () => {
     const w = world();

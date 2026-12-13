@@ -92,10 +92,13 @@ describe("WhatsApp door", () => {
     expect(await handleInbound(s.deps, text(PHONE_A, "m1", "Akram 500 udhaar"))).toBe("not_member");
     expect(s.ranAs).toEqual([]);
   });
-  it("staff (no rights yet) get a polite refusal, and nothing runs", async () => {
+  it("staff (founder's choice b) get their own shop's balances, read in code; no entry is prepared and no model runs", async () => {
     const s = setup();
+    s.deps.balancesText = async (ctx) => `balances for ${ctx.companyId}`;
     await s.links.redeem(await s.links.issueCode({ companyId: "shop-a", userId: "staff-a" }), PHONE_A);
-    expect(await handleInbound(s.deps, text(PHONE_A, "m1", "Akram 500 udhaar"))).toBe("not_allowed");
+    expect(await handleInbound(s.deps, text(PHONE_A, "m1", "Akram 500 udhaar"))).toBe("balances_shown");
+    expect(s.sent.at(-1)![1]).toMatch(/sirf dekh sakte[\s\S]*balances for shop-a/);
+    expect(s.ranAs).toEqual([]);
   });
   it("a photo without words is not guessed at (slice 1, receipts, is out of scope)", async () => {
     const s = setup();

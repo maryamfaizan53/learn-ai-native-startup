@@ -328,6 +328,11 @@ export default {
         converse: (t: TenantContext, text: string, messageId: string) =>
           env.CONVERSATION.get(env.CONVERSATION.idFromName(memberConversation(t))).message(t, text, messageId),
         send: (to: string, text: string) => sendWhatsApp(env, to, text),
+        balancesText: async (t: TenantContext) => {
+          const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) });
+          const b = await door.balances(t); // the door re-checks the role
+          return b.balances.map((x) => `${x.name}: Rs ${x.balance}`).join("\n") || "Koi udhaar baaki nahi.";
+        },
       };
       for (const m of parseInbound(JSON.parse(raw))) await handleInbound(deps, m);
       return new Response("ok"); // 200 quickly, or Meta redelivers; duplicates are handled once anyway

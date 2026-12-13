@@ -41,10 +41,13 @@ describe("cross-tenant: the company comes from the session only", () => {
     const r = await apiV1(w, req("/api/v1/balances", "tok-a-claims-b"));
     expect(r.status).toBe(403);
   });
-  it("staff (no rights under the founder's contract a) cannot read or confirm", async () => {
-    const w = world();
+  it("staff (founder's choice b) can read their own shop's balances only, and cannot see waiting entries or confirm", async () => {
+    const w = world(); await seedB(w);
     const p = await udhaarTools(w.door).propose_udhaar.run(A, { messageId: "a1", customerName: "Customer Aye", kind: "udhaar", amount: "100" });
-    expect((await apiV1(w, req("/api/v1/balances", "tok-a-staff"))).status).toBe(403);
+    const own = await apiV1(w, req("/api/v1/balances?companyId=shop-b", "tok-a-staff"));
+    expect(own.status).toBe(200);
+    expect((await own.json()).balances).toEqual([]); // shop A has no posted entries; B's never show
+    expect((await apiV1(w, req("/api/v1/pending", "tok-a-staff"))).status).toBe(403);
     expect((await apiV1(w, req("/api/v1/udhaar/confirm", "tok-a-staff", { method: "POST", json: { proposalId: p.proposalId, answer: "yes" } }))).status).toBe(403);
     expect(await w.port.listMovements(A)).toEqual([]);
   });

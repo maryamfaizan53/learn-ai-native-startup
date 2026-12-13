@@ -1,13 +1,14 @@
 // The role contract: ONE table of which role may do what. The door, the API, the MCP server, the
 // WhatsApp channel and every Workflow start read this table; anything not listed is denied.
-// Founder's choice "a" (12 Dec 2026): only the owner acts. "staff" exists as a role with no rights yet,
-// so adding staff later is a change to this table only, with a decision-log row.
+// Founder's choice (13 Dec 2026, step 20, changed from "a" to "b"): staff may SEE balances (who owes what);
+// everything else, including seeing and answering waiting entries, stays with the owner.
 export type Role = "owner" | "staff" | "system"; // system: a scheduled process acting for the shop
 
 export const ROLE_CONTRACT = {
   propose_udhaar: ["owner"],
   confirm_udhaar: ["owner"],
-  udhaar_balances: ["owner", "system"],
+  udhaar_balances: ["owner", "staff", "system"],
+  udhaar_pending: ["owner"],
   udhaar_history: ["owner"],
   start_close: ["owner", "system"],
   approve_close: ["owner"],

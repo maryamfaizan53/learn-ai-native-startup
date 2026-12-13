@@ -44,6 +44,5 @@
 
 ## Decisions
 
-- **Role table (13 Dec 2026):** only the owner acts. This is her answer "a", which keeps her step 17 contract; `staff` stays a role with no rights.
+- **Role table (13 Dec 2026):** at first she chose "a" (only the owner acts). After the co-founder's counterpoint, she changed it to **"b": staff may see balances**, and only the owner sees and answers waiting entries. Built and tested: the role table, the API, the MCP tools, the review screen, and WhatsApp, where staff get a balances list built in code with no model call. 158 tests pass.
 - **Approvals (13 Dec 2026, her "han"):** an entry is confirmed by "haan" on WhatsApp; the month-end close only through the signed link and "Theek hai", never by a chat reply. This was the co-founder's suggestion, which she accepted.
-- **To revisit after the pilot:** whether staff (for example the owner's son or a worker at the counter) should see balances. This is the co-founder's counterpoint to "a", recorded at her request.
