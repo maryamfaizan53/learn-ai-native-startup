@@ -19,4 +19,9 @@ export interface UdhaarPort {
   /** Posts once per (company, key). A second call with the same key returns "duplicate" and changes nothing. */
   postMovement(ctx: TenantContext, m: Movement): Promise<{ status: "posted" | "duplicate" }>;
   listMovements(ctx: TenantContext): Promise<Movement[]>;
+  /** Outbox: events written in the same transaction as the change they describe. */
+  unsentEvents(ctx: TenantContext): Promise<OutboxEvent[]>;
+  markSent(ctx: TenantContext, eventIds: string[]): Promise<void>;
 }
+
+export type OutboxEvent = { eventId: string; type: "udhaar.movement_posted"; payload: Movement };

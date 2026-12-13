@@ -17,9 +17,13 @@
   - Corrections supersede. Decisions carry what they read and the KSoR versions they relied on.
   - Append-only is **enforced by the database**: `ledger_app` has no UPDATE or DELETE, and a test proves both are refused.
   - 78/78 pass. The live-Neon contract now includes the case file (17 tests), and runs on the founder's laptop.
+- **Outbox and accept-once:** tests came first and were seen failing.
+  - Each posting writes one `udhaar.movement_posted` event to `outbox` **in the same transaction** (native-neon) or the same step (fake). A duplicate posting writes none. This is now in the port contract, so every adapter must do it.
+  - `src/events/accept-once*.ts` runs a handler once per company, consumer and event. A handler that throws isn't marked done, so it is redelivered.
+  - `migrations/005_outbox.sql` is applied to Neon dev. 86/86 pass, with 18 live-Neon tests for the founder's laptop.
 - **Still to do (after her mechanism choice):**
   - the Workflow for the month-end close with a stable ID, `waitForEvent` for the owner's check, and the case file written before each action;
-  - the outbox plus an accept-once consumer;
+  - the Queue that carries outbox events to the consumer (its wiring depends on her choice);
   - a signed webhook (simulated) and a Cron Trigger;
   - the coordinator DO (budget, lock, stop switch);
   - one real run on dev (after her deploy yes), the talk-through, her Done when and reflection.

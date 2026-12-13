@@ -23,7 +23,17 @@ export function createNativeNeonUdhaarPort(db: TenantDb): UdhaarPort {
            ON CONFLICT (company_id, idem_key) DO NOTHING RETURNING idem_key`,
           [m.key, m.customerId, m.kind, m.amount, m.currency, m.at],
         );
-        return { status: r.rows.length ? "posted" : "duplicate" };
+        if (r.rows.length === 0) return { status: "duplicate" };
+        // The outbox row, in the same transaction as the posting: both happen or neither.
+        await q(
+          `INSERT INTO outbox (company_id, type, payload)
+           SELECT current_setting('app.company_id', true), 'udhaar.movement_posted',
+                  jsonb_build_object('key', idem_key, 'customerId', customer_id::text, 'kind', kind, 'amount', amount::text,
+                                     'currency', currency, 'at', to_char(at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'))
+           FROM udhaar_movements WHERE idem_key = $1`,
+          [m.key],
+        );
+        return { status: "posted" };
       }),
 
     listMovements: (ctx) =>
@@ -36,5 +46,18 @@ export function createNativeNeonUdhaarPort(db: TenantDb): UdhaarPort {
           )
         ).rows,
       ),
+
+    unsentEvents: (ctx) =>
+      db.withTenant(ctx.companyId, async (q) =>
+        (await q(`SELECT event_id::text AS "eventId", type, payload FROM outbox WHERE sent_at IS NULL ORDER BY seq`)).rows.map((r: any) => ({
+          ...r,
+          payload: typeof r.payload === "string" ? JSON.parse(r.payload) : r.payload,
+        })),
+      ),
+
+    markSent: (ctx, ids) =>
+      db.withTenant(ctx.companyId, async (q) => {
+        await q("UPDATE outbox SET sent_at = clock_timestamp() WHERE event_id::text = ANY($1::text[]) AND sent_at IS NULL", [ids]);
+      }),
   };
 }

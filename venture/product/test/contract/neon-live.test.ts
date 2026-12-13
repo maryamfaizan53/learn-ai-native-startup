@@ -23,6 +23,8 @@ function prefixed(port: UdhaarPort, run: string): UdhaarPort {
     addCustomer: (ctx, n) => port.addCustomer(c(ctx), n),
     postMovement: (ctx, m) => port.postMovement(c(ctx), m),
     listMovements: (ctx) => port.listMovements(c(ctx)),
+    unsentEvents: (ctx) => port.unsentEvents(c(ctx)),
+    markSent: (ctx, ids) => port.markSent(c(ctx), ids),
   };
 }
 

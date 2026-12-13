@@ -1,10 +1,12 @@
 // In-memory adapter for tests. Same contract as native-neon (test/contract/).
 import { fromPaisa, toPaisa } from "../money.ts";
-import type { Customer, Movement, TenantContext, UdhaarPort } from "./types.ts";
+import { randomUUID } from "node:crypto";
+import type { Customer, Movement, OutboxEvent, TenantContext, UdhaarPort } from "./types.ts";
 
 export function createFakeUdhaarPort(): UdhaarPort {
   const customers = new Map<string, Customer[]>();
   const movements = new Map<string, Movement[]>();
+  const outbox = new Map<string, (OutboxEvent & { sent: boolean })[]>();
   let next = 1;
   const of = <T>(m: Map<string, T[]>, c: string) => m.get(c) ?? (m.set(c, []), m.get(c)!);
 
@@ -21,11 +23,19 @@ export function createFakeUdhaarPort(): UdhaarPort {
       if (!of(customers, ctx.companyId).some((c) => c.id === m.customerId)) throw new Error("customer not found in this company");
       const list = of(movements, ctx.companyId);
       if (list.some((x) => x.key === m.key)) return { status: "duplicate" };
-      list.push({ ...m, amount: fromPaisa(toPaisa(m.amount)) });
+      const stored = { ...m, amount: fromPaisa(toPaisa(m.amount)) };
+      list.push(stored);
+      of(outbox, ctx.companyId).push({ eventId: randomUUID(), type: "udhaar.movement_posted", payload: { ...stored }, sent: false }); // same step as the change
       return { status: "posted" };
     },
     async listMovements(ctx) {
       return of(movements, ctx.companyId).map((m) => ({ ...m }));
+    },
+    async unsentEvents(ctx) {
+      return of(outbox, ctx.companyId).filter((e) => !e.sent).map(({ sent: _s, ...e }) => structuredClone(e));
+    },
+    async markSent(ctx, ids) {
+      for (const e of of(outbox, ctx.companyId)) if (ids.includes(e.eventId)) e.sent = true;
     },
   };
 }
