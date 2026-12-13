@@ -8,15 +8,15 @@
 |---|---|---|---|---|
 | Udhaar entries: the customer's first name or nickname, the amount, the date, and repayments | To keep the shop's udhaar books and answer "kis ka kitna baaki hai" | Ledger Desk's Neon database (Singapore region), kept apart per shop | The shop owner; the founder and the founding partner for support | Kept if the shop continues after the pilot; otherwise deleted. Founder's choice "b" (12 Dec 2026) |
 | The owner's WhatsApp number | To link the number to the shop, so only the owner can use it | Neon | The founder | As above |
-| WhatsApp messages | During the pilot they sit on the founder's own phone; they are not stored in the product | The founder's phone | The founder | Deleted at the end of the pilot if the owner asks |
+| WhatsApp messages | So the assistant can understand each entry and follow the conversation | Ledger Desk's conversation store (Cloudflare), one per shop owner; each message is also read by the AI service (Groq) to understand it | The shop owner; the founder for support | As above. Changed 13 Dec 2026 (step 24 finding F11, the founder's "ji rakh lain") |
 
 Not collected: CNIC, bank account numbers, or anything about the shop's customers beyond a name and amounts.
 
-> ⚠️ **Before sending (co-founder, 13 Dec 2026, step 24 finding F11):** the product now keeps the owner's WhatsApp messages in its conversation store, and the AI provider (Groq) reads each message. The table above and the message below don't say so yet. The founder decides the wording; a possible extra sentence (the co-founder's suggestion): *"Aap ke WhatsApp paighaam hamare system mein mehfooz rehte hain, aur unhein samajhne ke liye ek AI service (Groq) parhti hai."*
+> **Updated 13 Dec 2026 (step 24 finding F11):** the product keeps the owner's WhatsApp messages in its conversation store, and the AI service (Groq) reads each message. The founder kept the co-founder's suggested sentence ("ji rakh lain"); it is now in the message below.
 
 ## Permission request (Roman Urdu, to send to each pilot owner)
 
-> Assalam o alaikum. Ledger Desk ke free pilot (14 December se ek mahina) mein hum aapki dukaan ki udhaar entries (customer ka naam, raqam, tareekh) record karenge, taake aap pooch sakein "kis ka kitna baaki hai". Ye record sirf aap, main, aur hamare partner dekh sakte hain, kisi aur ko nahi diya jayega. Agar pilot ke baad aap jaari na rakhein toh record mita diya jayega, aur aap jab chahein kehne par bhi mita diya jayega. Kya aap is ki ijazat dete hain? "Haan" likh dein.
+> Assalam o alaikum. Ledger Desk ke free pilot (14 December se ek mahina) mein hum aapki dukaan ki udhaar entries (customer ka naam, raqam, tareekh) record karenge, taake aap pooch sakein "kis ka kitna baaki hai". Aap ke WhatsApp paighaam hamare system mein mehfooz rehte hain, aur unhein samajhne ke liye ek AI service (Groq) parhti hai. Ye record sirf aap, main, aur hamare partner dekh sakte hain, kisi aur ko nahi diya jayega. Agar pilot ke baad aap jaari na rakhein toh record mita diya jayega, aur aap jab chahein kehne par bhi mita diya jayega. Kya aap is ki ijazat dete hain? "Haan" likh dein.
 
 ## Replies (redacted copies)
 
