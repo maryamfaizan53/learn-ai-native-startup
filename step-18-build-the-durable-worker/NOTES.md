@@ -35,3 +35,4 @@
   - the founder's 33.8 checklist review, the talk-through, and her Done when and reflection.
 - **Not in this slice (scope.md):** receipts in R2 and `record_expense` belong to slice 1, so they wait.
 - **Approval decision (founder, "a", 13 Dec 2026):** the owner's yes alone, at any amount; no reviewer threshold. So the signed, expiring reviewer link from the step README is not needed in this slice, and that is recorded as her choice.
+- **Founder laptop run (13 Dec 2026):** 46 passed, 5 skipped and 1 failed. The first PGlite contract test timed out at 5.4 s against the 5 s default, because PGlite is slow to start. The fix was `vitest.config.ts` with `testTimeout: 30000`. Only the time limit changed; no assertion changed.
