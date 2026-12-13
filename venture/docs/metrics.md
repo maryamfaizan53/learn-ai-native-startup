@@ -14,3 +14,5 @@
 **Where the numbers come from:** `usage_events` (migration 009, one row per job, with a correlation id) and the weekly report (`npm run report`). The made-up baseline is in step 25's NOTES and is **not** evidence; the real numbers start in step 26.
 
 **Imported records (the founder's "11a", 13 Dec 2026):** earlier months' records (e.g. November) may be loaded as opening balances and to check accuracy, labelled "imported", and only with the owner's permission. They never count toward activation, retention or any gate number: those count only live entries the owner sent and confirmed.
+
+**Pilot length (the founder's decision, 13 Dec 2026): 5 days**, continuing after the academy project. With 5 days, Day 7 and Day 30 retention **cannot be measured inside the pilot**; they are measured as the pilot continues. The idea gate's reversal test ("fewer than 2 of 5 owners send entries in week 1") still applies, over the 5 days.
