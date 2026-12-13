@@ -21,7 +21,6 @@
 
 ## Pending (needs the founder)
 
-- The "what was hard" reflection line.
 - Answer the threat-model question, and mark each finding "fix" or "accept" (with a reason and a date to revisit). The co-founder then writes a failing test and fixes each one marked "fix".
 - A staging deploy (her yes), then the red-team run.
 - Her own line-by-line pass (README step 5).
@@ -33,5 +32,5 @@
 *(founder, 13 Dec 2026, word for word; her lines follow the ideas the co-founder offered)*
 
 - What I learned: "ye seekha k hamla karne wale ki tarah sochna, aur yeh chunna ke kaunsa khatra accept karna hai aur kaunsa theek."
-- What was hard and how I got past it: *(not given yet)*
+- What was hard and how I got past it: "masla ye aya kaunsa khatra accept karna hai yeh chunna, ai ki help se fix kia"
 - What I will learn next on my own: "Aage ye sekhna hai k red-team test khud chalana"
