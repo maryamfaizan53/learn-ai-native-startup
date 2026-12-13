@@ -41,3 +41,7 @@
 - A Meta developer app with the free test number, then the secrets on her screen only: `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_GRAPH_VERSION`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` and `APPROVAL_LINK_SECRET`.
 - Deploy (her yes), a sign-in page, and her own three break-in attempts (README step 6), recorded here.
 - Not built yet: sending `owner_messages` out to WhatsApp, and the template for messages outside WhatsApp's 24-hour window (Meta must approve the template).
+
+## Decisions
+
+- **Role table (13 Dec 2026):** only the owner acts. This is her answer "a", which keeps her step 17 contract; `staff` stays a role with no rights.
