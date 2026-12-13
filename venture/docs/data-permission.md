@@ -16,7 +16,9 @@ Not collected: CNIC, bank account numbers, or anything about the shop's customer
 
 ## Permission request (Roman Urdu, to send to each pilot owner)
 
-> Assalam o alaikum. Ledger Desk ke free pilot (14 December se ek mahina) mein hum aapki dukaan ki udhaar entries (customer ka naam, raqam, tareekh) record karenge, taake aap pooch sakein "kis ka kitna baaki hai". Aap ke WhatsApp paighaam hamare system mein mehfooz rehte hain, aur unhein samajhne ke liye ek AI service (Groq) parhti hai. Ye record sirf aap, main, aur hamare partner dekh sakte hain, kisi aur ko nahi diya jayega. Agar pilot ke baad aap jaari na rakhein toh record mita diya jayega, aur aap jab chahein kehne par bhi mita diya jayega. Kya aap is ki ijazat dete hain? "Haan" likh dein.
+> Dates updated 13 Dec 2026 to the founder's 5-day pilot (11 to 15 Dec), in the co-founder's suggested wording, which she accepted ("han").
+
+> Assalam o alaikum. Ledger Desk ka free pilot 11 December se 5 din ka hai (15 December tak), phir aap chahein to jaari rakhein. Is pilot mein hum aapki dukaan ki udhaar entries (customer ka naam, raqam, tareekh) record karenge, taake aap pooch sakein "kis ka kitna baaki hai". Aap ke WhatsApp paighaam hamare system mein mehfooz rehte hain, aur unhein samajhne ke liye ek AI service (Groq) parhti hai. Ye record sirf aap, main, aur hamare partner dekh sakte hain, kisi aur ko nahi diya jayega. Agar pilot ke baad aap jaari na rakhein toh record mita diya jayega, aur aap jab chahein kehne par bhi mita diya jayega. Aap ka is mahine ka purana udhaar record bhi shuruaati baaqi ke taur par daal sakte hain. Kya aap is ki ijazat dete hain? "Haan" likh dein.
 
 ## Replies (redacted copies)
 

@@ -19,7 +19,7 @@
     "@electric-sql/pglite": "^0.6.3",
     "happy-dom": "^21.0.4",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0",
+    "vitest": "^4.1.12",
     "wrangler": "^4.173.1"
   },
   "dependencies": {

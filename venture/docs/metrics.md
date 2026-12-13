@@ -16,3 +16,5 @@
 **Imported records (the founder's "11a", 13 Dec 2026):** earlier months' records (e.g. November) may be loaded as opening balances and to check accuracy, labelled "imported", and only with the owner's permission. They never count toward activation, retention or any gate number: those count only live entries the owner sent and confirmed.
 
 **Pilot length (the founder's decision, 13 Dec 2026): 5 days**, continuing after the academy project. With 5 days, Day 7 and Day 30 retention **cannot be measured inside the pilot**; they are measured as the pilot continues. The idea gate's reversal test ("fewer than 2 of 5 owners send entries in week 1") still applies, over the 5 days.
+
+**Pilot dates (the founder's "A1", 13 Dec 2026): Friday 11 to Tuesday 15 December 2026.** Records from 11 December until an owner starts sending entries live are **imported** (her 11a). Only entries an owner sends live, from 14 December, count as pilot use.

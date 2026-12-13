@@ -27,7 +27,7 @@ To keep the shop's udhaar book, answer "kis ka kitna baaki hai", and close the m
 
 ## How long we keep it
 
-During the pilot, and afterwards only if the shop continues. If the shop does not continue, or the owner asks, we delete the shop's records (the founder's choice "b", 12 Dec 2026). ❓ The founder decides how long conversation history is kept (F11).
+During the pilot, and afterwards only if the shop continues. If the shop does not continue, or the owner asks, we delete the shop's records (the founder's choice "b", 12 Dec 2026). Conversation history is kept only for the pilot, and deleted together with the shop's records (the founder's "13a", 13 Dec 2026).
 
 ## Who can see it
 

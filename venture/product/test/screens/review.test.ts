@@ -12,9 +12,10 @@ import { A, A_STAFF, B, world } from "../tenant/helpers.ts";
 const HTML_BUDGET = 512 * 1024; // co-founder's default budget; the founder decides
 const RESULT_BUDGET = 32 * 1024;
 
-async function connect(w: ReturnType<typeof world>, who: typeof A, role: "owner" | "staff") {
+async function connect(w: ReturnType<typeof world>, who: typeof A, role: "owner" | "staff", formAnswer?: "yes" | "no") {
   const server = buildMcpServer({ door: w.door, tenant: { ctx: who, role } });
-  const client = new Client({ name: "t", version: "1" });
+  const client = new Client({ name: "t", version: "1" }, { capabilities: formAnswer ? { elicitation: { form: {} } } : {} });
+  if (formAnswer) client.setRequestHandler("elicitation/create", async () => ({ action: "accept", content: { answer: formAnswer } }));
   const [ct, st] = InMemoryTransport.createLinkedPair();
   await server.connect(st); await client.connect(ct);
   return client;
@@ -40,9 +41,16 @@ describe("review screen: server side", () => {
     const refused: any = await staff.callTool({ name: "answer_udhaar_from_screen", arguments: { proposalId: p.proposalId, answer: "yes" } });
     expect(refused.isError).toBe(true);
     expect(await w.port.listMovements(A)).toEqual([]);
-    const owner = await connect(w, A, "owner");
+    const owner = await connect(w, A, "owner", "yes");
     const ok: any = await owner.callTool({ name: "answer_udhaar_from_screen", arguments: { proposalId: p.proposalId, answer: "yes" } });
     expect(ok.structuredContent.status).toBe("posted");
+  });
+  it("F12 (founder's 14a): a Haan press is asked once more in the app's form; if the form says no, nothing posts", async () => {
+    const w = world();
+    const p = await udhaarTools(w.door).propose_udhaar.run(A, { messageId: "a1", customerName: "Customer Aye", kind: "udhaar", amount: "300" });
+    const c = await connect(w, A, "owner", "no");
+    await c.callTool({ name: "answer_udhaar_from_screen", arguments: { proposalId: p.proposalId, answer: "yes" } });
+    expect(await w.port.listMovements(A)).toEqual([]);
   });
   it("a user of company A can't load or answer company B's screen data", async () => {
     const w = world();
@@ -75,7 +83,7 @@ describe("review screen: server side", () => {
     const t = udhaarTools(w.door);
     const p1 = await t.propose_udhaar.run(A, { messageId: "a1", customerName: "Customer One", kind: "udhaar", amount: "1" });
     await t.propose_udhaar.run(A, { messageId: "a2", customerName: "Customer Two", kind: "udhaar", amount: "2" });
-    await (await connect(w, A, "owner")).callTool({ name: "answer_udhaar_from_screen", arguments: { proposalId: p1.proposalId, answer: "yes" } });
+    await (await connect(w, A, "owner", "yes")).callTool({ name: "answer_udhaar_from_screen", arguments: { proposalId: p1.proposalId, answer: "yes" } });
     const other: any = await (await connect(w, A, "owner")).callTool({ name: "udhaar_review", arguments: {} }); // another client
     expect(other.structuredContent.pending.map((p: any) => p.question)).toEqual([expect.stringMatching(/Customer Two/)]);
     const b: any = await (await connect(w, B, "owner")).callTool({ name: "udhaar_review", arguments: {} });

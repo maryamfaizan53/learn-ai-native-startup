@@ -1,7 +1,8 @@
 // Drives one month-end close on the DEV Worker for the made-up shop, without JSON quoting in PowerShell.
 //   npm run close -- start     start the close for test-shop-1, period 2026-12 (stable id)
 //   npm run close -- status    show its steps
-//   npm run close -- haan      send the owner's check ("haan" from the made-up owner)
+// The old "haan" command (sending the owner's check straight to the Workflow) was REMOVED on 13 Dec 2026:
+// step 24 finding F1, the founder's "15a". The owner now confirms only through the signed link.
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -15,10 +16,9 @@ const cmd = process.argv[2];
 const args =
   cmd === "start" ? ["workflows", "trigger", WF, JSON.stringify(params), "--id", id] :
   cmd === "status" ? ["workflows", "instances", "describe", WF, id] :
-  cmd === "haan" ? ["workflows", "instances", "send-event", WF, id, "--type", "owner-check", "--payload", JSON.stringify({ answer: "haan", userId: "test-owner-1" })] :
   undefined;
 if (!args) {
-  console.log("use: npm run close -- start | status | haan");
+  console.log("use: npm run close -- start | status");
   process.exit(1);
 }
 const r = spawnSync(process.execPath, [WRANGLER, ...args], { stdio: "inherit" });

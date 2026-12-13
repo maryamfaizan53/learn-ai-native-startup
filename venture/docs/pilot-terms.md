@@ -4,7 +4,7 @@
 
 ## What the pilot is
 
-- **Length and price:** a free trial of Ledger Desk's udhaar book over WhatsApp, for ❓ one month from ❓ 14 December 2026.
+- **Length and price:** a free trial of Ledger Desk's udhaar book over WhatsApp, for 5 days, Friday 11 to Tuesday 15 December 2026 (the founder's decision), continuing afterwards if the owner wants. Earlier records may be added as opening balances, labelled "imported".
 - **Who:** the shop owner only. Staff can't use it in the pilot.
 
 ## What Ledger Desk does
@@ -33,4 +33,4 @@ Either side can stop at any time. When it ends, the owner chooses to continue or
 
 ## Roman Urdu summary for the owner (❓ the founder checks the wording)
 
-> Ledger Desk ka free pilot ❓ ek mahine ka hai. Aap WhatsApp par udhaar likhenge, hum "sahi hai?" poochenge, aur aap ke "haan" kehne par hi entry likhi jayegi. Mahine ke aakhir mein hisaab aap link khol kar pakka karenge. Ye sirf aap ki dukaan ke liye hai: hum customers ko reminder nahi bhejte, sood (interest) nahi lagate, aur tax ka mashwara nahi dete. Jab chahein band kar sakte hain, aur kehne par record mita diya jayega.
+> Ledger Desk ka free pilot 5 din ka hai (11 se 15 December), phir aap chahein to jaari rakhein. Aap WhatsApp par udhaar likhenge, hum "sahi hai?" poochenge, aur aap ke "haan" kehne par hi entry likhi jayegi. Mahine ke aakhir mein hisaab aap link khol kar pakka karenge. Ye sirf aap ki dukaan ke liye hai: hum customers ko reminder nahi bhejte, sood (interest) nahi lagate, aur tax ka mashwara nahi dete. Jab chahein band kar sakte hain, aur kehne par record mita diya jayega.

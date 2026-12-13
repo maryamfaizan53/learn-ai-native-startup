@@ -136,11 +136,23 @@ export function buildMcpServer(deps: McpDeps) {
   }));
   registerAppTool(server, "answer_udhaar_from_screen", {
     title: "Answer an entry from the review screen",
-    description: "Called only by the review screen when the owner presses Haan or Nahi.",
+    description: "Called only by the review screen when the owner presses Haan or Nahi. A Haan is asked once more in the app's own form, so a model can never press it for the owner.",
     inputSchema: z.strictObject({ proposalId: z.string().min(1).max(200), answer: z.enum(["yes", "no"]) }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
     _meta: { ui: { resourceUri: REVIEW_URI, visibility: ["app"] } },
-  }, async ({ proposalId, answer }) => guarded("answer_udhaar_from_screen", "confirm_udhaar", async () => {
+  }, async ({ proposalId, answer }, ctx) => guarded("answer_udhaar_from_screen", "confirm_udhaar", async () => {
+    // F12, the founder's "14a" (13 Dec 2026): a Nahi posts nothing, so it needs no second question; a Haan
+    // posts, so the person confirms it in the app's form, exactly like confirm_udhaar.
+    if (answer === "yes") {
+      const waiting = (await door.pending(tenant.ctx)).find((p) => p.proposalId === proposalId);
+      if (!waiting) return { isError: true, content: [text("That entry is not waiting for confirmation.")] };
+      const said = acceptedContent(ctx.mcpReq.inputResponses, "confirm", confirmAnswer);
+      if (!said) return inputRequired({ inputRequests: { confirm: inputRequired.elicit({ message: waiting.question, requestedSchema: confirmAnswer }) } });
+      if (said.answer !== "yes") {
+        const r = await tools.confirm_udhaar.run(tenant.ctx, { proposalId, answer: said.answer });
+        return { content: [text(r.status === "discarded" ? "Record nahi kiya." : `Status: ${r.status}`)], structuredContent: r };
+      }
+    }
     const r = await tools.confirm_udhaar.run(tenant.ctx, { proposalId, answer });
     return { content: [text(r.status === "posted" ? "Record ho gaya." : r.status === "discarded" ? "Record nahi kiya." : `Status: ${r.status}`)], structuredContent: r };
   }));
