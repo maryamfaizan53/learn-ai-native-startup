@@ -55,3 +55,4 @@ Claude argued against 2-a (two doors could start the close twice; waiting days f
   - one real run on dev (after her deploy yes), the talk-through, her Done when and reflection.
 - **Workflow ids fixed before the deploy:** Cloudflare allows only letters, digits, `-` and `_` in instance ids, so `company:<id>:close:<yyyy-mm>` became `company-<id>-close-<yyyy-mm>` (the reminder too). Two test expectations changed for this platform rule; no behaviour changed.
 - **`npm run seed`** puts 3 made-up entries for the made-up `test-shop-1` on Neon dev, so the dev close has something to close.
+- **Deployed to dev (founder laptop, 13 Dec 2026, the founder's "han"):** `ledger-desk-dev` on workers.dev (free plan), version c78d3cfd. It has 2 DOs, 2 Workflows and Crons `0 18 * * *` and `0 3 * * *`. Startup time is 103 ms and the gzip size 570 KiB. Public routes: `/webhook/wallet` (signature required) and 404 everywhere else. Secrets, seed and the close run come next.
