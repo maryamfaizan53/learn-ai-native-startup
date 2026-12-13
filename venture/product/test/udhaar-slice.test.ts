@@ -162,3 +162,19 @@ describe("door (named after DSoR requirements; not a conformance claim)", () => 
     await expect(tools.udhaar_balances.run(owner, { companyId: "shop-b" } as any)).rejects.toThrow();
   });
 });
+
+describe("a restart loses nothing (founder's yes, 13 Dec 2026)", () => {
+  it("a proposal made before a restart can be confirmed after it, once", async () => {
+    const { createMemoryDoorStore } = await import("../src/dsor/store.ts");
+    const port = createFakeUdhaarPort();
+    const store = createMemoryDoorStore(); // stands in for the object's storage / Neon, which outlive the process
+    const authority = createMemoryAuthority({ "shop-a": { "owner-a": "owner" } });
+    const before = udhaarTools(createDoor({ port, authority, store }));
+    const p = await before.propose_udhaar.run(owner, { messageId: "m1", customerName: "C", kind: "udhaar", amount: "10" });
+
+    const after = udhaarTools(createDoor({ port, authority, store })); // a new door, as after an eviction
+    expect(await after.confirm_udhaar.run(owner, { proposalId: p.proposalId, answer: "yes" })).toEqual({ status: "posted" });
+    expect(await after.confirm_udhaar.run(owner, { proposalId: p.proposalId, answer: "yes" })).toEqual({ status: "already_posted" });
+    expect(await port.listMovements(owner)).toHaveLength(1);
+  });
+});
