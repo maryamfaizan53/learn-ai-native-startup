@@ -31,6 +31,18 @@ import { handleInbound } from "../channels/whatsapp/handler.ts";
 import { createNeonLinkStore } from "../channels/whatsapp/links.ts";
 import { mintApprovalToken, useApprovalLink } from "../approvals/links.ts";
 import type { TenantDb } from "../db/types.ts";
+import { createMcpHandler } from "agents/mcp/server";
+import { buildMcpServer } from "../mcp/server.ts";
+import { resolveTenant, type Tenant } from "../tenant/tenant.ts";
+import type { Door } from "../dsor/door.ts";
+
+// Step 21: one stateless MCP handler for the Worker, created once. Each request's verified tenant and door
+// reach the factory through authInfo.extra, set below after the tenant module has resolved the caller.
+const mcpHandler = createMcpHandler((c) => {
+  const extra = (c.authInfo as { extra?: { tenant: Tenant; door: Door } } | undefined)?.extra;
+  if (!extra) throw new Error("MCP request without a verified tenant");
+  return buildMcpServer({ door: extra.door, tenant: extra.tenant, log: (e) => console.log(JSON.stringify({ at: "mcp", ...e })) });
+}, { route: "/mcp" });
 
 export interface Env {
   CONVERSATION: DurableObjectNamespace<Conversation>;
@@ -235,6 +247,14 @@ export default {
       const authority = authorityFor(db);
       const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
       return apiV1({ door, authority, sessions: betterAuthSessions(createAuth(env)), links: createNeonLinkStore(db) }, req);
+    }
+    if (url.pathname === "/mcp") {
+      const db = neonTenantDb(env.DATABASE_URL);
+      const authority = authorityFor(db);
+      const t = await resolveTenant(betterAuthSessions(createAuth(env)), authority, req);
+      if (!t.ok) return new Response(t.reason, { status: t.status, headers: t.status === 401 ? { "www-authenticate": "Bearer" } : {} });
+      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+      return mcpHandler.fetch(req, { authInfo: { token: "verified-by-tenant-module", clientId: "ledger-desk", scopes: [], extra: { tenant: t.tenant, door } } as any });
     }
     if (url.pathname === "/webhook/whatsapp" && req.method === "GET") {
       // Meta's one-time webhook check: echo the challenge only if the verify token matches ours.
