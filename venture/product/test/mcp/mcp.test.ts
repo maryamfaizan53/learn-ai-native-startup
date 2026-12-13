@@ -25,10 +25,10 @@ async function connect(w: ReturnType<typeof world>, who: typeof A, role: "owner"
 const textOf = (r: any) => r.content.map((c: any) => c.text).join("\n");
 
 describe("MCP connector", () => {
-  it("lists the four tools, none of which takes a company", async () => {
+  it("lists the tools (four for the model, plus the review screen's two), none of which takes a company", async () => {
     const { client } = await connect(world(), A, "owner");
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["confirm_udhaar", "propose_udhaar", "udhaar_balances", "udhaar_pending"]);
+    expect(tools.map((t) => t.name).sort()).toEqual(["answer_udhaar_from_screen", "confirm_udhaar", "propose_udhaar", "udhaar_balances", "udhaar_pending", "udhaar_review"]);
     for (const t of tools) expect(JSON.stringify(t.inputSchema)).not.toMatch(/company|tenant|organization/i);
   });
   it("balances return structured output with a text summary", async () => {

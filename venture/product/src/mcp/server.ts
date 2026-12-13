@@ -7,6 +7,8 @@
 // - Each call is logged with company, tool and correlation id; never with record contents.
 import { z } from "zod";
 import { McpServer, acceptedContent, inputRequired } from "@modelcontextprotocol/server";
+import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
+import { REVIEW_HTML } from "../screens/review.generated.ts";
 import { may, type Action } from "../auth/roles.ts";
 import { Refused, type Door } from "../dsor/door.ts";
 import type { Tenant } from "../tenant/tenant.ts";
@@ -90,5 +92,48 @@ export function buildMcpServer(deps: McpDeps) {
     return { content: [text(r.status === "posted" ? "Recorded." : r.status === "discarded" ? "Not recorded." : `Status: ${r.status}`)], structuredContent: r };
   }));
 
+  // Step 22: the review screen (an MCP App). The tool works without a screen too: its text answer holds
+  // everything needed to review by text. Screen clicks call answer_udhaar_from_screen, an app-only tool
+  // that the server checks exactly like any other call (tenant module + role table + door).
+  registerAppResource(server, "Udhaar review", REVIEW_URI, { description: "Waiting entries with Haan/Nahi buttons, and who owes what." }, async () => ({
+    contents: [{ uri: REVIEW_URI, mimeType: RESOURCE_MIME_TYPE, text: REVIEW_HTML }],
+  }));
+  registerAppTool(server, "udhaar_review", {
+    title: "Review udhaar",
+    description: "Show the owner the entries waiting for a yes and who owes what, on a screen where they can answer each entry. Also returns the same as text.",
+    inputSchema: z.strictObject({}),
+    annotations: { readOnlyHint: true },
+    _meta: { ui: { resourceUri: REVIEW_URI } },
+  }, async () => guarded("udhaar_review", "udhaar_balances", async () => {
+    const [pending, b] = await Promise.all([door.pending(tenant.ctx), tools.udhaar_balances.run(tenant.ctx, {})]);
+    const data = {
+      asOf: b.asOf,
+      pending: pending.slice(0, MAX_ROWS).map((p) => ({ proposalId: p.proposalId, question: p.question })),
+      balances: b.balances.slice(0, MAX_ROWS).map((x) => ({ name: x.name, balance: x.balance })),
+    };
+    const more = pending.length > MAX_ROWS || b.balances.length > MAX_ROWS ? `\n(Showing the first ${MAX_ROWS}.)` : "";
+    const textAnswer =
+      `Waiting for your yes (${pending.length}):\n` +
+      (data.pending.map((p, i) => `${i + 1}. ${p.question} (id ${p.proposalId})`).join("\n") || "None.") +
+      `\n\nWho owes what, as of ${b.asOf}:\n` +
+      (data.balances.map((x) => `${x.name}: Rs ${x.balance}`).join("\n") || "No one.") +
+      `\n\nTo answer an entry without the screen, use confirm_udhaar with its id.` + more;
+    return { content: [text(textAnswer)], structuredContent: data };
+  }));
+  registerAppTool(server, "answer_udhaar_from_screen", {
+    title: "Answer an entry from the review screen",
+    description: "Called only by the review screen when the owner presses Haan or Nahi.",
+    inputSchema: z.strictObject({ proposalId: z.string().min(1).max(200), answer: z.enum(["yes", "no"]) }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+    _meta: { ui: { resourceUri: REVIEW_URI, visibility: ["app"] } },
+  }, async ({ proposalId, answer }) => guarded("answer_udhaar_from_screen", "confirm_udhaar", async () => {
+    const r = await tools.confirm_udhaar.run(tenant.ctx, { proposalId, answer });
+    return { content: [text(r.status === "posted" ? "Record ho gaya." : r.status === "discarded" ? "Record nahi kiya." : `Status: ${r.status}`)], structuredContent: r };
+  }));
+
   return server;
 }
+
+export const REVIEW_URI = "ui://ledger-desk/udhaar-review.html";
+/** Payload budget (co-founder's default; the founder decides): at most this many rows per list in one result. */
+export const MAX_ROWS = 50;
