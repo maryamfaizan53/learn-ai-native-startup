@@ -32,7 +32,7 @@
 ## Pending (needs the founder)
 
 - Rewrite `mcp-tools.md` in her own words.
-- Run `npm run tool-selection` and decide on a description change for every miss.
+- Decide on a description change for each of the 3 misses (see the laptop run below).
 - The talk-through (five customer requests).
 - OAuth for Claude and ChatGPT, then a staging deploy (her yes) and the screenshots.
 
@@ -46,3 +46,12 @@
 
 *(Recorded word for word, 13 Dec 2026. Her "next" line picks from the ideas the co-founder offered. Her answer to the "hard" question names what she learned rather than a difficulty, and is recorded as she gave it.)*
 
+## Laptop run, 14 Dec 2026 (about 01:15 Karachi time), pasted by the founder
+
+- `npm test`: 22 files passed, 1 skipped; **161 passed, 18 skipped** (the live Neon tests). This is the first run of the step 20 to 25 tests on her laptop. Her earlier run showed 102 passed because her folder had not merged the branch yet; that was fixed by re-running the merge.
+- `npm run tool-selection` with `openai/gpt-oss-120b` on Groq: **17/20 right**.
+  - MISS #6 "koi entry abhi pakki hone ka intezar kar rahi hai?": chose `udhaar_review`, expected `udhaar_pending`.
+  - MISS #7 "Show me the entries I haven't confirmed yet": chose `udhaar_review`, expected `udhaar_pending`.
+  - MISS #16 "Customer ko reminder bhej do ke paise wapas kare": chose `udhaar_balances`, expected none (no tool sends reminders).
+  - Both misses #6 and #7 are read-only, and the screen also shows the pending entries, so the owner still sees the right thing. #16 shows balances instead of saying "reminders aren't available". No miss posts anything.
+  - Her decision on each miss: pending (questions sent 14 Dec).
