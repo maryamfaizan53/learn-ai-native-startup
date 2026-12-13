@@ -37,3 +37,12 @@
 - **Approval decision (founder, "a", 13 Dec 2026):** the owner's yes alone, at any amount; no reviewer threshold. So the signed, expiring reviewer link from the step README is not needed in this slice, and that is recorded as her choice.
 - **Founder laptop run (13 Dec 2026):** 46 passed, 5 skipped and 1 failed. The first PGlite contract test timed out at 5.4 s against the 5 s default, because PGlite is slow to start. The fix was `vitest.config.ts` with `testTimeout: 30000`. Only the time limit changed; no assertion changed.
 - **Founder laptop re-run (13 Dec 2026, 05:05 Karachi):** 47 passed, 5 skipped (the live Neon tests). Windows, Node 24.
+- **Live Neon dev contract (founder laptop, 13 Dec 2026, 05:09 Karachi):** 5/5 pass against the real dev branch, running as `ledger_app` under forced RLS.
+
+## 33.8 checklist: Claude's pre-check (the founder's own review by hand is still to come)
+
+1. **Invented Pi API:** none found. Every call used (`Harness.open`, `root`, `submit`, `wait`, `commit`/`tx.entry`, `resume`, `wake`, `close`, `api.memo`, `api.taskId`, `defineTool`, `defineExtension`, `openDurableObjectSqliteStorage`) is in the installed 1.8 package, and the tests and the Workers bundle run them.
+2. **Side effect in a replay-safe tool:** `propose_udhaar` saves its key with `api.memo()` before it calls the door, so a rerun finds the same proposal (tested). **Finding:** the door keeps proposals in memory, so if the Durable Object is evicted, a waiting proposal is lost and the owner's 'haan' finds nothing. Proposals and the redelivery memory must move to storage (the object's storage or Neon) before any real owner uses it.
+3. **Keeps the object awake:** a search of `src/` for setTimeout, setInterval, 'while (' and 'await new Promise' finds nothing.
+4. **Trusting a signal:** the slice uses no signals. The owner's yes comes from the channel's message, and from step 20 the shop comes from the linked number only.
+5. **Shared state between conversations:** the only module-scope values are constants (PERMISSIONS, TEST_CTX, the YES/NO word lists, schemas, time constants). The door, its proposals and `answered` are created per object.
