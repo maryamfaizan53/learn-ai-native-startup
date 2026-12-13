@@ -17,7 +17,26 @@ export function memoryKv(): Kv {
 }
 
 export class Coordinator {
-  constructor(private kv: Kv, private opts: { dailyCap: number }) {}
+  constructor(private kv: Kv, private opts: { dailyCap: number; perCompanyCap?: number }) {}
+
+  /**
+   * D2 (step 28, founder's "41a"): before a model call, may this shop use the model today? Refused when the
+   * worker is stopped, when all shops together reached the daily cap, or when this shop reached its own cap,
+   * so one busy shop can't use up the day for every other shop.
+   */
+  async allow(day: string, companyId: string): Promise<{ ok: true } | { ok: false; reason: "stopped" | "daily_cap" | "shop_cap" }> {
+    if (!(await this.mayStart()).ok) return { ok: false, reason: "stopped" };
+    if (((await this.kv.get<number>(`spend:${day}`)) ?? 0) >= this.opts.dailyCap) return { ok: false, reason: "daily_cap" };
+    const per = this.opts.perCompanyCap;
+    if (per !== undefined && ((await this.kv.get<number>(`spend:${day}:${companyId}`)) ?? 0) >= per) return { ok: false, reason: "shop_cap" };
+    return { ok: true };
+  }
+  /** After a job: records what it really used, for the day and for the shop (even past a cap). */
+  async record(day: string, companyId: string, tokens: number): Promise<void> {
+    if (!(tokens > 0)) return;
+    await this.kv.put(`spend:${day}`, ((await this.kv.get<number>(`spend:${day}`)) ?? 0) + tokens);
+    await this.kv.put(`spend:${day}:${companyId}`, ((await this.kv.get<number>(`spend:${day}:${companyId}`)) ?? 0) + tokens);
+  }
 
   async mayStart(): Promise<{ ok: true } | { ok: false; reason: string }> {
     const stopped = await this.kv.get<string>("stopped");

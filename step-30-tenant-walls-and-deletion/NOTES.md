@@ -24,7 +24,7 @@
 
 ## Still to do
 
-- **Her retention decision first** (the step asks for it before the script's defaults count): how long each kept record stays after a shop leaves, and why.
+- Retention is decided (her "40a": 1 year, then what a professional says). The scheduled job that deletes after 1 year comes with step 33.
 - A Worker call that deletes a member's conversation Durable Object (`delete-conversation`); not built.
 - The injected-invoice attack test with a recorded model answer, plus Workflow and webhook crossings in `test/cross-tenant/`. The existing suites cover the API, MCP, WhatsApp links and approval links.
 - Per-company connector credentials: none exist yet (no bank feed or wallet per shop beyond the one made-up mapping, D15).

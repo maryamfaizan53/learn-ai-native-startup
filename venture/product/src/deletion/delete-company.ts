@@ -3,7 +3,7 @@
 // conversation Durable Objects, Workflow history, logs, Groq, Meta) can't be reached from here: they are
 // listed as "not_deletable_here" with how to delete them, so the founder finishes them by hand.
 //
-// RETENTION (co-founder's draft defaults, 14 Dec 2026; the founder's decision is pending, see decision log):
+// RETENTION (the founder's "40a", 14 Dec 2026: kept records are deleted 1 year after the shop leaves):
 // everything is deleted except
 //   - door_decisions: kept (who did what, when; no amounts, no names) as proof that each posting was approved;
 //   - case_records: the content is erased and an erasure record appended; the skeleton (type, times) is kept.
@@ -18,7 +18,7 @@ const PLAN: Plan[] = [
   { store: "customers", count: "SELECT count(*) FROM customers WHERE company_id = $1", run: "DELETE FROM customers WHERE company_id = $1", action: "deleted" },
   { store: "udhaar_proposals", count: "SELECT count(*) FROM udhaar_proposals WHERE company_id = $1", run: "DELETE FROM udhaar_proposals WHERE company_id = $1", action: "deleted" },
   { store: "door_replies", count: "SELECT count(*) FROM door_replies WHERE company_id = $1", run: "DELETE FROM door_replies WHERE company_id = $1", action: "deleted" },
-  { store: "door_decisions", count: "SELECT count(*) FROM door_decisions WHERE company_id = $1", action: "kept", note: "draft default: proof of approvals; holds no names or amounts" },
+  { store: "door_decisions", count: "SELECT count(*) FROM door_decisions WHERE company_id = $1", action: "kept", note: "kept 1 year (founder's 40a): proof of approvals; holds no names or amounts" },
   { store: "case_records", count: "SELECT count(*) FROM case_records WHERE company_id = $1",
     run: `UPDATE case_records SET body = '{"erased": true}'::jsonb WHERE company_id = $1 AND body <> '{"erased": true}'::jsonb`,
     after: `SELECT count(*) FROM case_records WHERE company_id = $1 AND body <> '{"erased": true}'::jsonb`,
