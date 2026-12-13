@@ -1,0 +1,37 @@
+# Step 23: Long work in the chat (notes)
+
+**Done when:** *(founder writes the step's "Done when" sentence)*
+
+> Built 13 December 2026 by the co-founder, on made-up companies only. Not deployed.
+
+## What is built
+
+- **Long-work tools** in the MCP server (`venture/product/src/mcp/server.ts`):
+  - `start_close` returns a job handle at once; it is the step 19 Workflow's instance id;
+  - `get_job_status` reports the job's status, for this shop's jobs only;
+  - `approve_close` asks the owner to confirm.
+- In the Worker these use the real Workflow (`workflowJobs` in `src/worker/index.ts`); in tests, a fake (`src/process/jobs.ts`).
+- **How the confirmation works:**
+  - `approve_close` asks the person through the app's form (MCP elicitation), and its state is **sealed with HMAC** (`src/mcp/seal.ts`). The seal is bound to the company, person, tool, exact arguments and a 10-minute expiry.
+  - The person's role is re-read from the database at the moment of confirming, so an owner demoted mid-run is refused with a clear reason.
+- **The fallback is not the step's two-call fallback.** For an app that can't show a form, the tool returns the step 20 **signed approval link**. A second tool call could be made by the model itself, while the link needs the owner signed in and pressing a button. This is a co-founder choice, so it is on the founder's question list.
+- **Events** (`createMemoryJobEvents`) carry only company, job id, status and time, and go only to that company's subscribers.
+  - **Not yet on a Cloudflare Queue:** creating the Queue is part of the next deploy (her yes).
+  - **MCP Tasks** (`tasks/get`) are not used yet. The SDK has them, but which apps support them needs checking against the current client support matrix before relying on them. `get_job_status` works everywhere meanwhile.
+- **Tests:** `test/long-work/long-work.test.ts` has 9 tests:
+  - the job handle comes back at once and is the same for a repeated month;
+  - status is reported for the right company only;
+  - events reach the same company only, with no contents;
+  - confirm, no and decline;
+  - an app without forms gets the signed link;
+  - a demoted owner is refused;
+  - another company's job is refused;
+  - the seal refuses another person, company, tool, changed arguments, expiry and a forged seal.
+- All tests: 154 pass, with 18 live Neon tests skipped here.
+
+## Pending (needs the founder)
+
+- Her "Done when" sentence and reflection.
+- Her own `docs/long-work.md`, and her decision on the fallback.
+- The talk-through (the customer who goes to lunch).
+- Staging deploy (her yes), with the Queue and the `MCP_SEAL_KEY` secret, then `claude.png` and `chatgpt.png`.

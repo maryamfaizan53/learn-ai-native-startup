@@ -35,13 +35,37 @@ import { createMcpHandler } from "agents/mcp/server";
 import { buildMcpServer } from "../mcp/server.ts";
 import { resolveTenant, type Tenant } from "../tenant/tenant.ts";
 import type { Door } from "../dsor/door.ts";
+import { ownsJob, type Jobs, type JobStatus } from "../process/jobs.ts";
+
+/** Step 23: jobs backed by the step 19 Workflow; the instance id is the task handle. */
+function workflowJobs(env: Env): Jobs {
+  return {
+    async startClose(ctx, period) {
+      const jobId = closeId(ctx.companyId, period);
+      await startOnce(env.UDHAAR_CLOSE, jobId, { companyId: ctx.companyId, period }); // company from the sign-in only
+      return { jobId };
+    },
+    async status(ctx, jobId) {
+      if (!ownsJob(ctx, jobId)) return null;
+      try {
+        const s = await (await env.UDHAAR_CLOSE.get(jobId)).status();
+        const known: JobStatus[] = ["queued", "running", "waiting", "complete", "errored", "terminated"];
+        return { jobId, status: (known.includes(s.status as JobStatus) ? s.status : "unknown") as JobStatus };
+      } catch { return null; }
+    },
+    async ownerConfirmed(ctx, jobId) {
+      if (!ownsJob(ctx, jobId)) throw new Error("not found");
+      await (await env.UDHAAR_CLOSE.get(jobId)).sendEvent({ type: "owner-check", payload: { answer: "haan", userId: ctx.userId } });
+    },
+  };
+}
 
 // Step 21: one stateless MCP handler for the Worker, created once. Each request's verified tenant and door
 // reach the factory through authInfo.extra, set below after the tenant module has resolved the caller.
 const mcpHandler = createMcpHandler((c) => {
-  const extra = (c.authInfo as { extra?: { tenant: Tenant; door: Door } } | undefined)?.extra;
+  const extra = (c.authInfo as { extra?: { tenant: Tenant; door: Door; longWork?: any } } | undefined)?.extra;
   if (!extra) throw new Error("MCP request without a verified tenant");
-  return buildMcpServer({ door: extra.door, tenant: extra.tenant, log: (e) => console.log(JSON.stringify({ at: "mcp", ...e })) });
+  return buildMcpServer({ door: extra.door, tenant: extra.tenant, longWork: extra.longWork, log: (e) => console.log(JSON.stringify({ at: "mcp", ...e })) });
 }, { route: "/mcp" });
 
 export interface Env {
@@ -65,6 +89,7 @@ export interface Env {
   WHATSAPP_TOKEN: string; // Cloud API access token
   WHATSAPP_PHONE_NUMBER_ID: string;
   WHATSAPP_GRAPH_VERSION: string; // e.g. the version shown in Meta's app dashboard; never guessed in code
+  MCP_SEAL_KEY: string; // step 23: seals confirmation state; 32+ characters, a secret
 }
 
 /** One coordinator per worker: the day's budget, a lock per company and period, and a stop switch. */
@@ -254,7 +279,14 @@ export default {
       const t = await resolveTenant(betterAuthSessions(createAuth(env)), authority, req);
       if (!t.ok) return new Response(t.reason, { status: t.status, headers: t.status === 401 ? { "www-authenticate": "Bearer" } : {} });
       const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
-      return mcpHandler.fetch(req, { authInfo: { token: "verified-by-tenant-module", clientId: "ledger-desk", scopes: [], extra: { tenant: t.tenant, door } } as any });
+      const longWork = env.MCP_SEAL_KEY ? {
+        jobs: workflowJobs(env),
+        sealKey: env.MCP_SEAL_KEY,
+        approvalLink: async (companyId: string, userId: string, jobId: string) =>
+          `${env.BETTER_AUTH_URL}/approve?t=${encodeURIComponent(await mintApprovalToken(env.APPROVAL_LINK_SECRET, { companyId, userId, action: "approve_close", ref: jobId }, 24 * 3600))}`,
+        currentRole: (companyId: string, userId: string) => authority.roleOf(companyId, userId),
+      } : undefined;
+      return mcpHandler.fetch(req, { authInfo: { token: "verified-by-tenant-module", clientId: "ledger-desk", scopes: [], extra: { tenant: t.tenant, door, longWork } } as any });
     }
     if (url.pathname === "/webhook/whatsapp" && req.method === "GET") {
       // Meta's one-time webhook check: echo the challenge only if the verify token matches ours.

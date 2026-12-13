@@ -9,13 +9,27 @@ import { z } from "zod";
 import { McpServer, acceptedContent, inputRequired } from "@modelcontextprotocol/server";
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
 import { REVIEW_HTML } from "../screens/review.generated.ts";
+import { ownsJob, type Jobs } from "../process/jobs.ts";
+import { seal, unseal } from "./seal.ts";
 import { may, type Action } from "../auth/roles.ts";
 import { Refused, type Door } from "../dsor/door.ts";
 import type { Tenant } from "../tenant/tenant.ts";
 import { udhaarTools } from "../tools/udhaar.ts";
 
 export type CallLog = (e: { companyId: string; tool: string; correlationId: string; outcome: "ok" | "refused" | "error" }) => void;
-export type McpDeps = { door: Door; tenant: Tenant; log?: CallLog; correlationId?: () => string };
+export type McpDeps = {
+  door: Door; tenant: Tenant; log?: CallLog; correlationId?: () => string;
+  /** Step 23 (long work). Without these, the long-work tools are not offered. */
+  longWork?: {
+    jobs: Jobs;
+    sealKey: string; // 32+ characters, a secret
+    /** The signed approval link (step 20), used when the app can't show a confirmation form. */
+    approvalLink(companyId: string, userId: string, jobId: string): Promise<string>;
+    /** Re-reads the person's role now (database), before anything consequential. */
+    currentRole(companyId: string, userId: string): Promise<string | undefined>;
+    now?: () => number;
+  };
+};
 
 const text = (t: string) => ({ type: "text" as const, text: t });
 const confirmAnswer = z.object({ answer: z.enum(["yes", "no", "new_customer"]).describe("haan = yes, nahi = no, new_customer = yeh koi aur shakhs hai") });
@@ -131,7 +145,69 @@ export function buildMcpServer(deps: McpDeps) {
     return { content: [text(r.status === "posted" ? "Record ho gaya." : r.status === "discarded" ? "Record nahi kiya." : `Status: ${r.status}`)], structuredContent: r };
   }));
 
+  if (deps.longWork) registerLongWork(server, deps, guarded as any);
   return server;
+}
+
+function registerLongWork(server: McpServer, deps: McpDeps, guarded: <T>(tool: string, action: Action, work: () => Promise<T>) => Promise<T | { isError: boolean; content: { type: "text"; text: string }[] }>) {
+  const lw = deps.longWork!;
+  const { tenant } = deps;
+  const period = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).describe("The month to close, as yyyy-mm");
+  const jobId = z.string().min(1).max(100).describe("The job id start_close returned");
+  const confirmSchema = z.object({ confirm: z.boolean().describe("true = haan, ye hisaab sahi hai") });
+
+  server.registerTool("start_close", {
+    title: "Start the month's udhaar close",
+    description: "Starts closing one month's udhaar book. Returns a job id at once; the work runs in the background and later asks the owner to confirm. Starting the same month twice returns the same job.",
+    inputSchema: z.strictObject({ period }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+  }, async ({ period: p }) => guarded("start_close", "start_close", async () => {
+    const r = await lw.jobs.startClose(tenant.ctx, p);
+    return { content: [text(`Started. Job id ${r.jobId}. I will need the owner's confirmation when the summary is ready; ask me for its status any time.`)], structuredContent: r };
+  }));
+
+  server.registerTool("get_job_status", {
+    title: "Status of a job",
+    description: "The status of a job this shop started (running, waiting for the owner, complete, or failed). No record contents.",
+    inputSchema: z.strictObject({ jobId }),
+    annotations: { readOnlyHint: true },
+  }, async ({ jobId: id }) => guarded("get_job_status", "get_job_status", async () => {
+    const st = ownsJob(tenant.ctx, id) ? await lw.jobs.status(tenant.ctx, id) : null;
+    if (!st) return { isError: true, content: [text("No such job for this shop.")] };
+    return { content: [text(`Job ${st.jobId}: ${st.status}.`)], structuredContent: st };
+  }));
+
+  server.registerTool("approve_close", {
+    title: "Owner confirms the month's udhaar summary",
+    description: "Asks the owner to confirm the month's udhaar summary for a waiting close. The owner answers in the app's own form, or through a signed link if the app has no forms. You cannot confirm for the owner.",
+    inputSchema: z.strictObject({ jobId }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+  }, async ({ jobId: id }, ctx) => guarded("approve_close", "approve_close", async () => {
+    const st = ownsJob(tenant.ctx, id) ? await lw.jobs.status(tenant.ctx, id) : null;
+    if (!st) return { isError: true, content: [text("No such job for this shop.")] };
+    if (st.status !== "waiting") return { isError: true, content: [text(`This close is ${st.status}, not waiting for a confirmation.`)] };
+    const binding = { companyId: tenant.ctx.companyId, userId: tenant.ctx.userId, tool: "approve_close", args: { jobId: id } };
+    const state = ctx.mcpReq.requestState<string>();
+    const said = acceptedContent(ctx.mcpReq.inputResponses, "confirm", confirmSchema);
+    if (state !== undefined || said !== undefined) {
+      const v = state === undefined ? { ok: false as const, reason: "missing state" } : await unseal(lw.sealKey, state, binding, lw.now?.());
+      if (!v.ok) return { isError: true, content: [text(`Refused: ${v.reason}. Ask again.`)] };
+      if (said?.confirm !== true) return { content: [text("Not confirmed. Nothing changed.")] };
+      const role = await lw.currentRole(tenant.ctx.companyId, tenant.ctx.userId); // authority at the moment of the act
+      if (role !== "owner") return { isError: true, content: [text("Refused: only the owner can confirm, checked just now.")] };
+      await lw.jobs.ownerConfirmed(tenant.ctx, id);
+      return { content: [text("Confirmed. The close will finish and send the report.")] };
+    }
+    const canAsk = !!server.server.getClientCapabilities()?.elicitation;
+    if (!canAsk) {
+      const link = await lw.approvalLink(tenant.ctx.companyId, tenant.ctx.userId, id);
+      return { content: [text(`This app can't show a confirmation form. The owner should open this link, sign in and press 'Theek hai': ${link}`)] };
+    }
+    return inputRequired({
+      inputRequests: { confirm: inputRequired.elicit({ message: "Is mahine ka udhaar hisaab (WhatsApp par bheja hua) sahi hai? Haan ho to tick karein.", requestedSchema: confirmSchema }) },
+      requestState: await seal(lw.sealKey, binding, 10 * 60, lw.now?.()),
+    });
+  }));
 }
 
 export const REVIEW_URI = "ui://ledger-desk/udhaar-review.html";
