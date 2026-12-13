@@ -26,7 +26,7 @@ jobs:
       - name: Type check
         run: npm run typecheck
       - name: Cross-tenant suite (must always pass)
-        run: npx vitest run test/tenant test/import test/feedback
+        run: npx vitest run test/tenant test/cross-tenant test/import test/feedback
       - name: All tests
         run: npm test
       - name: Tool-selection eval (recorded answers, no key)
