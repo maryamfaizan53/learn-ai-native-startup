@@ -1,6 +1,7 @@
 # Step 21: Your product as an MCP connector (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when:** "maine Ledger Desk ko Claude aur ChatGPT ke liye connector banaya, jis mein AI khud entry pakki nahi kar sakta; owner form mein jawab deta hai."
+*(founder, 13 Dec 2026; the co-founder's suggested line, which she accepted: "19 theek, 20 theek, 21 theek")*
 
 > Built 13 December 2026 by the co-founder, on made-up companies only. Not deployed.
 
@@ -30,7 +31,7 @@
 
 ## Pending (needs the founder)
 
-- Her "Done when" sentence and reflection.
+- Her reflection.
 - Rewrite `mcp-tools.md` in her own words.
 - Run `npm run tool-selection` and decide on a description change for every miss.
 - The talk-through (five customer requests).

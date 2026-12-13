@@ -1,6 +1,7 @@
 # Step 22: Your first MCP App (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when:** "maine ek screen banayi jahan owner intezar wali entries dekh kar Haan ya Nahi daba sake, aur Haan par dobara poocha jata hai."
+*(founder, 13 Dec 2026; the co-founder's suggested line, which she accepted: "19 theek, 20 theek, 21 theek")*
 
 > Built 13 December 2026 by the co-founder, on made-up companies only. Not deployed.
 
@@ -27,7 +28,7 @@
 
 ## Pending (needs the founder)
 
-- Her "Done when" sentence and reflection.
+- Her reflection.
 - Her own sketch in `docs/screens.md`, and her decisions on React and the payload budget.
 - The talk-through.
 - A staging deploy (her yes) with OAuth (step 21), then `claude.png`, `chatgpt.png` and `text.png`.

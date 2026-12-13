@@ -1,6 +1,7 @@
 # Step 20: The customer door (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when:** "maine dukaan ka darwaza banaya: kaun andar aaye (sign in), WhatsApp number ka jorna, staff sirf balance dekhe, aur mahine ka hisaab sirf link se pakka ho; doosri dukaan ka data kabhi na dikhe, ye tests se saabit kiya."
+*(founder, 13 Dec 2026; the co-founder's suggested line, which she accepted: "19 theek, 20 theek, 21 theek")*
 
 > Built 13 December 2026 by the co-founder (Claude), on made-up companies and numbers only, while the founder answers questions one at a time. Nothing in this step is deployed yet: deploying needs her yes, and the WhatsApp part needs her own Meta developer account.
 
@@ -36,7 +37,7 @@
 
 ## Pending (needs the founder)
 
-- Her "Done when" sentence and reflection.
+- Her reflection.
 - The role table talk-through (step 7 of the README), and her decision on the questions sent through the coordinator.
 - A Meta developer app with the free test number, then the secrets on her screen only: `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_GRAPH_VERSION`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` and `APPROVAL_LINK_SECRET`.
 - Deploy (her yes), a sign-in page, and her own three break-in attempts (README step 6), recorded here.
