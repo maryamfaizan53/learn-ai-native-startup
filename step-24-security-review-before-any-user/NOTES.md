@@ -2,7 +2,8 @@
 
 **Defence 3 video:** *(the founder records it and puts the link here, at the top)*
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when:** "maine pehle user se pehle security review kiya: 15 khatre dhoondhe, jo zaroori the theek kiye, baaqi likh kar accept kiye, aur phone kho jane wala khatra 14 Jan ko dobara dekhungi."
+*(founder, 13 Dec 2026; the co-founder's suggested line, which she accepted: "22 theek, 23 theek, 24 theek")*
 
 > Prepared 13 December 2026 by the co-founder. No real user and no real data yet.
 
@@ -20,7 +21,7 @@
 
 ## Pending (needs the founder)
 
-- Her "Done when" sentence and reflection.
+- Her reflection.
 - Answer the threat-model question, and mark each finding "fix" or "accept" (with a reason and a date to revisit). The co-founder then writes a failing test and fixes each one marked "fix".
 - A staging deploy (her yes), then the red-team run.
 - Her own line-by-line pass (README step 5).

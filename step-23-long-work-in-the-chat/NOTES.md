@@ -1,6 +1,7 @@
 # Step 23: Long work in the chat (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when:** "maine mahine ka hisaab lambe kaam ki tarah chalaya: owner chat mein shuru kare, status pooche, aur band karne ki manzoori form ya link se de, AI khud nahi."
+*(founder, 13 Dec 2026; the co-founder's suggested line, which she accepted: "22 theek, 23 theek, 24 theek")*
 
 > Built 13 December 2026 by the co-founder, on made-up companies only. Not deployed.
 
@@ -31,7 +32,7 @@
 
 ## Pending (needs the founder)
 
-- Her "Done when" sentence and reflection.
+- Her reflection.
 - Her own `docs/long-work.md`, and her decision on the fallback.
 - The talk-through (the customer who goes to lunch).
 - Staging deploy (her yes), with the Queue and the `MCP_SEAL_KEY` secret, then `claude.png` and `chatgpt.png`.

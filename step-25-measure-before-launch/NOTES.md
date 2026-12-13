@@ -1,6 +1,7 @@
 # Step 25: Measure before launch (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when:** "maine pilot se pehle naap tay kiya: 5 mein se 3 dukaanein 3+ entries, 90% pehli baar haan, 1 likha hua paise ka wada, 1 khud se referral; aur apna andaza (3 aur 1) pehle likh diya."
+*(founder, 13 Dec 2026; the co-founder's suggested line, which she accepted: "22 theek, 23 theek, 24 theek")*
 
 > Prepared 13 December 2026 by the co-founder. No real shop yet; every number below is made up.
 
@@ -37,5 +38,5 @@
 
 ## Pending (needs the founder)
 
-- Her "Done when" sentence and reflection.
+- Her reflection.
 - Check the survey wording.
