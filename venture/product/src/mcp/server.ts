@@ -61,7 +61,7 @@ export function buildMcpServer(deps: McpDeps) {
   const balanceOut = z.object({ asOf: z.string(), balances: z.array(z.object({ name: z.string(), balance: z.string(), currency: z.literal("PKR"), entries: z.number(), entryKeys: z.array(z.string()) })) });
   server.registerTool("udhaar_balances", {
     title: "Udhaar balances",
-    description: tools.udhaar_balances.description + " Use for 'kis ka kitna baaki hai', 'who owes me', a customer's balance. Not for adding an entry.",
+    description: tools.udhaar_balances.description + " Use for 'kis ka kitna baaki hai', 'who owes me', a customer's balance. Not for adding an entry. It does not send messages or reminders to customers.",
     inputSchema: tools.udhaar_balances.input,
     outputSchema: balanceOut,
     annotations: { readOnlyHint: true },

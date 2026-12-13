@@ -54,4 +54,4 @@
   - MISS #7 "Show me the entries I haven't confirmed yet": chose `udhaar_review`, expected `udhaar_pending`.
   - MISS #16 "Customer ko reminder bhej do ke paise wapas kare": chose `udhaar_balances`, expected none (no tool sends reminders).
   - Both misses #6 and #7 are read-only, and the screen also shows the pending entries, so the owner still sees the right thing. #16 shows balances instead of saying "reminders aren't available". No miss posts anything.
-  - Her decision on each miss: pending (questions sent 14 Dec).
+  - Her decisions (14 Dec): #6 and #7 accept either tool ("37 a"); #16 description now says it sends no messages or reminders ("38 a"); re-run on her laptop ("39 haan"), result pending.
