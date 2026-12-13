@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": [
+      "es2023",
+      "dom"
+    ],
+    "types": []
+  },
+  "include": [
+    "src/screens/review/**/*.ts"
+  ],
+  "exclude": []
+}
