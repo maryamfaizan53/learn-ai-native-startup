@@ -46,3 +46,15 @@
 3. **Keeps the object awake:** a search of `src/` for setTimeout, setInterval, 'while (' and 'await new Promise' finds nothing.
 4. **Trusting a signal:** the slice uses no signals. The owner's yes comes from the channel's message, and from step 20 the shop comes from the linked number only.
 5. **Shared state between conversations:** the only module-scope values are constants (PERMISSIONS, TEST_CTX, the YES/NO word lists, schemas, time constants). The door, its proposals and `answered` are created per object.
+
+## Fix: waiting entries kept in storage (the founder's yes, "han", 13 Dec 2026)
+
+- Tests came first and were seen failing: a `DoorStore` contract (memory and Neon on PGlite), and "a restart loses nothing". In that test a new door, standing in for a restarted object, confirms a proposal made before the restart, and it posts once.
+- **Built:**
+  - `src/dsor/store.ts` (memory) and `src/dsor/store-neon.ts`;
+  - `migrations/003_door.sql`: `udhaar_proposals`, `door_decisions` (append-only, `ledger_app` cannot update or delete it) and `door_replies`, all under forced RLS;
+  - the door and the worker now keep proposals, decisions and replies there;
+  - the DO wrapper uses the Neon store.
+- **Test edits, stated honestly:** two existing tests changed only from `door.decisions(...)` and `door.pending(...)` to `await ...`, because the store is async now. No assertion changed.
+- **Applied to Neon dev.** 60/60 pass here, and 11 live-Neon tests (port plus store) are skipped until the founder runs `npm run test:neon`.
+- **Still pending:** the founder's own 33.8 check (the Select-String result).

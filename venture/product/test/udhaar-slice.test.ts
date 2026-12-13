@@ -112,7 +112,7 @@ describe("door (named after DSoR requirements; not a conformance claim)", () => 
   it("a refusal is recorded as a decision before the answer", async () => {
     const { tools, door } = setup();
     await expect(tools.udhaar_balances.run(staff, {})).rejects.toThrow();
-    const log = door.decisions(owner);
+    const log = await door.decisions(owner);
     expect(log.at(-1)).toMatchObject({ operation: "udhaar_balances", outcome: "refused" });
   });
 
@@ -130,7 +130,7 @@ describe("door (named after DSoR requirements; not a conformance claim)", () => 
     const { tools, door } = setup();
     const p = await tools.propose_udhaar.run(owner, { messageId: "m1", customerName: "C", kind: "udhaar", amount: "10" });
     await tools.confirm_udhaar.run(owner, { proposalId: p.proposalId, answer: "yes" });
-    const ops = door.decisions(owner).map((d) => `${d.operation}:${d.outcome}`);
+    const ops = (await door.decisions(owner)).map((d) => `${d.operation}:${d.outcome}`);
     expect(ops).toEqual(["propose_udhaar:allowed", "confirm_udhaar:intent", "confirm_udhaar:posted"]);
   });
 

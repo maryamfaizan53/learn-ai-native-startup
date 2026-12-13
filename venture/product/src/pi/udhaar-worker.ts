@@ -70,22 +70,21 @@ export async function openUdhaarWorker(opts: {
   registry.install(extension);
   const harness = await Harness.open(opts.storage, { models: opts.models, registry, ...(opts.onWake ? { onWake: opts.onWake } : {}) }, context);
   const root = await harness.root(context, { agent: { model: opts.model, instructions: INSTRUCTIONS, maxTurns: 4 } });
-  // Replies already given to a plain yes/no, by message id, so a redelivered "haan" never posts twice.
-  // In memory here; the Durable Object host keeps it in the object's storage (step 18 DO wrapper).
-  const answered = new Map<string, string>();
+  // Replies already given to a plain yes/no are kept in the door's store (Neon), by message id,
+  // so a redelivered "haan" never posts twice, even after a restart.
 
   return {
     harness,
     /** One owner message. `messageId` is the channel's id for it (WhatsApp message id), the idempotency key. */
     async handle(text: string, messageId: string): Promise<string> {
-      const seen = answered.get(messageId);
+      const seen = await opts.door.store.getReply(opts.ctx, messageId);
       if (seen !== undefined) return `Ye pehle hi ho chuka hai. ${seen}`;
       // "haan" alone, or "haan 2" to pick the second waiting entry.
       const m = /^(.*?)(?: (\d{1,2}))?$/.exec(norm(text))!;
       const t = m[1];
       const pick = m[2] ? Number(m[2]) : undefined;
       const answer = YES.has(t) ? "yes" : NO.has(t) ? "no" : NEW.has(t) ? "new_customer" : undefined;
-      const waiting = opts.door.pending(opts.ctx);
+      const waiting = await opts.door.pending(opts.ctx);
       if (answer && waiting.length > 0) {
         if (pick === undefined && waiting.length > 1) {
           return `Ek se zyada entries intezar mein hain. kaunsi? Jawab number ke saath dein, jaise "haan 1" ya "nahi 2":\n${waiting.map((w, i) => `${i + 1}. ${w.question}`).join("\n")}`;
@@ -98,7 +97,7 @@ export async function openUdhaarWorker(opts: {
           r.status === "discarded" ? "Theek hai, record nahi kiya. Sahi entry dobara bhej dein." :
           r.status === "already_posted" ? "Ye pehle hi record ho chuka hai." :
           "Abhi pakka nahi keh sakte ke record hua ya nahi. Hum check kar ke batayenge.";
-        answered.set(messageId, reply);
+        await opts.door.store.putReply(opts.ctx, messageId, reply);
         return reply;
       }
       const submission = await root.submit({ type: "input", content: text, requestId: messageId }, context);

@@ -88,7 +88,7 @@ describe("udhaar worker (Pi Durable)", () => {
     const w = await openUdhaarWorker({ storage: new MemoryStorage(), ...fm, door, ctx: owner });
     const [a, b] = await Promise.all([w.handle("Customer One 100 udhaar", "wa-1"), w.handle("Customer Two 200 udhaar", "wa-2")]);
     expect([a, b].join(" | ")).toMatch(/Customer One.*\|.*Customer Two/);
-    expect(door.pending(owner)).toHaveLength(2);
+    expect(await door.pending(owner)).toHaveLength(2);
     await w.close();
   });
 
@@ -131,7 +131,7 @@ describe("udhaar worker (Pi Durable)", () => {
     const w2 = await openUdhaarWorker({ storage: await openNodeSqliteStorage(file), ...second, door: slowDoor, ctx: owner });
     w2.resume();
     expect(await w2.waitFor("wa-1")).toMatch(/sahi hai\?/);
-    expect(door.pending(owner)).toHaveLength(1); // the rerun found the same proposal, not a second one
+    expect(await door.pending(owner)).toHaveLength(1); // the rerun found the same proposal, not a second one
     await w2.close();
   }, 20_000);
 });

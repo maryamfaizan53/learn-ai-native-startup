@@ -10,6 +10,7 @@ import { openDurableObjectSqliteStorage } from "@earendil-works/pi-durable/stora
 import { neonTenantDb } from "../db/neon.ts";
 import { createMemoryAuthority } from "../dsor/authority.ts";
 import { createDoor } from "../dsor/door.ts";
+import { createNeonDoorStore } from "../dsor/store-neon.ts";
 import { createNativeNeonUdhaarPort } from "../dsor/native-neon.ts";
 import type { TenantContext } from "../dsor/types.ts";
 import { openUdhaarWorker } from "../pi/udhaar-worker.ts";
@@ -34,8 +35,10 @@ export class Conversation extends DurableObject<Env> {
       if (current === null || current > fallback) await ctx.storage.setAlarm(fallback);
       const models = createModels();
       models.setProvider(groqProvider());
+      const db = neonTenantDb(env.DATABASE_URL);
       const door = createDoor({
-        port: createNativeNeonUdhaarPort(neonTenantDb(env.DATABASE_URL)),
+        port: createNativeNeonUdhaarPort(db),
+        store: createNeonDoorStore(db),
         authority: createMemoryAuthority({ [TEST_CTX.companyId]: { [TEST_CTX.userId]: "owner" } }),
       });
       this.#worker = await openUdhaarWorker({
