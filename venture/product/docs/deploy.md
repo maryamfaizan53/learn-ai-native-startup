@@ -43,3 +43,9 @@ Each one is set with `npx wrangler secret put <NAME> --env production` (or `--en
 ## Rolling back
 
 `npx wrangler rollback` returns to the previous version. A migration is never rolled back by hand: a new migration fixes it.
+
+## Deploy history
+
+| Date | Worker | Version | What was checked | Who said yes |
+| --- | --- | --- | --- | --- |
+| 14 Dec 2026 (about 03:07 Karachi) | `ledger-desk-staging` (`https://ledger-desk-staging.<her-subdomain>.workers.dev`) | `267a9715` | it bundled (1110.92 KiB gzip), with bindings for 2 Durable Objects, 2 Workflows and the caps 60,000 / 20,000; secrets not set yet | the founder ("44: a") |
