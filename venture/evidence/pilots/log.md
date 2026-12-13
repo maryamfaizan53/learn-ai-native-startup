@@ -15,5 +15,17 @@
 | 2026-12-15 | Grocer D | | | | | |
 | 2026-12-15 | Grocer E | | | | | |
 
+## Imported: old records, 11 to 13 Dec 2026 (her "11a": opening balances only, never in the pilot numbers)
+
+Reported by the founder on 14 Dec 2026. The names and amounts stay in her private sheet. Only the customer counts are here.
+
+| Shop | Customers with an opening balance | Imported into the system? |
+| --- | --- | --- |
+| Grocer A | 4 | not yet (needs a deploy, through the import) |
+| Grocer B | 3 | not yet |
+| Grocer C | 3 | not yet |
+| Grocer D | 3 | not yet |
+| Grocer E | 3 | not yet |
+
 **Written promises to pay** (a redacted copy in this folder, with the date): none yet.
 **Referrals without being asked:** none yet.
