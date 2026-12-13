@@ -25,6 +25,7 @@ import { createNeonAcceptOnce } from "../events/accept-once-neon.ts";
 import { createNeonAuthority } from "../tenant/authority-neon.ts";
 import { betterAuthSessions, createAuth } from "../auth/better-auth.ts";
 import { apiV1 } from "../api/v1.ts";
+import { createNeonFeedbackStore } from "../feedback/feedback.ts";
 import { verifyMetaSignature } from "../channels/whatsapp/verify.ts";
 import { parseInbound } from "../channels/whatsapp/parse.ts";
 import { handleInbound } from "../channels/whatsapp/handler.ts";
@@ -297,7 +298,7 @@ export default {
       const db = neonTenantDb(env.DATABASE_URL);
       const authority = authorityFor(db);
       const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
-      return apiV1({ door, authority, sessions: betterAuthSessions(createAuth(env)), links: createNeonLinkStore(db) }, req);
+      return apiV1({ door, authority, sessions: betterAuthSessions(createAuth(env)), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db) }, req);
     }
     if (url.pathname === "/mcp") {
       const db = neonTenantDb(env.DATABASE_URL);

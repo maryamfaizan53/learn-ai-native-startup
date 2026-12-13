@@ -7,9 +7,13 @@ import { udhaarTools } from "../tools/udhaar.ts";
 import { resolveTenant, type SessionSource } from "../tenant/tenant.ts";
 import type { Authority } from "../dsor/authority.ts";
 import type { LinkStore } from "../channels/whatsapp/links.ts";
+import { PersonalDetails, type FeedbackStore } from "../feedback/feedback.ts";
 import { may } from "../auth/roles.ts";
+import { z } from "zod";
 
-export type ApiDeps = { door: Door; sessions: SessionSource; authority: Authority; links?: LinkStore };
+const ImportBody = z.strictObject({ csv: z.string().max(100_000), confirmBatch: z.string().regex(/^[0-9a-f]{16}$/).optional() });
+
+export type ApiDeps = { door: Door; sessions: SessionSource; authority: Authority; links?: LinkStore; feedback?: FeedbackStore };
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
@@ -27,6 +31,12 @@ export async function apiV1(deps: ApiDeps, req: Request): Promise<Response> {
     }
     if (req.method === "POST" && url.pathname === "/api/v1/udhaar/propose") return json(200, await tools.propose_udhaar.run(ctx, await req.json()));
     if (req.method === "POST" && url.pathname === "/api/v1/udhaar/confirm") return json(200, await tools.confirm_udhaar.run(ctx, await req.json()));
+    if (req.method === "POST" && url.pathname === "/api/v1/feedback" && deps.feedback) {
+      if (!may(role, "send_feedback")) return json(403, { error: "not allowed" });
+      await deps.feedback.add(ctx, await req.json(), role === "staff" ? "staff" : "owner");
+      return json(200, { recorded: true });
+    }
+    if (req.method === "POST" && url.pathname === "/api/v1/import/opening-balances") return json(200, await deps.door.importOpeningBalances(ctx, ImportBody.parse(await req.json())));
     if (req.method === "POST" && url.pathname === "/api/v1/whatsapp/link-code" && deps.links) {
       if (!may(role, "link_whatsapp")) return json(403, { error: "not allowed" });
       return json(200, { code: await deps.links.issueCode(ctx), expiresInMinutes: 10, howTo: "Send 'link <code>' from your WhatsApp" });
@@ -34,6 +44,7 @@ export async function apiV1(deps: ApiDeps, req: Request): Promise<Response> {
     return json(404, { error: "not found" });
   } catch (e) {
     if (e instanceof Refused) return json(403, { error: e.message });
+    if (e instanceof PersonalDetails) return json(400, { error: e.message });
     if (e instanceof SyntaxError || (e as { name?: string })?.name === "ZodError") return json(400, { error: "bad input" });
     throw e;
   }
