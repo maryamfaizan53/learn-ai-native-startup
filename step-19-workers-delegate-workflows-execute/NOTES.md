@@ -60,3 +60,9 @@ Claude argued against 2-a (two doors could start the close twice; waiting days f
   - Checked in Neon dev as `ledger_app` for `test-shop-1`. `case_records` has three rows in order: an episode (*observed*, "balances read for 2026-12", recorded by `system:close`), then a decision (*inferred*, "send the month's udhaar summary", with KSoR `[]`), then a claim (*confirmed*, "owner confirmed the 2026-12 udhaar balances", recorded by `test-owner-1`).
   - `owner_messages` has two rows. The first is the summary (`...:summary`): "2026-12 ka udhaar hisaab: Akram: Rs 700.00 Bilal: Rs 800.00". The second is the report (`...:report`).
   - `workflow.png` (a screenshot of the step history from the Cloudflare dashboard) is **pending from the founder**.
+
+## Reflection (founder's own words, 13 Dec 2026)
+
+- **What I learned:** "2a se 2d pe islye gai k hisaab do baar band ho sakta hai."
+- **What was hard and how I got past it:** "deploy to easily hogaya asan tha"
+- **What I will learn next on my own:** "agle step me iska agla part kese build kia jata hai wo hoga"
