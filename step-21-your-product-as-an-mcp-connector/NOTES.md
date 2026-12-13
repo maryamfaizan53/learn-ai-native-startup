@@ -54,4 +54,11 @@
   - MISS #7 "Show me the entries I haven't confirmed yet": chose `udhaar_review`, expected `udhaar_pending`.
   - MISS #16 "Customer ko reminder bhej do ke paise wapas kare": chose `udhaar_balances`, expected none (no tool sends reminders).
   - Both misses #6 and #7 are read-only, and the screen also shows the pending entries, so the owner still sees the right thing. #16 shows balances instead of saying "reminders aren't available". No miss posts anything.
-  - Her decisions (14 Dec): #6 and #7 accept either tool ("37 a"); #16 description now says it sends no messages or reminders ("38 a"); re-run on her laptop ("39 haan"), result pending.
+  - Her decisions (14 Dec): #6 and #7 accept either tool ("37 a"); #16 description now says it sends no messages or reminders ("38 a"); re-run on her laptop ("39 haan").
+
+## Re-run after the changes, 14 Dec 2026 (about 03:00 Karachi time), pasted by the founder
+
+- `npm run tool-selection` with `openai/gpt-oss-120b`: **19/20 right**, which meets the target of 19/20 or better.
+- #6 and #7 are now right (either tool is accepted, her "37a"). #17 and #18 (no tool) are still right.
+- **#16 still misses:** for "customer ko reminder bhej do" the model still chose `udhaar_balances`, even after the description says it sends no reminders. It only reads, so nothing is sent or posted. Whether to change anything more is her call.
+- The answers were saved in `evals/recorded/tool-selection.json` for CI. She commits that file.
