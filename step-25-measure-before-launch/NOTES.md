@@ -1,0 +1,37 @@
+# Step 25: Measure before launch (notes)
+
+**Done when:** *(founder writes the step's "Done when" sentence)*
+
+> Prepared 13 December 2026 by the co-founder. No real shop yet; every number below is made up.
+
+## What is built
+
+- **`usage_events`** (`venture/product/migrations/009_usage.sql`): one row per job (an owner's message, or a close), under forced row-level security, applied to Neon dev.
+  - Each row carries the job id, a correlation id, the kind (entry, answer, question, close), the model, tokens in and out, the cost at list price, the owner's review minutes and the outcome (accepted, corrected, discarded).
+  - A retried job is never counted twice.
+- **Written by the worker:** each WhatsApp message's conversation writes its row, with that job's share of tokens. The founder's later "haan" or "nahi" sets the entry's outcome.
+  - The correlation id is in the row and in the job's log line.
+  - **Not yet:** a row for the month-end close Workflow, and carrying the correlation id into the MCP log. The MCP log has its own correlation id.
+- **Honest difference from the step's wording:** the step asks for one row per **model call**. This writes one row per **job**, with the job's total tokens, because Pi reports usage as running totals. If the founder wants per-call rows, that is a change to make with her.
+- **The weekly report** (`src/usage/report.ts`, `npm run report`): active shops per week, activation, retention by weekly cohort, jobs, cost per job, and the share accepted without correction.
+- **Tests:** `test/usage/usage.test.ts` has 4 tests:
+  - one row per job, and a retry is not counted twice;
+  - a company reads only its own rows;
+  - the outcome is set only in the company's own rows;
+  - the report's numbers on a small made-up case.
+- All tests: 158 pass, with 18 live Neon tests skipped here.
+- **Made-up baseline** (`npm run report`, PGlite, 5 made-up shops, 50 made-up jobs, 13 Dec 2026). **This is not evidence about real shops:**
+  - week of 2026-12-14: 5 active shops, 25 jobs;
+  - week of 2026-12-21: 3 active shops, 25 jobs;
+  - activation (5 accepted entries in 7 days): 1/5;
+  - cohort 2026-12-14: 100% in week 1, then 60%;
+  - cost per job: $0.000317 at list price ($0 paid on the free plan; per-entry figures from step 18's run 3);
+  - accepted without correction: 92%.
+- **Drafts:** `venture/docs/metrics.md` (definitions, false positives, and ❓ where her targets go) and `venture/docs/sean-ellis-survey.md`.
+
+## Pending (needs the founder)
+
+- Her "Done when" sentence and reflection.
+- **Her targets in `metrics.md`, committed on their own before the first shop starts.**
+- Her predictions for activation, retention, revenue and referral, recorded here before any data (the talk-through).
+- Check the survey wording.

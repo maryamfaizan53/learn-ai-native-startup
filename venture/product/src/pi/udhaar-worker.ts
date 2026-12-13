@@ -66,6 +66,8 @@ export async function openUdhaarWorker(opts: {
   door: Door;
   ctx: TenantContext;
   onWake?: Parameters<typeof Harness.open>[1]["onWake"];
+  /** Step 25: told when the owner answers an entry, so the usage row gets its outcome. */
+  onAnswered?: (entryMessageId: string, status: string) => Promise<void>;
 }) {
   const context = BACKGROUND_CONTEXT;
   const registry = createRegistry();
@@ -95,6 +97,7 @@ export async function openUdhaarWorker(opts: {
         const target = waiting[(pick ?? 1) - 1];
         if (!target) return `Number ${pick} ki koi entry intezar mein nahi.`;
         const r = await tools.confirm_udhaar.run(opts.ctx, { proposalId: target.proposalId, answer });
+        await opts.onAnswered?.(target.proposalId.slice(opts.ctx.companyId.length + 1), r.status);
         const reply =
           r.status === "posted" ? "Theek hai, record ho gaya." :
           r.status === "discarded" ? "Theek hai, record nahi kiya. Sahi entry dobara bhej dein." :

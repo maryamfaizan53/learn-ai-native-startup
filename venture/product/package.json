@@ -11,7 +11,8 @@
     "seed": "node --env-file=.env --experimental-strip-types scripts/seed-test-shop.ts",
     "close": "node --experimental-strip-types scripts/dev-close.ts",
     "tool-selection": "node --env-file=.env --experimental-strip-types scripts/tool-selection.ts",
-    "build:screens": "node --experimental-strip-types scripts/build-screens.mjs"
+    "build:screens": "node --experimental-strip-types scripts/build-screens.mjs",
+    "report": "node --experimental-strip-types scripts/report.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261210.1",

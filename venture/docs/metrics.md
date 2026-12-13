@@ -1,0 +1,14 @@
+# Metrics and targets (step 25)
+
+> **Status: DRAFT skeleton by the co-founder, 13 Dec 2026.** The definitions are suggestions; **every target (❓) is the founder's to set** before the first pilot shop arrives. Commit this file on its own once she has filled it: its date is part of the evidence. The only number already decided comes from her idea gate: at least 2 of 5 owners sending entries in week 1, or go back to step 12.
+
+| Measure | Draft definition | Target (the founder sets it) | What a false positive would look like |
+| --- | --- | --- | --- |
+| **Activation** | a shop with at least ❓ 5 entries confirmed with "haan" within 7 days of linking WhatsApp | ❓ of 5 shops | the founder or partner sends the entries for the owner, or one test burst on day 1 and nothing after |
+| **Day 7 retention** | a shop that confirms at least one entry in days 7 to 13 | ❓ of 5 (the idea gate's floor is 2 in week 1) | entries arrive only after the founder reminds them every day |
+| **Day 30 retention** | a shop that confirms at least one entry in days 28 to 34, and confirms the month's close | ❓ | the close is confirmed but there were no new entries all month |
+| **Revenue** | a shop that pays (or signs a written commitment to pay) after the free month | ❓ shops at Rs ❓ a month (step 13 price) | "I'll pay later", or a friend or relative paying to help |
+| **Referral** | an owner who introduces another shop owner without being asked | ❓ | an introduction the founder asked for, or one from the partner |
+| **Trust in the work** | share of entries confirmed on the first "haan" (no "nahi", no correction) | ❓ % | owners say "haan" without reading (the partner checks a sample against the register) |
+
+**Where the numbers come from:** `usage_events` (migration 009, one row per job, with a correlation id) and the weekly report (`npm run report`). The made-up baseline is in step 25's NOTES and is **not** evidence; the real numbers start in step 26.

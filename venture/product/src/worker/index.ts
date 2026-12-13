@@ -36,6 +36,7 @@ import { buildMcpServer } from "../mcp/server.ts";
 import { resolveTenant, type Tenant } from "../tenant/tenant.ts";
 import type { Door } from "../dsor/door.ts";
 import { ownsJob, type Jobs, type JobStatus } from "../process/jobs.ts";
+import { createNeonUsageLog, usageDelta } from "../usage/usage.ts";
 
 /** Step 23: jobs backed by the step 19 Workflow; the instance id is the task handle. */
 function workflowJobs(env: Env): Jobs {
@@ -183,6 +184,8 @@ async function startOnce<P>(wf: Workflow<P>, id: string, params: P) {
 export class Conversation extends DurableObject<Env> {
   #worker?: Awaited<ReturnType<typeof openUdhaarWorker>>;
   #ctx?: TenantContext;
+  #db?: TenantDb;
+  #door?: Door;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -208,7 +211,14 @@ export class Conversation extends DurableObject<Env> {
       door,
       ctx: tenant,
       onWake: (wake: Wake) => void this.#arm(wake).catch(() => this.ctx.abort("Alarm write failed")),
+      onAnswered: async (entryMessageId, status) => {
+        const outcome = status === "posted" ? "accepted" : status === "discarded" ? "discarded" : undefined;
+        const jobId = await this.ctx.storage.get<string>(`entry-job:${entryMessageId}`); // the owner message that created it
+        if (outcome && jobId) await createNeonUsageLog(db).setOutcome(tenant, jobId, outcome);
+      },
     });
+    this.#db = db;
+    this.#door = door;
     await this.#arm(this.#worker.harness.wake());
     this.#worker.resume();
   }
@@ -219,7 +229,7 @@ export class Conversation extends DurableObject<Env> {
     this.#worker.resume();
   }
 
-  async message(tenant: TenantContext, text: string, messageId: string): Promise<string> {
+  async message(tenant: TenantContext, text: string, messageId: string, correlationId: string = crypto.randomUUID()): Promise<string> {
     if (!this.#ctx) {
       await this.ctx.storage.put("tenant", tenant);
       await this.#open(tenant);
@@ -227,7 +237,21 @@ export class Conversation extends DurableObject<Env> {
       throw new Error("this conversation belongs to another member");
     }
     await this.#arm({ ...this.#worker!.harness.wake(), active: true });
-    return this.#worker!.handle(text, messageId);
+    const totals = async () => {
+      const m = Object.values((await this.#worker!.usage()).models ?? {})[0] as { input?: number; output?: number; cost?: { total?: number } } | undefined;
+      return { input: m?.input ?? 0, output: m?.output ?? 0, cost: m?.cost?.total ?? 0 };
+    };
+    const before = await totals();
+    const waitingBefore = new Set((await this.#door!.pending(tenant)).map((p) => p.proposalId));
+    const reply = await this.#worker!.handle(text, messageId);
+    const created = (await this.#door!.pending(tenant)).filter((p) => !waitingBefore.has(p.proposalId));
+    for (const p of created) await this.ctx.storage.put(`entry-job:${p.proposalId.slice(tenant.companyId.length + 1)}`, messageId);
+    // Step 25: one usage row per job, with the correlation id the logs carry. Names and amounts never go in it.
+    const d = usageDelta(before, await totals());
+    const kind = created.length > 0 ? "entry" : d.tokensIn === 0 ? "answer" : "question";
+    await createNeonUsageLog(this.#db!).record(tenant, { jobId: messageId, correlationId, kind, model: d.tokensIn ? this.env.MODEL_ID : null, ...d });
+    console.log(JSON.stringify({ at: "job", companyId: tenant.companyId, correlationId, kind }));
+    return reply;
   }
 
   async #arm(wake: Wake): Promise<void> {
