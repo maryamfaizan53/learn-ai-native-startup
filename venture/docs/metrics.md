@@ -1,6 +1,18 @@
 # Metrics and targets (step 25)
 
-> **Status: DRAFT skeleton by the co-founder, 13 Dec 2026.** The definitions are suggestions; **every target (❓) is the founder's to set** before the first pilot shop arrives. Commit this file on its own once she has filled it: its date is part of the evidence. The only number already decided comes from her idea gate: at least 2 of 5 owners sending entries in week 1, or go back to step 12.
+> **Targets set 13 December 2026, before any live pilot entry.** The founder accepted the co-founder's suggested targets for the 5-day pilot ("theek hai"). The idea gate's floor still stands: fewer than 2 of 5 owners sending entries means going back to step 12.
+
+## Targets for the 5-day pilot (11 to 15 Dec 2026; live entries count from 14 Dec)
+
+| Measure | Target |
+| --- | --- |
+| Activation | at least **3 of 5** shops send **3 or more** entries themselves on 14 and 15 Dec |
+| Trust in the work | at least **90%** of entries confirmed on the first "haan" |
+| Revenue | at least **1** shop says **in writing** that it will pay after the pilot |
+| Referral | at least **1** owner introduces another shop without being asked |
+| Day 7 and Day 30 retention | measured after the pilot, as it continues |
+
+## Definitions
 
 | Measure | Draft definition | Target (the founder sets it) | What a false positive would look like |
 | --- | --- | --- | --- |
