@@ -1,11 +1,16 @@
 {
-  // Ledger Desk dev Worker (step 18). Not deployed until the founder says yes.
+  // Ledger Desk dev Worker (steps 18 and 19). Not deployed until the founder says yes.
   "name": "ledger-desk-dev",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation"] }],
+  "workflows": [
+    { "name": "ledger-desk-dev-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
+    { "name": "ledger-desk-dev-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
+  ],
+  "triggers": { "crons": ["0 18 * * *", "0 3 * * *"] },
   "vars": { "MODEL_ID": "openai/gpt-oss-120b" }
   // Secrets, never in this file: wrangler secret put DATABASE_URL / GROQ_API_KEY
 }

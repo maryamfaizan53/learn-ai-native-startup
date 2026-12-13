@@ -35,8 +35,14 @@ Claude argued against 2-a (two doors could start the close twice; waiting days f
     - no answer is recorded and sends no report;
     - an event naming someone who isn't the owner is refused.
   - 93/93 pass.
+- **Morning reminder** (`src/process/morning-reminder.ts`): a stable id per shop and Karachi day, and one reminder however often it reruns. **Owner messages** (`owner_messages`, `migrations/006`): kept once per key until the WhatsApp door (step 20) sends them. Both are applied to Neon dev.
+- **Wired in the Worker:**
+  - the `UdhaarClose` and `MorningReminder` Workflow classes;
+  - two Cron Triggers (18:00 UTC is 11 PM Karachi, and the close starts only on the last day of the month; 03:00 UTC is 8 AM Karachi for the reminder);
+  - a start helper that treats "already exists" as done.
+  - `wrangler deploy --dry-run` bundles it with the DO and both Workflows (569 KiB gzip). **Not deployed.** 96/96 pass.
 - **Still to do (after her mechanism choice):**
-  - the Workflow for the month-end close with a stable ID, `waitForEvent` for the owner's check, and the case file written before each action;
+  - the conversation sending the owner's 'haan' or 'nahi' to the close as the `owner-check` event (step 20 links the reply to the waiting close);
   - the Queue that carries outbox events to the consumer (its wiring depends on her choice);
   - a signed webhook (simulated) and a Cron Trigger;
   - the coordinator DO (budget, lock, stop switch);
