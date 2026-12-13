@@ -31,6 +31,7 @@ Each one is set with `npx wrangler secret put <NAME> --env production` (or `--en
 | Migration | dev (staging) | production |
 | --- | --- | --- |
 | 001 to 010 | applied 12 to 13 Dec 2026 | not yet |
+| 012_deletion | applied 14 Dec 2026 | not yet |
 | 011_feedback | applied 14 Dec 2026 | not yet |
 
 ## After a deploy

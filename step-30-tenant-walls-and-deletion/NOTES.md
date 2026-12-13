@@ -29,5 +29,4 @@
 - The injected-invoice attack test with a recorded model answer, plus Workflow and webhook crossings in `test/cross-tenant/`. The existing suites cover the API, MCP, WhatsApp links and approval links.
 - Per-company connector credentials: none exist yet (no bank feed or wallet per shop beyond the one made-up mapping, D15).
 - Run the script on a made-up company on a Neon branch from staging, with her yes, and keep the lineage output.
-- Migration 012 isn't applied to dev yet.
 - Her "Done when" line, the practice questions, the security-reviewer talk-through and her reflection.
