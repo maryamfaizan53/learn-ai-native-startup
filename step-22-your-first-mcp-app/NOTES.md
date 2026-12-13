@@ -28,7 +28,6 @@
 
 ## Pending (needs the founder)
 
-- The other two reflection lines (hard, next).
 - Her own sketch in `docs/screens.md`, and her decisions on React and the payload budget.
 - The talk-through.
 - A staging deploy (her yes) with OAuth (step 21), then `claude.png`, `chatgpt.png` and `text.png`.
@@ -42,6 +41,8 @@
 *(founder, 13 Dec 2026, in her own words)*
 
 - What I learned: "confirm karne k lye"
-- What was hard and how I got past it: *(pending)*
-- What I will learn next on my own: *(pending)*
+- What was hard and how I got past it: "is se seekha k dobara check to kese dekha jai"
+- What I will learn next on my own: "aage k steps me hum charts wagera k sath karainge data ke lye..."
+
+*(Recorded word for word, 13 Dec 2026. Her "next" line picks from the ideas the co-founder offered. Her answer to the "hard" question names what she learned rather than a difficulty, and is recorded as she gave it.)*
 

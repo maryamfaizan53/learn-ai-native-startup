@@ -31,7 +31,6 @@
 
 ## Pending (needs the founder)
 
-- The other two reflection lines (hard, next).
 - Rewrite `mcp-tools.md` in her own words.
 - Run `npm run tool-selection` and decide on a description change for every miss.
 - The talk-through (five customer requests).
@@ -42,6 +41,8 @@
 *(founder, 13 Dec 2026, in her own words)*
 
 - What I learned: "owner ka jawan required hai"
-- What was hard and how I got past it: *(pending)*
-- What I will learn next on my own: *(pending)*
+- What was hard and how I got past it: "ye seekha k connector asal mein kya hota hai,"
+- What I will learn next on my own: "aage k steps me OAuth, jis se Claude aur ChatGPT sign in karte hain"
+
+*(Recorded word for word, 13 Dec 2026. Her "next" line picks from the ideas the co-founder offered. Her answer to the "hard" question names what she learned rather than a difficulty, and is recorded as she gave it.)*
 
