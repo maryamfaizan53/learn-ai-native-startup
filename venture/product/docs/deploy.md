@@ -9,7 +9,7 @@
 | `ledger-desk-staging` | `dev` (`br-sparkling-cloud-bi6nckbs`) | the founder and the partner, with test shops only |
 | `ledger-desk-prod` | `production` | real pilot shops |
 
-Today `wrangler.jsonc` describes one dev Worker (`ledger-desk-dev`). Before the first production deploy, it gets two `env` blocks (`staging` and `production`), each with its own Worker name, Workflow names and the same Durable Object classes. **Not done yet**, because it changes what the next `wrangler deploy` does. It needs the founder's yes.
+`wrangler.jsonc` now has `env.staging` (`ledger-desk-staging`, no cron, smaller caps) and `env.production` (`ledger-desk-prod`), added 14 Dec 2026. A plain `wrangler deploy` still deploys only the dev Worker. The two new ones deploy only with `--env staging` or `--env production`, and only after her yes. All three pass `--dry-run`.
 
 ## Before every deploy (all must pass, in this order)
 
@@ -22,7 +22,7 @@ Today `wrangler.jsonc` describes one dev Worker (`ledger-desk-dev`). Before the 
 
 ## Secrets (names only; values on her screen)
 
-`DATABASE_URL`, `GROQ_API_KEY`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `APPROVAL_LINK_SECRET`, `MCP_SEAL_KEY`, `SIGNUP_ALLOWLIST`, and for WhatsApp `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_GRAPH_VERSION`.
+`DATABASE_URL`, `GROQ_API_KEY`, `ADMIN_TOKEN` (step 30, 32+ characters, for deleting conversations), `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `APPROVAL_LINK_SECRET`, `MCP_SEAL_KEY`, `SIGNUP_ALLOWLIST`, and for WhatsApp `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_GRAPH_VERSION`.
 
 Each one is set with `npx wrangler secret put <NAME> --env production` (or `--env staging`), and she types the value when it asks. Staging and production never share a secret.
 

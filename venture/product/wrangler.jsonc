@@ -1,5 +1,7 @@
 {
-  // Ledger Desk dev Worker (steps 18 and 19). Not deployed until the founder says yes.
+  // Ledger Desk. The top level is the dev Worker (steps 18 and 19, deployed once with the founder's yes).
+  // `--env staging` and `--env production` (step 26) are separate Workers with their own secrets, Durable
+  // Objects and Workflows. Nothing here deploys by itself: every deploy needs the founder's yes (docs/deploy.md).
   "name": "ledger-desk-dev",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-01",
@@ -11,6 +13,28 @@
     { "name": "ledger-desk-dev-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
   ],
   "triggers": { "crons": ["0 18 * * *", "0 3 * * *"] },
-  "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000" }
-  // Secrets, never in this file: wrangler secret put DATABASE_URL / GROQ_API_KEY / WALLET_WEBHOOK_SECRET
+  "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" },
+  // Secrets, never in this file: wrangler secret put <NAME> [--env staging|production] (list in docs/deploy.md)
+  "env": {
+    "staging": {
+      "name": "ledger-desk-staging",
+      "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }] },
+      "workflows": [
+        { "name": "ledger-desk-staging-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
+        { "name": "ledger-desk-staging-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
+      ],
+      "triggers": { "crons": [] }, // staging never messages anyone on a schedule
+      "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "60000", "DAILY_TOKEN_CAP_PER_SHOP": "20000" }
+    },
+    "production": {
+      "name": "ledger-desk-prod",
+      "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }] },
+      "workflows": [
+        { "name": "ledger-desk-prod-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
+        { "name": "ledger-desk-prod-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
+      ],
+      "triggers": { "crons": ["0 18 * * *", "0 3 * * *"] },
+      "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" }
+    }
+  }
 }

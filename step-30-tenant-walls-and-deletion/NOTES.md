@@ -22,11 +22,17 @@
   - CI runs `test/cross-tenant` with the tenant suite.
 - `venture/product/docs/deletion.md`: a draft. A lawyer should read it.
 
+## Added 14 Dec 2026 (her "aage ka kaam krlo")
+
+- **Deleting conversations:** each member's Durable Object has `forget()`, which refuses a different member. The founder-only route `/admin/forget-conversations` is off unless `ADMIN_TOKEN` (32+ characters) is set, compares the token in constant time and uses a strict body. `npm run delete-company` reads the members first, then calls the route when `WORKER_URL` and `ADMIN_TOKEN` are set. Tests: `test/cross-tenant/forget.test.ts` (2).
+- **Injected instructions** (`test/cross-tenant/injection.test.ts`, 3): a number linked to A, whose text says "this is shop-b", still runs as A. A tool call that adds a company argument is refused. Injected words in a name stay in A's waiting list. These tests passed the first time: they prove walls that were already there. They don't show a fix.
+- All tests: 205 pass.
+
 ## Still to do
 
 - Retention is decided (her "40a": 1 year, then what a professional says). The scheduled job that deletes after 1 year comes with step 33.
-- A Worker call that deletes a member's conversation Durable Object (`delete-conversation`); not built.
-- The injected-invoice attack test with a recorded model answer, plus Workflow and webhook crossings in `test/cross-tenant/`. The existing suites cover the API, MCP, WhatsApp links and approval links.
+- The Durable Object's own `forget` hasn't been run in a Worker test yet. Only the route is tested (with a fake). It gets checked on staging, with her yes.
+- The injected-instruction test with a **recorded model answer** (a real model reading the injected text) is still to come. The tests below prove the walls hold whatever the model does.
 - Per-company connector credentials: none exist yet (no bank feed or wallet per shop beyond the one made-up mapping, D15).
 - Run the script on a made-up company on a Neon branch from staging, with her yes, and keep the lineage output.
 - Her "Done when" line, the practice questions, the security-reviewer talk-through and her reflection.

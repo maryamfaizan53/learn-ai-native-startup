@@ -27,6 +27,7 @@ import { betterAuthSessions, createAuth } from "../auth/better-auth.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
 import { poolTracker } from "../db/with-db.ts";
+import { forgetConversations } from "../deletion/forget-route.ts";
 import { verifyMetaSignature } from "../channels/whatsapp/verify.ts";
 import { parseInbound } from "../channels/whatsapp/parse.ts";
 import { handleInbound } from "../channels/whatsapp/handler.ts";
@@ -95,7 +96,8 @@ export interface Env {
   WHATSAPP_PHONE_NUMBER_ID: string;
   WHATSAPP_GRAPH_VERSION: string; // e.g. the version shown in Meta's app dashboard; never guessed in code
   SIGNUP_ALLOWLIST?: string; // step 24 F5: pilot owners' emails, comma-separated, a SECRET (never in the repo)
-  MCP_SEAL_KEY: string; // step 23: seals confirmation state; 32+ characters, a secret
+  MCP_SEAL_KEY: string;
+  ADMIN_TOKEN?: string; // step 30: founder-only deletion of conversations; a secret, 32+ characters; unset = route off // step 23: seals confirmation state; 32+ characters, a secret
 }
 
 /** One coordinator per worker: the day's budget, a lock per company and period, and a stop switch. */
@@ -283,6 +285,17 @@ export class Conversation extends DurableObject<Env> {
     return reply;
   }
 
+  /** Step 30: deletes this member's conversation (every message, the worker's state, the alarm). */
+  async forget(tenant: TenantContext): Promise<"deleted" | "empty"> {
+    const pinned = await this.ctx.storage.get<TenantContext>("tenant");
+    if (!pinned) return "empty";
+    if (pinned.companyId !== tenant.companyId || pinned.userId !== tenant.userId) throw new Error("this conversation belongs to another member");
+    await this.ctx.storage.deleteAlarm();
+    await this.ctx.storage.deleteAll();
+    this.#worker = undefined; this.#ctx = undefined; this.#door = undefined;
+    return "deleted";
+  }
+
   async #arm(wake: Wake): Promise<void> {
     const heartbeat = wake.active ? Date.now() + 60_000 : undefined;
     const at = heartbeat === undefined || wake.at === undefined ? (heartbeat ?? wake.at) : Math.min(heartbeat, wake.at);
@@ -318,6 +331,10 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       return new Response("ok");
     }
     // Step 20: sign-in (Better Auth), the small API, the WhatsApp door and signed approval links.
+    if (url.pathname === "/admin/forget-conversations") {
+      return forgetConversations(env.ADMIN_TOKEN, (companyId, userId) =>
+        env.CONVERSATION.get(env.CONVERSATION.idFromName(memberConversation({ companyId, userId }))).forget({ companyId, userId }), req);
+    }
     if (url.pathname.startsWith("/api/auth/")) return pools.track(createAuth(env)).handler(req);
     if (url.pathname.startsWith("/api/v1/")) {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));

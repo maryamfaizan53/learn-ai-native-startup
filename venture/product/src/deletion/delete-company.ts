@@ -38,7 +38,7 @@ const PLAN: Plan[] = [
 ];
 
 const OUTSIDE: LineageRow[] = [
-  { store: "Durable Objects: each member's conversation", action: "not_deletable_here", rowsBefore: null, rowsAfter: null, note: "held by Cloudflare; needs a Worker call that runs storage.deleteAll() per member (not built yet)" },
+  { store: "Durable Objects: each member's conversation", action: "not_deletable_here", rowsBefore: null, rowsAfter: null, note: "held by Cloudflare: the script calls /admin/forget-conversations for each member when WORKER_URL and ADMIN_TOKEN are set; otherwise run it by hand" },
   { store: "Workflows: close and reminder history", action: "not_deletable_here", rowsBefore: null, rowsAfter: null, note: "Cloudflare keeps instance history for its retention period; ids hold the company id only" },
   { store: "Worker logs", action: "not_deletable_here", rowsBefore: null, rowsAfter: null, note: "hold company ids and correlation ids, never message text; expire on Cloudflare's schedule" },
   { store: "Groq (model provider)", action: "not_deletable_here", rowsBefore: null, rowsAfter: null, note: "governed by Groq's own data terms; nothing to call" },
@@ -72,4 +72,9 @@ export async function deleteCompany(q: Query, companyId: string, requestId: stri
   const leftovers = out.filter((r) => (r.action === "deleted" || r.action === "erased") && r.rowsAfter !== 0);
   if (leftovers.length) throw new Error(`verification failed: ${leftovers.map((r) => r.store).join(", ")} still hold rows`); // rolls the whole deletion back
   return out;
+}
+
+/** The members of a company, read BEFORE the deletion, so their conversations can be deleted afterwards. */
+export async function membersOf(q: Query, companyId: string): Promise<string[]> {
+  return (await q(`SELECT "userId" FROM member WHERE "organizationId" = $1`, [companyId])).rows.map((r) => r.userId);
 }
