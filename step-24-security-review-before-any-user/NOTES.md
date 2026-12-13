@@ -1,0 +1,28 @@
+# Step 24: Security review before any user (notes)
+
+**Defence 3 video:** *(the founder records it and puts the link here, at the top)*
+
+**Done when:** *(founder writes the step's "Done when" sentence)*
+
+> Prepared 13 December 2026 by the co-founder. No real user and no real data yet.
+
+## What is ready
+
+- **`venture/docs/security-review.md`:**
+  - section 1, the threat model, drafted with questions for the founder;
+  - section 2, the co-founder's first pass: 15 findings with file, severity, how each could be exploited and a fix, each waiting for her "fix" or "accept";
+  - section 3, the Promptfoo red-team config, drafted but not run;
+  - section 4, waiting for a person's review.
+- **`npm audit`:** 0 vulnerabilities in what is deployed (`--omit=dev`). There are 3 in dev-only test tools (F14).
+- **Hidden-instruction tests** already exist for the doors that read text: a customer name holding instructions in the MCP connector (step 21) and in the review screen (step 22), shown as data with nothing approved. The WhatsApp door gives text only to the owner's own conversation, where nothing posts without "haan".
+- **Drafts of `venture/docs/privacy-notice.md` and `venture/docs/pilot-terms.md`**, each with the line that a lawyer should read them, and the founder's ❓ items.
+- **One real gap found while drafting (F11):** the product keeps the owner's messages in the conversation store, and the AI provider sees them. `data-permission.md` said otherwise, so the promise in the permission request needs correcting before it is sent.
+
+## Pending (needs the founder)
+
+- Her "Done when" sentence and reflection.
+- Answer the threat-model question, and mark each finding "fix" or "accept" (with a reason and a date to revisit). The co-founder then writes a failing test and fixes each one marked "fix".
+- A staging deploy (her yes), then the red-team run.
+- Her own line-by-line pass (README step 5).
+- A person's review (section 4).
+- **The Defence 3 video**, which only she can record.
