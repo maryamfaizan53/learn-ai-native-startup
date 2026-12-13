@@ -1,0 +1,37 @@
+// A small API for the slice (step 20), under /api/v1. Every route: tenant module first (person, company
+// and role from the verified session, re-checked in the database), then the shared tool, which calls the
+// door, which checks the role contract again. No route takes a company id: one in the URL, a header or
+// the body is ignored, and an unknown field in the body is refused by the tool's strict schema.
+import { Refused, type Door } from "../dsor/door.ts";
+import { udhaarTools } from "../tools/udhaar.ts";
+import { resolveTenant, type SessionSource } from "../tenant/tenant.ts";
+import type { Authority } from "../dsor/authority.ts";
+import type { LinkStore } from "../channels/whatsapp/links.ts";
+import { may } from "../auth/roles.ts";
+
+export type ApiDeps = { door: Door; sessions: SessionSource; authority: Authority; links?: LinkStore };
+
+const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+export async function apiV1(deps: ApiDeps, req: Request): Promise<Response> {
+  const url = new URL(req.url);
+  const t = await resolveTenant(deps.sessions, deps.authority, req);
+  if (!t.ok) return json(t.status, { error: t.reason });
+  const { ctx, role } = t.tenant;
+  const tools = udhaarTools(deps.door);
+  try {
+    if (req.method === "GET" && url.pathname === "/api/v1/balances") return json(200, await tools.udhaar_balances.run(ctx, {}));
+    if (req.method === "GET" && url.pathname === "/api/v1/pending") return json(200, { pending: await deps.door.pending(ctx) });
+    if (req.method === "POST" && url.pathname === "/api/v1/udhaar/propose") return json(200, await tools.propose_udhaar.run(ctx, await req.json()));
+    if (req.method === "POST" && url.pathname === "/api/v1/udhaar/confirm") return json(200, await tools.confirm_udhaar.run(ctx, await req.json()));
+    if (req.method === "POST" && url.pathname === "/api/v1/whatsapp/link-code" && deps.links) {
+      if (!may(role, "link_whatsapp")) return json(403, { error: "not allowed" });
+      return json(200, { code: await deps.links.issueCode(ctx), expiresInMinutes: 10, howTo: "Send 'link <code>' from your WhatsApp" });
+    }
+    return json(404, { error: "not found" });
+  } catch (e) {
+    if (e instanceof Refused) return json(403, { error: e.message });
+    if (e instanceof SyntaxError || (e as { name?: string })?.name === "ZodError") return json(400, { error: "bad input" });
+    throw e;
+  }
+}

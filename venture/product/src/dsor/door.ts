@@ -5,18 +5,14 @@
 // Proposals, decisions and replies live in a DoorStore (Neon in production), so a restart loses nothing.
 import { fromPaisa, rupees, toPaisa } from "../money.ts";
 import { matchName } from "../udhaar/names.ts";
-import type { Authority, Role } from "./authority.ts";
+import type { Authority } from "./authority.ts";
+import { may } from "../auth/roles.ts";
 import { createMemoryDoorStore, type Decision, type DoorStore, type StoredProposal } from "./store.ts";
 import type { MovementKind, TenantContext, UdhaarPort } from "./types.ts";
 
 export type { Decision } from "./store.ts";
 export type Operation = Decision["operation"];
-// Role contract "a" (founder, 12 Dec 2026): only the owner. Anything not listed is denied.
-const PERMISSIONS: Record<Operation, readonly Role[]> = {
-  propose_udhaar: ["owner"],
-  confirm_udhaar: ["owner"],
-  udhaar_balances: ["owner", "system"], // the month-end close reads balances; it can never propose or confirm
-};
+// Role contract "a" (founder, 12 Dec 2026): only the owner. One table for every door: src/auth/roles.ts.
 
 export class Refused extends Error {}
 
@@ -30,7 +26,7 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
   async function admit(ctx: TenantContext, operation: Operation) {
     if (!ctx?.companyId || !ctx?.userId) throw new Refused("not allowed: no verified identity");
     const role = await authority.roleOf(ctx.companyId, ctx.userId); // re-checked every call
-    if (!role || !PERMISSIONS[operation].includes(role)) {
+    if (!may(role, operation)) {
       await log(ctx, { operation, outcome: "refused", reason: role ? `role ${role}` : "not a member" });
       throw new Refused(`not allowed: ${operation}`);
     }

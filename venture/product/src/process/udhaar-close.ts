@@ -17,6 +17,8 @@ export type CloseDeps = {
   caseFile: CaseFile;
   /** Sends a message to the shop's owner; must be idempotent by `key`. */
   notify(ctx: TenantContext, key: string, text: string): Promise<void>;
+  /** Step 20: a signed link the owner opens to confirm (a chat reply never approves). Optional until wired. */
+  approvalLink?(companyId: string, instanceId: string): Promise<string | undefined>;
   now(): Date;
 };
 export type CloseParams = { companyId: string; period: string }; // period: yyyy-mm
@@ -63,7 +65,9 @@ export async function runUdhaarClose(step: Step, deps: CloseDeps, params: CloseP
 
   await step.do("send summary", async () => {
     const lines = balances.balances.map((b) => `${b.name}: Rs ${b.balance}`);
-    const text = `${params.period} ka udhaar hisaab:\n${lines.join("\n") || "Koi udhaar baaki nahi."}\nSahi hai? 'haan' ya 'nahi' likhein.`;
+    const link = deps.approvalLink ? await deps.approvalLink(params.companyId, id) : undefined;
+    const ask = link ? `Sahi hai to ye link khol kar 'Theek hai' dabayein: ${link}\nGhalat hai to 'nahi' likhein.` : "Sahi hai? 'haan' ya 'nahi' likhein.";
+    const text = `${params.period} ka udhaar hisaab:\n${lines.join("\n") || "Koi udhaar baaki nahi."}\n${ask}`;
     await deps.notify(system, `${id}:summary`, text);
     return true;
   });

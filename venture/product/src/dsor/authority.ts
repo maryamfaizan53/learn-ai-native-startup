@@ -1,6 +1,7 @@
 // Who holds which role in which company. Re-checked on every door call (never cached from the token).
-// In-memory now; step 20 backs it with Better Auth's members table in Neon.
-export type Role = "owner" | "staff" | "system"; // system: a scheduled process acting for the shop, read-only
+// In-memory for tests; src/tenant/authority-neon.ts reads Better Auth's member table in Neon (step 20).
+import type { Role } from "../auth/roles.ts";
+export type { Role } from "../auth/roles.ts";
 export interface Authority {
   roleOf(companyId: string, userId: string): Promise<Role | undefined>;
 }
