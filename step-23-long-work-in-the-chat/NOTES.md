@@ -35,3 +35,7 @@
 - Her own `docs/long-work.md`, and her decision on the fallback.
 - The talk-through (the customer who goes to lunch).
 - Staging deploy (her yes), with the Queue and the `MCP_SEAL_KEY` secret, then `claude.png` and `chatgpt.png`.
+
+## Decisions
+
+- **13 Dec 2026:** the signed link is the fallback for apps without forms, on her "link wala theek hai" (the co-founder's suggestion, which she accepted).

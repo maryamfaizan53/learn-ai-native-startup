@@ -29,7 +29,7 @@
 | `/api/v1` | another shop's data | tenant module; 8 cross-tenant tests |
 | Logs | names or amounts leaking into logs | the MCP log has company, tool, correlation id and outcome only (tested) |
 
-❓ **The founder's question:** which one of these would hurt your pilot shops most? Your answer decides the order of the fixes.
+**The founder's answer (13 Dec 2026):** a lost phone or a stolen SIM acting as the owner hurts the pilot shops most ("a", the co-founder's suggestion, which she accepted). The fixes start there: F4, then F13.
 
 ## 2. Findings (co-founder's first pass, the founder decides each)
 
