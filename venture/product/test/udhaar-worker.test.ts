@@ -134,4 +134,16 @@ describe("udhaar worker (Pi Durable)", () => {
     expect(await door.pending(owner)).toHaveLength(1); // the rerun found the same proposal, not a second one
     await w2.close();
   }, 20_000);
+
+  it("two conversations (fresh storage each) on one shop never share a proposal key (bug found by npm run jobs, 13 Dec)", async () => {
+    const { door } = shop();
+    const w1 = await openUdhaarWorker({ storage: new MemoryStorage(), ...fakeModel([proposeCall({ customerName: "Alif", kind: "udhaar", amount: "100" }), fauxAssistantMessage([fauxText("sahi hai?")])]), door, ctx: owner });
+    await w1.handle("Alif 100 udhaar", "wa-1");
+    await w1.close();
+    const w2 = await openUdhaarWorker({ storage: new MemoryStorage(), ...fakeModel([proposeCall({ customerName: "Be", kind: "udhaar", amount: "150" }), fauxAssistantMessage([fauxText("sahi hai?")])]), door, ctx: owner });
+    await w2.handle("Be 150 udhaar", "wa-2");
+    await w2.close();
+    const waiting = await door.pending(owner);
+    expect(waiting.map((p) => p.question)).toEqual([expect.stringContaining("Alif"), expect.stringContaining("Be ne Rs 150")]);
+  });
 });

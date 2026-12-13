@@ -2,6 +2,7 @@
 // The model may only PREPARE an entry (propose_udhaar) or READ balances. It is given no tool that posts:
 // the owner's plain "haan" / "nahi" is matched in code and sent to the door here, never by the model.
 // The shop (ctx) comes from the verified sign-in or linked number, passed in by the host.
+import { randomUUID } from "node:crypto";
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { AssistantEntry, createRegistry, defineExtension, defineTool, Harness } from "@earendil-works/pi-durable";
 import { obj, oneOf, str } from "@earendil-works/pi-schema";
@@ -37,7 +38,9 @@ export function udhaarExtension(door: Door, ctx: TenantContext) {
     }),
     replay: "safe", // a rerun after a crash reuses the memoized key, so it finds the same proposal
     execute: async (args, api, context) => {
-      const key = await api.memo("udhaar.key", `task:${String(api.taskId)}`, context);
+      // A random key memoized before the door call: stable across a crash rerun, unique across conversations.
+      // (Task ids restart in every storage, so using one as the key made two conversations share a proposal.)
+      const key = await api.memo("udhaar.key", `p:${randomUUID()}`, context);
       const p = await tools.propose_udhaar.run(ctx, { messageId: key, customerName: args.customerName, kind: args.kind, amount: args.amount });
       return { output: [{ type: "text", text: p.question }] };
     },

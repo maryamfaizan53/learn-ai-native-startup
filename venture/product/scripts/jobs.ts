@@ -24,7 +24,7 @@ const door = createDoor({
 const models = createModels();
 models.setProvider(groqProvider());
 
-const NAMES = ["Customer Alif", "Customer Be", "Customer Pe", "Customer Te", "Customer Jeem"];
+const NAMES = ["Alif", "Be", "Pe", "Te", "Jeem"]; // made-up one-word names (letters of the alphabet)
 type Job = { kind: "entry" | "repayment" | "balances"; text: string; name?: string; amount?: string };
 const jobs: Job[] = [];
 for (let i = 0; i < 30; i++) {
@@ -51,7 +51,7 @@ for (const job of jobs) {
     reply = `ERROR ${(e as Error).message}`;
   }
   let right = false;
-  if (job.kind === "balances") right = /Customer/.test(reply) || /baaki nahi/.test(reply);
+  if (job.kind === "balances") right = NAMES.some((n) => reply.includes(n)) || /baaki nahi/.test(reply);
   else {
     const waiting = await door.pending(ctx);
     const p = waiting.at(-1);

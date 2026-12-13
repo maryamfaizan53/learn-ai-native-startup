@@ -59,3 +59,11 @@
 - **Applied to Neon dev.** 60/60 pass here, and 11 live-Neon tests (port plus store) are skipped until the founder runs `npm run test:neon`.
 - **Still pending:** the founder's own 33.8 check (the Select-String result).
 - **Founder laptop (13 Dec 2026, 05:26 Karachi):** `npm test` passed 60 with 11 skipped. `npm run test:neon` passed 11/11 on live Neon dev (door store and port). **Founder's own 33.8 check:** `Select-String` for setInterval, setTimeout and while found nothing in `src/`.
+
+## `npm run jobs`, run 1 (founder laptop, 13 Dec 2026): INVALID, a real bug found
+
+- **Result:** 0/50 right. Almost every entry and repayment showed the first proposal ("Alif ne Rs 100 ka udhaar liya"), and every balance showed "Alif Rs 100". **These are not accuracy numbers.** The tokens and cost were measured (120b: about 616 input and 125 output tokens per entry, $0.000347 per entry, $0.017 for all 50), but the jobs did not do the right work, so they don't count as the measurement.
+- **Cause (Claude's bug):** `propose_udhaar` used the Pi task id as its idempotency key. Task ids start again in every storage, so each new conversation reused the first key, and the door correctly returned the "same" proposal. In production, two conversations of one shop would have shared proposals.
+- **Fix:** a random key memoized with `api.memo()` before the door call. It stays stable across a crash rerun (the crash test still passes) and is unique across conversations.
+- **New regression test** "two conversations never share a proposal key": seen failing first, now passing. 61/61 pass.
+- **Also in the script:** names are now one word ("Alif", "Be" and so on), because the model shortened "Customer Alif" to "Alif" and the check failed for that reason. Run 2 is next.
