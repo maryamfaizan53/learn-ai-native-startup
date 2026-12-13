@@ -108,6 +108,7 @@ export async function openUdhaarWorker(opts: {
       return answerOf(await submission.wait(context));
     },
     resume: () => harness.resume(),
+    usage: () => harness.usage(context),
     close: () => harness.close(context),
   };
 

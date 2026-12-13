@@ -58,3 +58,4 @@
 - **Test edits, stated honestly:** two existing tests changed only from `door.decisions(...)` and `door.pending(...)` to `await ...`, because the store is async now. No assertion changed.
 - **Applied to Neon dev.** 60/60 pass here, and 11 live-Neon tests (port plus store) are skipped until the founder runs `npm run test:neon`.
 - **Still pending:** the founder's own 33.8 check (the Select-String result).
+- **Founder laptop (13 Dec 2026, 05:26 Karachi):** `npm test` passed 60 with 11 skipped. `npm run test:neon` passed 11/11 on live Neon dev (door store and port). **Founder's own 33.8 check:** `Select-String` for setInterval, setTimeout and while found nothing in `src/`.

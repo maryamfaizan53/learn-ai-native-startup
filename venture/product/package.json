@@ -6,7 +6,8 @@
     "test": "vitest run",
     "live": "node --env-file=.env --experimental-strip-types scripts/live.ts",
     "golden": "node --env-file=.env --experimental-strip-types scripts/golden.ts",
-    "test:neon": "node --env-file=.env ./node_modules/vitest/vitest.mjs run test/contract/neon-live.test.ts"
+    "test:neon": "node --env-file=.env ./node_modules/vitest/vitest.mjs run test/contract/neon-live.test.ts",
+    "jobs": "node --env-file=.env --experimental-strip-types scripts/jobs.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261210.1",
