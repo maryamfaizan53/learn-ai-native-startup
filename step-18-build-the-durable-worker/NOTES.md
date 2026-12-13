@@ -1,6 +1,6 @@
 # Step 18: Build the durable worker (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when:** "me ne udhaar worker ke 65 tests laptop par chalaye, asli Neon par 11 tests pass kiye, 50 nakli kaam chala kar kharcha naapa , aur do bugs pakde." *(founder, 13 Dec 2026; her wording is close to a summary the co-founder offered as an idea, so this is the co-founder's suggestion that she accepted.)*
 
 > Started 13 December 2026 (Karachi time). Slice 2 (udhaar), made-up records only. Nothing here is deployed.
 

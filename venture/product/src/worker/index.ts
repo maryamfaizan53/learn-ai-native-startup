@@ -47,7 +47,7 @@ export class WorkerCoordinator extends DurableObject<Env> {
     { dailyCap: Number(this.env.DAILY_TOKEN_CAP || "180000") },
   );
   mayStart() { return this.#logic.mayStart(); }
-  spend(day: string, amount: number) { return this.#logic.spend(day, usd); }
+  spend(day: string, amount: number) { return this.#logic.spend(day, amount); }
   lock(resource: string, holder: string) { return this.#logic.lock(resource, holder); }
   release(resource: string, holder: string) { return this.#logic.release(resource, holder); }
   stop(reason: string) { return this.#logic.stop(reason); }

@@ -1,6 +1,6 @@
 # Step 19: Workers delegate, Workflows execute (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when:** "me ne teen kaamon ke liye jagah chuni , roz ki free had rakhi, deploy kiya, aur mahine ka hisaab asli Cloudflare par shuru se aakhir tak chalaya." *(founder, 13 Dec 2026; her wording is close to a summary the co-founder offered as an idea, so this is the co-founder's suggestion that she accepted.)*
 
 > Started 13 December 2026, while run 3 of `npm run jobs` (step 18) ran on the founder's laptop. Made-up data only.
 
@@ -56,3 +56,7 @@ Claude argued against 2-a (two doors could start the close twice; waiting days f
 - **Workflow ids fixed before the deploy:** Cloudflare allows only letters, digits, `-` and `_` in instance ids, so `company:<id>:close:<yyyy-mm>` became `company-<id>-close-<yyyy-mm>` (the reminder too). Two test expectations changed for this platform rule; no behaviour changed.
 - **`npm run seed`** puts 3 made-up entries for the made-up `test-shop-1` on Neon dev, so the dev close has something to close.
 - **Deployed to dev (founder laptop, 13 Dec 2026, the founder's "han"):** `ledger-desk-dev` on workers.dev (free plan), version c78d3cfd. It has 2 DOs, 2 Workflows and Crons `0 18 * * *` and `0 3 * * *`. Startup time is 103 ms and the gzip size 570 KiB. Public routes: `/webhook/wallet` (signature required) and 404 everywhere else. Secrets, seed and the close run come next.
+- **Live close run on dev (founder laptop, 13 Dec 2026, about 06:49 to 06:50 Karachi):** instance `company-test-shop-1-close-2026-12` finished as **Completed** in 24 s, last step `send report-1`. The founder started it with `npm run close -- start`, then sent `npm run close -- haan` while it waited.
+  - Checked in Neon dev as `ledger_app` for `test-shop-1`. `case_records` has three rows in order: an episode (*observed*, "balances read for 2026-12", recorded by `system:close`), then a decision (*inferred*, "send the month's udhaar summary", with KSoR `[]`), then a claim (*confirmed*, "owner confirmed the 2026-12 udhaar balances", recorded by `test-owner-1`).
+  - `owner_messages` has two rows. The first is the summary (`...:summary`): "2026-12 ka udhaar hisaab: Akram: Rs 700.00 Bilal: Rs 800.00". The second is the report (`...:report`).
+  - `workflow.png` (a screenshot of the step history from the Cloudflare dashboard) is **pending from the founder**.
