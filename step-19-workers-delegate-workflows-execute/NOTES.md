@@ -6,7 +6,12 @@
 
 ## Mechanism for each job (the founder decides first)
 
-*(Question sent, answer pending: 1. one entry and its yes; 2. the month-end udhaar close; 3. the morning reminder. Each goes to a), DO conversation, b) Workflow, c) Queue, or d) Cron that starts a Workflow.)*
+The founder's picks, verbatim: **"1a, 2a, 3d"** (13 Dec 2026).
+- 1. One entry and its yes: **(a)** in the worker's conversation (Durable Object).
+- 2. Month-end udhaar close: **(a)** in the worker's conversation.
+- 3. Morning reminder: **(d)** a Cron Trigger that starts a Workflow.
+
+Claude's challenge (on 2) was sent. Her answer is pending.
 
 ## Progress
 
