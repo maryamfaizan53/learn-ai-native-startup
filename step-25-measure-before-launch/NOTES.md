@@ -29,9 +29,13 @@
   - accepted without correction: 92%.
 - **Drafts:** `venture/docs/metrics.md` (definitions, false positives, and ❓ where her targets go) and `venture/docs/sean-ellis-survey.md`.
 
+## Predictions, before any live data (13 Dec 2026)
+
+- The founder predicts that **3** shops will send entries themselves on 14 and 15 Dec, and that **1** will say it will pay.
+- Honest note: these are the same numbers the co-founder used as the answer-format example ("maslan '3 aur 1'"). They are recorded as her prediction, but they may echo the example.
+- Targets: see `venture/docs/metrics.md`, which was committed on its own before any live entry.
+
 ## Pending (needs the founder)
 
 - Her "Done when" sentence and reflection.
-- **Her targets in `metrics.md`, committed on their own before the first shop starts.**
-- Her predictions for activation, retention, revenue and referral, recorded here before any data (the talk-through).
 - Check the survey wording.
