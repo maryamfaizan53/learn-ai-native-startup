@@ -37,7 +37,7 @@
 
 ## Pending (needs the founder)
 
-- Her reflection.
+- The other two reflection lines (hard, next).
 - The role table talk-through (step 7 of the README), and her decision on the questions sent through the coordinator.
 - A Meta developer app with the free test number, then the secrets on her screen only: `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_GRAPH_VERSION`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` and `APPROVAL_LINK_SECRET`.
 - Deploy (her yes), a sign-in page, and her own three break-in attempts (README step 6), recorded here.
@@ -47,3 +47,12 @@
 
 - **Role table (13 Dec 2026):** at first she chose "a" (only the owner acts). After the co-founder's counterpoint, she changed it to **"b": staff may see balances**, and only the owner sees and answers waiting entries. Built and tested: the role table, the API, the MCP tools, the review screen, and WhatsApp, where staff get a balances list built in code with no model call. 158 tests pass.
 - **Approvals (13 Dec 2026, her "han"):** an entry is confirmed by "haan" on WhatsApp; the month-end close only through the signed link and "Theek hai", never by a chat reply. This was the co-founder's suggestion, which she accepted.
+
+## Reflection
+
+*(founder, 13 Dec 2026, in her own words)*
+
+- What I learned: "kabhi jb owner mojood na ho to staff use ho skta hai"
+- What was hard and how I got past it: *(pending)*
+- What I will learn next on my own: *(pending)*
+

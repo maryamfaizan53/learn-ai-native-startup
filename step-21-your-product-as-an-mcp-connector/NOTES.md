@@ -31,8 +31,17 @@
 
 ## Pending (needs the founder)
 
-- Her reflection.
+- The other two reflection lines (hard, next).
 - Rewrite `mcp-tools.md` in her own words.
 - Run `npm run tool-selection` and decide on a description change for every miss.
 - The talk-through (five customer requests).
 - OAuth for Claude and ChatGPT, then a staging deploy (her yes) and the screenshots.
+
+## Reflection
+
+*(founder, 13 Dec 2026, in her own words)*
+
+- What I learned: "owner ka jawan required hai"
+- What was hard and how I got past it: *(pending)*
+- What I will learn next on my own: *(pending)*
+

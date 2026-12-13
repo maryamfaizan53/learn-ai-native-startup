@@ -28,7 +28,7 @@
 
 ## Pending (needs the founder)
 
-- Her reflection.
+- The other two reflection lines (hard, next).
 - Her own sketch in `docs/screens.md`, and her decisions on React and the payload budget.
 - The talk-through.
 - A staging deploy (her yes) with OAuth (step 21), then `claude.png`, `chatgpt.png` and `text.png`.
@@ -36,3 +36,12 @@
 ## Decisions
 
 - **13 Dec 2026:** plain TypeScript (not React) and the payload budget kept, on her "theek hai" (the co-founder's suggestion, which she accepted).
+
+## Reflection
+
+*(founder, 13 Dec 2026, in her own words)*
+
+- What I learned: "confirm karne k lye"
+- What was hard and how I got past it: *(pending)*
+- What I will learn next on my own: *(pending)*
+
