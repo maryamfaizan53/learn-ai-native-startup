@@ -24,7 +24,8 @@ const door = createDoor({
 const models = createModels();
 models.setProvider(groqProvider());
 
-const NAMES = ["Alif", "Be", "Pe", "Te", "Jeem"]; // made-up one-word names (letters of the alphabet)
+const NAMES = ["Akram", "Bilal", "Pervaiz", "Tariq", "Jamil"]; // made-up names for made-up customers (run 2 used letters, which the model often did not read as names)
+const expected = new Map<string, number>(); // what each balance must be, from the entries correctly proposed and confirmed
 type Job = { kind: "entry" | "repayment" | "balances"; text: string; name?: string; amount?: string };
 const jobs: Job[] = [];
 for (let i = 0; i < 30; i++) {
@@ -51,15 +52,25 @@ for (const job of jobs) {
     reply = `ERROR ${(e as Error).message}`;
   }
   let right = false;
-  if (job.kind === "balances") right = NAMES.some((n) => reply.includes(n)) || /baaki nahi/.test(reply);
-  else {
+  if (job.kind === "balances") {
+    // Right only if every customer with a balance appears with exactly the expected amount.
+    const owed = [...expected].filter(([, v]) => v !== 0);
+    right = owed.length > 0 && owed.every(([n, v]) => reply.includes(n) && (reply.includes(String(v)) || reply.includes(v.toLocaleString("en-US"))));
+  } else {
     const waiting = await door.pending(ctx);
     const p = waiting.at(-1);
     const amountShown = Number(job.amount).toLocaleString("en-US");
+    const fresh = waiting.length === before + 1 && !!p;
+    const wrongMerge = fresh && /wale hi\?/.test(p!.question) && !p!.question.includes(`${job.name} wale hi?`);
     right =
-      waiting.length === before + 1 && !!p && p.question.includes(job.name!) && p.question.includes(amountShown) &&
-      (job.kind === "repayment" ? /wapas/.test(p.question) : /udhaar/.test(p.question));
-    if (waiting.length > before) await w.handle("haan", `job-${k}-yes`); // the owner's yes, handled in code, no model call
+      fresh && !wrongMerge && p!.question.includes(job.name!) && p!.question.includes(amountShown) &&
+      (job.kind === "repayment" ? /wapas/.test(p!.question) : /udhaar/.test(p!.question));
+    if (fresh) {
+      // The made-up owner checks the question like a real one: yes only when it is right, otherwise no.
+      await w.handle(right ? "haan" : "nahi", `job-${k}-answer`);
+      if (right) expected.set(job.name!, (expected.get(job.name!) ?? 0) + (job.kind === "entry" ? 1 : -1) * Number(job.amount));
+    }
+    if (wrongMerge) reply += "  [WRONG MERGE offered]";
   }
   const u = Object.values((await w.usage()).models)[0] as any;
   const t = (totals[job.kind] ??= { n: 0, right: 0, cost: 0, input: 0, output: 0 });

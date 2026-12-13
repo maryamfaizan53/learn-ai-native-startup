@@ -21,9 +21,14 @@ export function matchName(name: string, customers: { id: string; name: string }[
   const n = norm(name);
   const exact = customers.find((c) => norm(c.name) === n);
   if (exact) return { kind: "exact", id: exact.id };
+  // Only offer a merge when the names really look like one spelling of the same name: same first letter,
+  // at least 4 letters, and either the same consonant skeleton (3+ consonants) or one letter different.
+  // Short or different-start names are never offered: a wrong merge is worse than asking for a new customer.
   const similar = customers.find((c) => {
+    const a = norm(c.name), b = n;
+    if (a[0] !== b[0] || a.length < 4 || b.length < 4) return false;
     const sk = skeleton(c.name);
-    return (sk.length >= 2 && sk === skeleton(name)) || distance(norm(c.name), n) <= 1;
+    return (sk.length >= 3 && sk === skeleton(name)) || distance(a, b) <= 1;
   });
   return similar ? { kind: "similar", id: similar.id, name: similar.name } : { kind: "new" };
 }

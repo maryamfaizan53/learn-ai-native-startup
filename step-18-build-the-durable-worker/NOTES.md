@@ -67,3 +67,18 @@
 - **Fix:** a random key memoized with `api.memo()` before the door call. It stays stable across a crash rerun (the crash test still passes) and is unique across conversations.
 - **New regression test** "two conversations never share a proposal key": seen failing first, now passing. 61/61 pass.
 - **Also in the script:** names are now one word ("Alif", "Be" and so on), because the model shortened "Customer Alif" to "Alif" and the check failed for that reason. Run 2 is next.
+
+## `npm run jobs`, run 2 (founder laptop, 13 Dec 2026): the score of 44/50 was WRONG, and the honest numbers are lower
+
+The script reported 44/50 right, but checking the output by hand shows that its scorer was too loose:
+- **Model extraction (right name and amount in the question):** 34/40. The 6 misses were the model asking for the customer's name, because the made-up names were single letters ("Be", "Te"), which don't read as names.
+- **Wrong merges (failure case 1, a product bug):** in 10 of those 34, the product offered "Pe wale hi?" for Be or Te, and the script's automatic "haan" merged them into Pe. The cause was the name matcher allowing one letter of difference even for 2-letter names.
+- **Balances: 0/10 really right.** Be and Te were folded into Pe (Pe showed 18 entries), so every balance answer was wrong, even though the scorer passed it.
+- **Cost, measured on 120b at list price:** entry $0.000324 (462 input and 137 output tokens), repayment $0.000306, balance question $0.000361; total $0.0164 for 50.
+
+**Fixes:**
+- (1) The matcher now offers a merge only for names with the same first letter, at least 4 letters, and the same consonant skeleton or one letter different. Four new tests (Be/Pe, Te/Pe and Bilal/Hilal never merge; Ahmed/Ahmad still asks) failed first and pass now. 65/65 pass.
+- (2) The scorer now marks a wrong merge as WRONG. The made-up owner answers "nahi" to a wrong question, and the balances must match the expected amounts exactly.
+- (3) The made-up names are now name-like ("Akram", "Bilal" and so on, all made-up). Run 3 is next.
+
+**Product lesson for the founder:** a single "haan" to "X ne Rs N... Y wale hi? sahi hai?" both confirms the amount and merges the customer. That is two questions in one answer. A design choice for her: split them, or keep them together.
