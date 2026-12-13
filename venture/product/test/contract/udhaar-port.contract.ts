@@ -50,5 +50,18 @@ export function runUdhaarPortContract(name: string, make: () => Promise<UdhaarPo
       expect((await port.postMovement(shopA, { key: "same", customerId: a.id, kind: "udhaar", amount: "1.00", currency: "PKR", at: "2026-12-14T10:00:00Z" })).status).toBe("posted");
       expect((await port.postMovement(shopB, { key: "same", customerId: b.id, kind: "udhaar", amount: "1.00", currency: "PKR", at: "2026-12-14T10:00:00Z" })).status).toBe("posted");
     });
+    it("outbox: a posting writes exactly one event in the same transaction; a duplicate writes none", async () => {
+      const port = await make();
+      const c = await port.addCustomer(shopA, "Customer O");
+      const m = { key: "ob-1", customerId: c.id, kind: "udhaar" as const, amount: "75.00", currency: "PKR" as const, at: "2026-12-14T10:00:00Z" };
+      await port.postMovement(shopA, m);
+      await port.postMovement(shopA, m);
+      const events = await port.unsentEvents(shopA);
+      expect(events).toHaveLength(1);
+      expect(events[0]).toMatchObject({ type: "udhaar.movement_posted", payload: { key: "ob-1", amount: "75.00" } });
+      expect(await port.unsentEvents(shopB)).toEqual([]);
+      await port.markSent(shopA, [events[0].eventId]);
+      expect(await port.unsentEvents(shopA)).toEqual([]);
+    });
   });
 }
