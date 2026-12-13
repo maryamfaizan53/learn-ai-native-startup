@@ -45,3 +45,5 @@
 ## Decisions
 
 - **Role table (13 Dec 2026):** only the owner acts. This is her answer "a", which keeps her step 17 contract; `staff` stays a role with no rights.
+- **Approvals (13 Dec 2026, her "han"):** an entry is confirmed by "haan" on WhatsApp; the month-end close only through the signed link and "Theek hai", never by a chat reply. This was the co-founder's suggestion, which she accepted.
+- **To revisit after the pilot:** whether staff (for example the owner's son or a worker at the counter) should see balances. This is the co-founder's counterpoint to "a", recorded at her request.
