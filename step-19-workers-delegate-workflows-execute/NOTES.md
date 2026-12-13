@@ -41,9 +41,16 @@ Claude argued against 2-a (two doors could start the close twice; waiting days f
   - two Cron Triggers (18:00 UTC is 11 PM Karachi, and the close starts only on the last day of the month; 03:00 UTC is 8 AM Karachi for the reminder);
   - a start helper that treats "already exists" as done.
   - `wrangler deploy --dry-run` bundles it with the DO and both Workflows (569 KiB gzip). **Not deployed.** 96/96 pass.
+- **Coordinator** (`src/coordinator/coordinator.ts` and the `WorkerCoordinator` DO): the day's model budget (**$0.50 a day is Claude's default; the founder sets her own**), one lock per company and period, and a stop switch that survives a restart. The Cron checks the stop switch before it starts anything.
+- **Signed web events** (`src/webhook/verify.ts`, route `POST /webhook/wallet`, a simulated wallet):
+  - checked first: HMAC-SHA256 over the timestamp and body, a constant-time compare, and a 5-minute window against replay;
+  - then accepted once by event id, and recorded in the case file as *observed* (the wallet is the authority on its payments);
+  - the shop comes from our own account mapping, not the body;
+  - it never posts a repayment by itself.
+  - Tests: a forged signature, a changed body, a stale timestamp and an unsigned request are all refused.
+- 102/102 pass, and the dry run bundles 2 DOs, 2 Workflows and 2 Crons. **Not deployed.**
 - **Still to do (after her mechanism choice):**
   - the conversation sending the owner's 'haan' or 'nahi' to the close as the `owner-check` event (step 20 links the reply to the waiting close);
   - the Queue that carries outbox events to the consumer (its wiring depends on her choice);
-  - a signed webhook (simulated) and a Cron Trigger;
-  - the coordinator DO (budget, lock, stop switch);
+  - the founder's own daily budget;
   - one real run on dev (after her deploy yes), the talk-through, her Done when and reflection.

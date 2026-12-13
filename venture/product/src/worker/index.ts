@@ -18,6 +18,9 @@ import { closeId, isLastDayInKarachi, karachiPeriod, runUdhaarClose, type CloseP
 import { karachiDay, reminderId, runMorningReminder } from "../process/morning-reminder.ts";
 import { createNeonOwnerMessages } from "../process/owner-messages.ts";
 import { createNeonCaseFile } from "../ssor/case-file-neon.ts";
+import { Coordinator as CoordinatorLogic, type Kv } from "../coordinator/coordinator.ts";
+import { verifyWebhook } from "../webhook/verify.ts";
+import { createNeonAcceptOnce } from "../events/accept-once-neon.ts";
 
 export interface Env {
   CONVERSATION: DurableObjectNamespace<Conversation>;
@@ -26,10 +29,32 @@ export interface Env {
   MODEL_ID: string; // e.g. openai/gpt-oss-120b
   UDHAAR_CLOSE: Workflow<CloseParams>;
   MORNING_REMINDER: Workflow<{ companyId: string; day: string }>;
+  COORDINATOR: DurableObjectNamespace<WorkerCoordinator>;
+  WALLET_WEBHOOK_SECRET: string; // a secret, never in a file
+  DAILY_BUDGET_USD: string; // Claude's default 0.50 until the founder sets her own
+}
+
+/** One coordinator per worker: the day's budget, a lock per company and period, and a stop switch. */
+export class WorkerCoordinator extends DurableObject<Env> {
+  #logic = new CoordinatorLogic(
+    {
+      get: <T>(k: string) => this.ctx.storage.get<T>(k),
+      put: <T>(k: string, v: T) => this.ctx.storage.put(k, v),
+      delete: async (k: string) => { await this.ctx.storage.delete(k); },
+    } satisfies Kv,
+    { dailyBudgetUsd: Number(this.env.DAILY_BUDGET_USD || "0.5") },
+  );
+  mayStart() { return this.#logic.mayStart(); }
+  spend(day: string, usd: number) { return this.#logic.spend(day, usd); }
+  lock(resource: string, holder: string) { return this.#logic.lock(resource, holder); }
+  release(resource: string, holder: string) { return this.#logic.release(resource, holder); }
+  stop(reason: string) { return this.#logic.stop(reason); }
+  resume() { return this.#logic.resume(); }
 }
 
 const TEST_CTX: TenantContext = { companyId: "test-shop-1", userId: "test-owner-1" }; // made-up, until step 20
 const SHOPS = [TEST_CTX.companyId]; // step 20 reads the signed-up shops from Neon
+const WALLET_ACCOUNTS: Record<string, string> = { "test-wallet-1": TEST_CTX.companyId }; // made-up; step 20 moves this to Neon
 const testAuthority = () => createMemoryAuthority({ [TEST_CTX.companyId]: { [TEST_CTX.userId]: "owner", "system:close": "system" } });
 
 /** Month-end udhaar close (founder's choice 2-d). Started by the Cron below with a stable id. */
@@ -108,8 +133,29 @@ export class Conversation extends DurableObject<Env> {
 }
 
 export default {
-  async fetch(_req: Request, _env: Env): Promise<Response> {
-    // No public route until step 20 (sign-in and the WhatsApp door). The object is named
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+    // A simulated wallet webhook: the signature is checked FIRST, then the event is accepted once and
+    // recorded in the case file as observed (the wallet is the authority on its payments). It never posts
+    // a repayment by itself: the owner still confirms.
+    if (req.method === "POST" && url.pathname === "/webhook/wallet") {
+      const body = await req.text();
+      const v = await verifyWebhook(env.WALLET_WEBHOOK_SECRET, { timestamp: req.headers.get("x-timestamp"), signature: req.headers.get("x-signature") }, body);
+      if (!v.ok) return new Response("refused", { status: 401 });
+      const ev = JSON.parse(body) as { eventId: string; account: string; amount: string; currency: string };
+      const companyId = WALLET_ACCOUNTS[ev.account]; // our own mapping of the sender's account, never the body's word
+      if (!companyId) return new Response("unknown account", { status: 404 });
+      const db = neonTenantDb(env.DATABASE_URL);
+      const ctx = { companyId, userId: "system:wallet" };
+      await createNeonAcceptOnce(db).handle(ctx, "wallet-webhook", ev.eventId, async () => {
+        const cf = createNeonCaseFile(db);
+        const matter = `udhaar-close:${karachiPeriod(new Date())}`;
+        await cf.openMatter(ctx, matter, "udhaar-close");
+        await cf.observed(ctx, matter, { what: `wallet payment received ${ev.amount} ${ev.currency}`, evidenceId: `wallet:${ev.eventId}` }, new Date().toISOString());
+      });
+      return new Response("ok");
+    }
+    // No other public route until step 20 (sign-in and the WhatsApp door). Conversation objects are named
     // company:<companyId>:conversation:<conversationId>, with the company from the verified caller only.
     return new Response("Ledger Desk: not open yet", { status: 404 });
   },
@@ -117,6 +163,8 @@ export default {
   // 03:00 UTC = 8 AM Karachi (morning reminder).
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const at = new Date(controller.scheduledTime);
+    const coordinator = env.COORDINATOR.get(env.COORDINATOR.idFromName("udhaar-worker"));
+    if (!(await coordinator.mayStart()).ok) return; // the stop switch halts new work
     for (const shop of SHOPS) {
       if (controller.cron === "0 18 * * *" && isLastDayInKarachi(at)) {
         const period = karachiPeriod(at);
