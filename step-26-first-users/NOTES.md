@@ -16,7 +16,7 @@
   - each item is bug, request, praise or confusion, with an optional correlation id and a description of 280 letters at most;
   - a phone number, email or ID-shaped number is refused, and the table is under forced RLS;
   - owner and staff can send.
-  - Tests in `test/feedback/` (12). Migration 011 is **not applied** to Neon dev yet.
+  - Tests in `test/feedback/` (12). Migration 011 was applied to Neon dev on 14 Dec 2026 (forced RLS checked); not to production.
 - **Documents (co-founder drafts, for her to check):**
   - `venture/product/docs/deploy.md`: the deploy checklist (nothing run yet);
   - `venture/docs/contract-of-success.md`: a template, which a lawyer should read;
