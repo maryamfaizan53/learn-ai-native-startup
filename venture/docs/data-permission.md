@@ -26,8 +26,10 @@ The founder plans to start sending these on 13 December 2026 ("mai kal se ye kaa
 
 | Shop | Date sent | Reply | Date |
 |---|---|---|---|
-| Grocer A | pending | pending | |
-| Grocer B | pending | pending | |
-| Grocer C | pending | pending | |
-| Grocer D | pending | pending | |
-| Grocer E | pending | pending | |
+| Grocer A | 13 Dec 2026 (evening) | haan | 13 Dec 2026 |
+| Grocer B | 13 Dec 2026 (evening) | haan | not given |
+| Grocer C | 13 Dec 2026 (evening) | haan | 13 Dec 2026 |
+| Grocer D | 13 Dec 2026 (evening) | haan | not given |
+| Grocer E | 13 Dec 2026 (evening) | haan | 13 Dec 2026 |
+
+> Reported by the founder on 14 Dec 2026, about 01:00 Karachi time: "maine sham se msg kardye the ab k sath bta rhe hun k sub ne haan kha hai". The replies are as she typed them. B and D gave no date, so none is filled in. The original WhatsApp replies stay on her phone, with screenshots kept privately and never added to this repo. They are the evidence if anyone asks.
