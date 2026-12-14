@@ -30,4 +30,16 @@
 
 ## Defence 4: the PMF verdict (step 27)
 
-Waits for the pilot data. The outline comes once `pmf-verdict.md` has numbers.
+Draft outline by the co-founder, 15 Dec 2026, on **one day** of pilot data (14 Dec). Her words go in the video; this is only the order of points. Every number is from `venture/evidence/pilots/log.md`, founder-reported.
+
+1. **What I promised before the pilot** (30 s): the targets in `metrics.md`, set 13 Dec, and my own prediction "3 aur 1".
+2. **What happened** (1 min): 15 entries from 5 shops on 14 Dec; 11 confirmed on the first "haan" (73%, target 90%); 5 conditional written agreements to Rs 500 a month.
+3. **The case against my own numbers** (1 min), said before anyone asks:
+   - every shop sent exactly 3 **because I asked for at least 3**, so day 1 shows obedience, not habit;
+   - 73% is below my trust target: what were the 4 wrong entries, and was it the worker or the owner's message?
+   - the agreements are conditional and "sahi hai" is weaker than "mutafiq hun"; no one has paid;
+   - 5 shops, mostly through the partner and me; one day.
+4. **The verdict** (30 s): her own choice (pivot, adjust, continue, park), from `pmf-verdict.md` section 7, naming which days it covers.
+5. **What would change my mind** (30 s): for example, the entries on the first days I don't ask for a minimum; whether a shop pays when the pilot ends.
+
+⏳ Points 2 and 4 change as days are added (decision 61). Record the video after at least one unprompted day.
