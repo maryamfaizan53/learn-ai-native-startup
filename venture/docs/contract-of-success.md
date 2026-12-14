@@ -19,6 +19,15 @@
 
 ## Signed copies (redacted)
 
-| Shop | Sent | Owner's written reply | Date |
+| Shop | Sent | Owner's written reply (as the founder reported it) | Date |
 | --- | --- | --- | --- |
-| | | | |
+| Grocer A | 14 Dec 2026, WhatsApp | "ji mai mutafiq hun" | 14 Dec 2026 |
+| Grocer B | 14 Dec 2026, WhatsApp | "sahi hai" | 14 Dec 2026 |
+| Grocer C | 14 Dec 2026, WhatsApp | "han mai agree hun" | 14 Dec 2026 |
+| Grocer D | 14 Dec 2026, WhatsApp | "theek hai" | 14 Dec 2026 |
+| Grocer E | 14 Dec 2026, WhatsApp | "parhlia hai sahi hai" | 14 Dec 2026 |
+
+> Reported by the founder on 14 Dec 2026. The originals stay on her phone, with screenshots kept privately. She sent it to **all 5** shops, not only the 2 of her "42a". **Honest notes:**
+> - A and C clearly agree. B, D and E ("sahi hai", "theek hai", "parhlia hai sahi hai") are weaker than the "mutafiq hun" the message asked for, but they are still written replies to the message.
+> - ❓ Which wording was sent, and with which price line, is still to be recorded (sawal 63). If the message named a price after the pilot, each reply is a **conditional** written agreement to pay *if the result is met*. It is not a payment, and it is not an unconditional promise to pay.
+
