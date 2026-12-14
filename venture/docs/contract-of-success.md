@@ -10,7 +10,7 @@
 | **By when** | ❓ the date |
 | **How we measure it** | from `venture/docs/metrics.md`: ❓ for example "3 or more entries sent by the owner in the pilot, and 90% confirmed on the first haan", plus the owner's own yes that the balance list matches the register |
 | **Who says it was met** | the owner, in writing |
-| **Price after the pilot** | ❓ from `venture/docs/first-price.md` |
+| **Price after the pilot** | Rs 500 a month (the line in the message sent on 14 Dec 2026) |
 | **If it is not met** | no charge, and the owner chooses to continue or to have the records deleted |
 
 ## Roman Urdu version to send (❓ the founder checks the wording)
@@ -29,5 +29,5 @@
 
 > Reported by the founder on 14 Dec 2026. The originals stay on her phone, with screenshots kept privately. She sent it to **all 5** shops, not only the 2 of her "42a". **Honest notes:**
 > - A and C clearly agree. B, D and E ("sahi hai", "theek hai", "parhlia hai sahi hai") are weaker than the "mutafiq hun" the message asked for, but they are still written replies to the message.
-> - ❓ Which wording was sent, and with which price line, is still to be recorded (sawal 63). If the message named a price after the pilot, each reply is a **conditional** written agreement to pay *if the result is met*. It is not a payment, and it is not an unconditional promise to pay.
+> - **The message included the price line "pilot ke baad qeemat Rs 500 mahina hogi"** (the founder's answer to sawal 63, 14 Dec 2026: "500 wali line the"). So each reply is a **conditional** written agreement to pay Rs 500 a month *if the result is met*. It is not a payment, and it is not an unconditional promise to pay. The real test is whether a shop pays when the pilot ends.
 

@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | Activation | at least 3 of 5 shops send 3 or more entries themselves on 14 and 15 Dec | ⏳ | ⏳ | the founder or partner sent the entries for the owner; one burst on day 1 only |
 | Trust in the work | at least 90% of entries confirmed on the first "haan" | ⏳ | ⏳ | owners said "haan" without reading: the partner checks a sample against the register |
-| Revenue | at least 1 shop says in writing that it will pay after the pilot | ⏳ | ⏳ | "baad mein de denge"; a relative paying as a favour |
+| Revenue | at least 1 shop says in writing that it will pay after the pilot | 5 of 5 replied in writing on 14 Dec to a message that named Rs 500 a month after the pilot (A and C "mutafiq/agree"; B, D and E "sahi hai / theek hai"). All five are **conditional** on the result being met, and no money has been paid (`contract-of-success.md`) | ⏳ the founder decides whether a conditional "sahi hai" meets the target | "baad mein de denge"; a relative paying as a favour |
 | Referral | at least 1 owner introduces another shop without being asked | ⏳ | ⏳ | an introduction she asked for |
 | Day 7 / Day 30 retention | measured after the pilot, as it continues | not measurable in 5 days | n/a | |
 | Idea-gate floor | fewer than 2 of 5 owners sending entries means back to step 12 | ⏳ | ⏳ | |
