@@ -18,7 +18,7 @@
 
 ## Inputs from the founder (15 Dec 2026)
 
-- **Review time:** "20 min" (her answer). Whether that is per shop or for all five together, and whether it is measured or estimated, is still to be confirmed.
+- **Review time:** 20 minutes a day for all 5 shops together ("5 per mila kar"), so about 4 minutes per shop. Founder-reported, not stated as measured.
 - **Bills:** Cloudflare, Neon and Groq stay on free plans (her rule, "ye mjhe sub free me chahye"). The December bill is expected to be Rs 0 for each, **still to be confirmed from the dashboards**.
 
 ## Practice questions
