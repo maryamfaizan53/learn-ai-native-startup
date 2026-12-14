@@ -1,6 +1,6 @@
 # INT-01
 
-> **Provenance (as the founder reports it):** in person at the owner's shop, Saturday 12 December 2026, about 11 AM, through the founding partner's introduction. Ten questions asked; no recording; **notes reconstructed from memory at home the same day.** Consent: **given by WhatsApp on 12 Dec 2026, the same day** (the founder's statement, 14 Dec). **Not yet corroborated** (see "Verification" below). Anonymized: the owner and the people he mentioned are not named.
+> **Provenance (as the founder reports it):** in person at the owner's shop, Saturday 12 December 2026, about 11 AM, through the founding partner's introduction. Ten questions asked; no recording; **notes reconstructed from memory at home the same day.** Consent: **given by WhatsApp on 12 Dec 2026, the same day** (the founder's statement, 14 Dec). **Visit confirmed by the founding partner on 14 Dec 2026, as the founder reports** (see "Verification" below). Anonymized: the owner and the people he mentioned are not named.
 
 | Field | Value |
 |---|---|
@@ -44,4 +44,4 @@ Answer as the founder wrote it (send entries on WhatsApp, pay Rs 500 after a fre
 
 *(run the interview-debrief skill on these notes)*
 
-**Founder's confirmation (14 Dec 2026):** "ji interview me ye hi batain hui the". She confirms these notes match what was said. **The partner's one-line confirmation of the visit is still pending.**
+**Founder's confirmation (14 Dec 2026):** "ji interview me ye hi batain hui the". She confirms these notes match what was said. **Partner's confirmation (14 Dec 2026):** the founder reports that the founding partner confirmed the visit happened ("partner ne confirm kar dia"). The partner's message itself is not in the repo; the grader may ask to see it privately.
