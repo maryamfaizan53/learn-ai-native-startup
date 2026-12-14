@@ -27,5 +27,5 @@ Reported by the founder on 14 Dec 2026. The names and amounts stay in her privat
 | Grocer D | 3 | not yet |
 | Grocer E | 3 | not yet |
 
-**Written promises to pay** (a redacted copy in this folder, with the date): none yet.
+**Written promises to pay:** 5 conditional written agreements, 14 Dec 2026, to Rs 500 a month after the pilot if the result is met (`venture/docs/contract-of-success.md`). No payment yet.
 **Referrals without being asked:** none yet.
