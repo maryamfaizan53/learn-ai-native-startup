@@ -28,7 +28,9 @@ console.log(`Pi Durable (${MODEL}): ${piAnswer}`);
 console.log("  usage:", JSON.stringify(piUsage.models));
 
 const client = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: "https://api.groq.com/openai/v1" });
-const oa = openAgentsWorker({ model: new OpenAIChatCompletionsModel(client, MODEL), companyId: "demo-shop", readEntries: read });
+// Two copies of the openai package are installed (7.59 at the top, 7.74 inside @openai/agents-core), so their
+// types differ though the client works the same at run time. The cast is only for that; D12, 15 Dec 2026.
+const oa = openAgentsWorker({ model: new OpenAIChatCompletionsModel(client as unknown as ConstructorParameters<typeof OpenAIChatCompletionsModel>[0], MODEL), companyId: "demo-shop", readEntries: read });
 try {
   console.log(`OpenAI Agents SDK (${MODEL}): ${await oa.ask(Q)}`);
   console.log("  usage:", JSON.stringify(oa.lastUsage()));

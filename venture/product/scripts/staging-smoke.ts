@@ -62,3 +62,5 @@ async function main() {
   step("without a session: refused", anon.status === 401, `HTTP ${anon.status}`);
 }
 await main();
+
+export {};

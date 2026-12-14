@@ -3,12 +3,16 @@
   "compilerOptions": {
     "lib": [
       "es2023",
-      "dom"
+      "dom",
+      "dom.iterable"
     ],
-    "types": []
+    "types": [
+      "node"
+    ]
   },
   "include": [
-    "src/screens/review/**/*.ts"
+    "src/screens/review/**/*.ts",
+    "test/screens/**/*.ts"
   ],
   "exclude": []
 }

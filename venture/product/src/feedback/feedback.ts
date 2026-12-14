@@ -19,7 +19,7 @@ export function looksPersonal(text: string): boolean {
 }
 
 export interface FeedbackStore {
-  add(ctx: TenantContext, item: FeedbackInput, source: FeedbackItem["source"]): Promise<void>;
+  add(ctx: TenantContext, item: unknown, source: FeedbackItem["source"]): Promise<void>;
   list(ctx: TenantContext): Promise<FeedbackItem[]>;
 }
 
