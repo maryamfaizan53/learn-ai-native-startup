@@ -24,9 +24,15 @@
   - `venture/evidence/pilots/` (renamed from `pilot/`): `log.md`, `iteration-log.md`, `week-01.md` (hers to write first).
 - **Permission:** all 5 shops said "haan" on 13 Dec (`data-permission.md`).
 
+## Staging (her "44a", 14 Dec 2026)
+
+- `ledger-desk-staging` deployed, with 7 secrets set on her own screen. With no sign-in, `/api/v1/balances` answers 401.
+- `npm run staging-smoke` (a made-up shop on the dev database): **11/11 PASS**, including one confirm posting once, the smuggled company id refused and no session refused. Details are in `venture/product/docs/deploy.md`.
+- On the way: Better Auth refused a request with no Origin (its CSRF check), and the sign-up allowlist refused an email that didn't match exactly. Both protections worked. The fixes were to the test script and her secret, not to the product.
+
 ## Still to do (only she can)
 
 - **Contracts of success:** at least 2 shops, each with a written reply (a WhatsApp "mutafiq hun" counts), with redacted copies in `evidence/pilots/`. A spoken yes doesn't count.
-- **Production deploy:** the step asks for it. The pilot runs by hand (her "18a"), so this is a choice to make with her (question sent).
+- **Production deploy:** staging works. Production needs its own secrets and her yes, after the verdict.
 - **The pilot log** for 14 and 15 Dec, her `week-01.md`, and 3 iteration cycles.
 - Her "Done when" line, the practice questions, the talk-through and her reflection.
