@@ -111,7 +111,7 @@ Looking at the held-out run in `promptfoo view`, I separated real mistakes from 
 No model met my bar. The ranking changed when the key was corrected, so one run is not enough to pick a winner.
 *(Replaces my earlier line "gpt-oss-20b was the best model..." after the expert correction of 11 Dec 2026. I picked this wording from options Claude offered.)*
 The AI only suggests. The owner confirms every entry before it's saved.
-What would change my mind: if Altaf bhai reviews 50 real entries and the model matches him on all the costly ones.
+What would change my mind: if the partner reviews 50 real entries and the model matches him on all the costly ones.
 
 *(My choice, 11 December 2026. I picked these three lines from options Claude suggested in the project chat; the wording is Claude's, the choice is mine.)*
 
@@ -143,13 +143,13 @@ I pasted the step into ChatGPT for a strict second review. Its findings, and wha
 | --- | --- | --- |
 | 1 | The report's summary is inconsistent: cost shows $0 and the list price "unknown", although `prices.ts` now has Groq list prices; Qwen's held-out score shows 1/5 in one place and 2/5 in another (2/5 is the rerun after the 429 error). | Accept. Regenerate the report so the summary uses the list prices and the rerun result. |
 | 2 | The quality bar says "common 15/15", but c04, c10 and c14 are held out, so 15/15 on common cases can't be measured from the visible set alone. | Accept. Reword the bar: costly cases 0 wrong across visible and held-out together; common cases counted over all 20. |
-| 3 | c13 (POS card settlement booked as 4000 sales) may double-count a sale already recorded when it happened. | Question for Altaf bhai. No answer changed tonight. |
-| 4 | c03, c04 and c14: buying stock versus paying old supplier dues (rule r11) look alike; the right account depends on facts the line doesn't give. | Question for Altaf bhai. No answer changed tonight. |
-| 5 | Overfitting risk: held-out cases are near-neighbours of visible ones, so held-out scores flatter the worker. | Accept as a limit. Next step: a fresh set of 30 to 50 cases from real (anonymized) entries, answered by Altaf bhai before any run. |
+| 3 | c13 (POS card settlement booked as 4000 sales) may double-count a sale already recorded when it happened. | Question for the partner. No answer changed tonight. |
+| 4 | c03, c04 and c14: buying stock versus paying old supplier dues (rule r11) look alike; the right account depends on facts the line doesn't give. | Question for the partner. No answer changed tonight. |
+| 5 | Overfitting risk: held-out cases are near-neighbours of visible ones, so held-out scores flatter the worker. | Accept as a limit. Next step: a fresh set of 30 to 50 cases from real (anonymized) entries, answered by the partner before any run. |
 | 6 | Implied: tune the prompt on the held-out failures (k01 ATM). | Reject. Tuning on held-out cases would make them visible cases; the held-out result stays as measured. |
 
 
-### Altaf bhai's answer to questions 3 and 4 (WhatsApp, 11 December 2026, pasted by the founder, word for word)
+### The partner's answer to questions 3 and 4 (WhatsApp, 11 December 2026, pasted by the founder, word for word)
 
 > Haan beti, card wali sale to counter par usi waqt likh leta hoon. Bank mein jo settlement aata hai woh wohi purana paisa hai jo machine wali company ne baad mein bheja. Nayi kamai nahi hai.
 >

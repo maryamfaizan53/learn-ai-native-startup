@@ -51,6 +51,6 @@ pehle khud sawal likhti, phir misaal dekhti
 
 - **What I learned:** pichli baat ke baare mein poochna, future ke baare mein nahi
 - **What was hard and how I got past it:** maine seekha k dukandaro ki problem ko smajhte hue unse agla sawal karna
-- **What I will learn next on my own:** *(not written)*
+- **What I will learn next on my own:** "interview ke sawal jese pichli baat poochna taake record ka pata chale aage ki baat nhi pochni" *(her words, 15 Dec 2026)*
 
 *(The first two lines are Claude's examples, which the founder adopted; the third is her own, 11 December 2026.)*

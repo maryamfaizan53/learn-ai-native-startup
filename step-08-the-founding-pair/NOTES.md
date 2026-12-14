@@ -55,6 +55,6 @@ Not taken. I chose to skip the practice questions for now.
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** "ye seekha k  founders.md kese bnaya jata hai jis me kaun kya karega, ikhtilaf kaise hal hoga." *(her words, 15 Dec 2026)*
+- **What was hard and how I got past it:** "mushkil ye tha k partner ke 13 rules jo un se sign karwane hain unke pas jana or unki raaye lena" *(her words, 15 Dec 2026)*
+- **What I will learn next on my own:** "aage ye seekhnege k interview kese lia jata hai" *(her words, 15 Dec 2026)*

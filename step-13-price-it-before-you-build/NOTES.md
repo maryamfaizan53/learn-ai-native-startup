@@ -46,6 +46,6 @@ Not taken. I chose to skip the practice questions for now.
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** "ye seekha k cost model , unko selling k lye 500 ki keemat dena or generaly dekha k log kia is pe kharch karte hai" *(her words, 15 Dec 2026)*
+- **What was hard and how I got past it:** "mushkil ye tha k unko agree kese kia jai k app pe kharcha karain" *(her words, 15 Dec 2026)*
+- **What I will learn next on my own:** "aagenye seekhnge k saboot kese bnaya jata hai" *(her words, 15 Dec 2026)*

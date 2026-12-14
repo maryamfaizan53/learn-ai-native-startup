@@ -52,6 +52,6 @@ Links aaram se ek ek karke parhti.
 
 - **What I learned:** Company ki value kamai se aati hai, aur $10M ke liye ~23,000 paying dukaanein chahiye.
 - **What was hard and how I got past it:** Valuation aur multiple samajh nahi aa rahe the. Misaal aur options dekh kar samjhe.
-- **What I will learn next on my own:** *(not written)*
+- **What I will learn next on my own:** "market size ko delhte hue or  competitors aur kitni dukaanen honi  chahiyen" *(her words, 15 Dec 2026)*
 
 *(The three lines above were picked from options Claude suggested, 11 December 2026.)*
