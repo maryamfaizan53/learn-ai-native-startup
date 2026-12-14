@@ -25,3 +25,10 @@
 - What was hard and how I got past it: "step ko smjhna mushkil tha lakin maine koshish ki"
 - What I will learn next on my own: "aage mai seekhungi k next kia kaam hoga or kis tareeqe se"
 
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:

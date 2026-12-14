@@ -36,3 +36,11 @@
 - **Production deploy:** staging works. Production needs its own secrets and her yes, after the verdict.
 - **The pilot log** for 14 and 15 Dec, her `week-01.md`, and 3 iteration cycles.
 - Her "Done when" line, the practice questions, the talk-through and her reflection.
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:

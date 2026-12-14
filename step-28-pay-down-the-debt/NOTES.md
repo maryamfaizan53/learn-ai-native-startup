@@ -36,3 +36,11 @@
 - Record the eval once on her laptop, then commit `evals/recorded/tool-selection.json`. CI stays red until she does.
 - After her first push: in GitHub, Settings > Branches > protect `main`, and require the `checks` job.
 - Her "Done when" line, the practice questions, the talk-through and her reflection.
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:

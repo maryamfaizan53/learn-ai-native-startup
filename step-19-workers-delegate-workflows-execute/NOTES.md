@@ -66,3 +66,11 @@ Claude argued against 2-a (two doors could start the close twice; waiting days f
 - **What I learned:** "2a se 2d pe islye gai k hisaab do baar band ho sakta hai."
 - **What was hard and how I got past it:** "deploy to easily hogaya asan tha"
 - **What I will learn next on my own:** "agle step me iska agla part kese build kia jata hai wo hoga"
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:

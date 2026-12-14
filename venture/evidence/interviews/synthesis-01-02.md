@@ -1,6 +1,6 @@
 # Synthesis of the interviews (12 December 2026)
 
-> **Two interviews, both through the partner's network, notes reconstructed from memory, not yet corroborated.** Two is too few to decide anything: this lists what to listen for in the next three. Step 15 stays **NOT PASSED** (needs 5 independent owners, at least one nobody on the team knows).
+> **Two interviews, both through the partner's network, notes reconstructed from memory; visits confirmed by the partner on 14 Dec 2026 (the founder's report).** Two is too few to decide anything: this lists what to listen for in the next three. Step 15 stays **NOT PASSED** (needs 5 independent owners, at least one nobody on the team knows).
 
 | Belief (problem.md) | INT-01 | INT-02 | So far |
 |---|---|---|---|

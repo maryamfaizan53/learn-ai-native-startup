@@ -47,3 +47,11 @@
 - What I learned: "ye seekha k AI khud hisaab band karne ki manzoori kyun nahi de sakta,"
 - What was hard and how I got past it: "masla ye aya k Status aur job ka kya matlab hai or Form na dikhe to link kaam aata hai."
 - What I will learn next on my own: "Aage ye seekhna hai k  Queues, ya hisaab band karne ke WhatsApp messages"
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:

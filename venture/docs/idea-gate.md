@@ -15,7 +15,7 @@
 
 **Pilot aligned with the step 17 slice (the founder's yes, "han", 12 Dec 2026):** the pilot takes **udhaar entries by text** (who took what and how much). Expenses and parchi photos are welcome but not required. For the week-1 reversal test, **any entry an owner sends counts** (udhaar or expense).
 
-**Still open:** consent confirmed for all five; the partner's one line for INT-01/02; INT-03's raw notes; prototype sessions (step 14); the vertical decision checked against the interviews (section 4); Defence 2.
+**Still open:** (consent: given by WhatsApp on 12 Dec, the founder confirmed 14 Dec) the partner's one line for INT-01/02; INT-03's raw notes; prototype sessions (step 14); the vertical decision checked against the interviews (section 4); Defence 2.
 
 ## 1. The four gates
 

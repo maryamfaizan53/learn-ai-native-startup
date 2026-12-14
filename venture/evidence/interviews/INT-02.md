@@ -1,6 +1,6 @@
 # INT-02
 
-> **Provenance (as the founder reports it):** in person at the owner's shop, Saturday 12 December 2026, about 12 PM. Ten questions asked; no recording; **notes reconstructed from memory at home the same day.** Consent: *(founder to confirm)*. **Not yet corroborated** (see "Verification" below). Anonymized.
+> **Provenance (as the founder reports it):** in person at the owner's shop, Saturday 12 December 2026, about 12 PM. Ten questions asked; no recording; **notes reconstructed from memory at home the same day.** Consent: **given by WhatsApp on 12 Dec 2026, the same day** (the founder's statement, 14 Dec). **Visit confirmed by the founding partner on 14 Dec 2026, as the founder reports** (see "Verification" below). Anonymized.
 
 | Field | Value |
 |---|---|
@@ -10,9 +10,9 @@
 | segment | 1a (keeps it himself now; paid a munshi Rs 8,000 a month for 3 months, 8-9 months ago) |
 | size_band | unknown |
 | independent | yes |
-| known_to | *(founder to confirm: the partner's greeting-only acquaintance on the same street (counted as a near-stranger, the founder's judgment), or nobody on the team)* |
+| known_to | partner (a greeting-only acquaintance of the partner on the same street; counted as a near-stranger, the founder's judgment, sawal 62a, 14 Dec 2026) |
 | channel | partner intro |
-| consent | *(founder to confirm)* |
+| consent | yes, by WhatsApp on 2026-12-12, the same day as the interview (the founder's statement, 14 Dec 2026: "whatsapp pe jawab dia hai sub ne haan ka, us hi din de dya tha"); the message stays privately on her phone |
 | a1_pain_last_3_months | yes (a forgotten udhaar of Rs 1,800 and an argument; a supplier mismatch of Rs 700 two months ago) |
 | a2_whatsapp_business_today | unclear (describes udhaar reminders, supplier rates and orders on WhatsApp; no message shown) |
 | a3_pays_today_rs_month | 0 (paid Rs 8,000 a month to a munshi for 3 months, then let him go) |
@@ -43,3 +43,5 @@ Answer as the founder wrote it (send entries on WhatsApp, pay Rs 500 after a fre
 ## Debrief
 
 *(run the interview-debrief skill on these notes)*
+
+**Founder's confirmation (14 Dec 2026):** "ji interview me ye hi batain hui the". She confirms these notes match what was said. **Partner's confirmation (14 Dec 2026):** the founder reports that the founding partner confirmed the visit happened ("partner ne confirm kar dia"). The partner's message itself is not in the repo; the grader may ask to see it privately.

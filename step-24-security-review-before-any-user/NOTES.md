@@ -34,3 +34,11 @@
 - What I learned: "ye seekha k hamla karne wale ki tarah sochna, aur yeh chunna ke kaunsa khatra accept karna hai aur kaunsa theek."
 - What was hard and how I got past it: "masla ye aya kaunsa khatra accept karna hai yeh chunna, ai ki help se fix kia"
 - What I will learn next on my own: "Aage ye sekhna hai k red-team test khud chalana"
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:
