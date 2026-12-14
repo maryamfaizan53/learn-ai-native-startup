@@ -24,6 +24,12 @@
 - This runs on her laptop, so it needs no deploy.
 - Her marks so far: D3, D4 and D5 agreed. D6 to D18 come next, in batches of 3.
 
+## D6 fixed (her "50 agree", 14 Dec 2026)
+
+- `npm run migrate` (`src/db/migrate.ts`): `schema_migrations` records each migration with a checksum. Each new migration runs in its own transaction, a failed one changes nothing, and a migration edited after it ran stops the run. `--baseline-through` records hand-applied ones once.
+- Tests: `test/debt/migrate.test.ts` (4). **Honest note:** the code and these tests were written in the same go, so the failing-first run wasn't shown for D6. All tests: 211 pass.
+- Her one-time step on the dev database: `npm run migrate -- --baseline-through 012_deletion.sql`.
+
 ## Still to do
 
 - Her marks on D3 to D18, then the plan's sprints 2 and 3.

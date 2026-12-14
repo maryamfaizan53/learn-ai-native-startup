@@ -17,7 +17,7 @@
 2. `npm install`, then `npm test`: every test passes, including `test/tenant/` (the cross-tenant suite), `test/import/` and `test/feedback/`.
 3. `npm run tool-selection`: at or above the last accepted score (17/20 on 14 Dec; target 19/20).
 4. `npx wrangler deploy --dry-run`: it bundles, and the size is under the plan's limit.
-5. Migrations: every new file in `migrations/` is applied to **staging first**, checked, then to production. The list of what production has is kept below.
+5. Migrations: `npm run migrate` with the staging (dev) `DATABASE_URL` first, then with production's, with her yes. It runs only what that database hasn't run, records each one in `schema_migrations`, and stops if a migration was edited after it ran (D6, 14 Dec 2026). The very first time on dev: `npm run migrate -- --baseline-through 012_deletion.sql`, because 001 to 012 were applied by hand.
 6. `npm audit`: no high or critical.
 
 ## Secrets (names only; values on her screen)
