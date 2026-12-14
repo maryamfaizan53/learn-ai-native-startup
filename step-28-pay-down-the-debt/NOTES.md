@@ -44,3 +44,9 @@
 - Date:
 - Score: __ / 10
 - Domains of the ones I missed:
+
+## Reflection (written by the founder, 15 Dec 2026, her words)
+
+- **What I learned:** "is se ye seekha k har shop ki token limit set karna , migration ka record , summary , or test type check,.."
+- **What was hard, and how I got past it:** "muahkil ye tha k test pe type check nhi tha wo k hmne usi time fix kia wrna test fail hote or pata na chalta"
+- **What I will learn next on my own:** "aage in sub cheezon k sath kese hum ek complete app bnainge"

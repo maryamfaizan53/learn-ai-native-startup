@@ -48,5 +48,5 @@
 ## Reflection (written by the founder, 15 Dec 2026, her words)
 
 - **What I learned:** "is step me test clear krna entries karna ye seekha"
-- **What was hard, and how I got past it:** "mushkil ye tha k pilot ka pehla din tha to us hisab se entries bilkul sahi ani chahye"
+- **What was hard, and how I got past it:** "mushkil ye tha k pilot ka pehla din tha to us hisab se entries bilkul sahi ani chahye 73% entries pehli baar mein sahi aayin, 90% nahi"
 - **What I will learn next on my own:** "aage ye seekhna hai k in entries k sath data kese prepare hoga"
