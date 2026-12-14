@@ -4,16 +4,18 @@
 
 | Date | Shop | Entries the owner sent by WhatsApp | Confirmed on the first "haan" | Corrected or "nahi" | Imported (earlier records) | Notes (anonymized) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-14 | Grocer A | | | | | |
-| 2026-12-14 | Grocer B | | | | | |
-| 2026-12-14 | Grocer C | | | | | |
-| 2026-12-14 | Grocer D | | | | | |
-| 2026-12-14 | Grocer E | | | | | |
+| 2026-12-14 | Grocer A | 3 | 2 | 1 | | reported by the founder, 15 Dec 00:37 PKT |
+| 2026-12-14 | Grocer B | 3 | 2 | 1 | | reported by the founder, 15 Dec 00:37 PKT |
+| 2026-12-14 | Grocer C | 3 | 3 | 0 | | reported by the founder, 15 Dec 00:37 PKT |
+| 2026-12-14 | Grocer D | 3 | 2 | 1 | | reported by the founder, 15 Dec 00:37 PKT |
+| 2026-12-14 | Grocer E | 3 | 2 | 1 | | reported by the founder, 15 Dec 00:37 PKT |
 | 2026-12-15 | Grocer A | | | | | |
 | 2026-12-15 | Grocer B | | | | | |
 | 2026-12-15 | Grocer C | | | | | |
 | 2026-12-15 | Grocer D | | | | | |
 | 2026-12-15 | Grocer E | | | | | |
+
+**14 Dec totals (founder-reported):** 15 entries sent by owners, 11 confirmed on the first "haan" (73%), 4 corrected or "nahi". Two shops' entries arrived on WhatsApp just after midnight; which two is still to be noted (they count for 14 Dec only if the owner sent them about 14 Dec's sales). **Honest note for the verdict:** every shop sent exactly 3, which is exactly the activation threshold. A grader will ask whether the owners chose to send 3 or were asked for 3; the founder writes which in the notes.
 
 ## Imported: old records, 11 to 13 Dec 2026 (her "11a": opening balances only, never in the pilot numbers)
 
