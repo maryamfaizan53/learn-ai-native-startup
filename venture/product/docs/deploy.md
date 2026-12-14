@@ -49,3 +49,4 @@ Each one is set with `npx wrangler secret put <NAME> --env production` (or `--en
 | Date | Worker | Version | What was checked | Who said yes |
 | --- | --- | --- | --- | --- |
 | 14 Dec 2026 (about 03:07 Karachi) | `ledger-desk-staging` (`https://ledger-desk-staging.<her-subdomain>.workers.dev`) | `267a9715` | it bundled (1110.92 KiB gzip), with bindings for 2 Durable Objects, 2 Workflows and the caps 60,000 / 20,000; secrets not set yet | the founder ("44: a") |
+| 14 Dec 2026 (about 16:00 Karachi) | `ledger-desk-staging` secrets | n/a | 7 secrets set on her own screen (DATABASE_URL for the dev branch after a password reset, GROQ_API_KEY, BETTER_AUTH_SECRET, APPROVAL_LINK_SECRET, MCP_SEAL_KEY made by Node and never shown, BETTER_AUTH_URL, SIGNUP_ALLOWLIST); `/api/v1/balances` with no sign-in answered **401** | the founder |
