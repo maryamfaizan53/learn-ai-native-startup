@@ -24,7 +24,7 @@
 | 07 | Reflection; practice questions | 🙋 |
 | 08 | The partner's own items (4 placeholders); the partner signs the rules r01 to r13 in `venture/ksor/` | 🙋 + partner |
 | 09 to 11 | Reflections; practice questions | 🙋 |
-| 12 | ✅ Consents for INT-01 to 05 recorded (12 Dec, by WhatsApp, her statement); ✅ partner confirmed INT-01/02 visits (14 Dec, her report); INT-02 known_to = partner's near-stranger (62a). Left: her original INT-03 notes replace the AI-formatted text | 🙋 |
+| 12 | ✅ Consents for INT-01 to 05 recorded (12 Dec, by WhatsApp, her statement); ✅ partner confirmed INT-01/02 visits (14 Dec, her report); INT-02 known_to = partner's near-stranger (62a). INT-03 stays AI-formatted, weaker evidence (her decision, 14 Dec) | 🙋 |
 | 13 | 4 placeholders in NOTES; the first price from interviews (still the "working" Rs 500) | 🙋 |
 | 14 | `prototype-sessions.md` is **empty**: the prototype must be shown to real people, with what they did and said, anonymized | 🙋 with real people |
 | 15 | **Defence 2 video missing**; 4 placeholders; the gate's evidence depends on 12 and 14 | 🙋 |
@@ -39,7 +39,7 @@
 ## 3. Start today (they need waiting time)
 
 1. **Practice questions**: 2 or 3 steps a day from step 1, without AI.
-2. ✅ Consents for INT-01 to 05 and the partner's confirmations (14 Dec). Left: original INT-03 notes.
+2. ✅ Consents for INT-01 to 05 and the partner's confirmations (14 Dec). INT-03 kept as weaker evidence (her decision).
 3. **Step 14 prototype sessions** with 2 or 3 real shopkeepers (the 5 pilot owners can be asked to look at the review screen).
 4. **The partner (or an accountant) reviews and signs r01 to r13.**
 5. **Contracts of success** from 2 shops (sent).

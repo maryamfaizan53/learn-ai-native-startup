@@ -1,6 +1,6 @@
 # INT-03
 
-> **Provenance (as the founder reports it):** in person, Saturday 12 December 2026; an owner the founder knew. **The text below was reformatted by AI from her notes**, so specific names, figures and wording may have been added during formatting. **Weaker evidence than INT-04/05.** The raw notes have been requested; if she sends them, they replace this text. Consent: **given by WhatsApp on 12 Dec 2026, the same day** (the founder's statement, 14 Dec). Customer names in the original are removed.
+> **Provenance (as the founder reports it):** in person, Saturday 12 December 2026; an owner the founder knew. **The text below was reformatted by AI from her notes**, so specific names, figures and wording may have been added during formatting. **Weaker evidence than INT-04/05.** **The founder decided on 14 Dec 2026 to keep this AI-formatted text as weaker evidence ("ok week evidence rehne do"); no original notes will replace it.** Read its figures and quotes as possibly added during formatting; don't lean on them for the Idea gate. Consent: **given by WhatsApp on 12 Dec 2026, the same day** (the founder's statement, 14 Dec). Customer names in the original are removed.
 
 | Field | Value |
 |---|---|
