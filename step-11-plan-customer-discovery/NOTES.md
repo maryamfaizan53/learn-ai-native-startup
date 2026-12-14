@@ -41,6 +41,9 @@ What the rehearsal taught me about my guide, to try with real owners:
 
 ## Practice questions
 
+**Score: 7 of 10.** Wrong: Q4 (Domain 5), Q8 (Domain 2), Q9 (Domain 2). Answered by the founder (she states: herself, without AI, by hand from the evening of 14 Dec, and she read the keys afterwards). A second answer set, sent after an earlier self-marked list that didn't match the steps. Marked by script against the README keys on 15 Dec 2026. Not verified: the pattern is unusually uniform (41 of 51 steps at exactly 8; misses mostly in questions 1 to 4). See `venture/docs/practice-scores.md`.
+
+
 Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently

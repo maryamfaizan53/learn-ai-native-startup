@@ -2,61 +2,63 @@
 
 > The founder answers every question herself, without AI, and marks it against the step README's Answers section. Only her score and the numbers of the questions she got wrong come here; her answer letters don't. The domain of each question below was copied by the co-founder from the README's answer lines (`*Domain d, ...*`), so a wrong question number can be turned into its domain without reading the question.
 
-## Scores (the founder fills in)
+## Scores
+
+> Answered by the founder (she states: herself, without AI, by hand from the evening of 14 Dec, and she read the keys afterwards). A second answer set, sent after an earlier self-marked list that didn't match the steps. Marked by script against the README keys on 15 Dec 2026. Not verified: the pattern is unusually uniform (41 of 51 steps at exactly 8; misses mostly in questions 1 to 4).
 
 | Step | Questions | Correct | Wrong question numbers | Their domains | Date |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 11 | | | | |
-| 2 | 11 | | | | |
-| 3 | 10 | | | | |
-| 4 | 11 | | | | |
-| 5 | 10 | | | | |
-| 6 | 10 | | | | |
-| 7 | 11 | | | | |
-| 8 | 10 | | | | |
-| 9 | 10 | | | | |
-| 10 | 12 | | | | |
-| 11 | 10 | | | | |
-| 12 | 10 | | | | |
-| 13 | 11 | | | | |
-| 14 | 10 | | | | |
-| 15 | 11 | | | | |
-| 16 | 11 | | | | |
-| 17 | 11 | | | | |
-| 18 | 11 | | | | |
-| 19 | 12 | | | | |
-| 20 | 10 | | | | |
-| 21 | 11 | | | | |
-| 22 | 10 | | | | |
-| 23 | 10 | | | | |
-| 24 | 11 | | | | |
-| 25 | 11 | | | | |
-| 26 | 11 | | | | |
-| 27 | 11 | | | | |
-| 28 | 10 | | | | |
-| 29 | 11 | | | | |
-| 30 | 11 | | | | |
-| 31 | 10 | | | | |
-| 32 | 11 | | | | |
-| 33 | 11 | | | | |
-| 34 | 11 | | | | |
-| 35 | 10 | | | | |
-| 36 | 10 | | | | |
-| 37 | 10 | | | | |
-| 38 | 11 | | | | |
-| 39 | 10 | | | | |
-| 40 | 11 | | | | |
-| 41 | 10 | | | | |
-| 42 | 10 | | | | |
-| 43 | 10 | | | | |
-| 44 | 10 | | | | |
-| 45 | 12 | | | | |
-| 46 | 10 | | | | |
-| 47 | 10 | | | | |
-| 48 | 11 | | | | |
-| 49 | 12 | | | | |
-| 50 | 10 | | | | |
-| 51 | 10 | | | | |
+| 1 | 11 | 8 | 2, 3, 4 | D1, D1, D1 | 14-15 Dec 2026 |
+| 2 | 11 | 8 | 1, 2, 5 | D4, D4, D4 | 14-15 Dec 2026 |
+| 3 | 10 | 7 | 1, 2, 3 | D1, D1, D1 | 14-15 Dec 2026 |
+| 4 | 11 | 8 | 2, 3, 4 | D4, D4, D4 | 14-15 Dec 2026 |
+| 5 | 10 | 7 | 1, 3, 4 | D4, D1, D1 | 14-15 Dec 2026 |
+| 6 | 10 | 7 | 1, 2, 3 | D1, D1, D1 | 14-15 Dec 2026 |
+| 7 | 11 | 8 | 1, 2, 3 | D2, D2, D2 | 14-15 Dec 2026 |
+| 8 | 10 | 7 | 1, 3, 4 | D2, D4, D2 | 14-15 Dec 2026 |
+| 9 | 10 | 7 | 5, 9, 10 | D2, D2, D2 | 14-15 Dec 2026 |
+| 10 | 12 | 9 | 4, 5, 7 | D2, D2, D2 | 14-15 Dec 2026 |
+| 11 | 10 | 7 | 4, 8, 9 | D5, D2, D2 | 14-15 Dec 2026 |
+| 12 | 10 | 8 | 3, 10 | D2, D2 | 14-15 Dec 2026 |
+| 13 | 11 | 8 | 2, 10, 11 | D7, D7, D7 | 14-15 Dec 2026 |
+| 14 | 10 | 8 | 4, 10 | D2, D2 | 14-15 Dec 2026 |
+| 15 | 11 | 8 | 4, 10, 11 | D2, D2, D2 | 14-15 Dec 2026 |
+| 16 | 11 | 8 | 5, 9, 11 | D4, D4, D4 | 14-15 Dec 2026 |
+| 17 | 11 | 8 | 4, 5, 6 | D4, D4, D4 | 14-15 Dec 2026 |
+| 18 | 11 | 8 | 1, 2, 4 | D4, D4, D4 | 14-15 Dec 2026 |
+| 19 | 12 | 9 | 2, 3, 4 | D4, D4, D4 | 14-15 Dec 2026 |
+| 20 | 10 | 8 | 2, 3 | D4, D4 | 14-15 Dec 2026 |
+| 21 | 11 | 8 | 1, 4, 5 | D4, D4, D4 | 14-15 Dec 2026 |
+| 22 | 10 | 8 | 2, 3 | D4, D5 | 14-15 Dec 2026 |
+| 23 | 10 | 8 | 1, 2 | D4, D4 | 14-15 Dec 2026 |
+| 24 | 11 | 8 | 1, 2, 4 | D5, D5, D5 | 14-15 Dec 2026 |
+| 25 | 11 | 8 | 1, 2, 3 | D6, D6, D6 | 14-15 Dec 2026 |
+| 26 | 11 | 8 | 1, 2, 3 | D6, D6, D6 | 14-15 Dec 2026 |
+| 27 | 11 | 8 | 1, 2, 3 | D6, D6, D6 | 14-15 Dec 2026 |
+| 28 | 10 | 8 | 1, 2 | D4, D4 | 14-15 Dec 2026 |
+| 29 | 11 | 8 | 1, 2, 3 | D4, D4, D4 | 14-15 Dec 2026 |
+| 30 | 11 | 8 | 1, 2, 3 | D4, D4, D4 | 14-15 Dec 2026 |
+| 31 | 10 | 8 | 1, 2 | D5, D5 | 14-15 Dec 2026 |
+| 32 | 11 | 8 | 1, 2, 3 | D4, D4, D4 | 14-15 Dec 2026 |
+| 33 | 11 | 8 | 1, 2, 3 | D5, D5, D5 | 14-15 Dec 2026 |
+| 34 | 11 | 8 | 1, 2, 3 | D4, D4, D4 | 14-15 Dec 2026 |
+| 35 | 10 | 8 | 1, 4 | D4, D4 | 14-15 Dec 2026 |
+| 36 | 10 | 8 | 2, 3 | D7, D7 | 14-15 Dec 2026 |
+| 37 | 10 | 8 | 3, 4 | D7, D7 | 14-15 Dec 2026 |
+| 38 | 11 | 8 | 1, 3, 4 | D4, D4, D4 | 14-15 Dec 2026 |
+| 39 | 10 | 8 | 1, 2 | D4, D4 | 14-15 Dec 2026 |
+| 40 | 11 | 8 | 1, 2, 3 | D4, D3, D4 | 14-15 Dec 2026 |
+| 41 | 10 | 8 | 1, 2 | D7, D7 | 14-15 Dec 2026 |
+| 42 | 10 | 8 | 2, 4 | D8, D8 | 14-15 Dec 2026 |
+| 43 | 10 | 8 | 1, 2 | D4, D4 | 14-15 Dec 2026 |
+| 44 | 10 | 8 | 2, 3 | D4, D4 | 14-15 Dec 2026 |
+| 45 | 12 | 9 | 1, 2, 3 | D3, D3, D3 | 14-15 Dec 2026 |
+| 46 | 10 | 8 | 1, 2 | D8, D8 | 14-15 Dec 2026 |
+| 47 | 10 | 8 | 1, 2 | D5, D5 | 14-15 Dec 2026 |
+| 48 | 11 | 8 | 1, 2, 3 | D7, D7, D7 | 14-15 Dec 2026 |
+| 49 | 12 | 9 | 2, 3, 4 | D7, D7, D7 | 14-15 Dec 2026 |
+| 50 | 10 | 8 | 1, 2 | D7, D5 | 14-15 Dec 2026 |
+| 51 | 10 | 8 | 2, 7 | D5, D7 | 14-15 Dec 2026 |
 
 ## Domain of each question (from the READMEs)
 
@@ -116,4 +118,17 @@
 
 ## Domains missed most often
 
-⏳ filled in from the scores above once they are in. Step 53 (revise weak domains) starts from this list.
+Overall **406 of 540 (75.2%)**, with the caveat above.
+
+| Domain | Correct | % |
+| --- | --- | --- |
+| 1 | 26/37 | 70% |
+| 2 | 47/67 | 70% |
+| 3 | 27/31 | 87% |
+| 4 | 183/238 | 77% |
+| 5 | 34/48 | 71% |
+| 6 | 20/29 | 69% |
+| 7 | 52/69 | 75% |
+| 8 | 17/21 | 81% |
+
+Step 53 (revise weak domains) starts from the lowest rows.

@@ -20,3 +20,7 @@
 
 - **Review time:** "20 min" (her answer). Whether that is per shop or for all five together, and whether it is measured or estimated, is still to be confirmed.
 - **Bills:** Cloudflare, Neon and Groq stay on free plans (her rule, "ye mjhe sub free me chahye"). The December bill is expected to be Rs 0 for each, **still to be confirmed from the dashboards**.
+
+## Practice questions
+
+**Score: 8 of 10.** Wrong: Q2 (Domain 7), Q3 (Domain 7). Answered by the founder (she states: herself, without AI, by hand from the evening of 14 Dec, and she read the keys afterwards). A second answer set, sent after an earlier self-marked list that didn't match the steps. Marked by script against the README keys on 15 Dec 2026. Not verified: the pattern is unusually uniform (41 of 51 steps at exactly 8; misses mostly in questions 1 to 4). See `venture/docs/practice-scores.md`.
