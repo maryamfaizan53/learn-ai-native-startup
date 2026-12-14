@@ -15,3 +15,8 @@
 - Revenue is Rs 0 (no shop has paid; the 5 agreements are conditional). Every contribution will be negative, and that is the honest result.
 - Review minutes: the founder's own time per shop, which she has to measure or estimate and label as such.
 - The bills (Cloudflare, Neon, Groq) are likely Rs 0 on free plans. They still have to be downloaded and checked, not assumed.
+
+## Inputs from the founder (15 Dec 2026)
+
+- **Review time:** "20 min" (her answer). Whether that is per shop or for all five together, and whether it is measured or estimated, is still to be confirmed.
+- **Bills:** Cloudflare, Neon and Groq stay on free plans (her rule, "ye mjhe sub free me chahye"). The December bill is expected to be Rs 0 for each, **still to be confirmed from the dashboards**.
