@@ -1,6 +1,6 @@
 # Step 28: Pay down the debt (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (written by the founder, 15 Dec 2026, her words): "Step 28 tab done hai jab d3 se d18 tak k saare kaam jo week the us pe mera faisla mark hua , or ye fixes jese  database connections band karna, har dukaan ki token limit, migration ka record, message size ki had, summary WhatsApp link se, aur tests ka type-checkho kr ci green ho."
 
 > Prepared 14 Dec 2026 by the co-founder, before the MVP gate (the founder's card choice: this step helps whatever the verdict says).
 
@@ -44,3 +44,9 @@
 - Date:
 - Score: __ / 10
 - Domains of the ones I missed:
+
+## Reflection (written by the founder, 15 Dec 2026, her words)
+
+- **What I learned:** "is se ye seekha k har shop ki token limit set karna , migration ka record , summary , or test type check,.."
+- **What was hard, and how I got past it:** "muahkil ye tha k test pe type check nhi tha wo k hmne usi time fix kia wrna test fail hote or pata na chalta"
+- **What I will learn next on my own:** "aage in sub cheezon k sath kese hum ek complete app bnainge"

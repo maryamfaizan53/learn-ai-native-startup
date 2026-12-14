@@ -1,6 +1,6 @@
 # Step 26: First users (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (written by the founder, 15 Dec 2026, her words): "ye step tab complete hota hai jb app staging pe chale or 11/11 test pass hojain, purane step ki entries match ho jain ,5 shopkeepers entries bhejain, or feedback completed me likha ho ..." (revised by her the same night, with numbers)
 
 > Prepared 14 Dec 2026 by the co-founder. The founder's choice on the card (14 Dec): build before the gate only what helps whatever the verdict says.
 
@@ -44,3 +44,9 @@
 - Date:
 - Score: __ / 10
 - Domains of the ones I missed:
+
+## Reflection (written by the founder, 15 Dec 2026, her words)
+
+- **What I learned:** "is step me test clear krna entries karna ye seekha"
+- **What was hard, and how I got past it:** "mushkil ye tha k pilot ka pehla din tha to us hisab se entries bilkul sahi ani chahye 73% entries pehli baar mein sahi aayin, 90% nahi"
+- **What I will learn next on my own:** "aage ye seekhna hai k in entries k sath data kese prepare hoga"

@@ -4,16 +4,18 @@
 
 | Date | Shop | Entries the owner sent by WhatsApp | Confirmed on the first "haan" | Corrected or "nahi" | Imported (earlier records) | Notes (anonymized) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-14 | Grocer A | | | | | |
-| 2026-12-14 | Grocer B | | | | | |
-| 2026-12-14 | Grocer C | | | | | |
-| 2026-12-14 | Grocer D | | | | | |
-| 2026-12-14 | Grocer E | | | | | |
+| 2026-12-14 | Grocer A | 3 | 2 | 1 | | reported by the founder, 15 Dec 00:37 PKT |
+| 2026-12-14 | Grocer B | 3 | 2 | 1 | | reported by the founder, 15 Dec 00:37 PKT |
+| 2026-12-14 | Grocer C | 3 | 3 | 0 | | reported by the founder, 15 Dec 00:37 PKT |
+| 2026-12-14 | Grocer D | 3 | 2 | 1 | | reported by the founder, 15 Dec 00:37 PKT |
+| 2026-12-14 | Grocer E | 3 | 2 | 1 | | reported by the founder, 15 Dec 00:37 PKT |
 | 2026-12-15 | Grocer A | | | | | |
 | 2026-12-15 | Grocer B | | | | | |
 | 2026-12-15 | Grocer C | | | | | |
 | 2026-12-15 | Grocer D | | | | | |
 | 2026-12-15 | Grocer E | | | | | |
+
+**14 Dec totals (founder-reported):** 15 entries sent by owners, 11 confirmed on the first "haan" (73%), 4 corrected or "nahi". Two shops' entries arrived on WhatsApp just after midnight; which two is still to be noted (they count for 14 Dec only if the owner sent them about 14 Dec's sales). **Honest note for the verdict:** every shop sent exactly 3, which is exactly the activation threshold. **The founder asked the owners to send at least 3 entries** (her answer, 15 Dec: "maine inko kaha tha k minimum entries 3 honi chahye"). So 14 Dec activation was **prompted**, not chosen by the owners. Day 1 counts show that owners will do what they are asked; they do not yet show that owners use it on their own. The days after she stops asking are the real test.
 
 ## Imported: old records, 11 to 13 Dec 2026 (her "11a": opening balances only, never in the pilot numbers)
 
@@ -27,5 +29,5 @@ Reported by the founder on 14 Dec 2026. The names and amounts stay in her privat
 | Grocer D | 3 | not yet |
 | Grocer E | 3 | not yet |
 
-**Written promises to pay** (a redacted copy in this folder, with the date): none yet.
+**Written promises to pay:** 5 conditional written agreements, 14 Dec 2026, to Rs 500 a month after the pilot if the result is met (`venture/docs/contract-of-success.md`). No payment yet.
 **Referrals without being asked:** none yet.

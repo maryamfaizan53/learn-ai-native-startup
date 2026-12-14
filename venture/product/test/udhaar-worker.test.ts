@@ -26,7 +26,7 @@ function shop() {
   const door = createDoor({ port, authority: createMemoryAuthority({ "shop-a": { "owner-a": "owner" } }) });
   return { port, door };
 }
-const proposeCall = (args: object) => fauxAssistantMessage([fauxToolCall("propose_udhaar", args)], { stopReason: "toolUse" });
+const proposeCall = (args: Record<string, string>) => fauxAssistantMessage([fauxToolCall("propose_udhaar", args)], { stopReason: "toolUse" });
 
 describe("udhaar worker (Pi Durable)", () => {
   it("the model can never approve: it is given no confirm tool", () => {

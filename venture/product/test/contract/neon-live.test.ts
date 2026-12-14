@@ -32,7 +32,7 @@ function prefixedStore(store: DoorStore, run: string): DoorStore {
   const c = (ctx: TenantContext) => ({ ...ctx, companyId: `test-${run}-${ctx.companyId}` });
   return Object.fromEntries(
     Object.entries(store).map(([k, f]) => [k, (ctx: TenantContext, ...rest: unknown[]) => (f as any)(c(ctx), ...rest)]),
-  ) as DoorStore;
+  ) as unknown as DoorStore;
 }
 
 function prefixedCase(cf: CaseFile, run: string): CaseFile {

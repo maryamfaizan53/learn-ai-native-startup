@@ -13,7 +13,7 @@
     "tool-selection": "node --env-file-if-exists=.env --experimental-strip-types scripts/tool-selection.ts",
     "build:screens": "node --experimental-strip-types scripts/build-screens.mjs",
     "report": "node --experimental-strip-types scripts/report.ts",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.screens.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.screens.json && tsc -p tsconfig.tests.json",
     "delete-company": "node --env-file-if-exists=.env --experimental-strip-types scripts/delete-company.ts",
     "staging-smoke": "node --env-file-if-exists=.env --experimental-strip-types scripts/staging-smoke.ts",
     "summaries": "node --env-file-if-exists=.env --experimental-strip-types scripts/summaries.ts",

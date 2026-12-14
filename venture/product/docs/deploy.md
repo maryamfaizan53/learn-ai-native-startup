@@ -19,6 +19,8 @@
 4. `npx wrangler deploy --dry-run`: it bundles, and the size is under the plan's limit.
 5. Migrations: `npm run migrate` with the staging (dev) `DATABASE_URL` first, then with production's, with her yes. It runs only what that database hasn't run, records each one in `schema_migrations`, and stops if a migration was edited after it ran (D6, 14 Dec 2026). The very first time on dev: `npm run migrate -- --baseline-through 012_deletion.sql`, because 001 to 012 were applied by hand.
 6. `npm audit`: no high or critical.
+7. `npm run typecheck` (src, screens, tests and scripts; D12).
+8. `npm run test:neon` on her laptop against the **dev** branch: the 18 live Neon tests pass (D13, her "a": not in CI, run by her before every deploy).
 
 ## Secrets (names only; values on her screen)
 

@@ -23,7 +23,7 @@
 | D9 sequential cron | acceptable debt | 5 shops | revisit at **100** shops (her change) |
 | D10 no body size limit | **fixed 14 Dec**: `src/worker/body-limit.ts` (256 KB; a declared or streamed body past it gets 413), 4 tests seen failing first | cheap to add | done |
 | D11 usage per job | acceptable debt | step 29 decides | revisit at step 29 |
-| D12 tests not type-checked | fix in parallel | a wrong test proves nothing | sprint 3 |
+| D12 tests not type-checked | **fixed 15 Dec** (her "a") | a wrong test proves nothing | done |
 | D13 live Neon tests not in CI | acceptable debt | needs a secret in CI | revisit at step 34 |
 | D15 hard-coded wallet | acceptable debt | made-up wallet only | revisit when a real wallet is connected |
 | D16 legacy-peer-deps | acceptable debt | Better Auth's optional peer | revisit at each upgrade |

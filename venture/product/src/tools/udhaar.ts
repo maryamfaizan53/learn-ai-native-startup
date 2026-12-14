@@ -26,7 +26,7 @@ export function udhaarTools(door: Door) {
       input: proposeInput,
       annotations: { readOnlyHint: true },
       role: "owner",
-      run: async (ctx: TenantContext, input: z.input<typeof proposeInput>) => door.proposeUdhaar(ctx, proposeInput.parse(input)),
+      run: async (ctx: TenantContext, input: unknown) => door.proposeUdhaar(ctx, proposeInput.parse(input)),
     },
     confirm_udhaar: {
       name: "confirm_udhaar",
@@ -34,7 +34,7 @@ export function udhaarTools(door: Door) {
       input: confirmInput,
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
       role: "owner",
-      run: async (ctx: TenantContext, input: z.input<typeof confirmInput>) => door.confirmUdhaar(ctx, confirmInput.parse(input)),
+      run: async (ctx: TenantContext, input: unknown) => door.confirmUdhaar(ctx, confirmInput.parse(input)),
     },
     udhaar_balances: {
       name: "udhaar_balances",
@@ -42,7 +42,7 @@ export function udhaarTools(door: Door) {
       input: balancesInput,
       annotations: { readOnlyHint: true },
       role: "owner",
-      run: async (ctx: TenantContext, input: z.input<typeof balancesInput>) => (balancesInput.parse(input), door.balances(ctx)),
+      run: async (ctx: TenantContext, input: unknown) => (balancesInput.parse(input), door.balances(ctx)),
     },
   } as const;
 }

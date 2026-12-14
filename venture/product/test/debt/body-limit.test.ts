@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { limitBody } from "../../src/worker/body-limit.ts";
 
-const post = (body: BodyInit, headers: Record<string, string> = {}) => new Request("https://ledger.test/api/v1/x", { method: "POST", body, headers, duplex: "half" } as any);
+const post = (body: string | ReadableStream<Uint8Array>, headers: Record<string, string> = {}) => new Request("https://ledger.test/api/v1/x", { method: "POST", body, headers, duplex: "half" } as any);
 
 describe("limitBody", () => {
   it("passes a small body through unchanged", async () => {

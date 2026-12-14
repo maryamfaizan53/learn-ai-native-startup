@@ -17,14 +17,14 @@ describe("cross-tenant: the company comes from the session only", () => {
     const w = world(); await seedB(w);
     const r = await apiV1(w, req("/api/v1/balances", "tok-a"));
     expect(r.status).toBe(200);
-    expect((await r.json()).balances).toEqual([]);
+    expect(((await r.json()) as { balances: unknown[] }).balances).toEqual([]);
   });
   it("a company id in the URL, a header or the body is ignored or refused", async () => {
     const w = world(); await seedB(w);
     const viaQuery = await apiV1(w, req("/api/v1/balances?companyId=shop-b", "tok-a"));
-    expect((await viaQuery.json()).balances).toEqual([]);
+    expect(((await viaQuery.json()) as { balances: unknown[] }).balances).toEqual([]);
     const viaHeader = await apiV1(w, req("/api/v1/balances", "tok-a", { headers: { "x-company-id": "shop-b" } }));
-    expect((await viaHeader.json()).balances).toEqual([]);
+    expect(((await viaHeader.json()) as { balances: unknown[] }).balances).toEqual([]);
     const viaBody = await apiV1(w, req("/api/v1/udhaar/propose", "tok-a", { method: "POST", json: { messageId: "x1", customerName: "Customer Bee", kind: "udhaar", amount: "5", companyId: "shop-b" } }));
     expect(viaBody.status).toBe(400); // strict schema: a company field is not an input
     expect(await w.port.listMovements(B)).toHaveLength(1);
@@ -46,7 +46,7 @@ describe("cross-tenant: the company comes from the session only", () => {
     const p = await udhaarTools(w.door).propose_udhaar.run(A, { messageId: "a1", customerName: "Customer Aye", kind: "udhaar", amount: "100" });
     const own = await apiV1(w, req("/api/v1/balances?companyId=shop-b", "tok-a-staff"));
     expect(own.status).toBe(200);
-    expect((await own.json()).balances).toEqual([]); // shop A has no posted entries; B's never show
+    expect(((await own.json()) as { balances: unknown[] }).balances).toEqual([]); // shop A has no posted entries; B's never show
     expect((await apiV1(w, req("/api/v1/pending", "tok-a-staff"))).status).toBe(403);
     expect((await apiV1(w, req("/api/v1/udhaar/confirm", "tok-a-staff", { method: "POST", json: { proposalId: p.proposalId, answer: "yes" } }))).status).toBe(403);
     expect(await w.port.listMovements(A)).toEqual([]);

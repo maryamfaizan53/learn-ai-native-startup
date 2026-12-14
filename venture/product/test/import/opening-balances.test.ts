@@ -75,11 +75,11 @@ describe("importing through the door", () => {
     const w = world();
     const r1 = await apiV1(w, req("/api/v1/import/opening-balances", "tok-a", { method: "POST", json: { csv: GOOD } }));
     expect(r1.status).toBe(200);
-    const { batchId } = await r1.json();
+    const { batchId } = (await r1.json()) as { batchId: string };
     const bad = await apiV1(w, req("/api/v1/import/opening-balances", "tok-a", { method: "POST", json: { csv: GOOD, confirmBatch: batchId, companyId: "shop-b" } }));
     expect(bad.status).toBe(400);
     const r2 = await apiV1(w, req("/api/v1/import/opening-balances", "tok-a", { method: "POST", json: { csv: GOOD, confirmBatch: batchId } }));
-    expect((await r2.json()).posted).toBe(2);
+    expect(((await r2.json()) as { posted: number }).posted).toBe(2);
     const malformed = await apiV1(w, req("/api/v1/import/opening-balances", "tok-a", { method: "POST", json: { csv: "nope" } }));
     expect(malformed.status).toBe(403);
     const staff = await apiV1(w, req("/api/v1/import/opening-balances", "tok-a-staff", { method: "POST", json: { csv: GOOD } }));
