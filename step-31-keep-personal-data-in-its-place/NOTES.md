@@ -1,0 +1,20 @@
+# Step 31 notes
+
+**Done when:** *(founder writes the step's "Done when" sentence)*
+
+> **Status (15 Dec 2026): started before the MVP verdict at the founder's request.** Route (c), her decision after the co-founder argued against it ("c free rehne ke liye yeh khatra qubool ha"): no Privacy Filter container (Containers need the Workers Paid plan).
+
+## What was built
+
+- `venture/product/docs/personal-data-flows.md`: the 11 flows, with the model-call flow now masked. The other rows' actions are hers to write.
+- `src/privacy/privacy.ts`: fixed formats removed; known customer names swapped for placeholders and restored; fails closed.
+- Wired into the worker (`src/pi/udhaar-worker.ts`, `src/worker/index.ts`): the owner's message, tool results and the model's tool arguments.
+- Tests written first and seen failing ("Cannot find module"), then 6 of 6. One fix on the way: CNIC-shaped ids were being caught as card numbers, so the order of the rules changed.
+- A canary test: a planted name and phone number never appear in anything the model is sent. Without the privacy option, the same test fails (checked).
+- `venture/toolkit/privacy-check.mjs`: lists personal-looking lines in staged files before a commit.
+
+## Not done, and why (her route)
+
+- **No measured filter.** There is no precision or recall on 100 texts, because route (c) has no model to measure. A grader will ask about this, so Defence 5 should state it.
+- **The accepted limit:** a new customer's first mention, or a misspelling, reaches the model unmasked.
+- Names in log lines: logs carry no message text (checked), so there is nothing to mask there.
