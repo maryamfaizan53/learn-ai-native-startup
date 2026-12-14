@@ -1,6 +1,6 @@
 # Step 28: Pay down the debt (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (wording suggested by the co-founder after her first line said every debt was "fixed"; she accepted it with "haan ye lines add kardo", 15 Dec 2026): "Step 28 tab done hai jab D3 se D18 tak har kamzori par mera faisla likha ho, aur 6 zaroori fix (connections, token limit, migration record, size limit, summary link, test type-check) ho kar CI green ho."
 
 > Prepared 14 Dec 2026 by the co-founder, before the MVP gate (the founder's card choice: this step helps whatever the verdict says).
 
