@@ -1,6 +1,6 @@
 # Step 30: Tenant walls and deletion (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (her line, adopted on 15 Dec 2026 after the co-founder suggested wording for her first draft): "step 30 donjab ek command se dukaan ka saara data ek hi baar mein mit jaye, mitane ka record 1 saal rahe, aur tests pass hon ke ek dukaan doosri ka data nahi dekh sakti."
 
 > Prepared 14 Dec 2026 by the co-founder, before the MVP gate (the founder's card choice: deletion is promised in the permission message, so it is needed whatever the verdict).
 
@@ -44,3 +44,9 @@
 - Date:
 - Score: __ / 10
 - Domains of the ones I missed:
+
+## Reflection (written by the founder, 15 Dec 2026, her words)
+
+- **What I learned:** "is step me ye seekha k boundaries kese add ki jati hain k ek ka data dusre ko na dikhe"
+- **What was hard, and how I got past it:** "mushkil ye tha k shop ka sara data ek hi baar me remove ho skta hai islye yeh record rehta hai ke kya aur kab mitaya gaya"
+- **What I will learn next on my own:** "aage ye seekhna hai k app ka flow kia hoga or kese ye work karegi"
