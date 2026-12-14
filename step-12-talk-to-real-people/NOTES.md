@@ -52,5 +52,5 @@ Not taken. I chose to skip the practice questions for now.
 ## Reflection
 
 - **What I learned:** "ye seekha k interview kese lia jata hai kia sawal hone chahye , whatsapp connsent , partner ki tasqeek ye sub kaam" *(her words, 15 Dec 2026)*
-- **What was hard and how I got past it:** *(founder writes)*
+- **What was hard and how I got past it:** "mushkil ye tha k interview 03 maine bht roughly kia tha then maine wo ai se reformate krwaya , is liye usay kamzor saboot ka label laga kar rakha" *(her words, 15 Dec 2026; she corrected the ending the same night)*
 - **What I will learn next on my own:** "aage ye seekhnge k app ko sell krne k lye kia karna chahye" *(her words, 15 Dec 2026)*
