@@ -57,3 +57,10 @@
 
 *(Recorded word for word, 13 Dec 2026. Her "next" line picks from the ideas the co-founder offered. Her answer to the "hard" question names what she learned rather than a difficulty, and is recorded as she gave it.)*
 
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:

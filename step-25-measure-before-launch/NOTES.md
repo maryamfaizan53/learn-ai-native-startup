@@ -47,3 +47,11 @@
 - What I learned: "ye seekha k targets aur apna andaza pilot se pehle kyun likha, aur November ka record kyun nahi ginta."
 - What was hard and how I got past it: "masla ye aya k pilot se pehle apna andaza likhna, ya aise targets chunna jo bahut aasaan na hon."
 - What I will learn next on my own: "aaege ye  seekhungi k pilot ke nateeje imaandaari se kaise padheinge"
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:

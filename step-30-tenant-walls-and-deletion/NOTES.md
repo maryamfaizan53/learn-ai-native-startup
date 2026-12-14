@@ -36,3 +36,11 @@
 - Per-company connector credentials: none exist yet (no bank feed or wallet per shop beyond the one made-up mapping, D15).
 - Run the script on a made-up company on a Neon branch from staging, with her yes, and keep the lineage output.
 - Her "Done when" line, the practice questions, the security-reviewer talk-through and her reflection.
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:

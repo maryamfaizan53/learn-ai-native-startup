@@ -94,3 +94,11 @@ The script reported 44/50 right, but checking the output by hand shows that its 
 - **What I learned:** "Jab "Be" aur "Te" ko "Pe" samjha gaya us se mene farq ko dekh kar fix karna seekha"
 - **What was hard and how I got past it:** "0/50 dekh kar laga k sub galat hai lakin phr wo theek hogyaa"
 - **What I will learn next on my own:** "aage k step pure logic k sath dekhna chahungi"
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:

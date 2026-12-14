@@ -40,3 +40,11 @@ Retention: "b". Permission requests: the founder starts sending them on 13 Dec (
 - What I learned / did: "maine pehle slice 1 choose kia tha lakin phir 2 change karlia ye zada suitable tha"
 - What was hard and how I got past it: "scope 3 wale swal mushkil the lakin maine solve kalye"
 - What I will learn next on my own: "agle step me iska agla part kese build kia jata hai wo hoga"
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 10
+- Domains of the ones I missed:
