@@ -3,6 +3,6 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["test/**/*.ts", "scripts/**/*.ts"],
+  "include": ["test/**/*.ts", "scripts/**/*.ts", "reports/**/*.ts"],
   "exclude": ["test/screens/**", "src/screens/review/**"]
 }
