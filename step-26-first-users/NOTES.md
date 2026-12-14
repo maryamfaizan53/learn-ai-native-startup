@@ -1,6 +1,6 @@
 # Step 26: First users (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (written by the founder, 15 Dec 2026, her words): "ye step tab complete hota hai jb app staging pe chale or test pass hojain, purane step ki entries match ho jain , shopkeepers entries bhejain, or feedback completed me likha ho ..."
 
 > Prepared 14 Dec 2026 by the co-founder. The founder's choice on the card (14 Dec): build before the gate only what helps whatever the verdict says.
 
