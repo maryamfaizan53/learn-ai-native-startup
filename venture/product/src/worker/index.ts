@@ -28,6 +28,7 @@ import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
 import { poolTracker } from "../db/with-db.ts";
 import { forgetConversations } from "../deletion/forget-route.ts";
+import { limitBody } from "./body-limit.ts";
 import { verifyMetaSignature } from "../channels/whatsapp/verify.ts";
 import { parseInbound } from "../channels/whatsapp/parse.ts";
 import { handleInbound } from "../channels/whatsapp/handler.ts";
@@ -407,9 +408,11 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     // D1 (step 28): every pool this request opens is ended after the response, even when a route throws.
+    const limited = await limitBody(req); // D10: never read a body past 256 KB
+    if (limited instanceof Response) return limited;
     const pools = poolTracker();
     try {
-      return await route(req, env, pools);
+      return await route(limited, env, pools);
     } finally {
       ctx.waitUntil(pools.endAll());
     }
