@@ -1,6 +1,6 @@
 # INT-03
 
-> **Provenance (as the founder reports it):** in person, Saturday 12 December 2026; an owner the founder knew. **The text below was reformatted by AI from her notes**, so specific names, figures and wording may have been added during formatting. **Weaker evidence than INT-04/05.** The raw notes have been requested; if she sends them, they replace this text. Consent: *(founder to confirm)*. Customer names in the original are removed.
+> **Provenance (as the founder reports it):** in person, Saturday 12 December 2026; an owner the founder knew. **The text below was reformatted by AI from her notes**, so specific names, figures and wording may have been added during formatting. **Weaker evidence than INT-04/05.** The raw notes have been requested; if she sends them, they replace this text. Consent: **given by WhatsApp on 12 Dec 2026, the same day** (the founder's statement, 14 Dec). Customer names in the original are removed.
 
 | Field | Value |
 |---|---|
@@ -12,7 +12,7 @@
 | independent | yes |
 | known_to | founder |
 | channel | founder's contact |
-| consent | *(founder to confirm)* |
+| consent | yes, by WhatsApp on 2026-12-12, the same day as the interview (the founder's statement, 14 Dec 2026: "whatsapp pe jawab dia hai sub ne haan ka, us hi din de dya tha"); the message stays privately on her phone |
 | a1_pain_last_3_months | yes (Rs 3,400 udhaar forgotten a month ago; a short-delivered carton two weeks ago) |
 | a2_whatsapp_business_today | unclear (described: supplier orders, customer lists, payment screenshots; no message shown) |
 | a3_pays_today_rs_month | 0 |
@@ -39,3 +39,5 @@ Answer as the founder wrote it (send entries on WhatsApp, pay Rs 500 after a fre
 ## Debrief
 
 *(run the interview-debrief skill on these notes)*
+
+**Founder's confirmation (14 Dec 2026):** "ji interview me ye hi batain hui the". She confirms these notes match what was said. 

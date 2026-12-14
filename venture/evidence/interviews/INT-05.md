@@ -1,6 +1,6 @@
 # INT-05
 
-> **Provenance (as the founder reports it):** in person, walk-in at a shop in the founder's own area, Saturday 12 December 2026, afternoon. Ten questions asked; no recording; short notes written by the founder. Consent: *(founder to confirm)*. Nobody on the team knew this owner. Anonymized.
+> **Provenance (as the founder reports it):** in person, walk-in at a shop in the founder's own area, Saturday 12 December 2026, afternoon. Ten questions asked; no recording; short notes written by the founder. Consent: **given by WhatsApp on 12 Dec 2026, the same day** (the founder's statement, 14 Dec). Nobody on the team knew this owner. Anonymized.
 
 | Field | Value |
 |---|---|
@@ -12,7 +12,7 @@
 | independent | yes |
 | known_to | none |
 | channel | walk-in |
-| consent | *(founder to confirm)* |
+| consent | yes, by WhatsApp on 2026-12-12, the same day as the interview (the founder's statement, 14 Dec 2026: "whatsapp pe jawab dia hai sub ne haan ka, us hi din de dya tha"); the message stays privately on her phone |
 | a1_pain_last_3_months | yes (entries often missed when people pay; a supplier count problem this morning) |
 | a2_whatsapp_business_today | unclear ("orders payments or bht sare kaam", 4-5 hours a day; no message shown) |
 | a3_pays_today_rs_month | over 10,000 (Rs 30,000 to a helper; share for the hisaab unknown) |
@@ -39,3 +39,5 @@ Answer as the founder wrote it (send entries on WhatsApp, pay Rs 500 after a fre
 ## Debrief
 
 *(run the interview-debrief skill on these notes)*
+
+**Founder's confirmation (14 Dec 2026):** "ji interview me ye hi batain hui the". She confirms these notes match what was said. 
