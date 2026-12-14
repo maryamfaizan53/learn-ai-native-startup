@@ -15,7 +15,7 @@
 | # | Draft triage | Why | Sprint or revisit date |
 | --- | --- | --- | --- |
 | D3 outbox never sent | fix in parallel | needed before anything reacts to postings | sprint 2 |
-| D4 close summaries not sent | fix in parallel | the owner must get the month's summary | sprint 2, needs Meta |
+| D4 close summaries not sent | **partly fixed 14 Dec** (her "49a"): `npm run summaries` lists them with a WhatsApp link and she sends by hand; the automatic send waits for Meta | the owner must get the month's summary | sprint 2 for Meta |
 | D5 job events in memory | acceptable debt | few users; the status call reads the Workflow itself | revisit 15 Jan 2027 |
 | D6 no migration record | fix in parallel | production gets its first migrations soon | sprint 2 |
 | D7 webhook works before answering | acceptable debt | accept-once prevents double posting | revisit when shops > 20 |
