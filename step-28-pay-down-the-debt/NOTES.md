@@ -17,6 +17,19 @@
 - While fixing D2, the co-founder found that the 180,000-token daily cap was **never checked anywhere**. The coordinator had the budget but no caller. It is checked now, per shop too.
 - `debt-plan.md`: sprint 1 done, and a draft triage of D3 to D18 waiting for her marks.
 
+## D4 without Meta (her "49a", 14 Dec 2026)
+
+- `npm run summaries` (`src/process/summaries.ts`, `scripts/summaries.ts`) lists each shop's unsent month-end summary with a `wa.me` link. The link opens her own WhatsApp with the text filled in and carries no phone number. She chooses the owner and presses send, then runs `npm run summaries -- --sent <n>`. Nothing is sent automatically.
+- Tests: `test/summaries.test.ts` (2), written first and seen failing. All tests: 207 pass.
+- This runs on her laptop, so it needs no deploy.
+- Her marks so far: D3, D4 and D5 agreed. D6 to D18 come next, in batches of 3.
+
+## D6 fixed (her "50 agree", 14 Dec 2026)
+
+- `npm run migrate` (`src/db/migrate.ts`): `schema_migrations` records each migration with a checksum. Each new migration runs in its own transaction, a failed one changes nothing, and a migration edited after it ran stops the run. `--baseline-through` records hand-applied ones once.
+- Tests: `test/debt/migrate.test.ts` (4). **Honest note:** the code and these tests were written in the same go, so the failing-first run wasn't shown for D6. All tests: 211 pass.
+- Her one-time step on the dev database: `npm run migrate -- --baseline-through 012_deletion.sql`.
+
 ## Still to do
 
 - Her marks on D3 to D18, then the plan's sprints 2 and 3.

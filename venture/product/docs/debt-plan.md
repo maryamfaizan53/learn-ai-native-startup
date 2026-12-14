@@ -15,13 +15,13 @@
 | # | Draft triage | Why | Sprint or revisit date |
 | --- | --- | --- | --- |
 | D3 outbox never sent | fix in parallel | needed before anything reacts to postings | sprint 2 |
-| D4 close summaries not sent | fix in parallel | the owner must get the month's summary | sprint 2, needs Meta |
+| D4 close summaries not sent | **partly fixed 14 Dec** (her "49a"): `npm run summaries` lists them with a WhatsApp link and she sends by hand; the automatic send waits for Meta | the owner must get the month's summary | sprint 2 for Meta |
 | D5 job events in memory | acceptable debt | few users; the status call reads the Workflow itself | revisit 15 Jan 2027 |
-| D6 no migration record | fix in parallel | production gets its first migrations soon | sprint 2 |
+| D6 no migration record | **fixed 14 Dec** (her "50 agree"): `src/db/migrate.ts`, `npm run migrate`, 4 tests | production gets its first migrations soon | done |
 | D7 webhook works before answering | acceptable debt | accept-once prevents double posting | revisit when shops > 20 |
 | D8 balances read everything | acceptable debt | small books in month 1 | revisit 1 Mar 2027 |
-| D9 sequential cron | acceptable debt | 5 shops | revisit at 200 shops |
-| D10 no body size limit | fix in parallel | cheap to add | sprint 2 |
+| D9 sequential cron | acceptable debt | 5 shops | revisit at **100** shops (her change) |
+| D10 no body size limit | **fixed 14 Dec**: `src/worker/body-limit.ts` (256 KB; a declared or streamed body past it gets 413), 4 tests seen failing first | cheap to add | done |
 | D11 usage per job | acceptable debt | step 29 decides | revisit at step 29 |
 | D12 tests not type-checked | fix in parallel | a wrong test proves nothing | sprint 3 |
 | D13 live Neon tests not in CI | acceptable debt | needs a secret in CI | revisit at step 34 |

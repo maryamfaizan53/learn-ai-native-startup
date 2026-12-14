@@ -30,3 +30,5 @@
 **Pilot length (the founder's decision, 13 Dec 2026): 5 days**, continuing after the academy project. With 5 days, Day 7 and Day 30 retention **cannot be measured inside the pilot**; they are measured as the pilot continues. The idea gate's reversal test ("fewer than 2 of 5 owners send entries in week 1") still applies, over the 5 days.
 
 **Pilot dates (the founder's "A1", 13 Dec 2026): Friday 11 to Tuesday 15 December 2026.** Records from 11 December until an owner starts sending entries live are **imported** (her 11a). Only entries an owner sends live, from 14 December, count as pilot use.
+
+**The pilot continues (the founder's "61", 14 Dec 2026):** the pilot keeps running past 15 Dec, and she adds each day's record. The step 27 verdict is written on the days logged so far, names the dates it covers, and is updated as days are added. The targets above stay as written on 13 Dec.

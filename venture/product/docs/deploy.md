@@ -17,7 +17,7 @@
 2. `npm install`, then `npm test`: every test passes, including `test/tenant/` (the cross-tenant suite), `test/import/` and `test/feedback/`.
 3. `npm run tool-selection`: at or above the last accepted score (17/20 on 14 Dec; target 19/20).
 4. `npx wrangler deploy --dry-run`: it bundles, and the size is under the plan's limit.
-5. Migrations: every new file in `migrations/` is applied to **staging first**, checked, then to production. The list of what production has is kept below.
+5. Migrations: `npm run migrate` with the staging (dev) `DATABASE_URL` first, then with production's, with her yes. It runs only what that database hasn't run, records each one in `schema_migrations`, and stops if a migration was edited after it ran (D6, 14 Dec 2026). The very first time on dev: `npm run migrate -- --baseline-through 012_deletion.sql`, because 001 to 012 were applied by hand.
 6. `npm audit`: no high or critical.
 
 ## Secrets (names only; values on her screen)
@@ -50,3 +50,4 @@ Each one is set with `npx wrangler secret put <NAME> --env production` (or `--en
 | --- | --- | --- | --- | --- |
 | 14 Dec 2026 (about 03:07 Karachi) | `ledger-desk-staging` (`https://ledger-desk-staging.<her-subdomain>.workers.dev`) | `267a9715` | it bundled (1110.92 KiB gzip), with bindings for 2 Durable Objects, 2 Workflows and the caps 60,000 / 20,000; secrets not set yet | the founder ("44: a") |
 | 14 Dec 2026 (about 16:00 Karachi) | `ledger-desk-staging` secrets | n/a | 7 secrets set on her own screen (DATABASE_URL for the dev branch after a password reset, GROQ_API_KEY, BETTER_AUTH_SECRET, APPROVAL_LINK_SECRET, MCP_SEAL_KEY made by Node and never shown, BETTER_AUTH_URL, SIGNUP_ALLOWLIST); `/api/v1/balances` with no sign-in answered **401** | the founder |
+| 14 Dec 2026 (about 16:18 Karachi) | `ledger-desk-staging` smoke check (`npm run staging-smoke`, a made-up shop and customer) | n/a | **11/11 PASS**: sign-up (allowlist), session, made-up shop created and set active, propose (the "sahi hai?" question), waits for the owner, confirm posts, a second confirm posts nothing, the balance shows Rs 100.00, a smuggled company id is refused (400), no session is refused (401). Two failed runs first: a missing Origin header and an allowlist mismatch, both in the setup, not the product | the founder ran it |
