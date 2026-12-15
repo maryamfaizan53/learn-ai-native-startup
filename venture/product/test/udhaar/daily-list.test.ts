@@ -4,6 +4,7 @@ import { createFakeUdhaarPort } from "../../src/dsor/fake.ts";
 import { createDoor, Refused } from "../../src/dsor/door.ts";
 import { createMemoryAuthority } from "../../src/dsor/authority.ts";
 import { formatDailyList } from "../../src/udhaar/daily-list.ts";
+import { dailyListKey, listDayFor, runDailyList } from "../../src/process/daily-list.ts";
 
 const owner = { companyId: "shop-a", userId: "owner-a" };
 const staff = { companyId: "shop-a", userId: "staff-a" };
@@ -12,7 +13,7 @@ const otherOwner = { companyId: "shop-b", userId: "owner-b" };
 function setup() {
   let clock = new Date("2026-12-14T10:00:00Z"); // 3 PM Karachi
   const port = createFakeUdhaarPort();
-  const authority = createMemoryAuthority({ "shop-a": { "owner-a": "owner", "staff-a": "staff" }, "shop-b": { "owner-b": "owner" } });
+  const authority = createMemoryAuthority({ "shop-a": { "owner-a": "owner", "staff-a": "staff", "system:dailylist": "system" }, "shop-b": { "owner-b": "owner" } });
   const door = createDoor({ port, authority, now: () => clock });
   const add = async (ctx: typeof owner, id: string, name: string, kind: "udhaar" | "repayment", amount: string, answer: "yes" | "no" | null = "yes") => {
     const p = await door.proposeUdhaar(ctx, { messageId: id, customerName: name, kind, amount });
@@ -42,15 +43,14 @@ describe("daily list", () => {
     expect(text).toContain("1 entry abhi jawab ka intezar");
   });
 
-  it("uses the shop's business day, which ends at 4 AM Karachi time", async () => {
+  it("lists one Karachi calendar day, midnight to midnight, because it is sent at 12", async () => {
     const { door, add, setClock } = setup();
-    setClock("2026-12-14T21:30:00Z"); // 2:30 AM Karachi on the 15th: still the 14th's business day
+    setClock("2026-12-14T18:30:00Z"); // 11:30 PM Karachi on the 14th
     await add(owner, "late", "Customer One", "udhaar", "100");
-    setClock("2026-12-14T23:30:00Z"); // 4:30 AM Karachi: a new day
+    setClock("2026-12-14T19:30:00Z"); // 12:30 AM Karachi on the 15th
     await add(owner, "next", "Customer One", "udhaar", "300");
-    expect((await door.dailyList(owner)).entries.map((e) => e.key)).toEqual(["next"]);
-    setClock("2026-12-14T22:00:00Z");
-    expect((await door.dailyList(owner)).entries.map((e) => e.key)).toEqual(["late"]);
+    expect((await door.dailyList(owner, { day: "2026-12-14" })).entries.map((e) => e.key)).toEqual(["late"]);
+    expect((await door.dailyList(owner, { day: "2026-12-15" })).entries.map((e) => e.key)).toEqual(["next"]);
   });
 
   it("an empty day says so instead of sending nothing", async () => {
@@ -64,10 +64,28 @@ describe("daily list", () => {
     expect((await door.dailyList(owner)).entries).toEqual([]);
   });
 
-  it("staff may not see it (default until the founder chooses), and the refusal is recorded", async () => {
-    const { door } = setup();
-    await expect(door.dailyList(staff)).rejects.toBeInstanceOf(Refused);
-    const refused = (await door.decisions(owner)).filter((d) => d.operation === "daily_list" && d.outcome === "refused");
-    expect(refused).toHaveLength(1);
+  it("owner and staff may both see it (founder: \"owner or staff dono\"); someone outside the shop may not", async () => {
+    const { door, add } = setup();
+    await add(owner, "m1", "Customer One", "udhaar", "500");
+    expect((await door.dailyList(staff)).entries).toHaveLength(1);
+    await expect(door.dailyList({ companyId: "shop-a", userId: "owner-b" })).rejects.toBeInstanceOf(Refused);
+  });
+
+});
+
+describe("the midnight run", () => {
+  it("lists the day that just ended and queues one message per shop and day, however often it runs", async () => {
+    const { door, add, setClock } = setup();
+    setClock("2026-12-14T15:00:00Z");
+    await add(owner, "m1", "Customer One", "udhaar", "500");
+    const firedAt = new Date("2026-12-14T19:00:00Z"); // 12 midnight Karachi
+    expect(listDayFor(firedAt)).toBe("2026-12-14");
+    setClock(firedAt.toISOString());
+    const queued = new Map<string, string>();
+    const notify = async (_c: unknown, key: string, text: string) => void (queued.has(key) || queued.set(key, text));
+    await runDailyList({ door, notify }, { companyId: "shop-a", day: listDayFor(firedAt) });
+    await runDailyList({ door, notify }, { companyId: "shop-a", day: listDayFor(firedAt) });
+    expect([...queued.keys()]).toEqual([dailyListKey("shop-a", "2026-12-14")]);
+    expect(queued.get(dailyListKey("shop-a", "2026-12-14"))).toContain("Rs 500 udhaar liya");
   });
 });

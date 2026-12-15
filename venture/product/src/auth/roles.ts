@@ -9,9 +9,8 @@ export const ROLE_CONTRACT = {
   confirm_udhaar: ["owner"],
   udhaar_balances: ["owner", "staff", "system"],
   udhaar_pending: ["owner"],
-  // Step 27 follow-up (founder, 15 Dec 2026: build the end-of-day list). Owner, and system for the scheduled send.
-  // Staff: not yet, a default until the founder chooses (staff may see balances, but not each entry).
-  daily_list: ["owner", "system"],
+  // The end-of-day list (founder, 15 Dec 2026: "list bana lete hain"; "owner or staff dono"). System builds it at midnight.
+  daily_list: ["owner", "staff", "system"],
   udhaar_history: ["owner"],
   start_close: ["owner", "system"],
   approve_close: ["owner"],

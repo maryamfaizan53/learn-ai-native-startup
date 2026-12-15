@@ -8,13 +8,13 @@ export type DailyList = Awaited<ReturnType<Door["dailyList"]>>;
 const MAX_LINES = 60; // keeps one message well under WhatsApp's 4,096-character limit
 
 export function formatDailyList(list: DailyList): string {
-  const lines: string[] = ["Aaj ki list (Ledger Desk)"];
+  const lines: string[] = [`${list.day} ki list (Ledger Desk)`];
   if (list.entries.length === 0) lines.push("Aaj koi entry nahi hui.");
   list.entries.slice(0, MAX_LINES).forEach((e, i) => {
     const what = e.kind === "udhaar" ? "udhaar liya" : "wapas diye";
     lines.push(`${i + 1}. ${e.name}: ${rupees(e.amount)} ${what}`);
   });
-  if (list.entries.length > MAX_LINES) lines.push(`...aur ${list.entries.length - MAX_LINES} entries. Poori list ke liye "list" likhein.`);
+  if (list.entries.length > MAX_LINES) lines.push(`...aur ${list.entries.length - MAX_LINES} entries (poori list founder se maangein).`);
   if (list.entries.length > 0) {
     lines.push(`Kul udhaar diya: ${rupees(list.totals.udhaar)}`);
     lines.push(`Kul wapas mila: ${rupees(list.totals.repayment)}`);

@@ -5,7 +5,6 @@
 // Proposals, decisions and replies live in a DoorStore (Neon in production), so a restart loses nothing.
 import { fromPaisa, rupees, toPaisa } from "../money.ts";
 import { matchName } from "../udhaar/names.ts";
-import { businessDay } from "../count-entries-today.ts";
 import { batchIdOf, parseOpeningBalances } from "../import/opening-balances.ts";
 import type { Authority } from "./authority.ts";
 import { may } from "../auth/roles.ts";
@@ -17,6 +16,9 @@ export type Operation = Decision["operation"];
 // Role contract "a" (founder, 12 Dec 2026): only the owner. One table for every door: src/auth/roles.ts.
 
 export class Refused extends Error {}
+
+/** "YYYY-MM-DD" in Karachi (UTC+5, no daylight saving). */
+export const karachiDate = (at: Date) => new Date(at.getTime() + 5 * 3600 * 1000).toISOString().slice(0, 10);
 
 export function createDoor(opts: { port: UdhaarPort; authority: Authority; store?: DoorStore; now?: () => Date }) {
   const { port, authority } = opts;
@@ -141,23 +143,23 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
     },
 
     /**
-     * The end-of-day list (founder, 15 Dec 2026). Read-only: today's posted entries in the shop's business day
-     * (ends 4 AM Karachi, her choice in the first worker), exact totals, and how many still wait for "sahi hai?".
-     * Sending it (when, and on which channel) is a separate step; this only reads.
+     * The end-of-day list (founder, 15 Dec 2026). Read-only: one Karachi calendar day's posted entries
+     * (midnight to midnight, because it is sent at 12; founder's "list 12 bje jay"), exact totals, and how
+     * many entries still wait for "sahi hai?". The reply on every entry stays (her "han har entry pe sahi wala jawab").
      */
-    async dailyList(ctx: TenantContext) {
+    async dailyList(ctx: TenantContext, opts: { day?: string } = {}) {
       await admit(ctx, "daily_list");
       const [customers, movements, waiting] = await Promise.all([port.listCustomers(ctx), port.listMovements(ctx), store.listPending(ctx)]);
       await log(ctx, { operation: "daily_list", outcome: "allowed" });
       const at = now();
-      const today = businessDay(at);
+      const day = opts.day ?? karachiDate(at);
       const nameOf = new Map(customers.map((c) => [c.id, c.name]));
       const entries = movements
-        .filter((m) => businessDay(new Date(m.at)) === today)
+        .filter((m) => karachiDate(new Date(m.at)) === day)
         .sort((a, b) => a.at.localeCompare(b.at))
         .map((m) => ({ key: m.key, name: nameOf.get(m.customerId) ?? "?", kind: m.kind, amount: m.amount, at: m.at }));
       const sum = (k: MovementKind) => fromPaisa(entries.filter((e) => e.kind === k).reduce((s, e) => s + toPaisa(e.amount), 0n));
-      return { asOf: at.toISOString(), entries, totals: { udhaar: sum("udhaar"), repayment: sum("repayment"), currency: "PKR" as const }, waiting: waiting.length };
+      return { asOf: at.toISOString(), day, entries, totals: { udhaar: sum("udhaar"), repayment: sum("repayment"), currency: "PKR" as const }, waiting: waiting.length };
     },
   };
 

@@ -8,7 +8,7 @@ const CUT_OFF_HOUR = 4; // founder's choice (b): the business day ends at 4 AM K
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** The business day an instant belongs to, as a whole number of days. */
-export function businessDay(instant: Date): number {
+function businessDay(instant: Date): number {
   const shifted = instant.getTime() + KARACHI_OFFSET_MS - CUT_OFF_HOUR * 60 * 60 * 1000;
   return Math.floor(shifted / DAY_MS);
 }

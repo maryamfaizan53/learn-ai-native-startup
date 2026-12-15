@@ -17,6 +17,7 @@ import type { TenantContext } from "../dsor/types.ts";
 import { openUdhaarWorker } from "../pi/udhaar-worker.ts";
 import { closeId, isLastDayInKarachi, karachiPeriod, runUdhaarClose, type CloseParams } from "../process/udhaar-close.ts";
 import { karachiDay, reminderId, runMorningReminder } from "../process/morning-reminder.ts";
+import { listDayFor, runDailyList } from "../process/daily-list.ts";
 import { createNeonOwnerMessages } from "../process/owner-messages.ts";
 import { createNeonCaseFile } from "../ssor/case-file-neon.ts";
 import { Coordinator as CoordinatorLogic, type Kv } from "../coordinator/coordinator.ts";
@@ -125,7 +126,7 @@ export class WorkerCoordinator extends DurableObject<Env> {
 const TEST_SHOP = "test-shop-1"; // made-up (npm run seed creates it, with its owner, in Better Auth's tables)
 const WALLET_ACCOUNTS: Record<string, string> = { "test-wallet-1": TEST_SHOP }; // made-up; moves to Neon with real wallets
 // Scheduled processes are roles set here in code, never from input. People's roles come from Better Auth's member table.
-const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system" });
+const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system" });
 
 /** Every company that has signed up (Better Auth organizations). Read as the owner role: a list of ids only. */
 async function allShops(env: Env): Promise<string[]> {
@@ -183,6 +184,16 @@ export class MorningReminder extends WorkflowEntrypoint<Env, { companyId: string
     } finally {
       await db.end(); // D1
     }
+  }
+}
+
+/** The end-of-day list: queued once per shop and day in owner_messages; read through the door as the system. */
+async function dailyListFor(env: Env, companyId: string, day: string) {
+  const db = neonTenantDb(env.DATABASE_URL);
+  try {
+    await runDailyList({ door: createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) }), notify: createNeonOwnerMessages(db).notify }, { companyId, day });
+  } finally {
+    await db.end(); // D1
   }
 }
 
@@ -430,14 +441,17 @@ export default {
       ctx.waitUntil(pools.endAll());
     }
   },
-  // Two Cron Triggers (wrangler.jsonc): 18:00 UTC = 11 PM Karachi (month-end close, only on the last day),
-  // 03:00 UTC = 8 AM Karachi (morning reminder).
+  // Two Cron Triggers (wrangler.jsonc; the Free plan allows 5 per account, so one expression fires twice):
+  // "0 18,19 * * *": 18:00 UTC = 11 PM Karachi (month-end close, only on the last day) and 19:00 UTC =
+  // 12 midnight Karachi (the end-of-day list, founder's "list 12 bje jay"); 03:00 UTC = 8 AM Karachi (morning reminder).
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const at = new Date(controller.scheduledTime);
     const coordinator = env.COORDINATOR.get(env.COORDINATOR.idFromName("udhaar-worker"));
     if (!(await coordinator.mayStart()).ok) return; // the stop switch halts new work
     for (const shop of await allShops(env)) {
-      if (controller.cron === "0 18 * * *" && isLastDayInKarachi(at)) {
+      const evening = controller.cron === "0 18,19 * * *";
+      if (evening && at.getUTCHours() === 19) await dailyListFor(env, shop, listDayFor(at));
+      if (evening && at.getUTCHours() === 18 && isLastDayInKarachi(at)) {
         const period = karachiPeriod(at);
         await startOnce(env.UDHAAR_CLOSE, closeId(shop, period), { companyId: shop, period });
       }
