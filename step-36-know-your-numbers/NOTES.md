@@ -1,6 +1,6 @@
 # Step 36 notes
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (founder, 16 Dec 2026, her words): "Kaam tab hoga hai jab har har shop ka monthly expanse aur profit sahi se calcluate ho , mera daily ka review time bhi count kia jaye, aur saare tests pass hon. iske ilawa asli bills se milana.aur NOTES mein baaqi kaam bacha hua  imaandari se likha ho."
 
 > **Status (15 Dec 2026): started early, at the founder's request, before steps 31 to 35 and the MVP verdict.** The window is her choice: 2 to 3 days (decision log, 15 Dec), to be updated with December's real figures around 2 Jan 2027.
 
