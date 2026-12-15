@@ -6,7 +6,7 @@ import { z } from "zod";
 const Body = z.strictObject({ companyId: z.string().regex(/^[A-Za-z0-9_-]{3,80}$/), userIds: z.array(z.string().min(1).max(80)).min(1).max(200) });
 export type Forgetter = (companyId: string, userId: string) => Promise<"deleted" | "empty">;
 
-async function sameSecret(a: string, b: string): Promise<boolean> {
+export async function sameSecret(a: string, b: string): Promise<boolean> {
   const enc = new TextEncoder();
   const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
   const u = new Uint8Array(x), v = new Uint8Array(y);

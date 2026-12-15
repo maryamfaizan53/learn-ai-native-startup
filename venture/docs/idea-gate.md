@@ -54,7 +54,7 @@ Facts drafted by the co-founder; **the "Status" column is the founder's call** (
 ## 3. The decision
 
 **Start as a service first** (the founder, 12 December 2026). Run a free pilot month by hand with AI help, from Monday 14 December, with the owners who said yes, and build only what the pilot needs. Reverse if fewer than 2 send entries in week 1 .
-**Update, 15 Dec (founder):** Poora MVP build karungi, aur pilot saath chalta rahega. Pehla naya kaam: din ke aakhir ki list, kyunke 5 mein se 4 owners ne yahi maangi. Wajah: masla aur signal asli hain (15 Dec ko bina kahe 3/5 dukaanon ne entries bhejin, 3/5 ne kaha band hone par "bohat bura" lagega), lekin munafa abhi hal nahi hua. Palat dungi agar: 31 Dec tak koi dukaan asal mein Rs 500 na de.. 
+**Update, 15 Dec (founder; her decision, wording tidied with the co-founder):** Poora MVP build karungi, aur pilot saath chalta rahega. Pehla naya kaam: din ke aakhir ki list, kyunke 5 mein se 4 owners ne yahi maangi. Wajah: masla aur signal asli hain (15 Dec ko bina kahe 3/5 dukaanon ne entries bhejin, 3/5 ne kaha band hone par "bohat bura" lagega), lekin munafa abhi hal nahi hua. Palat dungi agar: 31 Dec tak koi dukaan asal mein Rs 500 na de.. 
 
 ### The strongest case for each exit, from today's evidence only (README prompt 3, Claude)
 

@@ -12,7 +12,7 @@
     { "name": "ledger-desk-dev-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
     { "name": "ledger-desk-dev-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
   ],
-  "triggers": { "crons": ["0 18 * * *", "0 3 * * *"] },
+  "triggers": { "crons": ["0,30 18,19 * * *", "0 3 * * *"] },
   "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" },
   // Secrets, never in this file: wrangler secret put <NAME> [--env staging|production] (list in docs/deploy.md)
   "env": {
@@ -33,7 +33,7 @@
         { "name": "ledger-desk-prod-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
         { "name": "ledger-desk-prod-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
       ],
-      "triggers": { "crons": ["0 18 * * *", "0 3 * * *"] },
+      "triggers": { "crons": ["0,30 18,19 * * *", "0 3 * * *"] },
       "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" }
     }
   }

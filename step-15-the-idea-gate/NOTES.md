@@ -1,6 +1,6 @@
 # Step 15: The Idea Gate
 
-**Defence 2 recording:** *(founder: link here before tagging)*
+**Defence 2 recording:** https://youtu.be/z7Z3U-6w0S4 (founder, 15 Dec 2026)
 
 **Done when:** `venture/docs/idea-gate.md` puts real, linked evidence (including at least five independent grocers' interviews and five prototype sessions) through the four gates, answers the playbook's exit questions, and records my decision (proceed, pivot, start as a service first, or park) with what would reverse it; `vertical-decision.md` is final; a second AI reviewed the gate; the decision is in the decision log; and Defence 2 is recorded.
 

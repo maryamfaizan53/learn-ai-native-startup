@@ -17,6 +17,9 @@ export type Operation = Decision["operation"];
 
 export class Refused extends Error {}
 
+/** "YYYY-MM-DD" in Karachi (UTC+5, no daylight saving). */
+export const karachiDate = (at: Date) => new Date(at.getTime() + 5 * 3600 * 1000).toISOString().slice(0, 10);
+
 export function createDoor(opts: { port: UdhaarPort; authority: Authority; store?: DoorStore; now?: () => Date }) {
   const { port, authority } = opts;
   const store = opts.store ?? createMemoryDoorStore();
@@ -137,6 +140,26 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
         })
         .filter((b) => b.entries > 0);
       return { asOf, balances };
+    },
+
+    /**
+     * The end-of-day list (founder, 15 Dec 2026). Read-only: one Karachi calendar day's posted entries
+     * (midnight to midnight, because it is sent at 12; founder's "list 12 bje jay"), exact totals, and how
+     * many entries still wait for "sahi hai?". The reply on every entry stays (her "han har entry pe sahi wala jawab").
+     */
+    async dailyList(ctx: TenantContext, opts: { day?: string } = {}) {
+      await admit(ctx, "daily_list");
+      const [customers, movements, waiting] = await Promise.all([port.listCustomers(ctx), port.listMovements(ctx), store.listPending(ctx)]);
+      await log(ctx, { operation: "daily_list", outcome: "allowed" });
+      const at = now();
+      const day = opts.day ?? karachiDate(at);
+      const nameOf = new Map(customers.map((c) => [c.id, c.name]));
+      const entries = movements
+        .filter((m) => karachiDate(new Date(m.at)) === day)
+        .sort((a, b) => a.at.localeCompare(b.at))
+        .map((m) => ({ key: m.key, name: nameOf.get(m.customerId) ?? "?", kind: m.kind, amount: m.amount, at: m.at }));
+      const sum = (k: MovementKind) => fromPaisa(entries.filter((e) => e.kind === k).reduce((s, e) => s + toPaisa(e.amount), 0n));
+      return { asOf: at.toISOString(), day, entries, totals: { udhaar: sum("udhaar"), repayment: sum("repayment"), currency: "PKR" as const }, waiting: waiting.length };
     },
   };
 

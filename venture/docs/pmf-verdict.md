@@ -23,6 +23,8 @@ Imported records (opening balances, keys `opening:`) are left out of every numbe
 
 Asked of each owner who confirmed at least ❓ entries (`sean-ellis-survey.md`). Sample size: ⏳ of 5. With 5 shops at most, the result is reported as counts ("2 of 4 said bohat bura"), never as a percentage alone.
 
+**15 Dec (founder-reported, `venture/evidence/survey/sean-ellis-15dec.md`):** 5 of 5 answered. **3 of 5 said "bohat bura"** (A, B, D), 2 of 5 (C, E) said not much difference. Against the usual bar of 40% (2 of 5), this passes. *Caveats:* asked on day 2 of the pilot, not at the end of the month as planned; asked by the founder herself, whose shops came through her; A, B and D first said only "bura", and said "bohat" when she asked again. Five answers are too few for a percentage to mean much.
+
 ## 3. The effort test
 
 What the founder still does by hand for each shop (in the pilot: typing every entry, sending every "sahi hai?"), and whether it is shrinking: about **20 minutes a day for all 5 shops** (her estimate, 15 Dec). Two days are too few to see whether it is shrinking.
