@@ -7,7 +7,7 @@ export type ProposalState = "pending" | "posted" | "discarded" | "unknown";
 export type StoredProposal = { id: string; messageId: string; name: string; kind: MovementKind; amount: string; match: NameMatch; state: ProposalState };
 export type Decision = {
   at: string;
-  operation: "propose_udhaar" | "confirm_udhaar" | "udhaar_balances" | "import_opening_balances";
+  operation: "propose_udhaar" | "confirm_udhaar" | "udhaar_balances" | "import_opening_balances" | "daily_list";
   userId: string;
   outcome: "allowed" | "refused" | "intent" | "posted" | "duplicate" | "discarded" | "outcome_unknown";
   reason?: string;

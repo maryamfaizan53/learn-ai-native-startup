@@ -5,6 +5,7 @@
 // Proposals, decisions and replies live in a DoorStore (Neon in production), so a restart loses nothing.
 import { fromPaisa, rupees, toPaisa } from "../money.ts";
 import { matchName } from "../udhaar/names.ts";
+import { businessDay } from "../count-entries-today.ts";
 import { batchIdOf, parseOpeningBalances } from "../import/opening-balances.ts";
 import type { Authority } from "./authority.ts";
 import { may } from "../auth/roles.ts";
@@ -137,6 +138,26 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
         })
         .filter((b) => b.entries > 0);
       return { asOf, balances };
+    },
+
+    /**
+     * The end-of-day list (founder, 15 Dec 2026). Read-only: today's posted entries in the shop's business day
+     * (ends 4 AM Karachi, her choice in the first worker), exact totals, and how many still wait for "sahi hai?".
+     * Sending it (when, and on which channel) is a separate step; this only reads.
+     */
+    async dailyList(ctx: TenantContext) {
+      await admit(ctx, "daily_list");
+      const [customers, movements, waiting] = await Promise.all([port.listCustomers(ctx), port.listMovements(ctx), store.listPending(ctx)]);
+      await log(ctx, { operation: "daily_list", outcome: "allowed" });
+      const at = now();
+      const today = businessDay(at);
+      const nameOf = new Map(customers.map((c) => [c.id, c.name]));
+      const entries = movements
+        .filter((m) => businessDay(new Date(m.at)) === today)
+        .sort((a, b) => a.at.localeCompare(b.at))
+        .map((m) => ({ key: m.key, name: nameOf.get(m.customerId) ?? "?", kind: m.kind, amount: m.amount, at: m.at }));
+      const sum = (k: MovementKind) => fromPaisa(entries.filter((e) => e.kind === k).reduce((s, e) => s + toPaisa(e.amount), 0n));
+      return { asOf: at.toISOString(), entries, totals: { udhaar: sum("udhaar"), repayment: sum("repayment"), currency: "PKR" as const }, waiting: waiting.length };
     },
   };
 
