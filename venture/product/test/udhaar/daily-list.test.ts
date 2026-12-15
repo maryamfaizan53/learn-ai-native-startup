@@ -4,7 +4,7 @@ import { createFakeUdhaarPort } from "../../src/dsor/fake.ts";
 import { createDoor, Refused } from "../../src/dsor/door.ts";
 import { createMemoryAuthority } from "../../src/dsor/authority.ts";
 import { formatDailyList } from "../../src/udhaar/daily-list.ts";
-import { dailyListKey, listDayFor, runDailyList } from "../../src/process/daily-list.ts";
+import { dailyListKey, dailyListRoute, listDayFor, runDailyList } from "../../src/process/daily-list.ts";
 
 const owner = { companyId: "shop-a", userId: "owner-a" };
 const staff = { companyId: "shop-a", userId: "staff-a" };
@@ -78,7 +78,7 @@ describe("the midnight run", () => {
     const { door, add, setClock } = setup();
     setClock("2026-12-14T15:00:00Z");
     await add(owner, "m1", "Customer One", "udhaar", "500");
-    const firedAt = new Date("2026-12-14T19:00:00Z"); // 12 midnight Karachi
+    const firedAt = new Date("2026-12-14T19:30:00Z"); // 12:30 AM Karachi on the 15th
     expect(listDayFor(firedAt)).toBe("2026-12-14");
     setClock(firedAt.toISOString());
     const queued = new Map<string, string>();
@@ -87,5 +87,28 @@ describe("the midnight run", () => {
     await runDailyList({ door, notify }, { companyId: "shop-a", day: listDayFor(firedAt) });
     expect([...queued.keys()]).toEqual([dailyListKey("shop-a", "2026-12-14")]);
     expect(queued.get(dailyListKey("shop-a", "2026-12-14"))).toContain("Rs 500 udhaar liya");
+  });
+});
+
+describe("the founder-only route to run the list now", () => {
+  const token = "t".repeat(40);
+  const calls: string[] = [];
+  const run = async (shop: string, day: string) => (calls.push(`${shop}@${day}`), { entries: 2 });
+  const shops = async () => ["shop-a", "shop-b"];
+  const post = (body: unknown, auth = token) =>
+    new Request("https://x/admin/daily-list", { method: "POST", headers: { authorization: `Bearer ${auth}` }, body: JSON.stringify(body) });
+
+  it("is off without ADMIN_TOKEN, and refuses a wrong token or bad input", async () => {
+    expect((await dailyListRoute(undefined, run, shops, post({ day: "2026-12-14" }))).status).toBe(404);
+    expect((await dailyListRoute(token, run, shops, post({ day: "2026-12-14" }, "w".repeat(40)))).status).toBe(401);
+    expect((await dailyListRoute(token, run, shops, post({ day: "14-12-2026" }))).status).toBe(400);
+    expect(calls).toEqual([]);
+  });
+
+  it("runs one shop, or every shop", async () => {
+    calls.length = 0;
+    expect(await (await dailyListRoute(token, run, shops, post({ day: "2026-12-14", companyId: "shop-a" }))).json()).toEqual({ day: "2026-12-14", queued: { "shop-a": 2 } });
+    await dailyListRoute(token, run, shops, post({ day: "2026-12-14" }));
+    expect(calls).toEqual(["shop-a@2026-12-14", "shop-a@2026-12-14", "shop-b@2026-12-14"]);
   });
 });

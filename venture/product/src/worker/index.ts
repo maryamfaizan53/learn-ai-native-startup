@@ -17,7 +17,7 @@ import type { TenantContext } from "../dsor/types.ts";
 import { openUdhaarWorker } from "../pi/udhaar-worker.ts";
 import { closeId, isLastDayInKarachi, karachiPeriod, runUdhaarClose, type CloseParams } from "../process/udhaar-close.ts";
 import { karachiDay, reminderId, runMorningReminder } from "../process/morning-reminder.ts";
-import { listDayFor, runDailyList } from "../process/daily-list.ts";
+import { dailyListRoute, listDayFor, runDailyList } from "../process/daily-list.ts";
 import { createNeonOwnerMessages } from "../process/owner-messages.ts";
 import { createNeonCaseFile } from "../ssor/case-file-neon.ts";
 import { Coordinator as CoordinatorLogic, type Kv } from "../coordinator/coordinator.ts";
@@ -191,7 +191,7 @@ export class MorningReminder extends WorkflowEntrypoint<Env, { companyId: string
 async function dailyListFor(env: Env, companyId: string, day: string) {
   const db = neonTenantDb(env.DATABASE_URL);
   try {
-    await runDailyList({ door: createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) }), notify: createNeonOwnerMessages(db).notify }, { companyId, day });
+    return await runDailyList({ door: createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) }), notify: createNeonOwnerMessages(db).notify }, { companyId, day });
   } finally {
     await db.end(); // D1
   }
@@ -355,6 +355,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       return new Response("ok");
     }
     // Step 20: sign-in (Better Auth), the small API, the WhatsApp door and signed approval links.
+    if (url.pathname === "/admin/daily-list") return dailyListRoute(env.ADMIN_TOKEN, (shop, day) => dailyListFor(env, shop, day), () => allShops(env), req);
     if (url.pathname === "/admin/forget-conversations") {
       return forgetConversations(env.ADMIN_TOKEN, (companyId, userId) =>
         env.CONVERSATION.get(env.CONVERSATION.idFromName(memberConversation({ companyId, userId }))).forget({ companyId, userId }), req);
@@ -442,16 +443,17 @@ export default {
     }
   },
   // Two Cron Triggers (wrangler.jsonc; the Free plan allows 5 per account, so one expression fires twice):
-  // "0 18,19 * * *": 18:00 UTC = 11 PM Karachi (month-end close, only on the last day) and 19:00 UTC =
-  // 12 midnight Karachi (the end-of-day list, founder's "list 12 bje jay"); 03:00 UTC = 8 AM Karachi (morning reminder).
+  // "0,30 18,19 * * *": 18:00 UTC = 11 PM Karachi (month-end close, only on the last day) and 19:30 UTC =
+  // 12:30 AM Karachi (the end-of-day list, founder's "12.30 ka time sahi hai"; the shops close at 12); the other
+  // two firings do nothing. "0 3 * * *": 8 AM Karachi (morning reminder).
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const at = new Date(controller.scheduledTime);
     const coordinator = env.COORDINATOR.get(env.COORDINATOR.idFromName("udhaar-worker"));
     if (!(await coordinator.mayStart()).ok) return; // the stop switch halts new work
     for (const shop of await allShops(env)) {
-      const evening = controller.cron === "0 18,19 * * *";
-      if (evening && at.getUTCHours() === 19) await dailyListFor(env, shop, listDayFor(at));
-      if (evening && at.getUTCHours() === 18 && isLastDayInKarachi(at)) {
+      const evening = controller.cron === "0,30 18,19 * * *";
+      if (evening && at.getUTCHours() === 19 && at.getUTCMinutes() === 30) await dailyListFor(env, shop, listDayFor(at));
+      if (evening && at.getUTCHours() === 18 && at.getUTCMinutes() === 0 && isLastDayInKarachi(at)) {
         const period = karachiPeriod(at);
         await startOnce(env.UDHAAR_CLOSE, closeId(shop, period), { companyId: shop, period });
       }
