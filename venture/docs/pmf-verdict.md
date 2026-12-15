@@ -8,14 +8,14 @@
 | --- | --- | --- | --- | --- |
 | Activation | at least 3 of 5 shops send 3 or more entries themselves on 14 and 15 Dec | 14 Dec (**prompted**: she asked for 3): 5 of 5. 15 Dec (unprompted): **3 of 5** (A 4, C 3, E 5; B 2, D 1). On both days: A, C, E | **Met on 15 Dec, the unprompted day: 3 of 5**, the bare minimum | the founder or partner sent the entries for the owner; one burst on day 1 only. **14 Dec: all 5 sent exactly 3 because the founder asked for at least 3: prompted, not organic.** Count separately the days when no minimum was asked |
 | Trust in the work | at least 90% of entries confirmed on the first "haan" | 14 Dec 11/15 (73%); 15 Dec 12/15 (80%); both days **23/30 (77%)** | **Missed** (77% against 90%) | owners said "haan" without reading: the partner checks a sample against the register |
-| Revenue | at least 1 shop says in writing that it will pay after the pilot | 5 of 5 replied in writing on 14 Dec to a message that named Rs 500 a month after the pilot (A and C "mutafiq/agree"; B, D and E "sahi hai / theek hai"). All five are **conditional** on the result being met, and no money has been paid (`contract-of-success.md`) | ⏳ the founder decides whether a conditional "sahi hai" meets the target | "baad mein de denge"; a relative paying as a favour |
-| Referral | at least 1 owner introduces another shop without being asked | none reported | **Not met** (founder to confirm) | an introduction she asked for |
+| Revenue | at least 1 shop says in writing that it will pay after the pilot | 5 of 5 replied in writing on 14 Dec to a message that named Rs 500 a month after the pilot (A and C "mutafiq/agree"; B, D and E "sahi hai / theek hai"). All five are **conditional** on the result being met, and no money has been paid (`contract-of-success.md`) | **Met, in the founder's judgement** ("han mai poora manti hun", 15 Dec). The co-founder's note: the target says "will pay in writing", and all five are conditional. **16 Dec, 01:50: 1 shop paid PKR 500** for December (founder-reported; redacted screenshot in `evidence/payments/`), during the free month | "baad mein de denge"; a relative paying as a favour |
+| Referral | at least 1 owner introduces another shop without being asked | none reported | **Not met** (founder: "nahi", 15 Dec) | an introduction she asked for |
 | Day 7 / Day 30 retention | measured after the pilot, as it continues | not measurable in 5 days | n/a | |
 | Idea-gate floor | fewer than 2 of 5 owners sending entries means back to step 12 | 5 of 5 sent at least 1 on 15 Dec | Above the floor | |
 
 Imported records (opening balances, keys `opening:`) are left out of every number (her "11a").
 
-**Her prediction, written before the pilot (13 Dec, "17"):** "3 aur 1". Compared with the result: 3 shops active on the unprompted day, as she predicted; ❓ what her "1" meant (1 paying, or 1 referral) for her to say.
+**Her prediction, written before the pilot (13 Dec, "17"):** "3 aur 1". Compared with the result: 3 shops active on the unprompted day, as she predicted; her "1" meant **1 paying shop** (founder, 15 Dec). On 16 Dec one shop paid PKR 500, so the prediction came true: 3 active, 1 paying.
 
 **Days covered:** 14 Dec (prompted) and 15 Dec (unprompted) only. Founder-reported counts, not usage rows (the pilot is run by hand on her WhatsApp).
 
@@ -45,10 +45,18 @@ Written by the co-founder from her evidence only (15 Dec 2026). She answers it i
 - **What the owners asked for** in the step 14 sessions (a daily list, voice in Urdu, the hisaab sent to their customer, deleting a wrong entry, staff entries apart, offline) points to a product different from the one built, which answers each entry.
 - **No referral** yet, and no Sean Ellis answers yet.
 
-## 6. The diagnosis (only if a number misses)
+## 6. The diagnosis (the founder's answers, 15 Dec, verbatim)
 
-⏳ The three questions from the step's README, answered with evidence, for the founder to write. A fact for it: most of the trust gap is about telling udhaar from a repayment (5 of 7). That is one fixable thing, not a general failure, and it's worth checking whether the prop's scripted replies or the owners' wording caused it.
+1. **Is one segment responding differently?** "is dafa unhon ne apni marzi se bhji hain last time maine kaha tha k minimum 3 entries honi chahye"
+2. **Positioning or product?** "smjhane ka"
+3. **What would have to be true, and is it plausible?** "mumkin hai"; then, the same day: "agar 77% hua to 90% mumkin hai kyunke udhaar or wapis ka farq smjhaya ja skta hai", and "kyunke pehle hafte har owner ko 2 minute mein udhaar aur wapsi ka farq dikhaungi."
+
+*Fact for the record (co-founder):* 5 of the 7 corrections were udhaar taken versus money paid back, which fits her answer 2.
 
 ## 7. The decision (the founder writes this)
 
-⏳ Launch, adjust and run more cycles, pivot, or return to the Idea stage, with what would reverse it.
+**Launch** (the founder, 15 Dec 2026, her words: "launch karna hai , faisla nahi paltungi ye hi rahega").
+
+**What would reverse it** (the founder, 15 Dec, her final words; she first wrote "faisla nahi paltungi"): "Agar 20 Dec tak 5 mein se kisi ek dukaan ne asal payment na ki, ya 3 dukaanen entries bhejna band kar dein, to launch rok kar dobara test karungi."
+
+**The other side (co-founder, 15 Dec), for her to answer in her defence:** one payment arrived on 16 Dec, but the other four are still conditional promises; trust is 77% against her 90%; there is no referral; the data covers 2 days, where the step expects at least three iteration cycles.

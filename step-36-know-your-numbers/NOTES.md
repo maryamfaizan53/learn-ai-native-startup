@@ -1,6 +1,6 @@
 # Step 36 notes
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (founder, 16 Dec 2026, her words): "Kaam tab hoga hai jab har har shop ka monthly expanse aur profit sahi se calcluate ho , mera daily ka review time bhi count kia jaye, aur saare tests pass hon. iske ilawa asli bills se milana.aur NOTES mein baaqi kaam bacha hua  imaandari se likha ho."
 
 > **Status (15 Dec 2026): started early, at the founder's request, before steps 31 to 35 and the MVP verdict.** The window is her choice: 2 to 3 days (decision log, 15 Dec), to be updated with December's real figures around 2 Jan 2027.
 
@@ -24,3 +24,13 @@
 ## Practice questions
 
 **Score: 8 of 10.** Wrong: Q2 (Domain 7), Q3 (Domain 7). Answered by the founder (she states: herself, without AI, by hand from the evening of 14 Dec, and she read the keys afterwards). A second answer set, sent after an earlier self-marked list that didn't match the steps. Marked by script against the README keys on 15 Dec 2026. Not verified: the pattern is unusually uniform (41 of 51 steps at exactly 8; misses mostly in questions 1 to 4). See `venture/docs/practice-scores.md`.
+
+## Reconciliation with the providers' bills (16 Dec 2026)
+
+| Provider | What the founder's screenshot shows | December bill | Matches the statement's Rs 0? |
+| --- | --- | --- | --- |
+| Cloudflare | [Billing page](bills/cloudflare-billing-2026-12.png): **Workers Free, active**; "No payment method on file" | $0 (no way to charge) | Yes |
+| Neon | [Change plan page](bills/neon-plan-2026-12.png): **Free is the current plan** ($0 a month, 100 compute hours and 1 GB included). This is the plan page, not a usage page, so it is weaker evidence. Checked by the co-founder through the Neon connection: the `ledger-desk` project had used about **2.2 compute hours** (7,924 s active) by 15 Dec, of the 100 included | $0 | Yes |
+| Groq | [Billing page](bills/groq-plan-2026-12.png): **Free is the current plan**, $0 (plan page, not usage; the earlier screenshot of a different service, with personal details, was not saved) | $0 | Yes |
+
+**No difference over five percent:** all three providers are on free plans with no payment method or paid plan, matching the statement's Rs 0 cash cost for December. Weakness: Neon and Groq show plan pages, not usage pages.

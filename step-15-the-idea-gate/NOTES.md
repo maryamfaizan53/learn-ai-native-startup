@@ -51,8 +51,10 @@ Not taken. I chose to skip the practice questions for now.
 
 *(founder writes one line)*
 
-## Reflection
+## Reflection (founder, 16 Dec 2026, her words)
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** "1 dukaan ne pay kiya, lekin munafe ke liye kharcha kam karna hoga." *(her revised line, 16 Dec; her first line said the price gate had passed)*
+- **What was hard and how I got past it:** "Mushkil  ye  thi k gate pass nahi hua tha , aur maine faisle kia k mvp build hoga ."
+- **What I will learn next on my own:** "Aage main khud seekhungi k ledger desk ko kese sahi se use krwana or is me or kia changes honge next step me ."
+
+*Cost recounted at her request: `venture/docs/cost-recount-16dec.md`.*
