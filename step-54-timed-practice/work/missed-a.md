@@ -1,6 +1,6 @@
 # Mock A: what I missed and why
 
-> Written by the founder, 15 Dec 2026, in her words (copied unchanged). Her chosen answer and the key's answer match the marked sitting in `sittings.md`.
+> Written by the founder, 15 Dec 2026, in her words (copied unchanged). She typed every line herself and keeps them as they are ("maine khud type kar k likha tha"); where a line echoes an option's wording, it is because she found those options confusing. Her chosen answer and the key's answer match the marked sitting in `sittings.md`.
 
 | Q | I chose | Key | Why I missed it (her words) |
 | --- | --- | --- | --- |
