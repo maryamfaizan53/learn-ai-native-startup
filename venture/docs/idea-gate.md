@@ -23,10 +23,10 @@ Facts drafted by the co-founder; **the "Status" column is the founder's call** (
 
 | Gate | New evidence | Status (hers) |
 |---|---|---|
-| 1. Problem real and specific | The partner confirmed the INT-01/02 visits (14 Dec). INT-03 is kept as weaker, AI-formatted evidence (her decision) | ❓ |
-| 2. Solution fits what we found | 5 prop sessions with the 5 pilot owners (`evidence/prototype-sessions.md`). **3 want one list at the end of the day, 1 a reply per entry, 1 both**. Asked for: voice in Urdu, the hisaab sent to the customer, deleting a wrong entry, staff entries apart, offline. Limits: not independent (pilot shops); consent asked after the sessions (all 5 said yes on 15 Dec) | ❓ |
-| 3. Enough signal to build | Actions, not statements: 14 Dec (prompted) 15 entries from 5 shops; 15 Dec (unprompted) 15 entries, 3 of 5 shops with 3 or more. 5 conditional written agreements to Rs 500 a month | ❓ |
-| 4. A price that could leave a margin | Unchanged: Rs 500 against about Rs 575 of cost with the daily summary. Nobody has paid | ❓ |
+| 1. Problem real and specific | The partner confirmed the INT-01/02 visits (14 Dec). INT-03 is kept as weaker, AI-formatted evidence (her decision) |Passed: INT-01/02 ki visit ki tasdeeq hai. INT-03(12/12/26) ki visit bhi maine khud ki thi, lekin notes AI se format kiye gaye, is liye kamzor saboot hai.  |
+| 2. Solution fits what we found | 5 prop sessions with the 5 pilot owners (`evidence/prototype-sessions.md`). **3 want one list at the end of the day, 1 a reply per entry, 1 both**. Asked for: voice in Urdu, the hisaab sent to the customer, deleting a wrong entry, staff entries apart, offline. Limits: not independent (pilot shops); consent asked after the sessions (all 5 said yes on 15 Dec) | Partly: zyada tar owners din ke aakhir mein list chahte hain; plan hai ke har entry par chhota confirmation jaye aur raat ko poori list. Abhi app sirf har entry par jawab deti hai.|
+| 3. Enough signal to build | Actions, not statements: 14 Dec (prompted) 15 entries from 5 shops; 15 Dec (unprompted) 15 entries, 3 of 5 shops with 3 or more. 5 conditional written agreements to Rs 500 a month | Passed: 15 Dec ko bina kahe 3/5 dukaanon ne 3+ entries bhejin. Kamzori: sirf 2 din ka data. |
+| 4. A price that could leave a margin | Unchanged: Rs 500 against about Rs 575 of cost with the daily summary. Nobody has paid |Not passed: Rs 500 qeemat, Rs 575 kharcha, kisi ne pay nahi kiya. |
 
 **The reversal test** ("fewer than 2 of 5 send entries in week 1 means back to step 12"): 5 of 5 sent entries, so it was **not triggered**.
 
@@ -53,7 +53,8 @@ Facts drafted by the co-founder; **the "Status" column is the founder's call** (
 
 ## 3. The decision
 
-**Start as a service first** (the founder, 12 December 2026). Run a free pilot month by hand with AI help, from Monday 14 December, with the owners who said yes, and build only what the pilot needs. Reverse if fewer than 2 send entries in week 1 (see section 0).
+**Start as a service first** (the founder, 12 December 2026). Run a free pilot month by hand with AI help, from Monday 14 December, with the owners who said yes, and build only what the pilot needs. Reverse if fewer than 2 send entries in week 1 .
+**Update, 15 Dec (founder):** Poora MVP build karungi, aur pilot saath chalta rahega. Pehla naya kaam: din ke aakhir ki list, kyunke 5 mein se 4 owners ne yahi maangi. Wajah: masla aur signal asli hain (15 Dec ko bina kahe 3/5 dukaanon ne entries bhejin, 3/5 ne kaha band hone par "bohat bura" lagega), lekin munafa abhi hal nahi hua. Palat dungi agar: 31 Dec tak koi dukaan asal mein Rs 500 na de.. 
 
 ### The strongest case for each exit, from today's evidence only (README prompt 3, Claude)
 
