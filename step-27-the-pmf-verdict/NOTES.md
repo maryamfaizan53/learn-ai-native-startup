@@ -1,5 +1,7 @@
 # Step 27: The PMF Verdict (notes)
 
+**Defence 4 video:** https://youtu.be/kaYxcPDEtsA (founder, 16 Dec 2026)
+
 **Done when:** *(founder writes the step's "Done when" sentence)*
 
 ## Practice questions
