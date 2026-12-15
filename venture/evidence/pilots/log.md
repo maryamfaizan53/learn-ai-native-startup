@@ -17,6 +17,8 @@
 
 **14 Dec totals (founder-reported):** 15 entries sent by owners, 11 confirmed on the first "haan" (73%), 4 corrected or "nahi". All of them arrived on 14 Dec; she had missed two shops' messages at first (her correction, 15 Dec: "nahi 14 ko agai the mjhse miss hogai the"). **Honest note for the verdict:** every shop sent exactly 3, which is exactly the activation threshold. **The founder asked the owners to send at least 3 entries** (her answer, 15 Dec: "maine inko kaha tha k minimum entries 3 honi chahye"). So 14 Dec activation was **prompted**, not chosen by the owners. Day 1 counts show that owners will do what they are asked; they do not yet show that owners use it on their own. The days after she stops asking are the real test.
 
+**15 Dec: unprompted.** The founder did not ask for a minimum today; owners sent entries on their own (her statement, 15 Dec: "nahi aj maine nahi kaha khud hi entries aye hain"). Counts to come.
+
 ## Imported: old records, 11 to 13 Dec 2026 (her "11a": opening balances only, never in the pilot numbers)
 
 Reported by the founder on 14 Dec 2026. The names and amounts stay in her private sheet. Only the customer counts are here.
