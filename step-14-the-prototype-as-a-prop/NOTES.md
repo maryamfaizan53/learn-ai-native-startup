@@ -47,8 +47,8 @@ Not taken. I chose to skip the practice questions for now.
 
 *(founder writes one line)*
 
-## Reflection
+## Reflection (founder, 16 Dec 2026, her words)
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** "Maine seekha ke 5 shops ko demo krwaya , 3 ne raat ki list ka bola"
+- **What was hard and how I got past it:** "Mushkil ye the k consent maine bad me mangi  thi, lakin unhon ne jawab me haan kardia tha"
+- **What I will learn next on my own:** "Aage main khud  seekhungi app kese kaam karti hai ye smjhungi."

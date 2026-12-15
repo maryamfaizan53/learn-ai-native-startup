@@ -1,6 +1,6 @@
 # Step 32 notes
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (founder, 16 Dec 2026, her words): "Kaam tab mukammal hai jab 20 test ho , aur  Saare tests pass hon, aur NOTES mein baaqi kaam  imaandari se likha ho."
 
 > **Status (15 Dec 2026): the core is built; it is not yet a tool customers can call.** Her decision is in the decision log: amounts get only a sure answer or "darj nahi hai"; general questions may get the nearest passage, marked "pakka nahi", with the offer to ask the reviewer.
 

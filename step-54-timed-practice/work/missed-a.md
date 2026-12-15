@@ -13,8 +13,8 @@
 | 37 | A, C | A, D | "my option a is right but 2 option is wrong that each worker has its own role" |
 | 52 | A, B | A, C | "totals are a sign choice not a rule" |
 | 53 | A | D | "i was wrong that policies trust what the settings says" |
-| 59 | A | C | ⏳ reason not written yet |
-| 70 | A | D | "models opinion not measured results" (the right answer, as she wrote it; her reason is still to add) |
+| 59 | A | C | "i was wrongly answer before the right one is that release gate runs evals across every client." (founder, 16 Dec) |
+| 70 | A | D | "models opinion not measured results" (the right answer, as she wrote it); then, 16 Dec: "the right answer is  scan is a  pass, not  review; the threat model names what to test." |
 | 78 | A | D | "i was wrong that the billing contact, the logged bodies and the attachments are the buyer's data too" |
 | 85 | A | D | "i pick the wrong one that sessions don't share memory, whatever the model, but right is session enforces by check stos drift" |
 | 88 | A | C | "i was wrong that \"would pay\" is a promise" |
