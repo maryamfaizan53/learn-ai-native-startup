@@ -1,6 +1,8 @@
 # Prototype sessions (step 14)
 
-> **No session has taken place yet.** Five real sessions with people from the target profile go here, anonymized like the interviews. Each starts with the consent script (`venture/docs/discovery/consent.md`); ask before recording the screen or voice. Raw notes stay outside the repo. A grader may ask to see one session's consent and raw notes privately. Invented sessions fail the step.
+> **Five sessions on 15 Dec 2026, notes as the founder sent them (her words, unchanged).** Still to be noted by her: which screen each owner used (the prop `venture/prototype/index.html` or the staging app), and that the consent script was read.
+>
+> Previously: **No session had taken place.** Five real sessions with people from the target profile go here, anonymized like the interviews. Each starts with the consent script (`venture/docs/discovery/consent.md`); ask before recording the screen or voice. Raw notes stay outside the repo. A grader may ask to see one session's consent and raw notes privately. Invented sessions fail the step.
 
 ## Session template (copy five times: S1 to S5)
 
@@ -25,6 +27,100 @@
 
 **Per entry or daily list** (what they did when shown both; then what they said):
 
+
+## The five sessions (15 Dec 2026)
+
+### S1: Grocer A
+
+| Field | Value |
+|---|---|
+| session_id | S1 |
+| date | 2026-12-15 |
+| role / segment | owner (pilot shop A) |
+| independent | **no**: a pilot shop that already knows the product |
+| consent | ❓ founder to confirm |
+| screen used | ❓ prop or staging app |
+
+**What they did:** App use ki, school fees ki entry ki, add ho gayi.
+
+**What they said:** "Haan, ye acha kaam kar raha hai. Iske features aur kya kya hain?"
+
+**Per entry or daily list:** har entry pe jawab chahye
+
+### S2: Grocer B
+
+| Field | Value |
+|---|---|
+| session_id | S2 |
+| date | 2026-12-15 |
+| role / segment | owner (pilot shop B) |
+| independent | **no**: a pilot shop that already knows the product |
+| consent | ❓ founder to confirm |
+| screen used | ❓ prop or staging app |
+
+**What they did:** Do entries kin, ek udhaar ki aur ek bills ki. Dono add ho gayin.
+
+**What they said:** "Iska data kahan jama ho raha hai? Mahine ke aakhir mein total wagera sab aa jayega?"
+
+**Per entry or daily list:** pure din ki ek list , jo raat 12 bje tk ajai ya hisab krte waqt aj ki list k tor pe
+
+### S3: Grocer C
+
+| Field | Value |
+|---|---|
+| session_id | S3 |
+| date | 2026-12-15 |
+| role / segment | owner (pilot shop C) |
+| independent | **no**: a pilot shop that already knows the product |
+| consent | ❓ founder to confirm |
+| screen used | ❓ prop or staging app |
+
+**What they did:** Teen customers ka udhaar daala aur ek wapsi ki. Baaqi sahi dikha.
+
+**What they said:** "Customer ko WhatsApp par uska hisaab bhej sakte hain kya? Ghalat entry ho jaye to kaise mitayein?"
+
+**Per entry or daily list:** dono hone chahye
+
+### S4: Grocer D
+
+| Field | Value |
+|---|---|
+| session_id | S4 |
+| date | 2026-12-15 |
+| role / segment | owner (pilot shop D) |
+| independent | **no**: a pilot shop that already knows the product |
+| consent | ❓ founder to confirm |
+| screen used | ❓ prop or staging app |
+
+**What they did:** Supplier ki payment aur dukaan ka bijli bill daala. Ek entry ki raqam ghalat likhi, phir theek ki.
+
+**What they said:** "Urdu mein bol kar entry ho sakti hai? Har baar type karna mushkil hai."
+
+**Per entry or daily list:** end me list
+
+### S5: Grocer E
+
+| Field | Value |
+|---|---|
+| session_id | S5 |
+| date | 2026-12-15 |
+| role / segment | owner (pilot shop E) plus staff |
+| independent | **no**: a pilot shop that already knows the product |
+| consent | ❓ founder to confirm |
+| screen used | ❓ prop or staging app |
+
+**What they did:** Staff ne do udhaar entries kin, owner ne ek wapsi.
+
+**What they said:** "Staff ki entry mujhe alag dikhe, taake pata chale kisne kya likha. Internet na ho to kaam karega?"
+
+**Per entry or daily list:** complete list ani chahye akhir me pure din ki
+
 ## Patterns across the five
 
-*(after S5)*
+Drafted by the co-founder from her notes; the founder checks and rewrites in her words.
+
+- **Per entry or daily list:** 1 wants a reply per entry (A), 3 want a list at the end of the day (B, D, E), 1 wants both (C). This leans to a daily list, which differs from what the product does now (a reply per entry).
+- **Asked for, not built:** sending the hisaab to the customer by WhatsApp (C), deleting a wrong entry (C), voice entry in Urdu (D), staff entries shown apart (E), working without internet (E), month-end totals (B), where the data is kept (B).
+- **Hesitations or mistakes:** D typed a wrong amount and corrected it.
+- **Worth a look:** A recorded school fees, which may be a household expense in the shop's books (the `business-or-personal` skill's question).
+- **Limits:** all five are pilot shops, so they are not independent, and each session's notes are short.
