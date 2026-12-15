@@ -1,6 +1,6 @@
 # Prototype sessions (step 14)
 
-> **Five sessions on 15 Dec 2026, notes as the founder sent them (her words, unchanged).** Still to be noted by her: which screen each owner used (the prop `venture/prototype/index.html` or the staging app), and that the consent script was read.
+> **Five sessions on 15 Dec 2026, notes as the founder sent them (her words, unchanged).** All five used the prop. **The consent script was not read before the sessions.** To be fixed: ask each owner by WhatsApp whether these anonymized notes may be kept, and record each reply and its date here. Until then these sessions are weaker evidence.
 >
 > Previously: **No session had taken place.** Five real sessions with people from the target profile go here, anonymized like the interviews. Each starts with the consent script (`venture/docs/discovery/consent.md`); ask before recording the screen or voice. Raw notes stay outside the repo. A grader may ask to see one session's consent and raw notes privately. Invented sessions fail the step.
 
@@ -38,8 +38,8 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop A) |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | ❓ founder to confirm |
-| screen used | ❓ prop or staging app |
+| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** App use ki, school fees ki entry ki, add ho gayi.
 
@@ -55,8 +55,8 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop B) |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | ❓ founder to confirm |
-| screen used | ❓ prop or staging app |
+| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** Do entries kin, ek udhaar ki aur ek bills ki. Dono add ho gayin.
 
@@ -72,8 +72,8 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop C) |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | ❓ founder to confirm |
-| screen used | ❓ prop or staging app |
+| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** Teen customers ka udhaar daala aur ek wapsi ki. Baaqi sahi dikha.
 
@@ -89,8 +89,8 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop D) |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | ❓ founder to confirm |
-| screen used | ❓ prop or staging app |
+| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** Supplier ki payment aur dukaan ka bijli bill daala. Ek entry ki raqam ghalat likhi, phir theek ki.
 
@@ -106,8 +106,8 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop E) plus staff |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | ❓ founder to confirm |
-| screen used | ❓ prop or staging app |
+| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** Staff ne do udhaar entries kin, owner ne ek wapsi.
 
@@ -123,4 +123,5 @@ Drafted by the co-founder from her notes; the founder checks and rewrites in her
 - **Asked for, not built:** sending the hisaab to the customer by WhatsApp (C), deleting a wrong entry (C), voice entry in Urdu (D), staff entries shown apart (E), working without internet (E), month-end totals (B), where the data is kept (B).
 - **Hesitations or mistakes:** D typed a wrong amount and corrected it.
 - **Worth a look:** A recorded school fees, which may be a household expense in the shop's books (the `business-or-personal` skill's question).
+- **The prop's own gaps (founder's screenshot of her own trial run, 02:53, 15 Dec, not a session):** "supplier ko 30,000 dye" got "Samajh nahi aaya", and "bills 50,000" was assumed to be an electricity bill. The prop is scripted, so these are limits of the prop, not results about owners.
 - **Limits:** all five are pilot shops, so they are not independent, and each session's notes are short.

@@ -1,6 +1,6 @@
 # Step 31 notes
 
-**Done when** (written by the founder, 15 Dec 2026, her words): "kaam ho jab tk AI tak customer ka phone number, CNIC aur email nahi pahunchte. List mein maujood naam bhi chhupa diye jaate hain, aur owner ko asli naam wapas dikhte hain. Agar list parhi na ja sake to AI ko kuch bheja hi nahi jata. 227 tests pass ho jai. NOTES mein do kamzoriyan imaandari se likhi hain: filter ka koi naapa hua score nahi hai, aur naye customer ka pehla naam bina chhupe jata hai."
+**Done when** (written by the founder, 15 Dec 2026, her words; she changed "227 tests pass ho jai" to "saare tests pass hon" on the co-founder's suggestion): "kaam ho jab tk AI tak customer ka phone number, CNIC aur email nahi pahunchte. List mein maujood naam bhi chhupa diye jaate hain, aur owner ko asli naam wapas dikhte hain. Agar list parhi na ja sake to AI ko kuch bheja hi nahi jata. saare tests pass hon. NOTES mein do kamzoriyan imaandari se likhi hain: filter ka koi naapa hua score nahi hai, aur naye customer ka pehla naam bina chhupe jata hai."
 
 > **Status (15 Dec 2026): started before the MVP verdict at the founder's request.** Route (c), her decision after the co-founder argued against it ("c free rehne ke liye yeh khatra qubool ha"): no Privacy Filter container (Containers need the Workers Paid plan).
 
