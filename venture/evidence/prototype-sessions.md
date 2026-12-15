@@ -1,6 +1,6 @@
 # Prototype sessions (step 14)
 
-> **Five sessions on 15 Dec 2026, notes as the founder sent them (her words, unchanged).** All five used the prop. **The consent script was not read before the sessions.** To be fixed: ask each owner by WhatsApp whether these anonymized notes may be kept, and record each reply and its date here. Until then these sessions are weaker evidence.
+> **Five sessions on 15 Dec 2026, notes as the founder sent them (her words, unchanged).** All five used the prop. **The consent script was not read before the sessions.** Each owner was asked afterwards by WhatsApp (15 Dec 2026) whether the anonymized notes may be kept, and all five said yes (replies in each session). Consent after the fact is weaker than consent first, and it is written down that way.
 >
 > Previously: **No session had taken place.** Five real sessions with people from the target profile go here, anonymized like the interviews. Each starts with the consent script (`venture/docs/discovery/consent.md`); ask before recording the screen or voice. Raw notes stay outside the repo. A grader may ask to see one session's consent and raw notes privately. Invented sessions fail the step.
 
@@ -38,7 +38,7 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop A) |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| consent | not read before the session; **asked afterwards by WhatsApp on 15 Dec 2026, owner replied "ji koi baat nahi"** (as the founder reported it) |
 | screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** App use ki, school fees ki entry ki, add ho gayi.
@@ -55,7 +55,7 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop B) |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| consent | not read before the session; **asked afterwards by WhatsApp on 15 Dec 2026, owner replied "theek hai"** (as the founder reported it) |
 | screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** Do entries kin, ek udhaar ki aur ek bills ki. Dono add ho gayin.
@@ -72,7 +72,7 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop C) |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| consent | not read before the session; **asked afterwards by WhatsApp on 15 Dec 2026, owner replied "theek hai"** (as the founder reported it) |
 | screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** Teen customers ka udhaar daala aur ek wapsi ki. Baaqi sahi dikha.
@@ -89,7 +89,7 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop D) |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| consent | not read before the session; **asked afterwards by WhatsApp on 15 Dec 2026, owner replied "ok"** (as the founder reported it) |
 | screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** Supplier ki payment aur dukaan ka bijli bill daala. Ek entry ki raqam ghalat likhi, phir theek ki.
@@ -106,7 +106,7 @@
 | date | 2026-12-15 |
 | role / segment | owner (pilot shop E) plus staff |
 | independent | **no**: a pilot shop that already knows the product |
-| consent | **no**: the consent script was not read (the founder, 15 Dec: "nahi prhi the"). Notes are anonymized and nothing was recorded |
+| consent | not read before the session; **asked afterwards by WhatsApp on 15 Dec 2026, owner replied "ok masla nhi hai likh lo"** (as the founder reported it) |
 | screen used | the prop, `venture/prototype/index.html` ("index.html chalaya") |
 
 **What they did:** Staff ne do udhaar entries kin, owner ne ek wapsi.
