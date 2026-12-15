@@ -1,6 +1,6 @@
 # Step 24: Security review before any user (notes)
 
-**Defence 3 video:** *(the founder records it and puts the link here, at the top)*
+**Defence 3 video:** https://youtu.be/tsFiCZ6uUFk (founder, 16 Dec 2026)
 
 **Done when:** "maine pehle user se pehle security review kiya: 15 khatre dhoondhe, jo zaroori the theek kiye, baaqi likh kar accept kiye, aur phone kho jane wala khatra 14 Jan ko dobara dekhungi."
 *(founder, 13 Dec 2026; the co-founder's suggested line, which she accepted: "22 theek, 23 theek, 24 theek")*
