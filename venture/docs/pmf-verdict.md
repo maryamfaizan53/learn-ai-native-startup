@@ -57,6 +57,6 @@ Written by the co-founder from her evidence only (15 Dec 2026). She answers it i
 
 **Launch** (the founder, 15 Dec 2026, her words: "launch karna hai , faisla nahi paltungi ye hi rahega").
 
-**What would reverse it:** the founder says nothing will ("faisla nahi paltungi"). The step asks for a reversal condition; ⏳ none is written yet.
+**What would reverse it** (the founder, 15 Dec, her words; she first wrote "faisla nahi paltungi"): "agar 3/5 me se kisi ki payment na aye to ya Agar 20 dec tak 5 mein se 3 dukaanen har hafte entries bhejna band kar dein, to launch rok kar dobara test karungi." *(Co-founder's note: the payment half has no date yet; 20 Dec is 4 days away, so "har hafte" covers less than a week.)*
 
 **The other side (co-founder, 15 Dec), for her to answer in her defence:** the revenue is conditional promises, not payments; her own "1 paying" hasn't happened; trust is 77% against her 90%; there is no referral; the data covers 2 days, where the step expects at least three iteration cycles.
