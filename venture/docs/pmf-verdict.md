@@ -1,4 +1,4 @@
-# PMF verdict (step 27): SKELETON, waiting for the pilot data
+# PMF verdict (step 27): numbers for 14 and 15 Dec 2026; the decision is the founder's
 
 > Prepared by the co-founder on 14 Dec 2026, **before** any live pilot entry. Every cell marked ⏳ stays empty until the founder has filled in `venture/evidence/pilots/log.md` for 14 and 15 Dec. Nothing here is a result. Targets are copied word for word from `metrics.md` (set 13 Dec 2026, before the pilot). The founder writes section 7 herself.
 
@@ -6,16 +6,18 @@
 
 | Measure | Target (metrics.md, 13 Dec) | Result | Met? | False positive to check |
 | --- | --- | --- | --- | --- |
-| Activation | at least 3 of 5 shops send 3 or more entries themselves on 14 and 15 Dec | ⏳ | ⏳ | the founder or partner sent the entries for the owner; one burst on day 1 only. **14 Dec: all 5 sent exactly 3 because the founder asked for at least 3: prompted, not organic.** Count separately the days when no minimum was asked |
-| Trust in the work | at least 90% of entries confirmed on the first "haan" | ⏳ | ⏳ | owners said "haan" without reading: the partner checks a sample against the register |
+| Activation | at least 3 of 5 shops send 3 or more entries themselves on 14 and 15 Dec | 14 Dec (**prompted**: she asked for 3): 5 of 5. 15 Dec (unprompted): **3 of 5** (A 4, C 3, E 5; B 2, D 1). On both days: A, C, E | **Met on 15 Dec, the unprompted day: 3 of 5**, the bare minimum | the founder or partner sent the entries for the owner; one burst on day 1 only. **14 Dec: all 5 sent exactly 3 because the founder asked for at least 3: prompted, not organic.** Count separately the days when no minimum was asked |
+| Trust in the work | at least 90% of entries confirmed on the first "haan" | 14 Dec 11/15 (73%); 15 Dec 12/15 (80%); both days **23/30 (77%)** | **Missed** (77% against 90%) | owners said "haan" without reading: the partner checks a sample against the register |
 | Revenue | at least 1 shop says in writing that it will pay after the pilot | 5 of 5 replied in writing on 14 Dec to a message that named Rs 500 a month after the pilot (A and C "mutafiq/agree"; B, D and E "sahi hai / theek hai"). All five are **conditional** on the result being met, and no money has been paid (`contract-of-success.md`) | ⏳ the founder decides whether a conditional "sahi hai" meets the target | "baad mein de denge"; a relative paying as a favour |
-| Referral | at least 1 owner introduces another shop without being asked | ⏳ | ⏳ | an introduction she asked for |
+| Referral | at least 1 owner introduces another shop without being asked | none reported | **Not met** (founder to confirm) | an introduction she asked for |
 | Day 7 / Day 30 retention | measured after the pilot, as it continues | not measurable in 5 days | n/a | |
-| Idea-gate floor | fewer than 2 of 5 owners sending entries means back to step 12 | ⏳ | ⏳ | |
+| Idea-gate floor | fewer than 2 of 5 owners sending entries means back to step 12 | 5 of 5 sent at least 1 on 15 Dec | Above the floor | |
 
 Imported records (opening balances, keys `opening:`) are left out of every number (her "11a").
 
-**Her prediction, written before the pilot (13 Dec, "17"):** "3 aur 1". Compared with the result: ⏳
+**Her prediction, written before the pilot (13 Dec, "17"):** "3 aur 1". Compared with the result: 3 shops active on the unprompted day, as she predicted; ❓ what her "1" meant (1 paying, or 1 referral) for her to say.
+
+**Days covered:** 14 Dec (prompted) and 15 Dec (unprompted) only. Founder-reported counts, not usage rows (the pilot is run by hand on her WhatsApp).
 
 ## 2. The Sean Ellis result
 
@@ -23,18 +25,23 @@ Asked of each owner who confirmed at least ❓ entries (`sean-ellis-survey.md`).
 
 ## 3. The effort test
 
-What the founder still does by hand for each shop (in the pilot: typing every entry, sending every "sahi hai?"), and whether it is shrinking: ⏳
+What the founder still does by hand for each shop (in the pilot: typing every entry, sending every "sahi hai?"), and whether it is shrinking: about **20 minutes a day for all 5 shops** (her estimate, 15 Dec). Two days are too few to see whether it is shrinking.
 
 ## 4. Verified autonomy rate
 
-Share of entries the worker prepared that the owner confirmed with no correction, from the pilot log, against step 25's made-up baseline (92%, **not evidence**): ⏳
+Share of entries the worker prepared that the owner confirmed with no correction, from the pilot log, against step 25's made-up baseline (92%, **not evidence**): **23 of 30 (77%)** on 14 and 15 Dec. Below the baseline and below the 90% target. What the 7 corrections were (wrong amount, wrong customer, wrong kind) is not yet recorded.
 
 ## 5. The case against
 
-⏳ The co-founder writes the strongest case from her evidence only, once the numbers are in. Points already known before the pilot that it will have to weigh:
-- 5 days is short. Retention can't be seen, and novelty can look like fit.
-- The pilot runs by hand, so the product's own WhatsApp door hasn't met a real shop yet.
-- All 5 shops said yes quickly. If they know the founder personally, that's a reason to discount a "bohat bura lagega".
+Written by the co-founder from her evidence only (15 Dec 2026). She answers it in her defence.
+
+- **Two days, one of them prompted.** On 14 Dec every shop sent exactly 3 because she asked. Only 15 Dec shows choice, and on that day 3 of 5 cleared the bar, the bare minimum, while D sent 1 (wrong) and B sent 2.
+- **Trust missed clearly:** 77% against her own 90%. Roughly 1 entry in 4 needs correcting. If an owner has to check every line, the product saves less time than it promises.
+- **Money is a promise, not a payment.** Five conditional written agreements, three of them worded weakly ("sahi hai", "theek hai"). No shop has paid, and the price was named by her, not by them.
+- **Not independent.** The shops came through her and the partner, and they sent the entries to her own WhatsApp. That is closer to a favour than to a market.
+- **The product hasn't met a real shop.** The pilot runs by hand. The worker, the door and the WhatsApp channel she built in steps 18 to 23 haven't been used by an owner yet.
+- **What the owners asked for** in the step 14 sessions (a daily list, voice in Urdu, the hisaab sent to their customer, deleting a wrong entry, staff entries apart, offline) points to a product different from the one built, which answers each entry.
+- **No referral** yet, and no Sean Ellis answers yet.
 
 ## 6. The diagnosis (only if a number misses)
 
