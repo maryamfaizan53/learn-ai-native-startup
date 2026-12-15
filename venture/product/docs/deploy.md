@@ -32,9 +32,10 @@ Each one is set with `npx wrangler secret put <NAME> --env production` (or `--en
 
 | Migration | dev (staging) | production |
 | --- | --- | --- |
-| 001 to 010 | applied 12 to 13 Dec 2026 | not yet |
-| 012_deletion | applied 14 Dec 2026 | not yet |
-| 011_feedback | applied 14 Dec 2026 | not yet |
+| 001 to 010 | applied 12 to 13 Dec 2026 | 16 Dec 2026, by `npm run migrate` |
+| 012_deletion | applied 14 Dec 2026 | 16 Dec 2026 |
+| 011_feedback | applied 14 Dec 2026 | 16 Dec 2026 |
+| 013_search | not yet (run `npm run migrate` on dev) | 16 Dec 2026 |
 
 ## After a deploy
 
@@ -54,3 +55,5 @@ Each one is set with `npx wrangler secret put <NAME> --env production` (or `--en
 | 14 Dec 2026 (about 16:00 Karachi) | `ledger-desk-staging` secrets | n/a | 7 secrets set on her own screen (DATABASE_URL for the dev branch after a password reset, GROQ_API_KEY, BETTER_AUTH_SECRET, APPROVAL_LINK_SECRET, MCP_SEAL_KEY made by Node and never shown, BETTER_AUTH_URL, SIGNUP_ALLOWLIST); `/api/v1/balances` with no sign-in answered **401** | the founder |
 | 14 Dec 2026 (about 16:18 Karachi) | `ledger-desk-staging` smoke check (`npm run staging-smoke`, a made-up shop and customer) | n/a | **11/11 PASS**: sign-up (allowlist), session, made-up shop created and set active, propose (the "sahi hai?" question), waits for the owner, confirm posts, a second confirm posts nothing, the balance shows Rs 100.00, a smuggled company id is refused (400), no session is refused (401). Two failed runs first: a missing Origin header and an allowlist mismatch, both in the setup, not the product | the founder ran it |
 | 16 Dec 2026 (about 00:30 Karachi) | `ledger-desk-staging` | `68127634` | redeployed with the end-of-day list; ADMIN_TOKEN set on her screen (a new one, after an earlier one was shown in chat); `staging-smoke` all PASS; `npm run daily-list-now` answered 200 with 2 entries queued for the test shop; `npm run summaries` showed "2026-12-16 ki list" with both entries and Rs 200 total | the founder ("staging pe list test karlain then pord deploy") |
+| 16 Dec 2026 (about 01:00 Karachi) | Neon `production` branch | n/a | before it: typecheck clean, `npm audit` 0, `test:neon` 18/18 on dev, `npm test` all pass after the hook-timeout fix (3 deletion tests had timed out at 10 s on her laptop); `npm run migrate` ran 001 to 013, none baselined | the founder ("production haan") |
+| 16 Dec 2026 | Neon `production` owner credential | n/a | **rotated**: the production connection string, with its password, was pasted into the chat by mistake; the password of the owner role on the production branch is reset, and only the new string is used for the `DATABASE_URL` secret. The old one must never be used again | the founder |
