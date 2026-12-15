@@ -64,6 +64,9 @@ Still open: my partner's yes on the written text; real, anonymized inputs for `b
 
 ## Practice questions
 
+**Score: 8 of 11.** Wrong: Q2 (Domain 4), Q3 (Domain 4), Q4 (Domain 4). Answered by the founder (she states: herself, without AI, by hand from the evening of 14 Dec, and she read the keys afterwards). A second answer set, sent after an earlier self-marked list that didn't match the steps. Marked by script against the README keys on 15 Dec 2026. Not verified: the pattern is unusually uniform (41 of 51 steps at exactly 8; misses mostly in questions 1 to 4). See `venture/docs/practice-scores.md`.
+
+
 Not taken. I chose to skip the practice questions for now.
 
 ## Key words, in my own words

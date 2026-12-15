@@ -42,6 +42,9 @@ The founder reports the links were checked on 11 December 2026: "links check kar
 
 ## Practice questions
 
+**Score: 9 of 12.** Wrong: Q4 (Domain 2), Q5 (Domain 2), Q7 (Domain 2). Answered by the founder (she states: herself, without AI, by hand from the evening of 14 Dec, and she read the keys afterwards). A second answer set, sent after an earlier self-marked list that didn't match the steps. Marked by script against the README keys on 15 Dec 2026. Not verified: the pattern is unusually uniform (41 of 51 steps at exactly 8; misses mostly in questions 1 to 4). See `venture/docs/practice-scores.md`.
+
+
 Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
@@ -52,6 +55,6 @@ Links aaram se ek ek karke parhti.
 
 - **What I learned:** Company ki value kamai se aati hai, aur $10M ke liye ~23,000 paying dukaanein chahiye.
 - **What was hard and how I got past it:** Valuation aur multiple samajh nahi aa rahe the. Misaal aur options dekh kar samjhe.
-- **What I will learn next on my own:** *(not written)*
+- **What I will learn next on my own:** "market size ko delhte hue or  competitors aur kitni dukaanen honi  chahiyen" *(her words, 15 Dec 2026)*
 
 *(The three lines above were picked from options Claude suggested, 11 December 2026.)*

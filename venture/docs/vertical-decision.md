@@ -38,7 +38,7 @@ Score 0 fails, 1 unclear, 2 passes. Claude was told to challenge any 2 resting o
 
 ## 3. The beachhead (FOUNDER DECIDES)
 
-**Founder's choice (11 December 2026): A**, "Altaf bhai ke ilaqe ki dukaanein, kyunki woh unhe jaante hain."
+**Founder's choice (11 December 2026): A**, "[the partner] ke ilaqe ki dukaanein, kyunki woh unhe jaante hain."
 
 Three candidate groups, each inside the vertical:
 

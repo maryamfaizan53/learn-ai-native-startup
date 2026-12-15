@@ -38,6 +38,9 @@ I chose (b): one daily summary, with one "haan" from the owner (about Rs 260 a m
 
 ## Practice questions
 
+**Score: 8 of 11.** Wrong: Q2 (Domain 7), Q10 (Domain 7), Q11 (Domain 7). Answered by the founder (she states: herself, without AI, by hand from the evening of 14 Dec, and she read the keys afterwards). A second answer set, sent after an earlier self-marked list that didn't match the steps. Marked by script against the README keys on 15 Dec 2026. Not verified: the pattern is unusually uniform (41 of 51 steps at exactly 8; misses mostly in questions 1 to 4). See `venture/docs/practice-scores.md`.
+
+
 Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
@@ -46,6 +49,6 @@ Not taken. I chose to skip the practice questions for now.
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** "ye seekha k cost model , unko selling k lye 500 ki keemat dena or generaly dekha k log kia is pe kharch karte hai" *(her words, 15 Dec 2026)*
+- **What was hard and how I got past it:** "mushkil ye tha k unko agree kese kia jai k app pe kharcha karain" *(her words, 15 Dec 2026)*
+- **What I will learn next on my own:** "aagenye seekhnge k saboot kese bnaya jata hai" *(her words, 15 Dec 2026)*

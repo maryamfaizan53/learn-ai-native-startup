@@ -38,6 +38,7 @@ import { mintApprovalToken, useApprovalLink } from "../approvals/links.ts";
 import type { TenantDb } from "../db/types.ts";
 import { createMcpHandler } from "agents/mcp/server";
 import { buildMcpServer } from "../mcp/server.ts";
+import { createPrivacy, PrivacyUnavailable } from "../privacy/privacy.ts";
 import { resolveTenant, type Tenant } from "../tenant/tenant.ts";
 import type { Door } from "../dsor/door.ts";
 import { ownsJob, type Jobs, type JobStatus } from "../process/jobs.ts";
@@ -222,7 +223,8 @@ export class Conversation extends DurableObject<Env> {
     const models = createModels();
     models.setProvider(groqProvider());
     const db = neonTenantDb(this.env.DATABASE_URL);
-    const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) });
+    const port = createNativeNeonUdhaarPort(db);
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db) });
     this.#ctx = tenant;
     this.#worker = await openUdhaarWorker({
       storage: await openDurableObjectSqliteStorage(this.ctx.storage),
@@ -230,6 +232,7 @@ export class Conversation extends DurableObject<Env> {
       model: { provider: "groq", modelId: this.env.MODEL_ID },
       door,
       ctx: tenant,
+      privacy: createPrivacy(() => port.listCustomers(tenant)), // step 31 (c): masked before the model
       onWake: (wake: Wake) => void this.#arm(wake).catch(() => this.ctx.abort("Alarm write failed")),
       onAnswered: async (entryMessageId, status) => {
         const outcome = status === "posted" ? "accepted" : status === "discarded" ? "discarded" : undefined;
@@ -274,7 +277,16 @@ export class Conversation extends DurableObject<Env> {
     }
     const before = await totals();
     const waitingBefore = new Set((await this.#door!.pending(tenant)).map((p) => p.proposalId));
-    const reply = await this.#worker!.handle(text, messageId);
+    let reply: string;
+    try { reply = await this.#worker!.handle(text, messageId); }
+    catch (e) {
+      // Step 31: fail closed. If names can't be masked, nothing goes to the model.
+      if (e instanceof PrivacyUnavailable) {
+        console.log(JSON.stringify({ at: "privacy", companyId: tenant.companyId, correlationId, outcome: "refused" }));
+        return "Abhi thori der mein dobara likhein; aap ki entry mehfooz hai.";
+      }
+      throw e;
+    }
     const created = (await this.#door!.pending(tenant)).filter((p) => !waitingBefore.has(p.proposalId));
     for (const p of created) await this.ctx.storage.put(`entry-job:${p.proposalId.slice(tenant.companyId.length + 1)}`, messageId);
     // Step 25: one usage row per job, with the correlation id the logs carry. Names and amounts never go in it.
@@ -376,7 +388,8 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         send: (to: string, text: string) => sendWhatsApp(env, to, text),
         allow: (waId: string, kind: "message" | "invite") => createNeonRateLimit(db, { message: DAILY_MESSAGES, invite: DAILY_INVITES })(waId, kind),
         balancesText: async (t: TenantContext) => {
-          const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) });
+          const port = createNativeNeonUdhaarPort(db);
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db) });
           const b = await door.balances(t); // the door re-checks the role
           return b.balances.map((x) => `${x.name}: Rs ${x.balance}`).join("\n") || "Koi udhaar baaki nahi.";
         },

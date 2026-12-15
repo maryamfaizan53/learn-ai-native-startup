@@ -15,7 +15,22 @@
 
 **Pilot aligned with the step 17 slice (the founder's yes, "han", 12 Dec 2026):** the pilot takes **udhaar entries by text** (who took what and how much). Expenses and parchi photos are welcome but not required. For the week-1 reversal test, **any entry an owner sends counts** (udhaar or expense).
 
-**Still open:** (consent: given by WhatsApp on 12 Dec, the founder confirmed 14 Dec) the partner's one line for INT-01/02; INT-03's raw notes; prototype sessions (step 14); the vertical decision checked against the interviews (section 4); Defence 2.
+**Still open (as of 12 Dec; see 0b for 15 Dec):** (consent: given by WhatsApp on 12 Dec, the founder confirmed 14 Dec) the partner's one line for INT-01/02; INT-03's raw notes; prototype sessions (step 14); the vertical decision checked against the interviews (section 4); Defence 2.
+
+## 0b. Update after the prototype sessions and the first pilot days (15 December 2026)
+
+Facts drafted by the co-founder; **the "Status" column is the founder's call** (❓ until she writes it).
+
+| Gate | New evidence | Status (hers) |
+|---|---|---|
+| 1. Problem real and specific | The partner confirmed the INT-01/02 visits (14 Dec). INT-03 is kept as weaker, AI-formatted evidence (her decision) | ❓ |
+| 2. Solution fits what we found | 5 prop sessions with the 5 pilot owners (`evidence/prototype-sessions.md`). **3 want one list at the end of the day, 1 a reply per entry, 1 both**. Asked for: voice in Urdu, the hisaab sent to the customer, deleting a wrong entry, staff entries apart, offline. Limits: not independent (pilot shops); consent asked after the sessions (all 5 said yes on 15 Dec) | ❓ |
+| 3. Enough signal to build | Actions, not statements: 14 Dec (prompted) 15 entries from 5 shops; 15 Dec (unprompted) 15 entries, 3 of 5 shops with 3 or more. 5 conditional written agreements to Rs 500 a month | ❓ |
+| 4. A price that could leave a margin | Unchanged: Rs 500 against about Rs 575 of cost with the daily summary. Nobody has paid | ❓ |
+
+**The reversal test** ("fewer than 2 of 5 send entries in week 1 means back to step 12"): 5 of 5 sent entries, so it was **not triggered**.
+
+**Still open:** her status per gate above; Defence 2.
 
 ## 1. The four gates
 

@@ -47,6 +47,9 @@ Pasted by me, and his own words: disagreement rule 2 "haan"; if still stuck, "a"
 
 ## Practice questions
 
+**Score: 7 of 10.** Wrong: Q1 (Domain 2), Q3 (Domain 4), Q4 (Domain 2). Answered by the founder (she states: herself, without AI, by hand from the evening of 14 Dec, and she read the keys afterwards). A second answer set, sent after an earlier self-marked list that didn't match the steps. Marked by script against the README keys on 15 Dec 2026. Not verified: the pattern is unusually uniform (41 of 51 steps at exactly 8; misses mostly in questions 1 to 4). See `venture/docs/practice-scores.md`.
+
+
 Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
@@ -55,6 +58,6 @@ Not taken. I chose to skip the practice questions for now.
 
 ## Reflection
 
-- **What I learned:** *(founder writes)*
-- **What was hard and how I got past it:** *(founder writes)*
-- **What I will learn next on my own:** *(founder writes)*
+- **What I learned:** "ye seekha k  founders.md kese bnaya jata hai jis me kaun kya karega, ikhtilaf kaise hal hoga." *(her words, 15 Dec 2026)*
+- **What was hard and how I got past it:** "mushkil ye tha k partner ke 13 rules jo un se sign karwane hain unke pas jana or unki raaye lena" *(her words, 15 Dec 2026)*
+- **What I will learn next on my own:** "aage ye seekhnege k interview kese lia jata hai" *(her words, 15 Dec 2026)*

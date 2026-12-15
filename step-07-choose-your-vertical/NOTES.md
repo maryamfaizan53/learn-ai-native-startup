@@ -26,11 +26,11 @@
 
 1. **Sentence:** Ledger Desk keeps the books of "Karachi ke chhote kiryana dukaandaaron ki", from "WhatsApp par parchi ki photo aur bank line", every "roz", and each month gives them "kharche aur udhaar ka simple hisaab". The wording came from Claude's examples, and I accepted it. The monthly part is my own edit.
 2. **Scope:** one shop only, tax out, stock in. Claude challenged stock as a big scope, and I kept it.
-3. **Beachhead:** A, "Altaf bhai ke ilaqe ki dukaanein, kyunki woh unhe jaante hain".
+3. **Beachhead:** A, "[the partner] ke ilaqe ki dukaanein, kyunki woh unhe jaante hain".
 4. **Work or software, and the entry route:** I first answered "b, b" (an app, piggyback first). Claude pointed out that this contradicts the venture idea, and I changed it: "a hi sahi hai" (sell the finished work, native first).
 5. **My answer to the strongest objection (free khata apps):** "free app mein khud entry karni padti hai, lakin is me just image se hi kaam hojaiga whatsapp pe".
 
-6. **Test 8, Altaf bhai's reply** (WhatsApp, pasted by me, word for word): "ji mai mutafiq hun, ji han, koi shart nhi."
+6. **Test 8, the partner's reply** (WhatsApp, pasted by me, word for word): "ji mai mutafiq hun, ji han, koi shart nhi."
 
 7. **The eight scores:** I accept them (11 December 2026).
 
@@ -44,6 +44,9 @@
 
 ## Practice questions
 
+**Score: 8 of 11.** Wrong: Q1 (Domain 2), Q2 (Domain 2), Q3 (Domain 2). Answered by the founder (she states: herself, without AI, by hand from the evening of 14 Dec, and she read the keys afterwards). A second answer set, sent after an earlier self-marked list that didn't match the steps. Marked by script against the README keys on 15 Dec 2026. Not verified: the pattern is unusually uniform (41 of 51 steps at exactly 8; misses mostly in questions 1 to 4). See `venture/docs/practice-scores.md`.
+
+
 Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
@@ -52,6 +55,6 @@ mai pehle cheezon ko judge karti direct answer nahi
 
 ## Reflection
 
-- **What I learned:** ye seekha k kese fte bnaya jate hai small local businesses k lye
-- **What was hard and how I got past it:** domian sochna or expert dhoondna mushkil tha
-- **What I will learn next on my own:** *(not written)*
+- **What I learned:** ye seekha k kese fte bnaya jate hai small local businesses k lye *(her earlier words)*. Added 15 Dec: "ye sekha kiryana bookeeping k lye kia krna chahye , partenr k area me hi dekha" *(her words, 15 Dec 2026)*
+- **What was hard and how I got past it:** domian sochna or expert dhoondna mushkil tha *(her earlier words)*. Added 15 Dec: "mushkil ye tha k aese shopkeepers doondna jo  cooperate kar sakian , phir dhoond lia inko" *(her words, 15 Dec 2026)*
+- **What I will learn next on my own:** "aage ye seekhnge k data registrer kese hota hai" *(her words, 15 Dec 2026)*
