@@ -31,6 +31,6 @@
 | --- | --- | --- | --- |
 | Cloudflare | [Billing page](bills/cloudflare-billing-2026-12.png): **Workers Free, active**; "No payment method on file" | $0 (no way to charge) | Yes |
 | Neon | [Change plan page](bills/neon-plan-2026-12.png): **Free is the current plan** ($0 a month, 100 compute hours and 1 GB included). This is the plan page, not a usage page, so it is weaker evidence. Checked by the co-founder through the Neon connection: the `ledger-desk` project had used about **2.2 compute hours** (7,924 s active) by 15 Dec, of the 100 included | $0 | Yes |
-| Groq | ⏳ the screenshot sent was of a different service (xAI's Grok account page, with personal details), so it was **not saved**. A screenshot of console.groq.com's billing or usage page is still needed | expected $0 (free plan) | ⏳ |
+| Groq | [Billing page](bills/groq-plan-2026-12.png): **Free is the current plan**, $0 (plan page, not usage; the earlier screenshot of a different service, with personal details, was not saved) | $0 | Yes |
 
-No difference over five percent so far; the check is complete when the Groq page is added.
+**No difference over five percent:** all three providers are on free plans with no payment method or paid plan, matching the statement's Rs 0 cash cost for December. Weakness: Neon and Groq show plan pages, not usage pages.
