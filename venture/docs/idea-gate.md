@@ -55,6 +55,8 @@ Facts drafted by the co-founder; **the "Status" column is the founder's call** (
 
 **Start as a service first** (the founder, 12 December 2026). Run a free pilot month by hand with AI help, from Monday 14 December, with the owners who said yes, and build only what the pilot needs. Reverse if fewer than 2 send entries in week 1 (see section 0).
 
+**Update, 15 Dec (founder, her words):** yes , i want to build completely. Wajah: masla aur signal asli hain, lekin list wali zaroorat aur munafa abhi hal nahi hue lakin me inko convince karlungi or wo maan jainge q k reason sahi hai app me abhi ye build nahi hua or later hum isko add kar skt hain.
+
 ### The strongest case for each exit, from today's evidence only (README prompt 3, Claude)
 
 - **Proceed:** a committed expert with 16 years in the work and a shop to pilot in; a testable problem; a cost model that can work with a daily confirmation. *Weakness:* every piece of buyer evidence is missing.
