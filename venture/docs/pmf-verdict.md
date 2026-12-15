@@ -29,7 +29,7 @@ What the founder still does by hand for each shop (in the pilot: typing every en
 
 ## 4. Verified autonomy rate
 
-Share of entries the worker prepared that the owner confirmed with no correction, from the pilot log, against step 25's made-up baseline (92%, **not evidence**): **23 of 30 (77%)** on 14 and 15 Dec. Below the baseline and below the 90% target. What the 7 corrections were (wrong amount, wrong customer, wrong kind) is not yet recorded.
+Share of entries the worker prepared that the owner confirmed with no correction, from the pilot log, against step 25's made-up baseline (92%, **not evidence**): **23 of 30 (77%)** on 14 and 15 Dec. Below the baseline and below the 90% target. The 7 corrections (founder-reported, 15 Dec): **5 the wrong kind** (udhaar taken versus money paid back), **2 the wrong amount**, and none the wrong customer.
 
 ## 5. The case against
 
@@ -45,7 +45,7 @@ Written by the co-founder from her evidence only (15 Dec 2026). She answers it i
 
 ## 6. The diagnosis (only if a number misses)
 
-⏳ The three questions from the step's README, answered with evidence.
+⏳ The three questions from the step's README, answered with evidence, for the founder to write. A fact for it: most of the trust gap is about telling udhaar from a repayment (5 of 7). That is one fixable thing, not a general failure, and it's worth checking whether the prop's scripted replies or the owners' wording caused it.
 
 ## 7. The decision (the founder writes this)
 
