@@ -53,8 +53,8 @@ Not taken. I chose to skip the practice questions for now.
 
 ## Reflection (founder, 16 Dec 2026, her words)
 
-- **What I learned:** "Maine seekha ke gates kese approve hota hai , mera keemat wala gate pass hogaya hai ab because 1 ki payment agai  hai mere pass"
+- **What I learned:** "1 dukaan ne pay kiya, lekin munafe ke liye kharcha kam karna hoga." *(her revised line, 16 Dec; her first line said the price gate had passed)*
 - **What was hard and how I got past it:** "Mushkil  ye  thi k gate pass nahi hua tha , aur maine faisle kia k mvp build hoga ."
 - **What I will learn next on my own:** "Aage main khud seekhungi k ledger desk ko kese sahi se use krwana or is me or kia changes honge next step me ."
 
-*Co-founder's note:* gate 4 asks for a price that leaves a margin. One payment shows willingness to pay; the cost (about Rs 575 a month) is still above Rs 500, and her own status in `idea-gate.md` still says "Not passed".
+*Cost recounted at her request: `venture/docs/cost-recount-16dec.md`.*

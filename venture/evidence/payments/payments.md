@@ -4,4 +4,4 @@
 
 | Date and time (Karachi) | Shop | Amount | For | How | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 16 Dec 2026, 01:50 | ❓ (founder to say which of A to E) | PKR 500 | "Ledger desk ka december ki payment" (owner's message) | bank transfer to the founder | [`2026-12-16-payment-redacted.jpg`](2026-12-16-payment-redacted.jpg) | Paid during the free pilot month, before the Rs 500 a month was due (`contract-of-success.md` said after the pilot). The shops came through the founder and the partner, so a favour can't be ruled out; a second month's payment would be stronger evidence |
+| 16 Dec 2026, 01:50 | A (founder, 16 Dec) | PKR 500 | "Ledger desk ka december ki payment" (owner's message) | bank transfer to the founder | [`2026-12-16-payment-redacted.jpg`](2026-12-16-payment-redacted.jpg) | Paid during the free pilot month, before the Rs 500 a month was due (`contract-of-success.md` said after the pilot). The shops came through the founder and the partner, so a favour can't be ruled out; a second month's payment would be stronger evidence |
