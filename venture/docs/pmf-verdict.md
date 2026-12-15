@@ -49,14 +49,14 @@ Written by the co-founder from her evidence only (15 Dec 2026). She answers it i
 
 1. **Is one segment responding differently?** "is dafa unhon ne apni marzi se bhji hain last time maine kaha tha k minimum 3 entries honi chahye"
 2. **Positioning or product?** "smjhane ka"
-3. **What would have to be true, and is it plausible?** "mumkin hai"
+3. **What would have to be true, and is it plausible?** "mumkin hai"; then, the same day: "agar 77% hua to 90% mumkin hai kyunke udhaar or wapis ka farq smjhaya ja skta hai"
 
-*Fact for the record (co-founder):* 5 of the 7 corrections were udhaar taken versus money paid back, which fits her answer 2. Answer 3 doesn't yet say what would have to be true.
+*Fact for the record (co-founder):* 5 of the 7 corrections were udhaar taken versus money paid back, which fits her answer 2.
 
 ## 7. The decision (the founder writes this)
 
 **Launch** (the founder, 15 Dec 2026, her words: "launch karna hai , faisla nahi paltungi ye hi rahega").
 
-**What would reverse it** (the founder, 15 Dec, her words; she first wrote "faisla nahi paltungi"): "agar 3/5 me se kisi ki payment na aye to ya Agar 20 dec tak 5 mein se 3 dukaanen har hafte entries bhejna band kar dein, to launch rok kar dobara test karungi." *(Co-founder's note: the payment half has no date yet; 20 Dec is 4 days away, so "har hafte" covers less than a week.)*
+**What would reverse it** (the founder, 15 Dec, her final words; she first wrote "faisla nahi paltungi"): "Agar 20 Dec tak 5 mein se kisi ek dukaan ne asal payment na ki, ya 3 dukaanen entries bhejna band kar dein, to launch rok kar dobara test karungi."
 
 **The other side (co-founder, 15 Dec), for her to answer in her defence:** the revenue is conditional promises, not payments; her own "1 paying" hasn't happened; trust is 77% against her 90%; there is no referral; the data covers 2 days, where the step expects at least three iteration cycles.
