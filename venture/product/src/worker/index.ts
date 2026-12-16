@@ -42,6 +42,7 @@ import { createQuickBooksUdhaarPort } from "../dsor/quickbooks.ts";
 import { createNeonEvents, createQboConnections, createRoutedUdhaarPort } from "../dsor/qbo-connections.ts";
 import { intuitAuthorizeUrl, intuitExchange, intuitRefresh, qboFetchHttp } from "../dsor/qbo-http.ts";
 import { qboConnectRoute } from "../dsor/qbo-connect-route.ts";
+import { dailyCount, monthlyFinance, type Escalation } from "../ops/internal-workers.ts";
 import { chooseShopPage, consentPage, signInPage } from "../auth/oauth-pages.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
@@ -134,6 +135,8 @@ export interface Env {
   WHATSAPP_OUTREACH_TEMPLATE?: string;
   /** Step 42: the founder's own WhatsApp number for the weekly brief, a SECRET. Unset: the brief is only logged. */
   FOUNDER_WA_ID?: string;
+  PARTNER_WA_ID?: string; // step 46: escalations for the founding partner; without it they go to the founder, marked so
+  USD_TO_PKR?: string; // step 46: the rate the founder sets for the monthly finance report
   SIGNUP_ALLOWLIST?: string; // step 24 F5: pilot owners' emails, comma-separated, a SECRET (never in the repo)
   MCP_SEAL_KEY: string;
   ADMIN_TOKEN?: string; // step 30: founder-only deletion of conversations; a secret, 32+ characters; unset = route off // step 23: seals confirmation state; 32+ characters, a secret
@@ -262,6 +265,50 @@ async function buildWeeklyBrief(env: Env, weekStart: string) {
     const funnel = await createOutreachStore(q).funnel().catch(() => ({}));
     return weeklyBrief({ weekStart, rows, payments, funnel });
   });
+}
+
+/** Step 46: the daily count's inputs, read as the database owner across shops (only counts leave this function). */
+async function buildDailyCount(env: Env, day: string, now: Date) {
+  return withOwnerQuery(env, async (q) => {
+    const start = new Date(Date.parse(`${day}T04:00:00+05:00`)).toISOString(); // the business day starts at 4 AM Karachi
+    const rows = (await q(`SELECT o.id AS company_id,
+        count(p.*) FILTER (WHERE p.created_at >= $1)::int AS proposed,
+        count(p.*) FILTER (WHERE p.created_at >= $1 AND p.state = 'posted')::int AS posted,
+        count(p.*) FILTER (WHERE p.state = 'pending' AND p.created_at < $2)::int AS waiting,
+        count(p.*) FILTER (WHERE p.state = 'unknown')::int AS unknown,
+        max(p.created_at) AS last_at
+      FROM organization o LEFT JOIN udhaar_proposals p ON p.company_id = o.id GROUP BY o.id`, [start, new Date(now.getTime() - 86400_000).toISOString()])).rows;
+    return dailyCount(day, rows.map((r: any) => ({ companyId: r.company_id, proposed: r.proposed, posted: r.posted, waitingOver24h: r.waiting, unknown: r.unknown, lastEntryAt: r.last_at ? new Date(r.last_at).toISOString() : null })), now);
+  });
+}
+
+/** Step 46: the monthly finance report's inputs for the month that just ended (counts and sums only). */
+async function buildMonthlyFinance(env: Env, month: string) {
+  return withOwnerQuery(env, async (q) => {
+    const from = `${month}-01T00:00:00+05:00`;
+    const rows = (await q(`SELECT o.id AS company_id,
+        coalesce((SELECT sum(amount) FROM payments x WHERE x.company_id = o.id AND x.paid_at >= $1::timestamptz AND x.paid_at < ($1::timestamptz + interval '1 month')), 0)::text AS paid,
+        coalesce((SELECT sum(cost_usd) FROM usage_events u WHERE u.company_id = o.id AND u.created_at >= $1::timestamptz AND u.created_at < ($1::timestamptz + interval '1 month')), 0)::float8 AS cost,
+        (SELECT count(*) FROM usage_events u WHERE u.company_id = o.id AND u.kind = 'entry' AND u.created_at >= $1::timestamptz AND u.created_at < ($1::timestamptz + interval '1 month'))::int AS entries,
+        (SELECT b.paid_until FROM billing_accounts b WHERE b.company_id = o.id) AS paid_until,
+        EXISTS (SELECT 1 FROM payments x WHERE x.company_id = o.id) AS ever_paid
+      FROM organization o`, [from])).rows;
+    return monthlyFinance(month, rows.map((r: any) => ({ companyId: r.company_id, paid: Number(r.paid).toFixed(2), costUsd: Number(r.cost), entries: r.entries,
+      plan: r.paid_until ? (r.ever_paid ? "paid" : "pilot") : "none" })), Number(env.USD_TO_PKR ?? "0"));
+  });
+}
+
+/** Step 46: sends a report to the founder, and each escalation to the person its contract names (by role). */
+async function deliverReport(env: Env, at: string, report: { text: string; escalations: Escalation[] }) {
+  console.log(JSON.stringify({ at, escalations: report.escalations.length }));
+  const send = (to: string | undefined, text: string) => (to ? sendWhatsApp(env, to, text).catch((e) => console.log(JSON.stringify({ at, sent: false, error: String(e) }))) : undefined);
+  await send(env.FOUNDER_WA_ID, report.text);
+  const forPartner = report.escalations.filter((e) => e.to === "founding_partner");
+  if (forPartner.length) {
+    const text = `Ledger Desk: ${forPartner.map((e) => e.reason).join("; ")}`;
+    if (env.PARTNER_WA_ID) await send(env.PARTNER_WA_ID, text);
+    else await send(env.FOUNDER_WA_ID, `(for the founding partner, no number set) ${text}`);
+  }
 }
 
 /** Month-end udhaar close (founder's choice 2-d). Started by the Cron below with a stable id. */
@@ -732,6 +779,15 @@ export default {
       const brief = await buildWeeklyBrief(env, lastWeekStart(at));
       console.log(JSON.stringify({ at: "weekly-brief", activeShops: brief.thisWeek.activeShops, entries: brief.thisWeek.entries }));
       if (env.FOUNDER_WA_ID) await sendWhatsApp(env, env.FOUNDER_WA_ID, brief.text).catch((e) => console.log(JSON.stringify({ at: "weekly-brief", sent: false, error: String(e) })));
+    }
+    // Step 46: the company's own workers. Daily count at 00:30 Karachi (for the day that ended), monthly finance
+    // on the 1st at 8 AM Karachi (for the month that ended). Both only read counts and message people.
+    if (controller.cron === "0,30 18,19 * * *" && at.getUTCHours() === 19 && at.getUTCMinutes() === 30) {
+      await deliverReport(env, "daily-count", await buildDailyCount(env, listDayFor(at), at)).catch((e) => console.log(JSON.stringify({ at: "daily-count", error: String(e) })));
+    }
+    if (controller.cron === "0 3 * * *" && karachiDay(at).endsWith("-01")) {
+      const d = new Date(Date.parse(`${karachiDay(at)}T00:00:00Z`) - 86400_000).toISOString().slice(0, 7);
+      await deliverReport(env, "monthly-finance", await buildMonthlyFinance(env, d)).catch((e) => console.log(JSON.stringify({ at: "monthly-finance", error: String(e) })));
     }
     // Step 41: at 8 AM Karachi, send what the founder approved, as approved templates. Without the template's
     // name configured, nothing is sent (and staging has no Cron at all).
