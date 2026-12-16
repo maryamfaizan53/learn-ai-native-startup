@@ -57,6 +57,7 @@ import { handleInbound } from "../channels/whatsapp/handler.ts";
 import { createNeonLinkStore, createNeonRateLimit } from "../channels/whatsapp/links.ts";
 import { DAILY_INVITES, DAILY_MESSAGES } from "../channels/whatsapp/handler.ts";
 import { mintApprovalToken, useApprovalLink } from "../approvals/links.ts";
+import { ENTRY_LINK_TTL_SECONDS, answerEntryLink, entryLinkPage, isEntryLink, showEntryLink, type EntryLinkDeps } from "../approvals/entry-link.ts";
 import type { TenantDb } from "../db/types.ts";
 import { createMcpHandler } from "agents/mcp/server";
 import { buildMcpServer } from "../mcp/server.ts";
@@ -98,9 +99,9 @@ function workflowJobs(env: Env): Jobs {
 // Step 21: one stateless MCP handler for the Worker, created once. Each request's verified tenant and door
 // reach the factory through authInfo.extra, set below after the tenant module has resolved the caller.
 const mcpHandler = createMcpHandler((c) => {
-  const extra = (c.authInfo as { extra?: { tenant: Tenant; door: Door; longWork?: any; skills?: any } } | undefined)?.extra;
+  const extra = (c.authInfo as { extra?: { tenant: Tenant; door: Door; longWork?: any; skills?: any; entryLink?: any } } | undefined)?.extra;
   if (!extra) throw new Error("MCP request without a verified tenant");
-  return buildMcpServer({ door: extra.door, tenant: extra.tenant, longWork: extra.longWork, skills: extra.skills, log: (e) => console.log(JSON.stringify({ at: "mcp", ...e })) });
+  return buildMcpServer({ door: extra.door, tenant: extra.tenant, longWork: extra.longWork, skills: extra.skills, entryLink: extra.entryLink, log: (e) => console.log(JSON.stringify({ at: "mcp", ...e })) });
 }, { route: "/mcp" });
 
 export interface Env {
@@ -717,7 +718,10 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
           `${env.BETTER_AUTH_URL}/approve?t=${encodeURIComponent(await mintApprovalToken(env.APPROVAL_LINK_SECRET, { companyId, userId, action: "approve_close", ref: jobId }, 24 * 3600))}`,
         currentRole: (companyId: string, userId: string) => authority.roleOf(companyId, userId),
       } : undefined;
-      return mcpHandler.fetch(req, { authInfo: { token: "verified-by-tenant-module", clientId: "ledger-desk", scopes: [], extra: { tenant: t.tenant, door, longWork, skills } } as any });
+      // Founder's "a" (16 Dec 2026): a signed link for one waiting entry, for the signed-in person only.
+      const entryLink = async (c: { companyId: string; userId: string }, proposalId: string) =>
+        `${env.BETTER_AUTH_URL}/approve?t=${encodeURIComponent(await mintApprovalToken(env.APPROVAL_LINK_SECRET, { companyId: c.companyId, userId: c.userId, action: "confirm_udhaar", ref: proposalId }, ENTRY_LINK_TTL_SECONDS))}`;
+      return mcpHandler.fetch(req, { authInfo: { token: "verified-by-tenant-module", clientId: "ledger-desk", scopes: [], extra: { tenant: t.tenant, door, longWork, skills, entryLink } } as any });
     }
     if (url.pathname === "/webhook/whatsapp" && req.method === "GET") {
       // Meta's one-time webhook check: echo the challenge only if the verify token matches ours.
@@ -754,6 +758,27 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     }
     if (url.pathname === "/approve") {
       const t = url.searchParams.get("t") ?? "";
+      if (await isEntryLink(env.APPROVAL_LINK_SECRET, t)) {
+        // One waiting entry, answered by the owner in a browser (founder's "a", 16 Dec 2026).
+        const db = pools.track(neonTenantDb(env.DATABASE_URL));
+        const authority = authorityFor(db);
+        const door = createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
+        const deps: EntryLinkDeps = {
+          secret: env.APPROVAL_LINK_SECRET,
+          sessions: betterAuthSessions(pools.track(createAuth(env))),
+          authority,
+          pending: (c) => door.pending(c),
+          confirm: (c, proposalId, answer) => door.confirmUdhaar(c, { proposalId, answer }),
+          useOnce: async (companyId, nonce) => (await createNeonAcceptOnce(db).handle({ companyId, userId: "system:approval" }, "entry-link", nonce, async () => {})) === "handled",
+          audit: (c, detail) => createAuditLog(db, authority).record({ companyId: c.companyId, actor: c.userId }, "approval", detail),
+        };
+        if (req.method === "GET") return entryLinkPage(await showEntryLink(deps, req, t), t);
+        if (req.method === "POST") {
+          const answer = String((await req.formData().catch(() => new FormData())).get("answer") ?? "");
+          return entryLinkPage(await answerEntryLink(deps, req, t, answer), t);
+        }
+        return new Response("method not allowed", { status: 405 });
+      }
       if (req.method === "GET") {
         // Opening the link does nothing by itself (link previewers open links too): the owner must press the button.
         return page("Ledger Desk", `<h1>Mahine ka udhaar hisaab</h1><p>Agar WhatsApp par bheja hisaab sahi hai to neeche dabayein. Pehle sign in hona zaroori hai.</p><form method="post" action="/approve?t=${encodeURIComponent(t)}"><button style="font-size:1.2rem;padding:.6rem 1.2rem">Theek hai</button></form>`);
