@@ -666,6 +666,14 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     if (req.method === "GET" && url.pathname === "/consent") return consentPage();
     if (req.method === "GET" && url.pathname === "/choose-shop") return chooseShopPage();
     if (url.pathname === "/mcp") {
+      // Diagnostics for AI-app connections: the JSON-RPC method and our HTTP status, never ids, tokens or content.
+      const started = Date.now();
+      const method = req.method === "POST" ? await req.clone().json().then((b: any) => (Array.isArray(b) ? b.map((x) => x?.method).join(",") : b?.method) ?? "?", () => "unparsed") : req.method;
+      const res = await mcpRoute();
+      console.log(JSON.stringify({ at: "mcp-http", method, status: res.status, bearer: (req.headers.get("authorization") ?? "").startsWith("Bearer "), ms: Date.now() - started, type: res.headers.get("content-type") }));
+      return res;
+    }
+    async function mcpRoute(): Promise<Response> {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const auth = pools.track(createAuth(env));
