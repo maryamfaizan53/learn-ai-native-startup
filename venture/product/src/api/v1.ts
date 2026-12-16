@@ -10,10 +10,11 @@ import type { LinkStore } from "../channels/whatsapp/links.ts";
 import { PersonalDetails, type FeedbackStore } from "../feedback/feedback.ts";
 import { may } from "../auth/roles.ts";
 import { z } from "zod";
+import { AuditRefused, type AuditLog } from "../audit/audit.ts";
 
 const ImportBody = z.strictObject({ csv: z.string().max(100_000), confirmBatch: z.string().regex(/^[0-9a-f]{16}$/).optional() });
 
-export type ApiDeps = { door: Door; sessions: SessionSource; authority: Authority; links?: LinkStore; feedback?: FeedbackStore };
+export type ApiDeps = { door: Door; sessions: SessionSource; authority: Authority; links?: LinkStore; feedback?: FeedbackStore; audit?: AuditLog };
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
@@ -41,8 +42,11 @@ export async function apiV1(deps: ApiDeps, req: Request): Promise<Response> {
       if (!may(role, "link_whatsapp")) return json(403, { error: "not allowed" });
       return json(200, { code: await deps.links.issueCode(ctx), expiresInMinutes: 10, howTo: "Send 'link <code>' from your WhatsApp" });
     }
+    // Step 33: the company's audit log, for its owner only (the log re-checks the role).
+    if (req.method === "GET" && url.pathname === "/api/v1/audit" && deps.audit) return json(200, { entries: await deps.audit.list(ctx) });
     return json(404, { error: "not found" });
   } catch (e) {
+    if (e instanceof AuditRefused) return json(403, { error: "not allowed" });
     if (e instanceof Refused) return json(403, { error: e.message });
     if (e instanceof PersonalDetails) return json(400, { error: e.message });
     if (e instanceof SyntaxError || (e as { name?: string })?.name === "ZodError") return json(400, { error: "bad input" });

@@ -6,6 +6,27 @@ import { bearer, organization } from "better-auth/plugins";
 import { Pool } from "@neondatabase/serverless";
 import { APIError } from "better-auth/api";
 import type { SessionSource } from "../tenant/tenant.ts";
+import { checkDetail, type AuditAction } from "../audit/audit.ts";
+
+/**
+ * Step 33: write one audit row from Better Auth's hooks, which run on the database owner's pool. The row is
+ * written inside a transaction with the company set, so forced row-level security still applies. An audit
+ * failure is reported, not thrown: a broken log must not lock an owner out of their own shop.
+ */
+export async function auditFromAuth(pool: { connect(): Promise<any> }, companyId: string, actor: string, action: AuditAction, detail: Record<string, unknown>) {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query("SELECT set_config('app.company_id', $1, true)", [companyId]);
+    await client.query(`INSERT INTO audit_log (company_id, actor, action, detail) VALUES ($1, $2, $3, $4::jsonb)`, [companyId, actor, action, JSON.stringify(checkDetail(detail))]);
+    await client.query("COMMIT");
+  } catch (e) {
+    await client.query("ROLLBACK").catch(() => {});
+    console.error("audit write failed", action, (e as Error).message);
+  } finally {
+    client.release();
+  }
+}
 
 export type AuthEnv = { DATABASE_URL: string; BETTER_AUTH_SECRET: string; BETTER_AUTH_URL: string; SIGNUP_ALLOWLIST?: string };
 
@@ -25,6 +46,15 @@ export function createAuth(env: AuthEnv) {
   return Object.assign(betterAuth({
     database: pool,
     databaseHooks: {
+      session: {
+        create: {
+          // A sign-in is recorded in each company the person belongs to (ids only).
+          after: async (session) => {
+            const orgs = await pool.query(`SELECT "organizationId" FROM member WHERE "userId" = $1`, [session.userId]);
+            for (const r of orgs.rows) await auditFromAuth(pool, r.organizationId, session.userId, "sign_in", {});
+          },
+        },
+      },
       user: {
         create: {
           before: async (user) => {
@@ -41,6 +71,13 @@ export function createAuth(env: AuthEnv) {
       bearer(), // lets a client send the session as "Authorization: Bearer <token>" (MCP Inspector, scripts)
       organization({
         creatorRole: "owner", // the shop owner who signs up
+        // Step 33: member and role changes go to the company's audit log (ids and roles only). The hooks don't say who
+        // made the change, so the actor is "auth:organization" (a known gap, in docs/security/framework-review.md).
+        organizationHooks: {
+          afterAddMember: async ({ member, organization }) => auditFromAuth(pool, organization.id, "auth:organization", "member_added", { member: member.userId, role: member.role }),
+          afterRemoveMember: async ({ member, organization }) => auditFromAuth(pool, organization.id, "auth:organization", "member_removed", { member: member.userId, role: member.role }),
+          afterUpdateMemberRole: async ({ member, previousRole, organization }) => auditFromAuth(pool, organization.id, "auth:organization", "role_changed", { member: member.userId, from: previousRole, to: member.role }),
+        },
         allowUserToCreateOrganization: true,
         // Founder's role contract "a": only the owner acts. Invitations are owner-only too.
       }),

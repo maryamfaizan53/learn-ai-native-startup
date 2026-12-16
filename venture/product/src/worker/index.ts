@@ -24,6 +24,8 @@ import { Coordinator as CoordinatorLogic, type Kv } from "../coordinator/coordin
 import { verifyWebhook } from "../webhook/verify.ts";
 import { createNeonAcceptOnce } from "../events/accept-once-neon.ts";
 import { createNeonAuthority } from "../tenant/authority-neon.ts";
+import { createAuditLog } from "../audit/audit.ts";
+import { runAccessReview } from "../audit/access-review.ts";
 import { betterAuthSessions, createAuth } from "../auth/better-auth.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
@@ -126,7 +128,7 @@ export class WorkerCoordinator extends DurableObject<Env> {
 const TEST_SHOP = "test-shop-1"; // made-up (npm run seed creates it, with its owner, in Better Auth's tables)
 const WALLET_ACCOUNTS: Record<string, string> = { "test-wallet-1": TEST_SHOP }; // made-up; moves to Neon with real wallets
 // Scheduled processes are roles set here in code, never from input. People's roles come from Better Auth's member table.
-const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system" });
+const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system", "system:access-review": "system" });
 
 /** Every company that has signed up (Better Auth organizations). Read as the owner role: a list of ids only. */
 async function allShops(env: Env): Promise<string[]> {
@@ -192,6 +194,21 @@ async function dailyListFor(env: Env, companyId: string, day: string) {
   const db = neonTenantDb(env.DATABASE_URL);
   try {
     return await runDailyList({ door: createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) }), notify: createNeonOwnerMessages(db).notify }, { companyId, day });
+  } finally {
+    await db.end(); // D1
+  }
+}
+
+/** The monthly access review for one company: members and roles, queued for its owner, and audited. */
+async function accessReviewFor(env: Env, companyId: string, month: string) {
+  const db = neonTenantDb(env.DATABASE_URL);
+  try {
+    await runAccessReview({
+      members: (c) => db.withTenant(c, async (q) =>
+        (await q(`SELECT "userId" AS "userId", role FROM member WHERE "organizationId" = current_setting('app.company_id', true) ORDER BY role, "userId"`)).rows as { userId: string; role: string }[]),
+      notify: createNeonOwnerMessages(db).notify,
+      audit: createAuditLog(db, authorityFor(db)),
+    }, { companyId, month });
   } finally {
     await db.end(); // D1
   }
@@ -355,17 +372,30 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       return new Response("ok");
     }
     // Step 20: sign-in (Better Auth), the small API, the WhatsApp door and signed approval links.
-    if (url.pathname === "/admin/daily-list") return dailyListRoute(env.ADMIN_TOKEN, (shop, day) => dailyListFor(env, shop, day), () => allShops(env), req);
+    if (url.pathname === "/admin/daily-list") {
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const audit = createAuditLog(db, authorityFor(db));
+      return dailyListRoute(env.ADMIN_TOKEN, async (shop, day) => {
+        const r = await dailyListFor(env, shop, day);
+        await audit.record({ companyId: shop, actor: "founder:admin" }, "admin_action", { route: "/admin/daily-list", day });
+        return r;
+      }, () => allShops(env), req);
+    }
     if (url.pathname === "/admin/forget-conversations") {
-      return forgetConversations(env.ADMIN_TOKEN, (companyId, userId) =>
-        env.CONVERSATION.get(env.CONVERSATION.idFromName(memberConversation({ companyId, userId }))).forget({ companyId, userId }), req);
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const audit = createAuditLog(db, authorityFor(db));
+      return forgetConversations(env.ADMIN_TOKEN, async (companyId, userId) => {
+        const r = await env.CONVERSATION.get(env.CONVERSATION.idFromName(memberConversation({ companyId, userId }))).forget({ companyId, userId });
+        await audit.record({ companyId, actor: "founder:admin" }, "admin_action", { route: "/admin/forget-conversations", member: userId, result: r });
+        return r;
+      }, req);
     }
     if (url.pathname.startsWith("/api/auth/")) return pools.track(createAuth(env)).handler(req);
     if (url.pathname.startsWith("/api/v1/")) {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
-      return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db) }, req);
+      return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority) }, req);
     }
     if (url.pathname === "/mcp") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
@@ -422,7 +452,10 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
           sessions: betterAuthSessions(pools.track(createAuth(env))),
           authority: authorityFor(db),
           useOnce: async (companyId, nonce) => (await createNeonAcceptOnce(db).handle({ companyId, userId: "system:approval" }, "approval-link", nonce, async () => {})) === "handled",
-          approve: async (c) => { await (await env.UDHAAR_CLOSE.get(c.ref)).sendEvent({ type: "owner-check", payload: { answer: "haan", userId: c.userId } }); },
+          approve: async (c) => {
+            await (await env.UDHAAR_CLOSE.get(c.ref)).sendEvent({ type: "owner-check", payload: { answer: "haan", userId: c.userId } });
+            await createAuditLog(db, authorityFor(db)).record({ companyId: c.companyId, actor: c.userId }, "approval", { action: "approve_close", ref: c.ref });
+          },
         }, req, t);
         return page("Ledger Desk", r.status === 200 ? "<h1>Shukriya</h1><p>Hisaab band ho raha hai.</p>" : `<h1>Nahi ho saka</h1><p>${escapeHtml(r.reason)}</p>`, r.status);
       }
@@ -458,6 +491,8 @@ export default {
         await startOnce(env.UDHAAR_CLOSE, closeId(shop, period), { companyId: shop, period });
       }
       if (controller.cron === "0 3 * * *") await startOnce(env.MORNING_REMINDER, reminderId(shop, at), { companyId: shop, day: karachiDay(at) });
+      // Step 33: the monthly access review, on the 1st at 8 AM Karachi, for the month that is starting.
+      if (controller.cron === "0 3 * * *" && karachiDay(at).endsWith("-01")) await accessReviewFor(env, shop, karachiDay(at).slice(0, 7));
     }
   },
 } satisfies ExportedHandler<Env>;

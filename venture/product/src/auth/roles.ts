@@ -11,6 +11,7 @@ export const ROLE_CONTRACT = {
   udhaar_pending: ["owner"],
   // The end-of-day list (founder, 15 Dec 2026: "list bana lete hain"; "owner or staff dono"). System builds it at midnight.
   daily_list: ["owner", "staff", "system"],
+  read_audit: ["owner"], // step 33: the audit log and access reviews are for the company's owner only
   udhaar_history: ["owner"],
   start_close: ["owner", "system"],
   approve_close: ["owner"],
