@@ -48,7 +48,7 @@ import { chooseShopPage, consentPage, signInPage } from "../auth/oauth-pages.ts"
 import { discoveryPath } from "../auth/well-known.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
-import { poolTracker } from "../db/with-db.ts";
+import { poolTracker, whenBodyDone } from "../db/with-db.ts";
 import { forgetConversations } from "../deletion/forget-route.ts";
 import { limitBody } from "./body-limit.ts";
 import { verifyMetaSignature } from "../channels/whatsapp/verify.ts";
@@ -676,7 +676,10 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       // Without one, the 401 names our protected-resource metadata so Claude or ChatGPT can start the sign-in.
       return requireMcpAuth(auth, async (r, claims) => {
         const t = await tenantFromAccessToken(authority, claims as { sub?: unknown; company_id?: unknown });
-        if (!t.ok) return new Response(t.reason, { status: t.status });
+        if (!t.ok) {
+          console.log(JSON.stringify({ at: "mcp-auth", status: t.status, reason: t.reason })); // no ids, no token
+          return new Response(t.reason, { status: t.status });
+        }
         return serveMcp(t.tenant, r);
       }, { resource: mcpResource(env) })(req);
     }
@@ -766,11 +769,17 @@ export default {
     const limited = await limitBody(req); // D10: never read a body past 256 KB
     if (limited instanceof Response) return limited;
     const pools = poolTracker();
+    let res: Response;
     try {
-      return await route(limited, env, pools);
-    } finally {
+      res = await route(limited, env, pools);
+    } catch (e) {
       ctx.waitUntil(pools.endAll());
+      throw e;
     }
+    // A streamed body (an MCP answer) may still be querying Neon: end the pools only once it has been sent.
+    const { response, finished } = whenBodyDone(res);
+    ctx.waitUntil(finished.then(() => pools.endAll()));
+    return response;
   },
   // Two Cron Triggers (wrangler.jsonc; the Free plan allows 5 per account, so one expression fires twice):
   // "0,30 18,19 * * *": 18:00 UTC = 11 PM Karachi (month-end close, only on the last day) and 19:30 UTC =
