@@ -48,6 +48,8 @@ import { createMcpHandler } from "agents/mcp/server";
 import { buildMcpServer } from "../mcp/server.ts";
 import { createPrivacy, PrivacyUnavailable } from "../privacy/privacy.ts";
 import { resolveTenant, type Tenant } from "../tenant/tenant.ts";
+import { createNeonConnectRules, mayConnect } from "../tenant/connect-rules.ts";
+import { createNeonShopRulesStore } from "../skills/shop-rules.ts";
 import type { Door } from "../dsor/door.ts";
 import { ownsJob, type Jobs, type JobStatus } from "../process/jobs.ts";
 import { createNeonUsageLog, usageDelta } from "../usage/usage.ts";
@@ -78,9 +80,9 @@ function workflowJobs(env: Env): Jobs {
 // Step 21: one stateless MCP handler for the Worker, created once. Each request's verified tenant and door
 // reach the factory through authInfo.extra, set below after the tenant module has resolved the caller.
 const mcpHandler = createMcpHandler((c) => {
-  const extra = (c.authInfo as { extra?: { tenant: Tenant; door: Door; longWork?: any } } | undefined)?.extra;
+  const extra = (c.authInfo as { extra?: { tenant: Tenant; door: Door; longWork?: any; skills?: any } } | undefined)?.extra;
   if (!extra) throw new Error("MCP request without a verified tenant");
-  return buildMcpServer({ door: extra.door, tenant: extra.tenant, longWork: extra.longWork, log: (e) => console.log(JSON.stringify({ at: "mcp", ...e })) });
+  return buildMcpServer({ door: extra.door, tenant: extra.tenant, longWork: extra.longWork, skills: extra.skills, log: (e) => console.log(JSON.stringify({ at: "mcp", ...e })) });
 }, { route: "/mcp" });
 
 export interface Env {
@@ -444,14 +446,23 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db) });
-      return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority) }, req);
+      return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority), connectRules: createNeonConnectRules(db) }, req);
     }
     if (url.pathname === "/mcp") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const t = await resolveTenant(betterAuthSessions(pools.track(createAuth(env))), authority, req);
       if (!t.ok) return new Response(t.reason, { status: t.status, headers: t.status === 401 ? { "www-authenticate": "Bearer" } : {} });
+      // Step 39 (founder's "11.a"): the shop's owner decides who may connect; the default is the owner only.
+      if (!mayConnect(await createNeonConnectRules(db).rolesFor(t.tenant.ctx.companyId), t.tenant.role))
+        return new Response("Your shop's owner has not allowed your role to connect Ledger Desk to an AI app.", { status: 403 });
       const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db) });
+      const audit = createAuditLog(db, authority);
+      const skills = {
+        store: createNeonShopRulesStore(db),
+        audit: (companyId: string, actor: string, detail: Record<string, string | number>) => audit.record({ companyId, actor }, "approval", detail),
+        currentRole: (companyId: string, userId: string) => authority.roleOf(companyId, userId),
+      };
       const longWork = env.MCP_SEAL_KEY ? {
         jobs: workflowJobs(env),
         sealKey: env.MCP_SEAL_KEY,
@@ -459,7 +470,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
           `${env.BETTER_AUTH_URL}/approve?t=${encodeURIComponent(await mintApprovalToken(env.APPROVAL_LINK_SECRET, { companyId, userId, action: "approve_close", ref: jobId }, 24 * 3600))}`,
         currentRole: (companyId: string, userId: string) => authority.roleOf(companyId, userId),
       } : undefined;
-      return mcpHandler.fetch(req, { authInfo: { token: "verified-by-tenant-module", clientId: "ledger-desk", scopes: [], extra: { tenant: t.tenant, door, longWork } } as any });
+      return mcpHandler.fetch(req, { authInfo: { token: "verified-by-tenant-module", clientId: "ledger-desk", scopes: [], extra: { tenant: t.tenant, door, longWork, skills } } as any });
     }
     if (url.pathname === "/webhook/whatsapp" && req.method === "GET") {
       // Meta's one-time webhook check: echo the challenge only if the verify token matches ours.

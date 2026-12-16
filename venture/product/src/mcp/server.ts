@@ -11,6 +11,8 @@ import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@model
 import { REVIEW_HTML } from "../screens/review.generated.ts";
 import { DASHBOARD_HTML } from "../screens/dashboard.generated.ts";
 import { Layout, buildDashboard, dashboardText } from "../dashboard/parts.ts";
+import { attachSkills, createLedgerSkillSource, SHOP_RULES_URI } from "../skills/source.ts";
+import { checkRules, NotPersonal, renderShopRules, ShopRulesInput, type ShopRulesStore } from "../skills/shop-rules.ts";
 import { ownsJob, type Jobs } from "../process/jobs.ts";
 import { seal, unseal } from "./seal.ts";
 import { may, type Action } from "../auth/roles.ts";
@@ -21,6 +23,14 @@ import { udhaarTools } from "../tools/udhaar.ts";
 export type CallLog = (e: { companyId: string; tool: string; correlationId: string; outcome: "ok" | "refused" | "error" }) => void;
 export type McpDeps = {
   door: Door; tenant: Tenant; log?: CallLog; correlationId?: () => string;
+  /** Step 39: skills over MCP and the shop's own rules. Without it, no skills are offered. */
+  skills?: {
+    store: ShopRulesStore;
+    /** Writes the approval to the company's audit log. */
+    audit(companyId: string, actor: string, detail: Record<string, string | number>): Promise<void>;
+    /** Re-reads the person's role now (database), before an approval. */
+    currentRole(companyId: string, userId: string): Promise<string | undefined>;
+  };
   /** The clock for read-only views (step 38's dashboard); tests pin it. */
   now?: () => Date;
   /** Step 23 (long work). Without these, the long-work tools are not offered. */
@@ -179,7 +189,49 @@ export function buildMcpServer(deps: McpDeps) {
   }));
 
   if (deps.longWork) registerLongWork(server, deps, guarded as any);
+  if (deps.skills) registerSkills(server, deps, guarded as any);
   return server;
+}
+
+const approveAnswer = z.object({ answer: z.enum(["yes", "no"]).describe("haan = yes, nahi = no") });
+
+// Step 39: the shared skills and this shop's own rules, served with the standard skills extension; and the
+// two owner-only tools that write and approve the shop's rules. A draft is never served; the approval is
+// asked in the app's own form (a model can't approve for the owner), re-checks the role, and is audited.
+function registerSkills(server: McpServer, deps: McpDeps, guarded: <T>(tool: string, action: Action, work: () => Promise<T>) => Promise<T | { isError: boolean; content: { type: "text"; text: string }[] }>) {
+  const { tenant } = deps;
+  const sk = deps.skills!;
+  attachSkills(server, createLedgerSkillSource({ shopRules: () => sk.store.latestApproved(tenant.ctx.companyId) }));
+
+  server.registerTool("set_shop_rules", {
+    title: "Write the shop's own rules (draft)",
+    description: "Saves the owner's udhaar limit and rules as a new DRAFT version of this shop's skill. A draft is not used until the owner approves it with approve_shop_rules.",
+    inputSchema: ShopRulesInput,
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
+  }, async (input) => guarded("set_shop_rules", "set_shop_rules", async () => {
+    try { checkRules(input); } catch (e) { if (e instanceof NotPersonal) return { isError: true, content: [text(e.message)] }; throw e; }
+    const d = await sk.store.draft(tenant.ctx, input);
+    return { content: [text(`Draft version ${d.version} saved. It is not used until the owner approves it (approve_shop_rules with version ${d.version}).\n\n${renderShopRules(d)}`)], structuredContent: { version: d.version, state: d.state } };
+  }));
+
+  server.registerTool("approve_shop_rules", {
+    title: "Approve the shop's rules",
+    description: "Asks the owner, in the app's own form, to approve a draft version of the shop's rules. Only after their yes is it served to the shop's AI apps. You cannot answer for the owner.",
+    inputSchema: z.strictObject({ version: z.number().int().positive() }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+  }, async ({ version }, ctx) => guarded("approve_shop_rules", "approve_shop_rules", async () => {
+    const draft = await sk.store.latestDraft(tenant.ctx.companyId);
+    if (!draft || draft.version !== version) return { isError: true, content: [text("That version is not the latest draft (wrong number, already approved, or a newer draft exists).")] };
+    const said = acceptedContent(ctx.mcpReq.inputResponses, "approve", approveAnswer);
+    const summary = `Shop rules version ${version}: limit ${draft.udhaarLimit ? `Rs ${draft.udhaarLimit}` : "none"}, ${draft.rules.length} rule(s). Approve?`;
+    if (!said) return inputRequired({ inputRequests: { approve: inputRequired.elicit({ message: summary, requestedSchema: approveAnswer }) } });
+    if (said.answer !== "yes") return { content: [text("Not approved. The draft stays a draft.")] };
+    if (!may((await sk.currentRole(tenant.ctx.companyId, tenant.ctx.userId)) as any, "approve_shop_rules")) return { isError: true, content: [text("Not allowed: only the shop's owner can do this.")] };
+    const r = await sk.store.approve(tenant.ctx, version);
+    if (!r) return { isError: true, content: [text("That draft is no longer waiting.")] };
+    await sk.audit(tenant.ctx.companyId, tenant.ctx.userId, { what: "skill", skill: "shop-rules", version });
+    return { content: [text(`Approved. Version ${version} is now served as ${SHOP_RULES_URI}.`)], structuredContent: { version, state: "approved" } };
+  }));
 }
 
 function registerLongWork(server: McpServer, deps: McpDeps, guarded: <T>(tool: string, action: Action, work: () => Promise<T>) => Promise<T | { isError: boolean; content: { type: "text"; text: string }[] }>) {
