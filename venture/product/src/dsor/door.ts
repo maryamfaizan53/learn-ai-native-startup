@@ -20,7 +20,10 @@ export class Refused extends Error {}
 /** "YYYY-MM-DD" in Karachi (UTC+5, no daylight saving). */
 export const karachiDate = (at: Date) => new Date(at.getTime() + 5 * 3600 * 1000).toISOString().slice(0, 10);
 
-export function createDoor(opts: { port: UdhaarPort; authority: Authority; store?: DoorStore; now?: () => Date }) {
+/** Step 37: may this company start new work? Throws (any error) when not; the door logs it as a refusal. */
+export type PaidGate = (ctx: TenantContext, today: string) => Promise<unknown>;
+
+export function createDoor(opts: { port: UdhaarPort; authority: Authority; store?: DoorStore; now?: () => Date; paid?: PaidGate }) {
   const { port, authority } = opts;
   const store = opts.store ?? createMemoryDoorStore();
   const now = opts.now ?? (() => new Date());
@@ -36,6 +39,17 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
     }
   }
 
+  // Step 37: new work (a new entry, an import) needs a paid or pilot plan; reading and answering a waiting
+  // entry never do, so an unpaid owner can still see the books and say "haan" to what was already sent.
+  async function requirePaid(ctx: TenantContext, operation: Operation) {
+    if (!opts.paid) return;
+    try { await opts.paid(ctx, karachiDate(now())); }
+    catch (e) {
+      await log(ctx, { operation, outcome: "refused", reason: "not paid" });
+      throw new Refused((e as Error).message || "not paid");
+    }
+  }
+
   return {
     store,
     decisions: (ctx: TenantContext) => store.listDecisions(ctx),
@@ -44,6 +58,7 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
 
     async proposeUdhaar(ctx: TenantContext, input: { messageId: string; customerName: string; kind: MovementKind; amount: string }) {
       await admit(ctx, "propose_udhaar");
+      await requirePaid(ctx, "propose_udhaar");
       const amount = fromPaisa(toPaisa(input.amount));
       if (toPaisa(amount) <= 0n) {
         await log(ctx, { operation: "propose_udhaar", outcome: "refused", reason: "amount must be above zero" });
@@ -97,6 +112,7 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
      */
     async importOpeningBalances(ctx: TenantContext, input: { csv: string; confirmBatch?: string; asOf?: string }) {
       await admit(ctx, "import_opening_balances");
+      await requirePaid(ctx, "import_opening_balances");
       const parsed = parseOpeningBalances(input.csv);
       if (!parsed.ok) {
         await log(ctx, { operation: "import_opening_balances", outcome: "refused", reason: parsed.errors.slice(0, 5).join("; ") });

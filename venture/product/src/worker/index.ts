@@ -20,6 +20,8 @@ import { karachiDay, reminderId, runMorningReminder } from "../process/morning-r
 import { dailyListRoute, listDayFor, runDailyList } from "../process/daily-list.ts";
 import { EXPORT_IDENTITY, exportRoute } from "../export/admin.ts";
 import { statusPage } from "../ops/status.ts";
+import { createNeonBilling } from "../billing/billing.ts";
+import { paymentRoute } from "../billing/admin.ts";
 import { createNeonOwnerMessages } from "../process/owner-messages.ts";
 import { createNeonCaseFile } from "../ssor/case-file-neon.ts";
 import { Coordinator as CoordinatorLogic, type Kv } from "../coordinator/coordinator.ts";
@@ -131,6 +133,8 @@ export class WorkerCoordinator extends DurableObject<Env> {
 const TEST_SHOP = "test-shop-1"; // made-up (npm run seed creates it, with its owner, in Better Auth's tables)
 const WALLET_ACCOUNTS: Record<string, string> = { "test-wallet-1": TEST_SHOP }; // made-up; moves to Neon with real wallets
 // Scheduled processes are roles set here in code, never from input. People's roles come from Better Auth's member table.
+/** Step 37: the paid check for new work (founder: Rs 500 a month, 7 days' grace, then read-only). */
+const paidGate = (db: TenantDb) => (ctx: TenantContext, today: string) => createNeonBilling(db).requirePaid(ctx, today);
 const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system", "system:access-review": "system", "system:export": "system" });
 
 /** Every company that has signed up (Better Auth organizations). Read as the owner role: a list of ids only. */
@@ -265,7 +269,7 @@ export class Conversation extends DurableObject<Env> {
     models.setProvider(groqProvider());
     const db = neonTenantDb(this.env.DATABASE_URL);
     const port = createNativeNeonUdhaarPort(db);
-    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db) });
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db) });
     this.#ctx = tenant;
     this.#worker = await openUdhaarWorker({
       storage: await openDurableObjectSqliteStorage(this.ctx.storage),
@@ -408,6 +412,16 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         await pool.query("SELECT 1");
       }, (env as any).CF_VERSION_METADATA?.id ?? "unknown");
     }
+    if (url.pathname === "/admin/payment") {
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const audit = createAuditLog(db, authorityFor(db));
+      return paymentRoute(env.ADMIN_TOKEN, async (p) => {
+        const ctx = { companyId: p.companyId, userId: "founder:admin" };
+        const r = await createNeonBilling(db).recordPayment(ctx, { ...p, today: new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10) });
+        await audit.record({ companyId: p.companyId, actor: "founder:admin" }, "admin_action", { route: "/admin/payment", provider: p.provider, months: p.months, result: r.status });
+        return r;
+      }, req);
+    }
     if (url.pathname === "/admin/export") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
@@ -429,7 +443,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     if (url.pathname.startsWith("/api/v1/")) {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db) });
       return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority) }, req);
     }
     if (url.pathname === "/mcp") {
@@ -437,7 +451,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       const authority = authorityFor(db);
       const t = await resolveTenant(betterAuthSessions(pools.track(createAuth(env))), authority, req);
       if (!t.ok) return new Response(t.reason, { status: t.status, headers: t.status === 401 ? { "www-authenticate": "Bearer" } : {} });
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db) });
       const longWork = env.MCP_SEAL_KEY ? {
         jobs: workflowJobs(env),
         sealKey: env.MCP_SEAL_KEY,
@@ -466,7 +480,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         allow: (waId: string, kind: "message" | "invite") => createNeonRateLimit(db, { message: DAILY_MESSAGES, invite: DAILY_INVITES })(waId, kind),
         balancesText: async (t: TenantContext) => {
           const port = createNativeNeonUdhaarPort(db);
-    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db) });
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db) });
           const b = await door.balances(t); // the door re-checks the role
           return b.balances.map((x) => `${x.name}: Rs ${x.balance}`).join("\n") || "Koi udhaar baaki nahi.";
         },
