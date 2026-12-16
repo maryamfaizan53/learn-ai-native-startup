@@ -5,11 +5,12 @@
 import { z } from "zod";
 import { sameSecret } from "../deletion/forget-route.ts";
 import { Refused } from "../dsor/door.ts";
+import { looksPersonal } from "../feedback/feedback.ts";
 import { exportFileName, toCsv, type ExportRow } from "./csv.ts";
 
 const Body = z.strictObject({
   companyId: z.string().regex(/^[A-Za-z0-9_-]{3,80}$/),
-  requestRef: z.string().regex(/^[A-Za-z0-9 _.:-]{3,60}$/), // e.g. "request 2026-12-16"; never a name or number
+  requestRef: z.string().regex(/^[A-Za-z0-9 _.:-]{3,60}$/), // e.g. "req-16dec"; never a name, phone number or long run of digits
 });
 
 export const EXPORT_IDENTITY = "system:export";
@@ -25,6 +26,9 @@ export async function exportRoute(
   if (req.method !== "POST" || !(await sameSecret(given, adminToken))) return new Response("refused", { status: 401 });
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return new Response("bad input", { status: 400 });
+  // Checked before any export: the audit log refuses phone-shaped text (a date like 2026-12-16 counts), and an
+  // export must never run without its audit entry. Found on staging, 16 Dec 2026.
+  if (looksPersonal(parsed.data.requestRef)) return new Response('bad input: requestRef looks like a phone number; use words, e.g. "req-16dec"', { status: 400 });
   let result: { asOf: string; rows: ExportRow[] };
   try { result = await run(parsed.data.companyId); }
   catch (e) { if (e instanceof Refused) return new Response("refused", { status: 403 }); throw e; }

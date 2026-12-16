@@ -74,3 +74,5 @@ Still open, honestly (ranked by what an accountant asks first):
 - **What I will learn next on my own:** "Two-factor sign-in khud set karna seekhungi, aur ek bharose ke doosre insaan ko access dene ka tareeqa."
 
 **Deploy:** her "deploy ki haan" (16 Dec), staging first, then production.
+
+- Staging `657b441e` deployed. Her first export test on staging failed with a 500 (Cloudflare 1101). Found by the co-founder: her request reference "request test 2026-12-16" was refused by the audit log, because a full date looks like a phone number. The door had already logged the export (`export_books`, 5 rows) but no file was sent and no audit row was written. Fixed with a failing test first: the route now checks the reference **before** exporting and answers 400 with a hint (`req-16dec`). 9 export tests pass. Production held until staging passes.

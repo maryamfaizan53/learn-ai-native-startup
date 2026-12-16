@@ -1,6 +1,6 @@
 // Exports one shop's books as a CSV, on that shop's written request (founder-only).
 // Reads WORKER_URL (or STAGING_URL) and ADMIN_TOKEN from .env; never prints the token.
-// Usage: npm run export-books -- <companyId> "<request ref, e.g. request 2026-12-16>"
+// Usage: npm run export-books -- <companyId> "<request ref, e.g. req-16dec>"
 // Writes exports/<companyId>-<file>.csv. exports/ is git-ignored: the file holds a customer's data,
 // so it never goes in the repo. Send it to the owner, then delete it.
 import { mkdirSync, writeFileSync } from "node:fs";
