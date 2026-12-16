@@ -15,9 +15,9 @@
 | Encryption at rest? | **Gap:** relies on the providers; their statements not yet linked | `subprocessors.md` |
 | Backups and restore? | Neon point-in-time restore, 6 hours | Neon project settings |
 | Subprocessors listed? | Yes | `subprocessors.md` |
-| Is customer data sent to AI, and used for training? | Sent to Groq with known names and identifiers masked. **Gap:** Groq's terms on training and retention not yet read | `src/privacy/privacy.ts`, `subprocessors.md` |
-| Two-factor sign-in for staff accounts? | **Gap:** not written down | — |
+| Is customer data sent to AI, and used for training? | Sent to Groq with known names and identifiers masked. **Not used for training:** Groq's Services Agreement (last modified 22 June 2026), section 4.2: "Groq is not permitted to use Inputs or Outputs for training or fine-tuning any AI Model Services". **Retention:** Groq's "Your Data" page: "By default, Groq does not retain customer data for inference requests"; abuse and reliability logs "are retained for up to 30 days"; stored in Google Cloud in the United States. **Gap:** Zero Data Retention (a setting in Groq's console) not yet switched on; the DPA not yet read | [Services Agreement](https://console.groq.com/docs/legal/services-agreement), [Your Data](https://console.groq.com/docs/your-data), `src/privacy/privacy.ts` |
+| Two-factor sign-in for staff accounts? | **Gap:** not built (no two-factor in the sign-in code yet). The founder answered "han" in the rehearsal; the code says no, so this stays a Gap until it is built | `src/auth/better-auth.ts` |
 | Secrets management? | Secrets only in Cloudflare's secret store and the founder's local `.env`, never in the repo; one leaked credential rotated (16 Dec) | `venture/product/docs/deploy.md` |
 | Vulnerability scanning? | `npm audit` before each deploy (0 high or critical in production dependencies) | `docs/deploy.md` |
-| Incident response? | **Gap:** no written steps or contact | — |
+| Incident response? | **Gap:** no written steps yet. The founder's answer in the rehearsal: tell the affected shop within 1 hour of finding a leak (her words "1 ghantay me"); not yet written as a procedure | — |
 | Pen test or certification? | No | — |
