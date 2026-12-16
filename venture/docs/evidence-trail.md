@@ -12,4 +12,5 @@
 | 16 Dec | Shops will pay | 1 shop paid Rs 500 | Price kept as a pilot price; cost recounted | [payments](../evidence/payments/payments.md), [cost recount](cost-recount-16dec.md) |
 | Step 41 (16 Dec) | Referral will bring shops | no referral yet | Channel chosen (shop-to-shop); automation deferred, experiments by hand | [channel.md](channel.md) |
 | Step 42, Launch gate (16 Dec) | — | load test, drill, founder audit, channel experiments not done | **Stay in Launch** (co-founder's reading; her decision ⏳) | [launch-gate.md](launch-gate.md) |
+| 17 Dec (staging) | The product works inside Claude and ChatGPT | ChatGPT: 4 of 4 checks passed, entry left pending, dashboard shown; Claude: 3 checks passed, confirm link not yet tried | Recorded; confirm-link test next | [universal-ai-application.md](universal-ai-application.md), [deploy.md](../product/docs/deploy.md) |
 | Step 51 | — | see the Scale gate | ⏳ | [scale-gate.md](scale-gate.md) |
