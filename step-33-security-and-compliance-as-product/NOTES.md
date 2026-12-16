@@ -29,3 +29,5 @@ Then: `security-page.md`, `subprocessors.md`, `questionnaire.md`, the deploy.md 
 ## Procurement rehearsal (talk it through)
 
 1. *Co-founder as an accountant's purchase officer:* "If one of my clients leaves and asks for all their data, in how many days and in what form?" **Her answer:** "mai 7 days me file ki shakal me dungi".
+2. *Follow-up:* "Which file (Excel, CSV or PDF)? Only the balance, or every entry with its date? The product doesn't export yet, so who makes the file? And if 20 clients ask at once, still 7 days?" **Her answer:** "csv behter rahegi / entry tareekh balance sub / file script se banti rahegi hr client ki / ji 7 din is enough".
+   - *Co-founder's honest check:* CSV with every entry, date and balance is a strong answer. But no export script exists yet, so today the file would be made by hand; this is listed as a gap in `questionnaire.md`, not as a feature.

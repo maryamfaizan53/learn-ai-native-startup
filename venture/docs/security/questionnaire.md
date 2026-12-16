@@ -9,7 +9,7 @@
 | Access reviews? | Yes, monthly to each owner | `src/audit/access-review.ts`, `test/audit/` |
 | Audit logging? | Yes for sign-ins, access changes, approvals and admin actions (owner-only, append-only); actions on the books in the door's records. **Gap:** who changed a role | `migrations/014_audit.sql`, `test/audit/` |
 | Data retention and deletion? | Yes, per data class, daily job; whole-company deletion with lineage. **Gap:** legal period for books to be confirmed | `migrations/015_retention.sql`, `test/retention/`, `test/cross-tenant/deletion.test.ts` |
-| Data export for the customer? | **Gap** (by hand on request) | — |
+| Data export for the customer? | **Gap.** Promise: a CSV with every entry, its date and the balance, within 7 days of the request. Made by hand until an export script exists | — |
 | Encryption in transit? | Yes (TLS) | `sslmode=require`; HTTPS on Workers |
 | Encryption at rest? | **Gap:** relies on the providers; their statements not yet linked | `subprocessors.md` |
 | Backups and restore? | Neon point-in-time restore, 6 hours | Neon project settings |
