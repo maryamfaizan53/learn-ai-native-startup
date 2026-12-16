@@ -3,6 +3,7 @@
 // fresh state -> controls -> decision recorded (refusals too) -> intent before any side effect -> port.
 // It follows the DSoR specification's section 21 ideas; it is not a conformance claim.
 // Proposals, decisions and replies live in a DoorStore (Neon in production), so a restart loses nothing.
+import { matchWithRules, type NameRules } from "../udhaar/name-tool.ts";
 import { fromPaisa, rupees, toPaisa } from "../money.ts";
 import { matchName } from "../udhaar/names.ts";
 import { batchIdOf, parseOpeningBalances } from "../import/opening-balances.ts";
@@ -23,7 +24,13 @@ export const karachiDate = (at: Date) => new Date(at.getTime() + 5 * 3600 * 1000
 /** Step 37: may this company start new work? Throws (any error) when not; the door logs it as a refusal. */
 export type PaidGate = (ctx: TenantContext, today: string) => Promise<unknown>;
 
-export function createDoor(opts: { port: UdhaarPort; authority: Authority; store?: DoorStore; now?: () => Date; paid?: PaidGate }) {
+/** Step 43: told what the owner did with each answered proposal, to record as experience. Never blocks the answer. */
+export type ExperienceSink = (ctx: TenantContext, e: { id: string; name: string; kind: string; amount: string; match: { kind: "exact" | "similar" | "none"; name?: string }; answer: "yes" | "no" | "new_customer"; release?: number }) => Promise<void>;
+
+/** Step 44: the shop's name rules for one assignment (the released ones, or the canary's for about one in ten). */
+export type NameRulesSource = { rulesFor(ctx: TenantContext, key: string): Promise<{ version: number; rules: NameRules }> };
+
+export function createDoor(opts: { port: UdhaarPort; authority: Authority; store?: DoorStore; now?: () => Date; paid?: PaidGate; experience?: ExperienceSink; names?: NameRulesSource }) {
   const { port, authority } = opts;
   const store = opts.store ?? createMemoryDoorStore();
   const now = opts.now ?? (() => new Date());
@@ -66,7 +73,9 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
       }
       const seen = await store.getByMessage(ctx, input.messageId); // idempotency: same message, same proposal
       if (seen) return describe(seen);
-      const match = matchName(input.customerName, await port.listCustomers(ctx)); // fresh state
+      const customers = await port.listCustomers(ctx); // fresh state
+      // Step 44: the typed name tool with the shop's own rules when a release exists; no model either way.
+      const match = opts.names ? matchWithRules(input.customerName, customers, (await opts.names.rulesFor(ctx, input.messageId)).rules) : matchName(input.customerName, customers);
       const p: StoredProposal = { id: `${ctx.companyId}:${input.messageId}`, messageId: input.messageId, name: input.customerName.trim(), kind: input.kind, amount, match, state: "pending" };
       if (!(await store.putProposal(ctx, p))) return describe((await store.getByMessage(ctx, input.messageId))!);
       await log(ctx, { operation: "propose_udhaar", outcome: "allowed", ref: p.id });
@@ -83,9 +92,17 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
       if (p.state === "posted") return { status: "already_posted" as const };
       if (p.state === "unknown") return { status: "OUTCOME_UNKNOWN" as const }; // a person settles it, never a retry
       if (p.state === "discarded") return { status: "discarded" as const };
+      const learn = async () => {
+        if (!opts.experience) return;
+        const match = p.match.kind === "new" ? { kind: "none" as const } : { kind: p.match.kind, name: (p.match as { name?: string }).name };
+        const release = opts.names ? (await opts.names.rulesFor(ctx, p.messageId)).version : undefined;
+        try { await opts.experience(ctx, { id: p.id, name: p.name, kind: p.kind, amount: p.amount, match, answer: input.answer, release }); }
+        catch (e) { console.error("experience record failed", (e as Error).message); } // a lesson log never blocks the books
+      };
       if (input.answer === "no") {
         await store.setState(ctx, p.id, "discarded");
         await log(ctx, { operation: "confirm_udhaar", outcome: "discarded", ref: p.id });
+        await learn();
         return { status: "discarded" as const };
       }
       await log(ctx, { operation: "confirm_udhaar", outcome: "intent", ref: p.id }); // intent before any side effect
@@ -97,8 +114,13 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
         const r = await port.postMovement(ctx, { key: p.messageId, customerId, kind: p.kind, amount: p.amount, currency: "PKR", at: now().toISOString() });
         await store.setState(ctx, p.id, "posted");
         await log(ctx, { operation: "confirm_udhaar", outcome: r.status === "posted" ? "posted" : "duplicate", ref: p.id });
+        if (r.status === "posted") await learn();
         return { status: r.status === "posted" ? ("posted" as const) : ("already_posted" as const) };
-      } catch {
+      } catch (e) {
+        if ((e as { nothingPosted?: boolean })?.nothingPosted) { // the books said "not now" before posting anything
+          await log(ctx, { operation: "confirm_udhaar", outcome: "refused", reason: (e as Error).message.slice(0, 200), ref: p.id });
+          throw new Refused((e as Error).message);
+        }
         await store.setState(ctx, p.id, "unknown");
         await log(ctx, { operation: "confirm_udhaar", outcome: "outcome_unknown", ref: p.id });
         return { status: "OUTCOME_UNKNOWN" as const };

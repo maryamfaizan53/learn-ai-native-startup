@@ -40,9 +40,22 @@ const PLAN: Plan[] = [
   { store: "whatsapp_rate", count: "SELECT count(*) FROM whatsapp_rate WHERE wa_id IN (SELECT wa_id FROM whatsapp_links WHERE company_id = $1)", run: "DELETE FROM whatsapp_rate WHERE wa_id IN (SELECT wa_id FROM whatsapp_links WHERE company_id = $1)", action: "deleted", note: "rate counters of the company's linked numbers" },
   { store: "whatsapp_link_codes", count: "SELECT count(*) FROM whatsapp_link_codes WHERE company_id = $1", run: "DELETE FROM whatsapp_link_codes WHERE company_id = $1", action: "deleted" },
   { store: "whatsapp_links", count: "SELECT count(*) FROM whatsapp_links WHERE company_id = $1", run: "DELETE FROM whatsapp_links WHERE company_id = $1", action: "deleted", note: "phone numbers unlinked" },
+  // Step 43: what the worker learned about this shop (memory first: it points at its candidate).
+  // Step 45: the shop's QuickBooks connection (sealed tokens). Its books in QuickBooks are the shop's own and stay there.
+  { store: "vendor_connections", count: "SELECT count(*) FROM vendor_connections WHERE company_id = $1", run: "DELETE FROM vendor_connections WHERE company_id = $1", action: "deleted", note: "the shop should also disconnect Ledger Desk in QuickBooks; its QuickBooks records are its own" },
+  { store: "name_releases", count: "SELECT count(*) FROM name_releases WHERE company_id = $1", run: "DELETE FROM name_releases WHERE company_id = $1", action: "deleted" },
+  { store: "dream_runs", count: "SELECT count(*) FROM dream_runs WHERE company_id = $1", run: "DELETE FROM dream_runs WHERE company_id = $1", action: "deleted" },
+  { store: "memory", count: "SELECT count(*) FROM memory WHERE company_id = $1", run: "DELETE FROM memory WHERE company_id = $1", action: "deleted" },
+  { store: "lesson_candidates", count: "SELECT count(*) FROM lesson_candidates WHERE company_id = $1", run: "DELETE FROM lesson_candidates WHERE company_id = $1", action: "deleted" },
+  { store: "experience", count: "SELECT count(*) FROM experience WHERE company_id = $1", run: "DELETE FROM experience WHERE company_id = $1", action: "deleted" },
+  // Step 40: AI-app connections to this shop (OAuth tokens and consents, tied to the shop by "referenceId").
+  { store: "auth: AI-app tokens for this company", count: `SELECT (SELECT count(*) FROM "oauthAccessToken" WHERE "referenceId" = $1) + (SELECT count(*) FROM "oauthRefreshToken" WHERE "referenceId" = $1)`,
+    run: `WITH a AS (DELETE FROM "oauthAccessToken" WHERE "referenceId" = $1) DELETE FROM "oauthRefreshToken" WHERE "referenceId" = $1`, action: "deleted", note: "the AI apps' connections stop working at once" },
+  { store: "auth: AI-app consents for this company", count: `SELECT count(*) FROM "oauthConsent" WHERE "referenceId" = $1`, run: `DELETE FROM "oauthConsent" WHERE "referenceId" = $1`, action: "deleted" },
   // Better Auth: people who belong to no other company are deleted with their sessions and accounts (cascade).
   { store: "auth: users only in this company", count: `SELECT count(*) FROM "user" u WHERE EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" = $1) AND NOT EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" <> $1)`,
     run: `DELETE FROM "user" u WHERE EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" = $1) AND NOT EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" <> $1)`, action: "deleted", note: "with their sessions and sign-in accounts" },
+  { store: "auth: SSO provider for this company", count: `SELECT count(*) FROM "ssoProvider" WHERE "organizationId" = $1`, run: `DELETE FROM "ssoProvider" WHERE "organizationId" = $1`, action: "deleted" },
   { store: "auth: organization, members, invitations", count: `SELECT count(*) FROM organization WHERE id = $1`, run: `DELETE FROM organization WHERE id = $1`, action: "deleted" },
 ];
 
@@ -81,6 +94,22 @@ export async function deleteCompany(q: Query, companyId: string, requestId: stri
   const leftovers = out.filter((r) => (r.action === "deleted" || r.action === "erased") && r.rowsAfter !== 0);
   if (leftovers.length) throw new Error(`verification failed: ${leftovers.map((r) => r.store).join(", ")} still hold rows`); // rolls the whole deletion back
   return out;
+}
+
+/** Step 47: the stores a sandbox reset empties (the books and what was learned from them; never auth, audit or billing). */
+const SANDBOX_STORES = new Set(["udhaar_movements", "customers", "udhaar_proposals", "door_replies", "door_decisions", "outbox", "processed_events",
+  "owner_messages", "experience", "memory", "lesson_candidates", "name_releases", "dream_runs"]);
+
+/** Empties a made-up SANDBOX company's books. Refused unless the company's slug starts with "sandbox-". */
+export async function resetSandboxBooks(q: Query, companyId: string): Promise<number> {
+  const org = (await q(`SELECT slug FROM organization WHERE id = $1`, [companyId])).rows[0];
+  if (!org || !String(org.slug).startsWith("sandbox-")) throw new Error("not a sandbox company: refused");
+  let removed = 0;
+  for (const p of PLAN.filter((x) => SANDBOX_STORES.has(x.store) && x.run)) {
+    removed += n(await q(p.count, [companyId]));
+    await q(p.run!, [companyId]);
+  }
+  return removed;
 }
 
 /** The members of a company, read BEFORE the deletion, so their conversations can be deleted afterwards. */

@@ -1,5 +1,7 @@
 # Customer setup (draft, step 40)
 
+> Corrected on 16 Dec 2026: the first version said Claude opens our sign-in, but the server had no OAuth sign-in yet, so Claude asked for an API key. The OAuth sign-in (Better Auth's MCP plugin) was then built and tested; it is live only after the staging and production deploys in `product/docs/deploy.md`.
+
 How one shop connects Ledger Desk to an AI app. To be walked through with a made-up shop by the founder (with screenshots); not yet walked through.
 
 ## Before: the shop already exists
@@ -10,8 +12,11 @@ The owner signed up on Ledger Desk (step 20) and their shop is active. Only the 
 
 1. In Claude, open Settings, then Connectors, then add a custom connector.
 2. Paste `https://ledger-desk-prod.kiryana-ai.workers.dev/mcp`.
-3. Claude opens Ledger Desk's sign-in. The owner signs in with their Ledger Desk email and password.
-4. Try: "Aaj ki list dikhao" or "Kis par kitna udhaar hai?"
+3. Leave the "OAuth Client ID" and "OAuth Client Secret" boxes (under advanced settings) **empty**. Never paste a password, token or key there: Claude registers itself with Ledger Desk.
+4. Click Connect. Claude opens Ledger Desk's own sign-in page in the browser. The owner signs in with their Ledger Desk email and password.
+5. A person in two or more shops is asked which shop; the connection uses that one shop only.
+6. Ledger Desk's page says what the app may do (read balances, the list and the dashboard; propose entries the owner confirms). The owner clicks Allow.
+7. Try: "Aaj ki list dikhao" or "Kis par kitna udhaar hai?"
 
 On a Claude Team or Enterprise plan, an organization owner may have to allow custom connectors first; that is the shop's choice, in their Claude admin settings.
 

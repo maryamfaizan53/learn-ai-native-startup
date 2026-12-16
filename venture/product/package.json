@@ -23,7 +23,9 @@
     "export-books": "node --env-file-if-exists=.env --experimental-strip-types scripts/export-books.ts",
     "summaries": "node --env-file-if-exists=.env --experimental-strip-types scripts/summaries.ts",
     "migrate": "node --env-file-if-exists=.env --experimental-strip-types scripts/migrate.ts",
-    "build:skills": "node scripts/build-skills.mjs"
+    "build:skills": "node scripts/build-skills.mjs",
+    "dream-qualify": "node --env-file-if-exists=.env --experimental-strip-types scripts/dream-qualify.ts",
+    "qbo-sandbox": "node --env-file-if-exists=.env --experimental-strip-types scripts/qbo-sandbox.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261210.1",
@@ -35,6 +37,9 @@
     "wrangler": "^4.173.1"
   },
   "dependencies": {
+    "@better-auth/mcp": "^1.7.30",
+    "@better-auth/oauth-provider": "^1.7.30",
+    "@better-auth/sso": "^1.7.30",
     "@earendil-works/pi-ai": "1.8",
     "@earendil-works/pi-durable": "1.8",
     "@modelcontextprotocol/client": "^2.4.0",

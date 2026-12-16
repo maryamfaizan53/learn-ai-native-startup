@@ -31,7 +31,20 @@ import { createNeonAuthority } from "../tenant/authority-neon.ts";
 import { createAuditLog } from "../audit/audit.ts";
 import { runAccessReview } from "../audit/access-review.ts";
 import { conversationExpired, conversationExpiresAt, runRetention } from "../retention/retention.ts";
-import { betterAuthSessions, createAuth } from "../auth/better-auth.ts";
+import { betterAuthSessions, createAuth, mcpResource } from "../auth/better-auth.ts";
+import { requireMcpAuth } from "@better-auth/mcp";
+import { createLearningStore, outcomeOf } from "../learning/learning.ts";
+import type { ExperienceSink } from "../dsor/door.ts";
+import { lessonsRoute } from "../learning/admin.ts";
+import { createReleaseStore } from "../learning/release.ts";
+import { learningRun, type MeteredComplete } from "../learning/run.ts";
+import { createQuickBooksUdhaarPort } from "../dsor/quickbooks.ts";
+import { createNeonEvents, createQboConnections, createRoutedUdhaarPort } from "../dsor/qbo-connections.ts";
+import { intuitAuthorizeUrl, intuitExchange, intuitRefresh, qboFetchHttp } from "../dsor/qbo-http.ts";
+import { qboConnectRoute } from "../dsor/qbo-connect-route.ts";
+import { dailyCount, monthlyFinance, type Escalation } from "../ops/internal-workers.ts";
+import { resetSandbox } from "../ops/sandbox.ts";
+import { chooseShopPage, consentPage, signInPage } from "../auth/oauth-pages.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
 import { poolTracker } from "../db/with-db.ts";
@@ -47,7 +60,7 @@ import type { TenantDb } from "../db/types.ts";
 import { createMcpHandler } from "agents/mcp/server";
 import { buildMcpServer } from "../mcp/server.ts";
 import { createPrivacy, PrivacyUnavailable } from "../privacy/privacy.ts";
-import { resolveTenant, type Tenant } from "../tenant/tenant.ts";
+import { resolveTenant, tenantFromAccessToken, type Tenant } from "../tenant/tenant.ts";
 import { createNeonConnectRules, mayConnect } from "../tenant/connect-rules.ts";
 import { createNeonShopRulesStore } from "../skills/shop-rules.ts";
 import { createOutreachStore } from "../outreach/outreach.ts";
@@ -93,6 +106,14 @@ export interface Env {
   CONVERSATION: DurableObjectNamespace<Conversation>;
   DATABASE_URL: string; // Neon dev branch, a secret (wrangler secret put), never in a file
   GROQ_API_KEY: string; // read by pi-ai from process.env (nodejs_compat)
+  DREAM?: Workflow<{ companyId: string; day: string }>; // step 43: weekly learning (optional until its binding is deployed)
+  DREAM_MODEL_ID?: string;
+  // Step 45: QuickBooks Online (all four set, or the adapter stays off and every shop uses native-neon)
+  INTUIT_CLIENT_ID?: string;
+  INTUIT_CLIENT_SECRET?: string;
+  QBO_SEAL_KEY?: string;
+  QBO_ENV?: "sandbox" | "production";
+  JUDGE_MODEL_ID?: string;
   MODEL_ID: string; // e.g. openai/gpt-oss-120b
   UDHAAR_CLOSE: Workflow<CloseParams>;
   MORNING_REMINDER: Workflow<{ companyId: string; day: string }>;
@@ -115,6 +136,10 @@ export interface Env {
   WHATSAPP_OUTREACH_TEMPLATE?: string;
   /** Step 42: the founder's own WhatsApp number for the weekly brief, a SECRET. Unset: the brief is only logged. */
   FOUNDER_WA_ID?: string;
+  PARTNER_WA_ID?: string; // step 46: escalations for the founding partner; without it they go to the founder, marked so
+  SANDBOX_COMPANY_ID?: string; // step 47: the made-up "sandbox-" shop prospects try; reset nightly
+  SANDBOX_OWNER_ID?: string;
+  USD_TO_PKR?: string; // step 46: the rate the founder sets for the monthly finance report
   SIGNUP_ALLOWLIST?: string; // step 24 F5: pilot owners' emails, comma-separated, a SECRET (never in the repo)
   MCP_SEAL_KEY: string;
   ADMIN_TOKEN?: string; // step 30: founder-only deletion of conversations; a secret, 32+ characters; unset = route off // step 23: seals confirmation state; 32+ characters, a secret
@@ -189,6 +214,49 @@ async function sendOutreachTemplate(env: Env, to: string, template: string) {
   if (!r.ok) throw new Error(`whatsapp template send failed: ${r.status}`);
 }
 
+/** Step 45: the udhaar port for this request: native-neon, or per company QuickBooks once that shop switched it on. */
+function qboConfigured(env: Env) {
+  return !!(env.INTUIT_CLIENT_ID && env.INTUIT_CLIENT_SECRET && env.QBO_SEAL_KEY && env.QBO_SEAL_KEY.length >= 32);
+}
+function qboConnectionsFor(env: Env, db: ReturnType<typeof neonTenantDb>) {
+  return createQboConnections(db, { sealKey: env.QBO_SEAL_KEY!, refresh: intuitRefresh(env.INTUIT_CLIENT_ID!, env.INTUIT_CLIENT_SECRET!) });
+}
+function udhaarPortFor(env: Env, db: ReturnType<typeof neonTenantDb>) {
+  const native = createNativeNeonUdhaarPort(db);
+  if (!qboConfigured(env)) return native;
+  const connections = qboConnectionsFor(env, db);
+  const quickbooks = createQuickBooksUdhaarPort({ connections: connections.source(), http: qboFetchHttp(env.QBO_ENV ?? "sandbox"), events: createNeonEvents(db, native) });
+  return createRoutedUdhaarPort({ "native-neon": native, quickbooks }, (c) => connections.adapterOf(c));
+}
+
+/** Step 43: each answered proposal becomes one row of the company's experience (inside its own tenant transaction). */
+function experienceSink(db: ReturnType<typeof neonTenantDb>): ExperienceSink {
+  const store = createLearningStore(db);
+  return async (ctx, e) => {
+    const { outcome, correction } = outcomeOf(e.match, e.answer);
+    await store.recordExperience(ctx, { id: e.id, kind: "udhaar_proposal", input: { name: e.name, kind: e.kind, amount: e.amount, match: e.match }, outcome, correction, release: e.release });
+  };
+}
+
+/** Step 43: one model call through Groq's OpenAI-compatible API (the key is a Worker secret). */
+function groqComplete(env: Env): MeteredComplete {
+  return async (model, system, user) => {
+    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.GROQ_API_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({ model, temperature: 0, max_tokens: 400, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
+    });
+    if (!r.ok) throw new Error(`model call failed: ${r.status}`);
+    const j = (await r.json()) as any;
+    return { text: j.choices?.[0]?.message?.content ?? "", inputTokens: j.usage?.prompt_tokens ?? 0, outputTokens: j.usage?.completion_tokens ?? 0 };
+  };
+}
+
+/** Step 43: the models the weekly learning run uses. The proposer is the cheapest that passed the qualifying eval. */
+export function learningModels(env: Pick<Env, "MODEL_ID"> & { DREAM_MODEL_ID?: string; JUDGE_MODEL_ID?: string }) {
+  return { proposer: env.DREAM_MODEL_ID ?? "llama-3.1-8b-instant", worker: env.MODEL_ID, judge: env.JUDGE_MODEL_ID ?? "llama-3.3-70b-versatile" };
+}
+
 /** Step 42: the weekly brief's inputs, read as the database owner across shops (counts only leave this function). */
 async function buildWeeklyBrief(env: Env, weekStart: string) {
   return withOwnerQuery(env, async (q) => {
@@ -202,12 +270,56 @@ async function buildWeeklyBrief(env: Env, weekStart: string) {
   });
 }
 
+/** Step 46: the daily count's inputs, read as the database owner across shops (only counts leave this function). */
+async function buildDailyCount(env: Env, day: string, now: Date) {
+  return withOwnerQuery(env, async (q) => {
+    const start = new Date(Date.parse(`${day}T04:00:00+05:00`)).toISOString(); // the business day starts at 4 AM Karachi
+    const rows = (await q(`SELECT o.id AS company_id,
+        count(p.*) FILTER (WHERE p.created_at >= $1)::int AS proposed,
+        count(p.*) FILTER (WHERE p.created_at >= $1 AND p.state = 'posted')::int AS posted,
+        count(p.*) FILTER (WHERE p.state = 'pending' AND p.created_at < $2)::int AS waiting,
+        count(p.*) FILTER (WHERE p.state = 'unknown')::int AS unknown,
+        max(p.created_at) AS last_at
+      FROM organization o LEFT JOIN udhaar_proposals p ON p.company_id = o.id GROUP BY o.id`, [start, new Date(now.getTime() - 86400_000).toISOString()])).rows;
+    return dailyCount(day, rows.map((r: any) => ({ companyId: r.company_id, proposed: r.proposed, posted: r.posted, waitingOver24h: r.waiting, unknown: r.unknown, lastEntryAt: r.last_at ? new Date(r.last_at).toISOString() : null })), now);
+  });
+}
+
+/** Step 46: the monthly finance report's inputs for the month that just ended (counts and sums only). */
+async function buildMonthlyFinance(env: Env, month: string) {
+  return withOwnerQuery(env, async (q) => {
+    const from = `${month}-01T00:00:00+05:00`;
+    const rows = (await q(`SELECT o.id AS company_id,
+        coalesce((SELECT sum(amount) FROM payments x WHERE x.company_id = o.id AND x.paid_at >= $1::timestamptz AND x.paid_at < ($1::timestamptz + interval '1 month')), 0)::text AS paid,
+        coalesce((SELECT sum(cost_usd) FROM usage_events u WHERE u.company_id = o.id AND u.created_at >= $1::timestamptz AND u.created_at < ($1::timestamptz + interval '1 month')), 0)::float8 AS cost,
+        (SELECT count(*) FROM usage_events u WHERE u.company_id = o.id AND u.kind = 'entry' AND u.created_at >= $1::timestamptz AND u.created_at < ($1::timestamptz + interval '1 month'))::int AS entries,
+        (SELECT b.paid_until FROM billing_accounts b WHERE b.company_id = o.id) AS paid_until,
+        EXISTS (SELECT 1 FROM payments x WHERE x.company_id = o.id) AS ever_paid
+      FROM organization o`, [from])).rows;
+    return monthlyFinance(month, rows.map((r: any) => ({ companyId: r.company_id, paid: Number(r.paid).toFixed(2), costUsd: Number(r.cost), entries: r.entries,
+      plan: r.paid_until ? (r.ever_paid ? "paid" : "pilot") : "none" })), Number(env.USD_TO_PKR ?? "0"));
+  });
+}
+
+/** Step 46: sends a report to the founder, and each escalation to the person its contract names (by role). */
+async function deliverReport(env: Env, at: string, report: { text: string; escalations: Escalation[] }) {
+  console.log(JSON.stringify({ at, escalations: report.escalations.length }));
+  const send = (to: string | undefined, text: string) => (to ? sendWhatsApp(env, to, text).catch((e) => console.log(JSON.stringify({ at, sent: false, error: String(e) }))) : undefined);
+  await send(env.FOUNDER_WA_ID, report.text);
+  const forPartner = report.escalations.filter((e) => e.to === "founding_partner");
+  if (forPartner.length) {
+    const text = `Ledger Desk: ${forPartner.map((e) => e.reason).join("; ")}`;
+    if (env.PARTNER_WA_ID) await send(env.PARTNER_WA_ID, text);
+    else await send(env.FOUNDER_WA_ID, `(for the founding partner, no number set) ${text}`);
+  }
+}
+
 /** Month-end udhaar close (founder's choice 2-d). Started by the Cron below with a stable id. */
 export class UdhaarClose extends WorkflowEntrypoint<Env, CloseParams> {
   async run(event: Readonly<WorkflowEvent<CloseParams>>, step: WorkflowStep) {
     const db = neonTenantDb(this.env.DATABASE_URL);
     const authority = authorityFor(db);
-    const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+    const door = createDoor({ port: udhaarPortFor(this.env, db), store: createNeonDoorStore(db), authority });
     const env = this.env;
     // The owner confirms through a signed link (step 20). Minted once inside the step, so a replay reuses it.
     const approvalLink = async (companyId: string, instanceId: string) => {
@@ -236,11 +348,29 @@ export class MorningReminder extends WorkflowEntrypoint<Env, { companyId: string
   }
 }
 
+/**
+ * Step 43: the weekly learning run for one company (Dream, then the gate). Candidate ids are dated and inserted with
+ * ON CONFLICT DO NOTHING, so a retried step proposes nothing twice. It never writes memory: a person approves.
+ */
+export class Dream extends WorkflowEntrypoint<Env, { companyId: string; day: string }> {
+  async run(event: Readonly<WorkflowEvent<{ companyId: string; day: string }>>, step: WorkflowStep) {
+    return step.do("learn", { retries: { limit: 1, delay: "1 minute" }, timeout: "10 minutes" }, async () => {
+      const db = neonTenantDb(this.env.DATABASE_URL);
+      try {
+        const ctx = { companyId: event.payload.companyId, userId: "system:dream" };
+        return await learningRun(ctx, { learning: createLearningStore(db), releases: createReleaseStore(db), complete: groqComplete(this.env) }, learningModels(this.env as any), event.payload.day);
+      } finally {
+        await db.end(); // D1
+      }
+    });
+  }
+}
+
 /** The end-of-day list: queued once per shop and day in owner_messages; read through the door as the system. */
 async function dailyListFor(env: Env, companyId: string, day: string) {
   const db = neonTenantDb(env.DATABASE_URL);
   try {
-    return await runDailyList({ door: createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) }), notify: createNeonOwnerMessages(db).notify }, { companyId, day });
+    return await runDailyList({ door: createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority: authorityFor(db) }), notify: createNeonOwnerMessages(db).notify }, { companyId, day });
   } finally {
     await db.end(); // D1
   }
@@ -308,8 +438,8 @@ export class Conversation extends DurableObject<Env> {
     const models = createModels();
     models.setProvider(groqProvider());
     const db = neonTenantDb(this.env.DATABASE_URL);
-    const port = createNativeNeonUdhaarPort(db);
-    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db) });
+    const port = udhaarPortFor(this.env, db);
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
     this.#ctx = tenant;
     this.#worker = await openUdhaarWorker({
       storage: await openDurableObjectSqliteStorage(this.ctx.storage),
@@ -465,7 +595,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     if (url.pathname === "/admin/export") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+      const door = createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority });
       const audit = createAuditLog(db, authority);
       return exportRoute(env.ADMIN_TOKEN, (companyId) => door.exportBooks({ companyId, userId: EXPORT_IDENTITY }),
         (companyId, detail) => audit.record({ companyId, actor: "founder:admin" }, "export", detail), req);
@@ -475,6 +605,16 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 32) return new Response("not found", { status: 404 });
       if (req.method !== "POST" || !(await sameSecret(req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "", env.ADMIN_TOKEN))) return new Response("refused", { status: 401 });
       return new Response((await buildWeeklyBrief(env, lastWeekStart(new Date()))).text, { headers: { "content-type": "text/plain; charset=utf-8" } });
+    }
+    if (url.pathname === "/admin/lessons") {
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const audit = createAuditLog(db, authorityFor(db));
+      return lessonsRoute(env.ADMIN_TOKEN, {
+        store: () => createLearningStore(db),
+        audit: (companyId, detail) => audit.record({ companyId, actor: "founder:admin" }, "approval", detail),
+        runNow: (companyId, day) => learningRun({ companyId, userId: "system:dream" }, { learning: createLearningStore(db), releases: createReleaseStore(db), complete: groqComplete(env) }, learningModels(env as any), day),
+        releases: () => createReleaseStore(db),
+      }, req);
     }
     if (url.pathname === "/admin/outreach") {
       return withOwnerQuery(env, (q) => outreachRoute(env.ADMIN_TOKEN, () => createOutreachStore(q), req));
@@ -492,18 +632,58 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     if (url.pathname.startsWith("/api/v1/")) {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db) });
+      const door = createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
       return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority), connectRules: createNeonConnectRules(db) }, req);
     }
+    // Step 40: OAuth discovery for AI apps (RFC 9728 protected-resource metadata, RFC 8414 server metadata) and the
+    // three small pages of the connect flow. Better Auth's plugins answer the /.well-known paths themselves.
+    if (url.pathname.startsWith("/.well-known/oauth-protected-resource") || url.pathname.startsWith("/.well-known/oauth-authorization-server") || url.pathname.startsWith("/.well-known/openid-configuration"))
+      return pools.track(createAuth(env)).handler(req);
+    if (url.pathname.startsWith("/connect/quickbooks")) {
+      if (!qboConfigured(env)) return new Response("not found", { status: 404 });
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const authority = authorityFor(db);
+      const connections = qboConnectionsFor(env, db);
+      const audit = createAuditLog(db, authority);
+      const redirectUri = `${env.BETTER_AUTH_URL}/connect/quickbooks/callback`;
+      return qboConnectRoute({
+        tenant: (r) => resolveTenant(betterAuthSessions(pools.track(createAuth(env))), authority, r),
+        secret: env.APPROVAL_LINK_SECRET,
+        clientId: env.INTUIT_CLIENT_ID!,
+        redirectUri,
+        authorizeUrl: (state) => intuitAuthorizeUrl(env.INTUIT_CLIENT_ID!, redirectUri, state),
+        exchange: (code) => intuitExchange(env.INTUIT_CLIENT_ID!, env.INTUIT_CLIENT_SECRET!, code, redirectUri),
+        save: (t, c) => connections.save(t.ctx, c),
+        activate: (t, itemId) => connections.activate(t.ctx, itemId),
+        audit: (t, detail) => audit.record({ companyId: t.ctx.companyId, actor: t.ctx.userId }, "approval", detail),
+      }, req);
+    }
+    if (req.method === "GET" && url.pathname === "/sign-in") return signInPage();
+    if (req.method === "GET" && url.pathname === "/consent") return consentPage();
+    if (req.method === "GET" && url.pathname === "/choose-shop") return chooseShopPage();
     if (url.pathname === "/mcp") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const t = await resolveTenant(betterAuthSessions(pools.track(createAuth(env))), authority, req);
-      if (!t.ok) return new Response(t.reason, { status: t.status, headers: t.status === 401 ? { "www-authenticate": "Bearer" } : {} });
+      const auth = pools.track(createAuth(env));
+      const session = await resolveTenant(betterAuthSessions(auth), authority, req);
+      if (session.ok) return serveMcp(session.tenant, req);
+      if (session.status === 403) return new Response(session.reason, { status: 403 });
+      // No Better Auth session: an AI app's OAuth access token, verified against our own keys, issuer and audience.
+      // Without one, the 401 names our protected-resource metadata so Claude or ChatGPT can start the sign-in.
+      return requireMcpAuth(auth, async (r, claims) => {
+        const t = await tenantFromAccessToken(authority, claims as { sub?: unknown; company_id?: unknown });
+        if (!t.ok) return new Response(t.reason, { status: t.status });
+        return serveMcp(t.tenant, r);
+      }, { resource: mcpResource(env) })(req);
+    }
+    async function serveMcp(tenant: Tenant, req: Request): Promise<Response> {
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const authority = authorityFor(db);
+      const t = { tenant };
       // Step 39 (founder's "11.a"): the shop's owner decides who may connect; the default is the owner only.
       if (!mayConnect(await createNeonConnectRules(db).rolesFor(t.tenant.ctx.companyId), t.tenant.role))
         return new Response("Your shop's owner has not allowed your role to connect Ledger Desk to an AI app.", { status: 403 });
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db) });
+      const door = createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
       const audit = createAuditLog(db, authority);
       const skills = {
         store: createNeonShopRulesStore(db),
@@ -537,8 +717,8 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         send: (to: string, text: string) => sendWhatsApp(env, to, text),
         allow: (waId: string, kind: "message" | "invite") => createNeonRateLimit(db, { message: DAILY_MESSAGES, invite: DAILY_INVITES })(waId, kind),
         balancesText: async (t: TenantContext) => {
-          const port = createNativeNeonUdhaarPort(db);
-    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db) });
+          const port = udhaarPortFor(env, db);
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
           const b = await door.balances(t); // the door re-checks the role
           return b.balances.map((x) => `${x.name}: Rs ${x.balance}`).join("\n") || "Koi udhaar baaki nahi.";
         },
@@ -603,6 +783,25 @@ export default {
       console.log(JSON.stringify({ at: "weekly-brief", activeShops: brief.thisWeek.activeShops, entries: brief.thisWeek.entries }));
       if (env.FOUNDER_WA_ID) await sendWhatsApp(env, env.FOUNDER_WA_ID, brief.text).catch((e) => console.log(JSON.stringify({ at: "weekly-brief", sent: false, error: String(e) })));
     }
+    // Step 46: the company's own workers. Daily count at 00:30 Karachi (for the day that ended), monthly finance
+    // on the 1st at 8 AM Karachi (for the month that ended). Both only read counts and message people.
+    if (controller.cron === "0,30 18,19 * * *" && at.getUTCHours() === 19 && at.getUTCMinutes() === 30) {
+      await deliverReport(env, "daily-count", await buildDailyCount(env, listDayFor(at), at)).catch((e) => console.log(JSON.stringify({ at: "daily-count", error: String(e) })));
+    }
+    if (controller.cron === "0,30 18,19 * * *" && at.getUTCHours() === 19 && at.getUTCMinutes() === 30 && env.SANDBOX_COMPANY_ID && env.SANDBOX_OWNER_ID) {
+      // Step 47: the sandbox shop goes back to the same made-up books every night (refused unless its slug is "sandbox-").
+      const db = neonTenantDb(env.DATABASE_URL);
+      try {
+        const owner = { companyId: env.SANDBOX_COMPANY_ID, userId: env.SANDBOX_OWNER_ID };
+        const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) });
+        const r = await withOwnerQuery(env, (q) => resetSandbox(q, door, owner, karachiDay(at)));
+        console.log(JSON.stringify({ at: "sandbox-reset", ...r }));
+      } catch (e) { console.log(JSON.stringify({ at: "sandbox-reset", error: String(e) })); } finally { await db.end(); }
+    }
+    if (controller.cron === "0 3 * * *" && karachiDay(at).endsWith("-01")) {
+      const d = new Date(Date.parse(`${karachiDay(at)}T00:00:00Z`) - 86400_000).toISOString().slice(0, 7);
+      await deliverReport(env, "monthly-finance", await buildMonthlyFinance(env, d)).catch((e) => console.log(JSON.stringify({ at: "monthly-finance", error: String(e) })));
+    }
     // Step 41: at 8 AM Karachi, send what the founder approved, as approved templates. Without the template's
     // name configured, nothing is sent (and staging has no Cron at all).
     if (controller.cron === "0 3 * * *" && env.WHATSAPP_OUTREACH_TEMPLATE) {
@@ -618,6 +817,8 @@ export default {
         await startOnce(env.UDHAAR_CLOSE, closeId(shop, period), { companyId: shop, period });
       }
       if (controller.cron === "0 3 * * *") await startOnce(env.MORNING_REMINDER, reminderId(shop, at), { companyId: shop, day: karachiDay(at) });
+      // Step 43: weekly learning on Mondays, one run per shop and week (the id makes a second start a no-op).
+      if (controller.cron === "0 3 * * *" && at.getUTCDay() === 1 && env.DREAM) await startOnce(env.DREAM, `dream-${shop}-${karachiDay(at)}`, { companyId: shop, day: karachiDay(at) });
       // Step 33: the monthly access review, on the 1st at 8 AM Karachi, for the month that is starting.
       if (controller.cron === "0 3 * * *" && karachiDay(at).endsWith("-01")) await accessReviewFor(env, shop, karachiDay(at).slice(0, 7));
       // Step 33: retention, every day at 8 AM Karachi (the founder's periods, fixed in migrations/015).

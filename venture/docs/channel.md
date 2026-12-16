@@ -24,3 +24,15 @@
 4. The funnel counts come from the tracker (`{"action":"funnel"}`), never from memory.
 
 Before anything is sent: Meta must approve the WhatsApp template (outside the 24-hour window free text is refused), and `WHATSAPP_OUTREACH_TEMPLATE` is set on production. Until then the Cron sends nothing.
+
+## Deferred on 16 Dec 2026 (founder's decision)
+
+The automated follow-ups wait. Ledger Desk's WhatsApp is still Meta's free **test number**, which can message only up to five recipients the founder adds herself, so it can't reach real neighbours. The founder does not want a second number now, and registering her personal number on the Cloud API would normally take it off the ordinary WhatsApp app (Meta's "coexistence" for WhatsApp Business app numbers may avoid that; availability in Pakistan not checked).
+
+- The template may be submitted on the test account, to test the flow on her own number only.
+- The three channel experiments run **by hand from the founder's own WhatsApp**, one line each below: date, channel, people reached, people interested, minutes spent. Counts only, no names or numbers.
+- A real number and the automated follow-ups are decided after a channel shows it works.
+
+| Date | Channel | Reached | Interested | Minutes | Note |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |

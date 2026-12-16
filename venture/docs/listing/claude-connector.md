@@ -21,6 +21,7 @@ Rules read by the co-founder on **16 Dec 2026** from [Connector pre-submission c
 | Not a money-transfer connector | Met: it records credit, it never moves money |
 | Test credentials for a **fully populated** account | To do: a made-up "Review Shop" in production with made-up customers, owner login created by her; never a real shop |
 | Public documentation | To do: one help page (can be `customer-setup.md` published) |
-| Tested in MCP Inspector and as a custom connector in Claude | To do (her screenshots) |
+| OAuth sign-in a client can discover (protected-resource metadata, dynamic client registration, PKCE) | Built 16 Dec with Better Auth's `@better-auth/mcp` plugin; tested end to end in `test/auth/oauth-flow.test.ts` (in PGlite, not yet against a real Claude) |
+| Tested in MCP Inspector and as a custom connector in Claude | To do (her screenshots, after the OAuth deploy) |
 
 Tenant isolation: the reviewers' account is a made-up shop; it can see only itself (forced row-level security, tested in CI).
