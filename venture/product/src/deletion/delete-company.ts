@@ -55,6 +55,7 @@ const PLAN: Plan[] = [
   // Better Auth: people who belong to no other company are deleted with their sessions and accounts (cascade).
   { store: "auth: users only in this company", count: `SELECT count(*) FROM "user" u WHERE EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" = $1) AND NOT EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" <> $1)`,
     run: `DELETE FROM "user" u WHERE EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" = $1) AND NOT EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" <> $1)`, action: "deleted", note: "with their sessions and sign-in accounts" },
+  { store: "auth: SSO provider for this company", count: `SELECT count(*) FROM "ssoProvider" WHERE "organizationId" = $1`, run: `DELETE FROM "ssoProvider" WHERE "organizationId" = $1`, action: "deleted" },
   { store: "auth: organization, members, invitations", count: `SELECT count(*) FROM organization WHERE id = $1`, run: `DELETE FROM organization WHERE id = $1`, action: "deleted" },
 ];
 
@@ -93,6 +94,22 @@ export async function deleteCompany(q: Query, companyId: string, requestId: stri
   const leftovers = out.filter((r) => (r.action === "deleted" || r.action === "erased") && r.rowsAfter !== 0);
   if (leftovers.length) throw new Error(`verification failed: ${leftovers.map((r) => r.store).join(", ")} still hold rows`); // rolls the whole deletion back
   return out;
+}
+
+/** Step 47: the stores a sandbox reset empties (the books and what was learned from them; never auth, audit or billing). */
+const SANDBOX_STORES = new Set(["udhaar_movements", "customers", "udhaar_proposals", "door_replies", "door_decisions", "outbox", "processed_events",
+  "owner_messages", "experience", "memory", "lesson_candidates", "name_releases", "dream_runs"]);
+
+/** Empties a made-up SANDBOX company's books. Refused unless the company's slug starts with "sandbox-". */
+export async function resetSandboxBooks(q: Query, companyId: string): Promise<number> {
+  const org = (await q(`SELECT slug FROM organization WHERE id = $1`, [companyId])).rows[0];
+  if (!org || !String(org.slug).startsWith("sandbox-")) throw new Error("not a sandbox company: refused");
+  let removed = 0;
+  for (const p of PLAN.filter((x) => SANDBOX_STORES.has(x.store) && x.run)) {
+    removed += n(await q(p.count, [companyId]));
+    await q(p.run!, [companyId]);
+  }
+  return removed;
 }
 
 /** The members of a company, read BEFORE the deletion, so their conversations can be deleted afterwards. */

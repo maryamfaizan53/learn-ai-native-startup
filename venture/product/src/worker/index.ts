@@ -43,6 +43,7 @@ import { createNeonEvents, createQboConnections, createRoutedUdhaarPort } from "
 import { intuitAuthorizeUrl, intuitExchange, intuitRefresh, qboFetchHttp } from "../dsor/qbo-http.ts";
 import { qboConnectRoute } from "../dsor/qbo-connect-route.ts";
 import { dailyCount, monthlyFinance, type Escalation } from "../ops/internal-workers.ts";
+import { resetSandbox } from "../ops/sandbox.ts";
 import { chooseShopPage, consentPage, signInPage } from "../auth/oauth-pages.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
@@ -136,6 +137,8 @@ export interface Env {
   /** Step 42: the founder's own WhatsApp number for the weekly brief, a SECRET. Unset: the brief is only logged. */
   FOUNDER_WA_ID?: string;
   PARTNER_WA_ID?: string; // step 46: escalations for the founding partner; without it they go to the founder, marked so
+  SANDBOX_COMPANY_ID?: string; // step 47: the made-up "sandbox-" shop prospects try; reset nightly
+  SANDBOX_OWNER_ID?: string;
   USD_TO_PKR?: string; // step 46: the rate the founder sets for the monthly finance report
   SIGNUP_ALLOWLIST?: string; // step 24 F5: pilot owners' emails, comma-separated, a SECRET (never in the repo)
   MCP_SEAL_KEY: string;
@@ -784,6 +787,16 @@ export default {
     // on the 1st at 8 AM Karachi (for the month that ended). Both only read counts and message people.
     if (controller.cron === "0,30 18,19 * * *" && at.getUTCHours() === 19 && at.getUTCMinutes() === 30) {
       await deliverReport(env, "daily-count", await buildDailyCount(env, listDayFor(at), at)).catch((e) => console.log(JSON.stringify({ at: "daily-count", error: String(e) })));
+    }
+    if (controller.cron === "0,30 18,19 * * *" && at.getUTCHours() === 19 && at.getUTCMinutes() === 30 && env.SANDBOX_COMPANY_ID && env.SANDBOX_OWNER_ID) {
+      // Step 47: the sandbox shop goes back to the same made-up books every night (refused unless its slug is "sandbox-").
+      const db = neonTenantDb(env.DATABASE_URL);
+      try {
+        const owner = { companyId: env.SANDBOX_COMPANY_ID, userId: env.SANDBOX_OWNER_ID };
+        const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) });
+        const r = await withOwnerQuery(env, (q) => resetSandbox(q, door, owner, karachiDay(at)));
+        console.log(JSON.stringify({ at: "sandbox-reset", ...r }));
+      } catch (e) { console.log(JSON.stringify({ at: "sandbox-reset", error: String(e) })); } finally { await db.end(); }
     }
     if (controller.cron === "0 3 * * *" && karachiDay(at).endsWith("-01")) {
       const d = new Date(Date.parse(`${karachiDay(at)}T00:00:00Z`) - 86400_000).toISOString().slice(0, 7);

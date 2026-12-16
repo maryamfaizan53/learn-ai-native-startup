@@ -4,6 +4,7 @@
 import { betterAuth } from "better-auth";
 import { bearer, jwt, organization } from "better-auth/plugins";
 import { mcp } from "@better-auth/mcp";
+import { sso } from "@better-auth/sso";
 import { Pool } from "@neondatabase/serverless";
 import { APIError } from "better-auth/api";
 import type { SessionSource } from "../tenant/tenant.ts";
@@ -100,6 +101,15 @@ export function createAuth(env: AuthEnv, pool: PoolLike = new Pool({ connectionS
         },
         allowUserToCreateOrganization: true,
         // Founder's role contract "a": only the owner acts. Invitations are owner-only too.
+      }),
+      // Step 47: single sign-on per company (OIDC or SAML), registered by that company's owner and linked to its
+      // organization. SSO only signs a person in: a person it adds joins as "member", which our authority treats as
+      // NO role, until the owner makes them staff. A provider is used only after its email domain is verified (DNS).
+      sso({
+        domainVerification: { enabled: true },
+        providersLimit: 1,
+        organizationProvisioning: { defaultRole: "member" },
+        disableImplicitSignUp: true,
       }),
       // Step 40: Claude and ChatGPT connect through OAuth 2.1. Tokens are JWTs signed by this plugin's keys.
       jwt({ disableSettingJwtHeader: true }),
