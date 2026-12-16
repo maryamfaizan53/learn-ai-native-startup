@@ -33,7 +33,7 @@ export const SHARED_SKILLS: SharedSkill[] = [
   {
     path: "using-ledger-desk",
     files: { "SKILL.md": USING_LEDGER_DESK },
-    approved: null, // waiting for the founder to read it and say yes (co-founder's draft, 16 Dec 2026)
+    approved: { by: "founder", on: "2026-12-16", note: "co-founder's draft; founder's \"1, haan\" (16 Dec 2026, 19:28 UTC)" },
   },
   {
     path: "business-or-personal",
