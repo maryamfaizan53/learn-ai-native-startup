@@ -38,3 +38,23 @@ Then: `security-page.md`, `subprocessors.md`, `questionnaire.md`, the deploy.md 
    - *Co-founder's honest check:* the sign-in code has no two-factor yet, so "han" can't go in the questionnaire; it stays a Gap until built. "1 ghantay me" is recorded as her promise; it isn't written as a procedure yet (who checks, how she finds out at night).
 - **Groq terms, read 16 Dec 2026 at her request ("websearch krlain"), by the co-founder:** Services Agreement (last modified 22 June 2026) s.4.2, "Groq is not permitted to use Inputs or Outputs for training or fine-tuning any AI Model Services"; "Your Data" page, "By default, Groq does not retain customer data for inference requests", abuse and reliability logs "up to 30 days", stored in Google Cloud in the US; Zero Data Retention is a console setting. Her "nahi train nahi hoga" now has a source. The DPA is still unread.
 - **Her follow-ups (16 Dec):** two-factor later ("abhi sign in ko bilkul simple rkha jai bacuse abhi sub cheezain nw hain to then hum is me 2 step bhi add kardenge aage chal kar"); leak notice changed to "24 ghantay"; production password rotated ("ji badal diya hai"). Both decisions are in the decision log. Groq Zero Data Retention: her answer "no" (left off). Worker secret re-set after the rotation: "haan".
+5 to 7. *Co-founder as the purchase officer:* backups; no certificate; what if the founder stops. The co-founder drafted suggested answers at her request ("iske answer mjhe suggest karain"); **her final answers, in her words:**
+   - **5.** "Agar zaroorat pade to hum database ko pichhle 6 ghanton ke kisi bhi point par restore kar sakte hain, aur is process mein lagbhag 2 ghante lagne chahiye. Lekin sach yeh hai ke humne abhi tak restore karke test nahi kiya. Free plan mein 6 ghante se purana data bhi recover nahi ho sakta. Yeh hamari ek limitation hai."
+   - **6.** "Abhi hamare paas ISO ya SOC 2 certification nahi hai, kyunke hum ek nayi aur chhoti company hain. Lekin aap hamara security page, subprocessors ki list aur yeh questionnaire dekh sakte hain, jahan humne apne security measures aur limitations dono clearly bataye hain. Har shop ka data alag aur secure rehta hai, aur aap jab chahein apna data CSV mein export kar sakte hain."
+   - **7.** "Aapke data ki ownership hamesha aapki rahegi. Agar kabhi service band karni padi, to hum har shop ko 30 din pehle inform karenge, unka data CSV mein provide karenge aur uske baad data delete kar denge. Filhaal yeh commitment officially documented nahi hai. Agar hum is policy ko adopt karte hain, to ise security page par bhi clearly mention karenge."
+
+## Closing the gaps (16 Dec 2026, her "gaps ko commplete karlain?")
+
+Done by the co-founder the same day:
+- **Restore drill** (her answer 5 said "abhi tak test nahi kiya"): dev restored to 12:45 UTC on a new branch with Neon's point-in-time restore; ready in about 7 seconds; every count matched dev (1 shop, 31 customers, 102 entries, total 53,271.90, 15 migrations). Branch deleted afterwards. Answer 5's "not tested" is now out of date.
+- **Shutdown promise** (her answer 7): taken as adopted by her "gaps ko commplete karlain"; now on `security-page.md` and in the questionnaire. She can still change it.
+- **Incident response:** `venture/docs/security/incident-response.md`, a one-person procedure around her 24-hour promise, with a log (first row: the leaked password, rotated).
+- **Encryption at rest:** each provider's statement quoted and linked in the questionnaire (Neon AES-256; Durable Objects; R2; Groq DPA Annex II).
+- **Groq DPA read:** breach notice to us "within 72 hours"; deletion on request within 180 days; data may be processed in the US and other countries.
+
+Still open, honestly (ranked by what an accountant asks first):
+1. **The legal period for keeping books**: needs an accountant or tax adviser in each customer's country.
+2. **Nobody but the founder** can reach the data or act if she can't (her answer 7). Only a second trusted person or a written handover fixes this.
+3. **Two-factor sign-in**: her choice, later.
+4. **Who changed a role** isn't recorded (Better Auth's hook doesn't give the actor), and Neon console reads aren't audited.
+5. **The CSV export isn't deployed yet**: needs her "haan" to deploy.

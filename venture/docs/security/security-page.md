@@ -16,6 +16,14 @@
 
 **Where.** The database is in Singapore (Neon, on AWS); the product runs on Cloudflare's network. Full list: `subprocessors.md`.
 
-**Not yet:** you can't download your books yourself yet (ask us and we'll do it by hand); we don't yet publish a security contact. Report a problem through the feedback in the product, or tell the founder directly.
+**Your data if Ledger Desk closes.** Your data is always yours. If we ever have to close the service, we will tell every shop 30 days before, give each shop its data as a CSV file, and then delete it.
+
+**Taking your data out.** From the next release, the owner can download the books as a CSV file (every entry, its date and the balance), or ask us and we send it within 7 days.
+
+**If something goes wrong.** If your data leaks, we tell you within 24 hours of finding out, with what happened and what we did.
+
+**Backups.** The database can be put back to any moment in the last 6 hours. We tested this on 16 Dec 2026.
+
+**Not yet:** two-step sign-in (coming later); a published security contact; a certificate such as ISO 27001 or SOC 2. Report a problem through the feedback in the product, or tell the founder directly.
 
 *This page is not a certification or a legal opinion.*
