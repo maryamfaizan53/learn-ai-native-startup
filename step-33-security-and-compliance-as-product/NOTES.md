@@ -1,6 +1,6 @@
 # Step 33: Security and compliance as product work (notes)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (founder, 16 Dec 2026, her words): "Kaam tab mukammal hai jab 3 controls tests ke saath audit log, monthly access review, purana data remove karna, aur 4 documents jis me framework review, security page, subprocessors list, questionnaire ye sub shamil hai."
 
 ## Built so far (16 Dec 2026, co-founder, while her three decisions are pending)
 
@@ -14,9 +14,8 @@ Tests first, each seen failing before the code existed (`test/audit/audit.test.t
 
 ## Waiting for the founder
 
-1. Her "Done when" sentence.
-2. Which framework her buyers will ask about, and why (then `venture/docs/security/framework-review.md`).
+1. ~~Done when~~ (written). 2. ~~Framework~~: (d), no formal standard yet, only the questions accountants ask (her answer).
 3. A retention period for each data class (then the retention job and its test). How long the books must be kept by law is for an accountant or tax adviser to confirm.
-4. Her yes to run `014_audit.sql` on dev and production (`npm run migrate`), then a deploy.
+4. Run `014_audit.sql` on dev and production (`npm run migrate`), then a deploy: **her yes given** ("han chala jai", 16 Dec).
 
 Then: `security-page.md`, `subprocessors.md`, `questionnaire.md`, the deploy.md line, the procurement rehearsal.
