@@ -30,12 +30,18 @@
 
 ## Still to do
 
-- Retention is decided (her "40a": 1 year, then what a professional says). The scheduled job that deletes after 1 year comes with step 33.
+- ~~Retention job~~: built in step 33 (`migrations/015_retention.sql`, daily at 8 AM).
 - The Durable Object's own `forget` hasn't been run in a Worker test yet. Only the route is tested (with a fake). It gets checked on staging, with her yes.
 - The injected-instruction test with a **recorded model answer** (a real model reading the injected text) is still to come. The tests below prove the walls hold whatever the model does.
 - Per-company connector credentials: none exist yet (no bank feed or wallet per shop beyond the one made-up mapping, D15).
-- Run the script on a made-up company on a Neon branch from staging, with her yes, and keep the lineage output.
+- ~~Run the script on a made-up company on a Neon branch~~: done 16 Dec 2026, see "Deletion run on a real Neon branch" below.
 - Her "Done when" line, the practice questions, the security-reviewer talk-through and her reflection.
+
+## Deletion run on a real Neon branch (16 Dec 2026, her "yes")
+
+- The co-founder made a throwaway branch `step30-delete-test` from dev and added a made-up shop `shop-madeup` (one made-up member, one customer, one entry, one door decision, one queued message, one audit row). The co-founder's container can't reach Neon's database port, so **the founder ran the script herself** from her laptop, with `WORKER_URL` and `ADMIN_TOKEN` empty so no Worker was called: `npm run delete-company -- --company shop-madeup --confirm shop-madeup --request step30-branch-test-16dec`.
+- Lineage (22 rows), before to after: udhaar_movements 1 to 0; customers 1 to 0; owner_messages 1 to 0; the member's user 1 to 0; organization 1 to 0; every other store 0 to 0; door_decisions 1 kept and audit_log 1 kept (her 40a, 1 year); case_records erased (none); five stores listed "not_deletable_here" (Durable Objects, Workflows history, Worker logs, Groq, WhatsApp). The script said 1 member's conversation is still to forget by hand (no Durable Object existed for this made-up member).
+- Checked by the co-founder in Neon afterwards: on the branch `shop-madeup` is gone, the real dev shop is whole (1 shop, 102 entries, as on dev), and 22 lineage rows are saved under the request id. Dev itself unchanged (1 shop, 102 entries). The branch was then deleted.
 
 ## Practice questions
 
