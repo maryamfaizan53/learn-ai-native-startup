@@ -23,6 +23,7 @@ const PLAN: Plan[] = [
     run: `UPDATE case_records SET body = '{"erased": true}'::jsonb WHERE company_id = $1 AND body <> '{"erased": true}'::jsonb`,
     after: `SELECT count(*) FROM case_records WHERE company_id = $1 AND body <> '{"erased": true}'::jsonb`,
     action: "erased", note: "content erased, an erasure record appended; history not rewritten otherwise" },
+  { store: "audit_log", count: "SELECT count(*) FROM audit_log WHERE company_id = $1", action: "kept", note: "kept like door_decisions (founder's 40a, 1 year): who signed in, changed roles, approved or deleted; no names or amounts" },
   { store: "outbox", count: "SELECT count(*) FROM outbox WHERE company_id = $1", run: "DELETE FROM outbox WHERE company_id = $1", action: "deleted" },
   { store: "processed_events", count: "SELECT count(*) FROM processed_events WHERE company_id = $1", run: "DELETE FROM processed_events WHERE company_id = $1", action: "deleted" },
   { store: "owner_messages", count: "SELECT count(*) FROM owner_messages WHERE company_id = $1", run: "DELETE FROM owner_messages WHERE company_id = $1", action: "deleted" },

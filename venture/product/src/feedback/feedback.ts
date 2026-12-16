@@ -13,7 +13,7 @@ export const FeedbackInput = z.strictObject({
 export type FeedbackInput = z.infer<typeof FeedbackInput>;
 export type FeedbackItem = FeedbackInput & { source: "owner" | "staff" | "founder"; createdAt: string };
 
-const PERSONAL = [/\+?\d[\d\s-]{8,}\d/, /[^\s@]+@[^\s@]+\.[^\s@]+/, /\b\d{5}-?\d{7}-?\d\b/]; // phone, email, CNIC-shaped
+export const PERSONAL = [/\+?\d[\d\s-]{8,}\d/, /[^\s@]+@[^\s@]+\.[^\s@]+/, /\b\d{5}-?\d{7}-?\d\b/]; // phone, email, CNIC-shaped
 export function looksPersonal(text: string): boolean {
   return PERSONAL.some((r) => r.test(text));
 }
