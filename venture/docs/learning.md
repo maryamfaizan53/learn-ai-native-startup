@@ -1,0 +1,43 @@
+# The worker that learns (step 43)
+
+> Built by the co-founder on 16 Dec 2026 from the founder's "16a" (the pass bar). **The Launch gate (step 42) is not passed** (two real weeks of the founder audit are still running), so by the academy's order this step comes early: it is built so it is ready, and it learns nothing until real shops answer real proposals.
+
+## What it learns, and from what
+
+One kind of experience today: when the worker guesses that a written name means an existing customer ("Bilal" means "Bilal Sweets?"), the owner's answer says whether the guess was right. Each answered proposal becomes one row in `experience` (accepted, corrected, rejected), inside that shop's own tenant wall. A broken log never blocks the books.
+
+## The loop
+
+| Part | What it does | Never does |
+| --- | --- | --- |
+| **Dream** (Workflow `Dream`, Mondays 8 AM Karachi, one run per shop and week) | Reads the shop's last 30 days and proposes up to 5 lessons, each citing the entries it came from | Write memory; cite another shop's entries (dropped in code) |
+| **Gate, code checks first** | Length, no phone or CNIC-like numbers, no links, evidence must be this shop's; accounting or tax words go to the expert (`needs_expert`), never to memory | Depend on a model |
+| **Gate, held-out cases** | 5 of the shop's own answered matches the lesson does not cite; the worker must get **5 of 5** right with the lesson and no fewer than without it (founder's "16a", fixed before any run). Fewer than 5 cases: the lesson waits ("proposed"); not enough evidence is never a pass | Use the lesson's own evidence as a test |
+| **Gate, judge** | A different model from the proposer (enforced in code) checks the lesson is about this shop, not an accounting rule, supported by its entries | Judge its own lesson |
+| **A person approves** | `POST /admin/lessons` (ADMIN_TOKEN): list, approve, reject; audited in the shop's log | Approve a lesson the gate did not pass |
+| **Memory** | Approved lessons, versioned, with the candidate and evidence they came from; scope is always one shop | Become shared across shops |
+
+A way of working that recurs (a procedure, or anything that sounds like an accounting rule) is marked `needs_expert`. The founder copies it into `venture/ksor/` as a **draft** for the partner and the accountant; only their approval admits it. The worker never approves its own procedure.
+
+## Models
+
+- Proposer: the cheapest model that passes `npm run dream-qualify` (default `llama-3.1-8b-instant` until that run says otherwise). **Not run yet**: needs her Groq key.
+- Worker: `MODEL_ID` (the same model that serves shops).
+- Judge: `llama-3.3-70b-versatile` by default, which must differ from the proposer.
+
+Qualifying run (paste the table here with the date): *not run yet.*
+
+## Who decides
+
+- The pass bar 5 of 5: **the founder ("16a")**.
+- A person approves every lesson, and that person is the founder through the admin route: **the co-founder's default, for her to confirm or change** (an alternative is that each shop's owner approves their own lessons in WhatsApp).
+
+## Tests
+
+`product/test/learning/learning.test.ts` (13 tests): the door records experience once; Dream proposes only and drops another shop's evidence; the gate passes 5 of 5, fails on the judge, refuses a self-judge, waits with fewer than 5 cases, code checks catch a phone number and route a tax rule to the expert; only a passed candidate is approved; shop B never sees, searches or approves shop A's lessons. Also in the deletion plan (`memory`, `lesson_candidates`, `experience`) and the forced-RLS test that covers every company table.
+
+## Evidence still needed (honest gaps)
+
+- No real lesson exists yet: it needs real corrections from pilot shops.
+- `npm run dream-qualify` and the Promptfoo draft (`product/evals/lessons/`) have not been run.
+- Lessons are not yet read by the WhatsApp worker when it guesses a name. That is step 44's typed name-matching tool, which will take the shop's active lessons as input.

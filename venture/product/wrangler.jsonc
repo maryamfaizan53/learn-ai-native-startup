@@ -10,7 +10,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation", "WorkerCoordinator"] }],
   "workflows": [
     { "name": "ledger-desk-dev-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
-    { "name": "ledger-desk-dev-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
+    { "name": "ledger-desk-dev-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" },
+    { "name": "ledger-desk-dev-dream", "binding": "DREAM", "class_name": "Dream" }
   ],
   "triggers": { "crons": ["0,30 18,19 * * *", "0 3 * * *"] },
   "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" },
@@ -21,7 +22,8 @@
       "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }] },
       "workflows": [
         { "name": "ledger-desk-staging-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
-        { "name": "ledger-desk-staging-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
+        { "name": "ledger-desk-staging-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" },
+        { "name": "ledger-desk-staging-dream", "binding": "DREAM", "class_name": "Dream" }
       ],
       "triggers": { "crons": [] }, // staging never messages anyone on a schedule
       "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "60000", "DAILY_TOKEN_CAP_PER_SHOP": "20000" }
@@ -31,7 +33,8 @@
       "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }] },
       "workflows": [
         { "name": "ledger-desk-prod-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
-        { "name": "ledger-desk-prod-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
+        { "name": "ledger-desk-prod-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" },
+        { "name": "ledger-desk-prod-dream", "binding": "DREAM", "class_name": "Dream" }
       ],
       "triggers": { "crons": ["0,30 18,19 * * *", "0 3 * * *"] },
       "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" }

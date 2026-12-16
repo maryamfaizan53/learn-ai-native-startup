@@ -40,6 +40,10 @@ const PLAN: Plan[] = [
   { store: "whatsapp_rate", count: "SELECT count(*) FROM whatsapp_rate WHERE wa_id IN (SELECT wa_id FROM whatsapp_links WHERE company_id = $1)", run: "DELETE FROM whatsapp_rate WHERE wa_id IN (SELECT wa_id FROM whatsapp_links WHERE company_id = $1)", action: "deleted", note: "rate counters of the company's linked numbers" },
   { store: "whatsapp_link_codes", count: "SELECT count(*) FROM whatsapp_link_codes WHERE company_id = $1", run: "DELETE FROM whatsapp_link_codes WHERE company_id = $1", action: "deleted" },
   { store: "whatsapp_links", count: "SELECT count(*) FROM whatsapp_links WHERE company_id = $1", run: "DELETE FROM whatsapp_links WHERE company_id = $1", action: "deleted", note: "phone numbers unlinked" },
+  // Step 43: what the worker learned about this shop (memory first: it points at its candidate).
+  { store: "memory", count: "SELECT count(*) FROM memory WHERE company_id = $1", run: "DELETE FROM memory WHERE company_id = $1", action: "deleted" },
+  { store: "lesson_candidates", count: "SELECT count(*) FROM lesson_candidates WHERE company_id = $1", run: "DELETE FROM lesson_candidates WHERE company_id = $1", action: "deleted" },
+  { store: "experience", count: "SELECT count(*) FROM experience WHERE company_id = $1", run: "DELETE FROM experience WHERE company_id = $1", action: "deleted" },
   // Step 40: AI-app connections to this shop (OAuth tokens and consents, tied to the shop by "referenceId").
   { store: "auth: AI-app tokens for this company", count: `SELECT (SELECT count(*) FROM "oauthAccessToken" WHERE "referenceId" = $1) + (SELECT count(*) FROM "oauthRefreshToken" WHERE "referenceId" = $1)`,
     run: `WITH a AS (DELETE FROM "oauthAccessToken" WHERE "referenceId" = $1) DELETE FROM "oauthRefreshToken" WHERE "referenceId" = $1`, action: "deleted", note: "the AI apps' connections stop working at once" },
