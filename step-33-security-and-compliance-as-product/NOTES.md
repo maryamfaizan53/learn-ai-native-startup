@@ -73,7 +73,7 @@ Still open, honestly (ranked by what an accountant asks first):
 - **What was hard, and how I got past it:** "Band hone ka wada (30 din, CSV, phir mitana) chunna mushkil tha, kyunke wada likhna aasaan hai lekin nibhana nahi. Main ne pehle decision log mein wajah likhi, phir security page par daala."
 - **What I will learn next on my own:** "Two-factor sign-in khud set karna seekhungi, aur ek bharose ke doosre insaan ko access dene ka tareeqa."
 
-**Deploy:** her "deploy ki haan" (16 Dec), staging first, then production.
+**Deploy:** her "deploy ki haan" (16 Dec), staging first, then production: production `b1f601fc` deployed the same day.
 
 - Staging `657b441e` deployed. Her first export test on staging failed with a 500 (Cloudflare 1101). Found by the co-founder: her request reference "request test 2026-12-16" was refused by the audit log, because a full date looks like a phone number. The door had already logged the export (`export_books`, 5 rows) but no file was sent and no audit row was written. Fixed with a failing test first: the route now checks the reference **before** exporting and answers 400 with a hint (`req-16dec`). 9 export tests pass. Production held until staging passes.
 - Staging `98c80679` redeployed; her export test "req-16dec" saved a CSV with **5 entries**, audited as `export` (1 row in dev's audit log, checked in Neon). 5 is right: the signed-up staging shop has 5 entries; dev's other 97 entries belong to 20 made-up companies left by earlier live tests, which never signed up (the co-founder's "102" counted all companies). The file is hers to delete after checking (it holds customer names).

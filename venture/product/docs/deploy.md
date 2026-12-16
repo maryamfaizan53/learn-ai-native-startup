@@ -65,3 +65,4 @@ Each one is set with `npx wrangler secret put <NAME> --env production` (or `--en
 - 16 Dec 2026: dev owner password rotated too (it had the same leaked value); new `DATABASE_URL` set in her `.env` and on `ledger-desk-staging` (her "database string change wala kaam hogaya hai").
 - 16 Dec 2026: staging deployed `657b441e` (step 33: CSV export, retention, audit, gaps). Her "deploy ki haan".
 - 16 Dec 2026: staging `98c80679` (export request check); export test passed (5 entries, audited).
+- 16 Dec 2026: production deployed `b1f601fc` (step 33: export, retention, audit). Her "deploy ki haan".
