@@ -18,6 +18,6 @@
     "src/**/*.ts"
   ],
   "exclude": [
-    "src/screens/review/**"
+    "src/screens/review/**", "src/screens/dashboard/**"
   ]
 }

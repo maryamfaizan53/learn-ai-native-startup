@@ -31,3 +31,6 @@ jobs:
         run: npm test
       - name: Tool-selection eval (recorded answers, no key)
         run: npm run tool-selection -- --replay
+      - name: Connector eval (step 34, recorded answers, no key; blocks below the target)
+        if: hashFiles('venture/product/evals/recorded/connector.json') != ''
+        run: npm run connector-eval -- --replay

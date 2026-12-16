@@ -12,6 +12,7 @@
   },
   "include": [
     "src/screens/review/**/*.ts",
+    "src/screens/dashboard/**/*.ts",
     "test/screens/**/*.ts"
   ],
   "exclude": []

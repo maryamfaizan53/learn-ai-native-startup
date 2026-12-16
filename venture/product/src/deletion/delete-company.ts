@@ -29,6 +29,14 @@ const PLAN: Plan[] = [
   { store: "owner_messages", count: "SELECT count(*) FROM owner_messages WHERE company_id = $1", run: "DELETE FROM owner_messages WHERE company_id = $1", action: "deleted" },
   { store: "usage_events", count: "SELECT count(*) FROM usage_events WHERE company_id = $1", run: "DELETE FROM usage_events WHERE company_id = $1", action: "deleted" },
   { store: "feedback_items", count: "SELECT count(*) FROM feedback_items WHERE company_id = $1", run: "DELETE FROM feedback_items WHERE company_id = $1", action: "deleted" },
+  // Step 37: billing. Payments are proof of money received: kept (no names; amounts and the processor's reference only)
+  // until a tax adviser names the legal period (open question in step 33). The account and disputes are deleted.
+  { store: "payments", count: "SELECT count(*) FROM payments WHERE company_id = $1", action: "kept", note: "proof of money received; kept until a tax adviser names the legal period" },
+  { store: "disputes", count: "SELECT count(*) FROM disputes WHERE company_id = $1", run: "DELETE FROM disputes WHERE company_id = $1", action: "deleted" },
+  { store: "billing_accounts", count: "SELECT count(*) FROM billing_accounts WHERE company_id = $1", run: "DELETE FROM billing_accounts WHERE company_id = $1", action: "deleted" },
+  // Step 39: the shop's own skill versions and its connection rule.
+  { store: "company_skills", count: "SELECT count(*) FROM company_skills WHERE company_id = $1", run: "DELETE FROM company_skills WHERE company_id = $1", action: "deleted" },
+  { store: "connect_rules", count: "SELECT count(*) FROM connect_rules WHERE company_id = $1", run: "DELETE FROM connect_rules WHERE company_id = $1", action: "deleted" },
   { store: "whatsapp_rate", count: "SELECT count(*) FROM whatsapp_rate WHERE wa_id IN (SELECT wa_id FROM whatsapp_links WHERE company_id = $1)", run: "DELETE FROM whatsapp_rate WHERE wa_id IN (SELECT wa_id FROM whatsapp_links WHERE company_id = $1)", action: "deleted", note: "rate counters of the company's linked numbers" },
   { store: "whatsapp_link_codes", count: "SELECT count(*) FROM whatsapp_link_codes WHERE company_id = $1", run: "DELETE FROM whatsapp_link_codes WHERE company_id = $1", action: "deleted" },
   { store: "whatsapp_links", count: "SELECT count(*) FROM whatsapp_links WHERE company_id = $1", run: "DELETE FROM whatsapp_links WHERE company_id = $1", action: "deleted", note: "phone numbers unlinked" },

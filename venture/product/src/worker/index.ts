@@ -19,6 +19,9 @@ import { closeId, isLastDayInKarachi, karachiPeriod, runUdhaarClose, type CloseP
 import { karachiDay, reminderId, runMorningReminder } from "../process/morning-reminder.ts";
 import { dailyListRoute, listDayFor, runDailyList } from "../process/daily-list.ts";
 import { EXPORT_IDENTITY, exportRoute } from "../export/admin.ts";
+import { statusPage } from "../ops/status.ts";
+import { createNeonBilling } from "../billing/billing.ts";
+import { paymentRoute } from "../billing/admin.ts";
 import { createNeonOwnerMessages } from "../process/owner-messages.ts";
 import { createNeonCaseFile } from "../ssor/case-file-neon.ts";
 import { Coordinator as CoordinatorLogic, type Kv } from "../coordinator/coordinator.ts";
@@ -45,6 +48,12 @@ import { createMcpHandler } from "agents/mcp/server";
 import { buildMcpServer } from "../mcp/server.ts";
 import { createPrivacy, PrivacyUnavailable } from "../privacy/privacy.ts";
 import { resolveTenant, type Tenant } from "../tenant/tenant.ts";
+import { createNeonConnectRules, mayConnect } from "../tenant/connect-rules.ts";
+import { createNeonShopRulesStore } from "../skills/shop-rules.ts";
+import { createOutreachStore } from "../outreach/outreach.ts";
+import { outreachRoute } from "../outreach/admin.ts";
+import { lastWeekStart, weeklyBrief } from "../ops/weekly-brief.ts";
+import { sameSecret } from "../deletion/forget-route.ts";
 import type { Door } from "../dsor/door.ts";
 import { ownsJob, type Jobs, type JobStatus } from "../process/jobs.ts";
 import { createNeonUsageLog, usageDelta } from "../usage/usage.ts";
@@ -75,9 +84,9 @@ function workflowJobs(env: Env): Jobs {
 // Step 21: one stateless MCP handler for the Worker, created once. Each request's verified tenant and door
 // reach the factory through authInfo.extra, set below after the tenant module has resolved the caller.
 const mcpHandler = createMcpHandler((c) => {
-  const extra = (c.authInfo as { extra?: { tenant: Tenant; door: Door; longWork?: any } } | undefined)?.extra;
+  const extra = (c.authInfo as { extra?: { tenant: Tenant; door: Door; longWork?: any; skills?: any } } | undefined)?.extra;
   if (!extra) throw new Error("MCP request without a verified tenant");
-  return buildMcpServer({ door: extra.door, tenant: extra.tenant, longWork: extra.longWork, log: (e) => console.log(JSON.stringify({ at: "mcp", ...e })) });
+  return buildMcpServer({ door: extra.door, tenant: extra.tenant, longWork: extra.longWork, skills: extra.skills, log: (e) => console.log(JSON.stringify({ at: "mcp", ...e })) });
 }, { route: "/mcp" });
 
 export interface Env {
@@ -102,6 +111,10 @@ export interface Env {
   WHATSAPP_TOKEN: string; // Cloud API access token
   WHATSAPP_PHONE_NUMBER_ID: string;
   WHATSAPP_GRAPH_VERSION: string; // e.g. the version shown in Meta's app dashboard; never guessed in code
+  /** Step 41: name of the Meta-approved outreach template. Unset: no outreach is sent. */
+  WHATSAPP_OUTREACH_TEMPLATE?: string;
+  /** Step 42: the founder's own WhatsApp number for the weekly brief, a SECRET. Unset: the brief is only logged. */
+  FOUNDER_WA_ID?: string;
   SIGNUP_ALLOWLIST?: string; // step 24 F5: pilot owners' emails, comma-separated, a SECRET (never in the repo)
   MCP_SEAL_KEY: string;
   ADMIN_TOKEN?: string; // step 30: founder-only deletion of conversations; a secret, 32+ characters; unset = route off // step 23: seals confirmation state; 32+ characters, a secret
@@ -130,6 +143,8 @@ export class WorkerCoordinator extends DurableObject<Env> {
 const TEST_SHOP = "test-shop-1"; // made-up (npm run seed creates it, with its owner, in Better Auth's tables)
 const WALLET_ACCOUNTS: Record<string, string> = { "test-wallet-1": TEST_SHOP }; // made-up; moves to Neon with real wallets
 // Scheduled processes are roles set here in code, never from input. People's roles come from Better Auth's member table.
+/** Step 37: the paid check for new work (founder: Rs 500 a month, 7 days' grace, then read-only). */
+const paidGate = (db: TenantDb) => (ctx: TenantContext, today: string) => createNeonBilling(db).requirePaid(ctx, today);
 const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system", "system:access-review": "system", "system:export": "system" });
 
 /** Every company that has signed up (Better Auth organizations). Read as the owner role: a list of ids only. */
@@ -155,6 +170,36 @@ async function sendWhatsApp(env: Env, to: string, text: string) {
     body: JSON.stringify({ messaging_product: "whatsapp", to, type: "text", text: { body: text } }),
   });
   if (!r.ok) throw new Error(`whatsapp send failed: ${r.status}`); // the status only; never log the message text
+}
+
+/** Step 41: the founder's outreach tracker runs as the database owner (its tables have no company and no app-role access). */
+async function withOwnerQuery<T>(env: Env, work: (q: (t: string, p?: unknown[]) => Promise<{ rows: any[] }>) => Promise<T>): Promise<T> {
+  const { Pool } = await import("@neondatabase/serverless");
+  const pool = new Pool({ connectionString: env.DATABASE_URL });
+  try { return await work((t, p) => pool.query(t, p as any[])); } finally { await pool.end(); }
+}
+
+/** Step 41: outreach goes out only as a Meta-approved template (outside the 24-hour window free text is refused). */
+async function sendOutreachTemplate(env: Env, to: string, template: string) {
+  const r = await fetch(`https://graph.facebook.com/${env.WHATSAPP_GRAPH_VERSION}/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.WHATSAPP_TOKEN}`, "content-type": "application/json" },
+    body: JSON.stringify({ messaging_product: "whatsapp", to, type: "template", template: { name: template, language: { code: "ur" } } }),
+  });
+  if (!r.ok) throw new Error(`whatsapp template send failed: ${r.status}`);
+}
+
+/** Step 42: the weekly brief's inputs, read as the database owner across shops (counts only leave this function). */
+async function buildWeeklyBrief(env: Env, weekStart: string) {
+  return withOwnerQuery(env, async (q) => {
+    const since = new Date(Date.parse(`${weekStart}T00:00:00Z`) - 8 * 86400_000).toISOString();
+    const rows = (await q(`SELECT company_id, kind, outcome, cost_usd, duration_ms, created_at FROM usage_events WHERE created_at >= $1`, [since])).rows
+      .map((r: any) => ({ companyId: r.company_id, kind: r.kind, outcome: r.outcome, costUsd: Number(r.cost_usd), durationMs: r.duration_ms ?? undefined, createdAt: new Date(r.created_at).toISOString() }));
+    const payments = (await q(`SELECT amount::text AS amount, paid_at FROM payments WHERE paid_at >= $1`, [since])).rows
+      .map((r: any) => ({ amount: r.amount, paidAt: new Date(r.paid_at).toISOString() }));
+    const funnel = await createOutreachStore(q).funnel().catch(() => ({}));
+    return weeklyBrief({ weekStart, rows, payments, funnel });
+  });
 }
 
 /** Month-end udhaar close (founder's choice 2-d). Started by the Cron below with a stable id. */
@@ -264,7 +309,7 @@ export class Conversation extends DurableObject<Env> {
     models.setProvider(groqProvider());
     const db = neonTenantDb(this.env.DATABASE_URL);
     const port = createNativeNeonUdhaarPort(db);
-    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db) });
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db) });
     this.#ctx = tenant;
     this.#worker = await openUdhaarWorker({
       storage: await openDurableObjectSqliteStorage(this.ctx.storage),
@@ -302,7 +347,8 @@ export class Conversation extends DurableObject<Env> {
     } else if (this.#ctx.companyId !== tenant.companyId || this.#ctx.userId !== tenant.userId) {
       throw new Error("this conversation belongs to another member");
     }
-    await this.ctx.storage.put("lastActive", Date.now());
+    const startedAt = Date.now();
+    await this.ctx.storage.put("lastActive", startedAt);
     await this.#arm({ ...this.#worker!.harness.wake(), active: true });
     const totals = async () => {
       const m = Object.values((await this.#worker!.usage()).models ?? {})[0] as { input?: number; output?: number; cost?: { total?: number } } | undefined;
@@ -337,8 +383,8 @@ export class Conversation extends DurableObject<Env> {
     const d = usageDelta(before, await totals());
     await coordinator.record(day, tenant.companyId, d.tokensIn + d.tokensOut);
     const kind = created.length > 0 ? "entry" : d.tokensIn === 0 ? "answer" : "question";
-    await createNeonUsageLog(this.#db!).record(tenant, { jobId: messageId, correlationId, kind, model: d.tokensIn ? this.env.MODEL_ID : null, ...d });
-    console.log(JSON.stringify({ at: "job", companyId: tenant.companyId, correlationId, kind }));
+    await createNeonUsageLog(this.#db!).record(tenant, { jobId: messageId, correlationId, kind, model: d.tokensIn ? this.env.MODEL_ID : null, ...d, durationMs: Date.now() - startedAt });
+    console.log(JSON.stringify({ at: "job", companyId: tenant.companyId, correlationId, kind, ms: Date.now() - startedAt }));
     return reply;
   }
 
@@ -399,6 +445,23 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         return r;
       }, () => allShops(env), req);
     }
+    if (url.pathname === "/status" && req.method === "GET") {
+      return statusPage(async () => {
+        const { Pool } = await import("@neondatabase/serverless");
+        const pool = pools.track(new Pool({ connectionString: env.DATABASE_URL }));
+        await pool.query("SELECT 1");
+      }, (env as any).CF_VERSION_METADATA?.id ?? "unknown");
+    }
+    if (url.pathname === "/admin/payment") {
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const audit = createAuditLog(db, authorityFor(db));
+      return paymentRoute(env.ADMIN_TOKEN, async (p) => {
+        const ctx = { companyId: p.companyId, userId: "founder:admin" };
+        const r = await createNeonBilling(db).recordPayment(ctx, { ...p, today: new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10) });
+        await audit.record({ companyId: p.companyId, actor: "founder:admin" }, "admin_action", { route: "/admin/payment", provider: p.provider, months: p.months, result: r.status });
+        return r;
+      }, req);
+    }
     if (url.pathname === "/admin/export") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
@@ -406,6 +469,15 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       const audit = createAuditLog(db, authority);
       return exportRoute(env.ADMIN_TOKEN, (companyId) => door.exportBooks({ companyId, userId: EXPORT_IDENTITY }),
         (companyId, detail) => audit.record({ companyId, actor: "founder:admin" }, "export", detail), req);
+    }
+    if (url.pathname === "/admin/weekly-brief") {
+      // Step 42: the same brief on demand, ADMIN_TOKEN only. Counts, no names.
+      if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 32) return new Response("not found", { status: 404 });
+      if (req.method !== "POST" || !(await sameSecret(req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "", env.ADMIN_TOKEN))) return new Response("refused", { status: 401 });
+      return new Response((await buildWeeklyBrief(env, lastWeekStart(new Date()))).text, { headers: { "content-type": "text/plain; charset=utf-8" } });
+    }
+    if (url.pathname === "/admin/outreach") {
+      return withOwnerQuery(env, (q) => outreachRoute(env.ADMIN_TOKEN, () => createOutreachStore(q), req));
     }
     if (url.pathname === "/admin/forget-conversations") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
@@ -420,15 +492,24 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     if (url.pathname.startsWith("/api/v1/")) {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
-      return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority) }, req);
+      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db) });
+      return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority), connectRules: createNeonConnectRules(db) }, req);
     }
     if (url.pathname === "/mcp") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const t = await resolveTenant(betterAuthSessions(pools.track(createAuth(env))), authority, req);
       if (!t.ok) return new Response(t.reason, { status: t.status, headers: t.status === 401 ? { "www-authenticate": "Bearer" } : {} });
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+      // Step 39 (founder's "11.a"): the shop's owner decides who may connect; the default is the owner only.
+      if (!mayConnect(await createNeonConnectRules(db).rolesFor(t.tenant.ctx.companyId), t.tenant.role))
+        return new Response("Your shop's owner has not allowed your role to connect Ledger Desk to an AI app.", { status: 403 });
+      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db) });
+      const audit = createAuditLog(db, authority);
+      const skills = {
+        store: createNeonShopRulesStore(db),
+        audit: (companyId: string, actor: string, detail: Record<string, string | number>) => audit.record({ companyId, actor }, "approval", detail),
+        currentRole: (companyId: string, userId: string) => authority.roleOf(companyId, userId),
+      };
       const longWork = env.MCP_SEAL_KEY ? {
         jobs: workflowJobs(env),
         sealKey: env.MCP_SEAL_KEY,
@@ -436,7 +517,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
           `${env.BETTER_AUTH_URL}/approve?t=${encodeURIComponent(await mintApprovalToken(env.APPROVAL_LINK_SECRET, { companyId, userId, action: "approve_close", ref: jobId }, 24 * 3600))}`,
         currentRole: (companyId: string, userId: string) => authority.roleOf(companyId, userId),
       } : undefined;
-      return mcpHandler.fetch(req, { authInfo: { token: "verified-by-tenant-module", clientId: "ledger-desk", scopes: [], extra: { tenant: t.tenant, door, longWork } } as any });
+      return mcpHandler.fetch(req, { authInfo: { token: "verified-by-tenant-module", clientId: "ledger-desk", scopes: [], extra: { tenant: t.tenant, door, longWork, skills } } as any });
     }
     if (url.pathname === "/webhook/whatsapp" && req.method === "GET") {
       // Meta's one-time webhook check: echo the challenge only if the verify token matches ours.
@@ -457,12 +538,18 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         allow: (waId: string, kind: "message" | "invite") => createNeonRateLimit(db, { message: DAILY_MESSAGES, invite: DAILY_INVITES })(waId, kind),
         balancesText: async (t: TenantContext) => {
           const port = createNativeNeonUdhaarPort(db);
-    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db) });
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db) });
           const b = await door.balances(t); // the door re-checks the role
           return b.balances.map((x) => `${x.name}: Rs ${x.balance}`).join("\n") || "Koi udhaar baaki nahi.";
         },
       };
-      for (const m of parseInbound(JSON.parse(raw))) await handleInbound(deps, m);
+      const inbound = parseInbound(JSON.parse(raw));
+      // Step 41: a reply from an outreach contact stops its follow-ups ("stop" ends them for good). No-op for others.
+      if (inbound.some((m) => m.kind === "text")) await withOwnerQuery(env, async (q) => {
+        const o = createOutreachStore(q);
+        for (const m of inbound) if (m.kind === "text") await o.markReply(m.from, m.text ?? "");
+      }).catch(() => {}); // never block the shop's own message on the tracker
+      for (const m of inbound) await handleInbound(deps, m);
       return new Response("ok"); // 200 quickly, or Meta redelivers; duplicates are handled once anyway
     }
     if (url.pathname === "/approve") {
@@ -509,6 +596,20 @@ export default {
     const at = new Date(controller.scheduledTime);
     const coordinator = env.COORDINATOR.get(env.COORDINATOR.idFromName("udhaar-worker"));
     if (!(await coordinator.mayStart()).ok) return; // the stop switch halts new work
+    // Step 42: every Monday at 8 AM Karachi, the weekly brief goes to the founder's WhatsApp (FOUNDER_WA_ID, a
+    // secret). Free text works only inside WhatsApp's 24-hour window, so a failure is logged, never retried here.
+    if (controller.cron === "0 3 * * *" && at.getUTCDay() === 1) {
+      const brief = await buildWeeklyBrief(env, lastWeekStart(at));
+      console.log(JSON.stringify({ at: "weekly-brief", activeShops: brief.thisWeek.activeShops, entries: brief.thisWeek.entries }));
+      if (env.FOUNDER_WA_ID) await sendWhatsApp(env, env.FOUNDER_WA_ID, brief.text).catch((e) => console.log(JSON.stringify({ at: "weekly-brief", sent: false, error: String(e) })));
+    }
+    // Step 41: at 8 AM Karachi, send what the founder approved, as approved templates. Without the template's
+    // name configured, nothing is sent (and staging has no Cron at all).
+    if (controller.cron === "0 3 * * *" && env.WHATSAPP_OUTREACH_TEMPLATE) {
+      const template = env.WHATSAPP_OUTREACH_TEMPLATE;
+      const r = await withOwnerQuery(env, (q) => createOutreachStore(q).sendApproved((to) => sendOutreachTemplate(env, to, template)));
+      console.log(JSON.stringify({ at: "outreach", ...r }));
+    }
     for (const shop of await allShops(env)) {
       const evening = controller.cron === "0,30 18,19 * * *";
       if (evening && at.getUTCHours() === 19 && at.getUTCMinutes() === 30) await dailyListFor(env, shop, listDayFor(at));

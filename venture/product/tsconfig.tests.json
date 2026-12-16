@@ -4,5 +4,5 @@
     "types": ["node"]
   },
   "include": ["test/**/*.ts", "scripts/**/*.ts", "reports/**/*.ts"],
-  "exclude": ["test/screens/**", "src/screens/review/**"]
+  "exclude": ["test/screens/**", "src/screens/review/**", "src/screens/dashboard/**"]
 }

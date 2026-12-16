@@ -10,6 +10,9 @@
     "jobs": "node --env-file=.env --experimental-strip-types scripts/jobs.ts",
     "seed": "node --env-file=.env --experimental-strip-types scripts/seed-test-shop.ts",
     "close": "node --experimental-strip-types scripts/dev-close.ts",
+    "load-test": "node --env-file-if-exists=.env --experimental-strip-types test/load/load.ts",
+    "service-levels": "node --env-file-if-exists=.env --experimental-strip-types scripts/service-levels.ts",
+    "connector-eval": "node --env-file-if-exists=.env --experimental-strip-types scripts/connector-eval.ts",
     "tool-selection": "node --env-file-if-exists=.env --experimental-strip-types scripts/tool-selection.ts",
     "build:screens": "node --experimental-strip-types scripts/build-screens.mjs",
     "report": "node --experimental-strip-types scripts/report.ts",
@@ -19,7 +22,8 @@
     "daily-list-now": "node --env-file-if-exists=.env --experimental-strip-types scripts/daily-list-now.ts",
     "export-books": "node --env-file-if-exists=.env --experimental-strip-types scripts/export-books.ts",
     "summaries": "node --env-file-if-exists=.env --experimental-strip-types scripts/summaries.ts",
-    "migrate": "node --env-file-if-exists=.env --experimental-strip-types scripts/migrate.ts"
+    "migrate": "node --env-file-if-exists=.env --experimental-strip-types scripts/migrate.ts",
+    "build:skills": "node scripts/build-skills.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261210.1",

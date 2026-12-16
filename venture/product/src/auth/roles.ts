@@ -22,6 +22,11 @@ export const ROLE_CONTRACT = {
   get_job_status: ["owner"],
   link_whatsapp: ["owner"],
   import_opening_balances: ["owner"],
+  // Step 39 (founder's "10.a"): the shop's own skill (udhaar limit and rules). The owner writes and approves it.
+  set_shop_rules: ["owner"],
+  approve_shop_rules: ["owner"],
+  // Step 39 (founder's "11.a"): who may connect the Claude/ChatGPT connector is the owner's choice.
+  set_connect_rules: ["owner"],
   send_feedback: ["owner", "staff"], // step 26: feedback intake // step 26: a pilot shop's existing records, through the door
 } as const satisfies Record<string, readonly Role[]>;
 
