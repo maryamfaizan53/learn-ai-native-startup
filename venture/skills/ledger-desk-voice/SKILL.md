@@ -5,7 +5,7 @@ description: Writes or rewrites any text a kiryana shop owner, an introducer or 
 
 # Ledger Desk's voice
 
-> **STATUS: DRAFT, by the co-founder (16 Dec 2026); the founder approves the voice.** Source: `venture/docs/gtm/brand-voice.md`.
+> **STATUS: APPROVED by the founder (16 Dec 2026, "4. han"); drafted by the co-founder.** Source: `venture/docs/gtm/brand-voice.md`.
 
 Write like a careful munshi who is also a neighbour.
 
