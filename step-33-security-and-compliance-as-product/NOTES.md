@@ -58,3 +58,17 @@ Still open, honestly (ranked by what an accountant asks first):
 3. **Two-factor sign-in**: her choice, later.
 4. **Who changed a role** isn't recorded (Better Auth's hook doesn't give the actor), and Neon console reads aren't audited.
 5. **The CSV export isn't deployed yet**: needs her "haan" to deploy.
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 11
+- Domains of the ones I missed:
+
+## Reflection (her words)
+
+- **What I learned:**
+- **What was hard, and how I got past it:**
+- **What I will learn next on my own:**
