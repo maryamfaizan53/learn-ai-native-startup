@@ -9,7 +9,8 @@ import { SHARED_SKILLS } from "../../src/skills/shared.ts";
 import { A, world } from "../tenant/helpers.ts";
 
 const root = new URL("../../../plugin/", import.meta.url);
-const read = (p: string) => readFileSync(new URL(p, root), "utf8");
+// Line endings are normalized: a Windows checkout turns LF into CRLF, which is not a content change.
+const read = (p: string) => readFileSync(new URL(p, root), "utf8").replace(/\r\n/g, "\n");
 
 describe("venture/plugin", () => {
   it("has a manifest with a name and version, and an https connector", () => {
