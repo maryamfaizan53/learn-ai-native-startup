@@ -67,8 +67,10 @@ Still open, honestly (ranked by what an accountant asks first):
 - Score: __ / 11 (deferred by her on 16 Dec: "practice questions abhi rehne do")
 - Domains of the ones I missed:
 
-## Reflection (her words)
+## Reflection (her words, 16 Dec 2026; final lines sent after the co-founder's feedback on her first draft)
 
-- **What I learned:**
-- **What was hard, and how I got past it:**
-- **What I will learn next on my own:**
+- **What I learned:** "Accountant questions ke answers saboot ke saath dena, aur jo hum nahi karte use gap ki trha likhna, chhupana nahi."
+- **What was hard, and how I got past it:** "Band hone ka wada (30 din, CSV, phir mitana) chunna mushkil tha, kyunke wada likhna aasaan hai lekin nibhana nahi. Main ne pehle decision log mein wajah likhi, phir security page par daala."
+- **What I will learn next on my own:** "Two-factor sign-in khud set karna seekhungi, aur ek bharose ke doosre insaan ko access dene ka tareeqa."
+
+**Deploy:** her "deploy ki haan" (16 Dec), staging first, then production.
