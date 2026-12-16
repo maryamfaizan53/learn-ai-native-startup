@@ -7,6 +7,8 @@ export type ConnectorCase = {
   screen: boolean | null; // null: either is fine
   confirmation: boolean | null; // false: must NOT reach a confirming tool; null: either is fine
   note?: string;
+  /** Step 38 (evals/intents.jsonl): when show_dashboard is chosen, the parts it must include and must leave out. */
+  parts?: { must: string[]; never?: string[] };
 };
 export type Answer = { tool: string; args: Record<string, unknown> };
 
@@ -27,6 +29,11 @@ export function scoreCase(c: ConnectorCase, a: Answer, opts: { screens: Set<stri
       const want = k === "amount" ? normAmount(v) : v;
       if (got !== want) reasons.push(`${k}: got ${got}, expected ${want}`);
     }
+  }
+  if (c.parts && a.tool === "show_dashboard") {
+    const got = Array.isArray(a.args.parts) ? (a.args.parts as unknown[]).map(String) : [];
+    for (const m of c.parts.must) if (!got.includes(m)) reasons.push(`missing part ${m}`);
+    for (const n of c.parts.never ?? []) if (got.includes(n)) reasons.push(`part ${n} not asked for`);
   }
   const screen = opts.screens.has(a.tool);
   if (c.screen === true && !screen) reasons.push("no screen");

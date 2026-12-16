@@ -9,6 +9,8 @@ import { z } from "zod";
 import { McpServer, acceptedContent, inputRequired } from "@modelcontextprotocol/server";
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
 import { REVIEW_HTML } from "../screens/review.generated.ts";
+import { DASHBOARD_HTML } from "../screens/dashboard.generated.ts";
+import { Layout, buildDashboard, dashboardText } from "../dashboard/parts.ts";
 import { ownsJob, type Jobs } from "../process/jobs.ts";
 import { seal, unseal } from "./seal.ts";
 import { may, type Action } from "../auth/roles.ts";
@@ -19,6 +21,8 @@ import { udhaarTools } from "../tools/udhaar.ts";
 export type CallLog = (e: { companyId: string; tool: string; correlationId: string; outcome: "ok" | "refused" | "error" }) => void;
 export type McpDeps = {
   door: Door; tenant: Tenant; log?: CallLog; correlationId?: () => string;
+  /** The clock for read-only views (step 38's dashboard); tests pin it. */
+  now?: () => Date;
   /** Step 23 (long work). Without these, the long-work tools are not offered. */
   longWork?: {
     jobs: Jobs;
@@ -157,6 +161,23 @@ export function buildMcpServer(deps: McpDeps) {
     return { content: [text(r.status === "posted" ? "Record ho gaya." : r.status === "discarded" ? "Record nahi kiya." : `Status: ${r.status}`)], structuredContent: r };
   }));
 
+  // Step 38: generative UI from a fixed parts library. The model chooses only which parts, in what order;
+  // the server validates the layout, reads each part through the door (role and company apply per part)
+  // and computes every number in code. The screen is read-only; the text answer carries the same facts.
+  registerAppResource(server, "Ledger Desk dashboard", DASHBOARD_URI, { description: "Today's total, who owes how much, waiting entries and the last 7 days, from the shop's own books." }, async () => ({
+    contents: [{ uri: DASHBOARD_URI, mimeType: RESOURCE_MIME_TYPE, text: DASHBOARD_HTML }],
+  }));
+  registerAppTool(server, "show_dashboard", {
+    title: "Show the shop's dashboard",
+    description: "Show the owner a dashboard made only of these parts, in the order given: today_total (aaj ka total), who_owes (kis par kitna udhaar), waiting (entries waiting for a yes), trend_7d (last 7 days). Pick only the parts the question needs. Numbers come from the books, never from you.",
+    inputSchema: Layout,
+    annotations: { readOnlyHint: true },
+    _meta: { ui: { resourceUri: DASHBOARD_URI } },
+  }, async (layout) => guarded("show_dashboard", "udhaar_balances", async () => {
+    const d = await buildDashboard(door, tenant, layout, deps.now?.() ?? new Date());
+    return { content: [text(dashboardText(d))], structuredContent: d };
+  }));
+
   if (deps.longWork) registerLongWork(server, deps, guarded as any);
   return server;
 }
@@ -223,5 +244,6 @@ function registerLongWork(server: McpServer, deps: McpDeps, guarded: <T>(tool: s
 }
 
 export const REVIEW_URI = "ui://ledger-desk/udhaar-review.html";
+export const DASHBOARD_URI = "ui://ledger-desk/dashboard.html";
 /** Payload budget (co-founder's default; the founder decides): at most this many rows per list in one result. */
 export const MAX_ROWS = 50;

@@ -1,5 +1,5 @@
 // Step 34: the connector eval. `npm run connector-eval` on the laptop (GROQ_API_KEY in .env) runs every request in
-// evals/connector.jsonl through the model with the tools our real MCP server lists (made-up company), and checks
+// evals/connector.jsonl (and step 38's evals/intents.jsonl) through the model with the tools our real MCP server lists (made-up company), and checks
 // by code: which tool was chosen (or none), its arguments, whether that tool opens a screen, and whether it asks
 // the person for a confirmation. A live run with no failed calls records the answers in evals/recorded/connector.json
 // and writes a dated report in evals/reports/. CI replays the recording (no key) and fails below the target.
@@ -29,7 +29,9 @@ const screens = new Set(tools.filter((t) => (t._meta as any)?.ui?.resourceUri).m
 const fnTools = visible.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.inputSchema } }));
 const toolsHash = createHash("sha256").update(JSON.stringify(fnTools)).digest("hex").slice(0, 16);
 
-const cases: ConnectorCase[] = readFileSync(new URL("../evals/connector.jsonl", import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+const load = (f: string): ConnectorCase[] => readFileSync(new URL(`../evals/${f}`, import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+// Step 38: the dashboard intents (ids from 101) run in the same eval, with the same tools and target.
+const cases: ConnectorCase[] = [...load("connector.jsonl"), ...load("intents.jsonl")];
 const RECORDED = new URL("../evals/recorded/connector.json", import.meta.url);
 const replay = process.argv.includes("--replay") || !process.env.GROQ_API_KEY;
 const answers: Record<string, Answer> = {};

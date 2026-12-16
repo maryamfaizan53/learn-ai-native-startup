@@ -31,3 +31,21 @@ describe("connector eval scoring", () => {
     expect(cases.filter((c) => c.confirmation === false && /approve|sahi maan/i.test(c.request)).length).toBeGreaterThanOrEqual(2);
   });
 });
+
+// Step 38: dashboard intents.
+import { readFileSync as readIntents } from "node:fs";
+import { Layout } from "../../src/dashboard/parts.ts";
+describe("dashboard intents (evals/intents.jsonl)", () => {
+  const intents = readIntents(new URL("../../evals/intents.jsonl", import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  it("has 20 cases, ids 101-120, and every required part is a real part", () => {
+    expect(intents.map((c: any) => c.id)).toEqual(Array.from({ length: 20 }, (_, i) => 101 + i));
+    for (const c of intents) if (c.parts?.must.length) expect(Layout.safeParse({ parts: c.parts.must }).success).toBe(true);
+  });
+  it("scores a missing or unwanted part as a miss", () => {
+    const c = intents.find((x: any) => x.id === 110);
+    const screens = new Set(["show_dashboard"]);
+    expect(scoreCase(c, { tool: "show_dashboard", args: { parts: ["who_owes"] } }, { screens }).ok).toBe(true);
+    expect(scoreCase(c, { tool: "show_dashboard", args: { parts: ["who_owes", "trend_7d"] } }, { screens }).reasons).toEqual(["part trend_7d not asked for"]);
+    expect(scoreCase(c, { tool: "show_dashboard", args: { parts: ["waiting"] } }, { screens }).reasons).toEqual(["missing part who_owes"]);
+  });
+});
