@@ -86,17 +86,26 @@ describe("the founder's export on a shop's request (/admin/export)", () => {
   it("needs the admin token and a request reference, and audits the export", async () => {
     const s = setup();
     await seed(s.door as never);
-    expect((await s.call({ companyId: "shop-a", requestRef: "request 2026-12-16" }, "wrong")).status).toBe(401);
+    expect((await s.call({ companyId: "shop-a", requestRef: "req-16dec" }, "wrong")).status).toBe(401);
     expect((await s.call({ companyId: "shop-a" })).status).toBe(400);
-    const res = await s.call({ companyId: "shop-a", requestRef: "request 2026-12-16" });
+    const res = await s.call({ companyId: "shop-a", requestRef: "req-16dec" });
     expect(res.status).toBe(200);
     expect(await res.text()).toContain("Customer Two,udhaar,250.50,250.50");
-    expect(s.audited).toEqual([["shop-a", { via: "admin", requestRef: "request 2026-12-16", rows: 3 }]]);
+    expect(s.audited).toEqual([["shop-a", { via: "admin", requestRef: "req-16dec", rows: 3 }]]);
+  });
+
+  it("refuses a request reference the audit log would refuse (a full date looks like a phone number), before exporting anything", async () => {
+    const s = setup();
+    await seed(s.door as never);
+    const res = await s.call({ companyId: "shop-a", requestRef: "request test 2026-12-16" });
+    expect(res.status).toBe(400);
+    expect(s.audited).toEqual([]);
+    expect((await s.door.store.listDecisions({ companyId: "shop-a", userId: EXPORT_IDENTITY })).some((d) => d.operation === "export_books")).toBe(false);
   });
 
   it("is refused for a shop where the export identity has no role", async () => {
     const s = setup();
-    expect((await s.call({ companyId: "shop-b", requestRef: "request 2026-12-16" })).status).toBe(403);
+    expect((await s.call({ companyId: "shop-b", requestRef: "req-16dec" })).status).toBe(403);
     expect(s.audited).toEqual([]);
   });
 
