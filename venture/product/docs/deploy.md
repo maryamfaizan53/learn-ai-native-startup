@@ -64,3 +64,4 @@ Each one is set with `npx wrangler secret put <NAME> --env production` (or `--en
 - 16 Dec 2026: production and dev have migrations 001 to 015 (checked in Neon). The production owner password was pasted into a chat by mistake: rotated by the founder the same day ("ji badal diya hai").
 - 16 Dec 2026: dev owner password rotated too (it had the same leaked value); new `DATABASE_URL` set in her `.env` and on `ledger-desk-staging` (her "database string change wala kaam hogaya hai").
 - 16 Dec 2026: staging deployed `657b441e` (step 33: CSV export, retention, audit, gaps). Her "deploy ki haan".
+- 16 Dec 2026: staging `98c80679` (export request check); export test passed (5 entries, audited).
