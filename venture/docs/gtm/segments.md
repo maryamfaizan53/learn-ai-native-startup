@@ -11,4 +11,4 @@
 
 **Honest reading:** one segment, five shops, one introducer. Before a second segment is chosen, the first should show a shop staying a full paid month (mid-January 2027) and one referral the founder didn't ask for (`channel.md`).
 
-**The founder's choice:** ⏳ (which segment(s) to pursue in the next quarter, and why).
+**The founder's choice (16 Dec 2026, 21:18 UTC):** "c) Koi aur kism ki dukaan, jaise kapre wale. ek market mai experince hogaya ab dusra domainn explore karungi" (another kind of shop, such as cloth sellers: one market done, now explore a second). **Still open:** the partner's agreement (a "together" decision in `founders.md`), and evidence: dress sellers start at zero, so discovery interviews come first. The current kiryana pilot shops keep being served meanwhile.
