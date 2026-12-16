@@ -40,6 +40,10 @@ const PLAN: Plan[] = [
   { store: "whatsapp_rate", count: "SELECT count(*) FROM whatsapp_rate WHERE wa_id IN (SELECT wa_id FROM whatsapp_links WHERE company_id = $1)", run: "DELETE FROM whatsapp_rate WHERE wa_id IN (SELECT wa_id FROM whatsapp_links WHERE company_id = $1)", action: "deleted", note: "rate counters of the company's linked numbers" },
   { store: "whatsapp_link_codes", count: "SELECT count(*) FROM whatsapp_link_codes WHERE company_id = $1", run: "DELETE FROM whatsapp_link_codes WHERE company_id = $1", action: "deleted" },
   { store: "whatsapp_links", count: "SELECT count(*) FROM whatsapp_links WHERE company_id = $1", run: "DELETE FROM whatsapp_links WHERE company_id = $1", action: "deleted", note: "phone numbers unlinked" },
+  // Step 40: AI-app connections to this shop (OAuth tokens and consents, tied to the shop by "referenceId").
+  { store: "auth: AI-app tokens for this company", count: `SELECT (SELECT count(*) FROM "oauthAccessToken" WHERE "referenceId" = $1) + (SELECT count(*) FROM "oauthRefreshToken" WHERE "referenceId" = $1)`,
+    run: `WITH a AS (DELETE FROM "oauthAccessToken" WHERE "referenceId" = $1) DELETE FROM "oauthRefreshToken" WHERE "referenceId" = $1`, action: "deleted", note: "the AI apps' connections stop working at once" },
+  { store: "auth: AI-app consents for this company", count: `SELECT count(*) FROM "oauthConsent" WHERE "referenceId" = $1`, run: `DELETE FROM "oauthConsent" WHERE "referenceId" = $1`, action: "deleted" },
   // Better Auth: people who belong to no other company are deleted with their sessions and accounts (cascade).
   { store: "auth: users only in this company", count: `SELECT count(*) FROM "user" u WHERE EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" = $1) AND NOT EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" <> $1)`,
     run: `DELETE FROM "user" u WHERE EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" = $1) AND NOT EXISTS (SELECT 1 FROM member m WHERE m."userId" = u.id AND m."organizationId" <> $1)`, action: "deleted", note: "with their sessions and sign-in accounts" },

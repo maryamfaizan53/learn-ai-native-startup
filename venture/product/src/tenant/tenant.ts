@@ -26,3 +26,19 @@ export async function resolveTenant(sessions: SessionSource, authority: Authorit
   if (!role || role === "system") return { ok: false, status: 403, reason: "not a member of this company" };
   return { ok: true, tenant: { ctx: { companyId: s.activeCompanyId, userId: s.userId }, role } };
 }
+
+/**
+ * Step 40: the same tenant rule for an AI app's OAuth access token. The token was verified (signature, issuer,
+ * audience = our /mcp, expiry) before this runs. The person is the token's subject and the shop is the company_id
+ * claim the server itself signed at consent; neither comes from the request. Membership and role are still
+ * re-checked in the database now, so a removed member or a changed role takes effect on the next request.
+ */
+export async function tenantFromAccessToken(authority: Authority, claims: { sub?: unknown; company_id?: unknown }): Promise<TenantResult> {
+  const userId = typeof claims.sub === "string" ? claims.sub : "";
+  const companyId = typeof claims.company_id === "string" ? claims.company_id : "";
+  if (!userId) return { ok: false, status: 401, reason: "sign in first" };
+  if (!companyId) return { ok: false, status: 403, reason: "this connection was not approved for a shop; connect again" };
+  const role = await authority.roleOf(companyId, userId);
+  if (!role || role === "system") return { ok: false, status: 403, reason: "not a member of this company" };
+  return { ok: true, tenant: { ctx: { companyId, userId }, role } };
+}

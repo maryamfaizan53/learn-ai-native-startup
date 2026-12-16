@@ -18,6 +18,7 @@ Same as the Claude listing, with **no price, plan or trial in any description** 
 | `readOnlyHint`, `destructiveHint`, `openWorldHint` explicit on every tool | Met, tested |
 | Not a trial or demo app; works on desktop and mobile | Screens are phone-width tested; to check in the ChatGPT mobile app |
 | No ads, no upsell, no selling digital subscriptions inside ChatGPT | Met: payment is outside ChatGPT (JazzCash/Easypaisa, step 37) |
+| Sign-in by OAuth (ChatGPT apps connect to an authenticated MCP server through OAuth with dynamic client registration) | Built 16 Dec (same Better Auth MCP plugin as the Claude connector); tested in `test/auth/oauth-flow.test.ts`, not yet against ChatGPT itself |
 | Financial services: no money transfers, no exploitative lending | Met, but **explain clearly** in the submission that "udhaar" is the shop's own record of goods given on credit, not a loan product. A reviewer may otherwise read "credit" as lending |
 | UI: content security policy limited to what is needed | Met: screens load nothing from the network |
 

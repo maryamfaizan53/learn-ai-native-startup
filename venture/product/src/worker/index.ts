@@ -31,7 +31,9 @@ import { createNeonAuthority } from "../tenant/authority-neon.ts";
 import { createAuditLog } from "../audit/audit.ts";
 import { runAccessReview } from "../audit/access-review.ts";
 import { conversationExpired, conversationExpiresAt, runRetention } from "../retention/retention.ts";
-import { betterAuthSessions, createAuth } from "../auth/better-auth.ts";
+import { betterAuthSessions, createAuth, mcpResource } from "../auth/better-auth.ts";
+import { requireMcpAuth } from "@better-auth/mcp";
+import { chooseShopPage, consentPage, signInPage } from "../auth/oauth-pages.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
 import { poolTracker } from "../db/with-db.ts";
@@ -47,7 +49,7 @@ import type { TenantDb } from "../db/types.ts";
 import { createMcpHandler } from "agents/mcp/server";
 import { buildMcpServer } from "../mcp/server.ts";
 import { createPrivacy, PrivacyUnavailable } from "../privacy/privacy.ts";
-import { resolveTenant, type Tenant } from "../tenant/tenant.ts";
+import { resolveTenant, tenantFromAccessToken, type Tenant } from "../tenant/tenant.ts";
 import { createNeonConnectRules, mayConnect } from "../tenant/connect-rules.ts";
 import { createNeonShopRulesStore } from "../skills/shop-rules.ts";
 import { createOutreachStore } from "../outreach/outreach.ts";
@@ -495,11 +497,32 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db) });
       return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority), connectRules: createNeonConnectRules(db) }, req);
     }
+    // Step 40: OAuth discovery for AI apps (RFC 9728 protected-resource metadata, RFC 8414 server metadata) and the
+    // three small pages of the connect flow. Better Auth's plugins answer the /.well-known paths themselves.
+    if (url.pathname.startsWith("/.well-known/oauth-protected-resource") || url.pathname.startsWith("/.well-known/oauth-authorization-server") || url.pathname.startsWith("/.well-known/openid-configuration"))
+      return pools.track(createAuth(env)).handler(req);
+    if (req.method === "GET" && url.pathname === "/sign-in") return signInPage();
+    if (req.method === "GET" && url.pathname === "/consent") return consentPage();
+    if (req.method === "GET" && url.pathname === "/choose-shop") return chooseShopPage();
     if (url.pathname === "/mcp") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const t = await resolveTenant(betterAuthSessions(pools.track(createAuth(env))), authority, req);
-      if (!t.ok) return new Response(t.reason, { status: t.status, headers: t.status === 401 ? { "www-authenticate": "Bearer" } : {} });
+      const auth = pools.track(createAuth(env));
+      const session = await resolveTenant(betterAuthSessions(auth), authority, req);
+      if (session.ok) return serveMcp(session.tenant, req);
+      if (session.status === 403) return new Response(session.reason, { status: 403 });
+      // No Better Auth session: an AI app's OAuth access token, verified against our own keys, issuer and audience.
+      // Without one, the 401 names our protected-resource metadata so Claude or ChatGPT can start the sign-in.
+      return requireMcpAuth(auth, async (r, claims) => {
+        const t = await tenantFromAccessToken(authority, claims as { sub?: unknown; company_id?: unknown });
+        if (!t.ok) return new Response(t.reason, { status: t.status });
+        return serveMcp(t.tenant, r);
+      }, { resource: mcpResource(env) })(req);
+    }
+    async function serveMcp(tenant: Tenant, req: Request): Promise<Response> {
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const authority = authorityFor(db);
+      const t = { tenant };
       // Step 39 (founder's "11.a"): the shop's owner decides who may connect; the default is the owner only.
       if (!mayConnect(await createNeonConnectRules(db).rolesFor(t.tenant.ctx.companyId), t.tenant.role))
         return new Response("Your shop's owner has not allowed your role to connect Ledger Desk to an AI app.", { status: 403 });
