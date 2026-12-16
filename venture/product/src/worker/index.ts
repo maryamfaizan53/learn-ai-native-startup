@@ -678,7 +678,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       const authority = authorityFor(db);
       const auth = pools.track(createAuth(env));
       const session = await resolveTenant(betterAuthSessions(auth), authority, req);
-      if (session.ok) return serveMcp(session.tenant, req);
+      if (session.ok) return serveMcp(session.tenant, req, db);
       if (session.status === 403) return new Response(session.reason, { status: 403 });
       // No Better Auth session: an AI app's OAuth access token, verified against our own keys, issuer and audience.
       // Without one, the 401 names our protected-resource metadata so Claude or ChatGPT can start the sign-in.
@@ -688,11 +688,12 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
           console.log(JSON.stringify({ at: "mcp-auth", status: t.status, reason: t.reason })); // no ids, no token
           return new Response(t.reason, { status: t.status });
         }
-        return serveMcp(t.tenant, r);
+        return serveMcp(t.tenant, r, db);
       }, { resource: mcpResource(env) })(req);
     }
-    async function serveMcp(tenant: Tenant, req: Request): Promise<Response> {
-      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+    async function serveMcp(tenant: Tenant, req: Request, reuse?: ReturnType<typeof neonTenantDb>): Promise<Response> {
+      // One pool per request: each new Neon connection costs several round trips.
+      const db = reuse ?? pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const t = { tenant };
       // Step 39 (founder's "11.a"): the shop's owner decides who may connect; the default is the owner only.
