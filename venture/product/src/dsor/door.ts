@@ -161,6 +161,26 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
       const sum = (k: MovementKind) => fromPaisa(entries.filter((e) => e.kind === k).reduce((s, e) => s + toPaisa(e.amount), 0n));
       return { asOf: at.toISOString(), day, entries, totals: { udhaar: sum("udhaar"), repayment: sum("repayment"), currency: "PKR" as const }, waiting: waiting.length };
     },
+
+    /**
+     * Every posted entry of the company, oldest first, with each customer's running balance after it.
+     * Read-only. Founder's answer to "which file?" (16 Dec 2026): CSV, with every entry, its date and the balance.
+     */
+    async exportBooks(ctx: TenantContext) {
+      await admit(ctx, "export_books");
+      const [customers, movements] = await Promise.all([port.listCustomers(ctx), port.listMovements(ctx)]);
+      const nameOf = new Map(customers.map((c) => [c.id, c.name]));
+      const running = new Map<string, bigint>();
+      const rows = [...movements]
+        .sort((a, b) => a.at.localeCompare(b.at) || a.key.localeCompare(b.key))
+        .map((m) => {
+          const after = (running.get(m.customerId) ?? 0n) + (m.kind === "udhaar" ? toPaisa(m.amount) : -toPaisa(m.amount));
+          running.set(m.customerId, after);
+          return { date: karachiDate(new Date(m.at)), at: m.at, customer: nameOf.get(m.customerId) ?? "?", kind: m.kind, amount: m.amount, balanceAfter: fromPaisa(after), currency: "PKR" as const, entryKey: m.key };
+        });
+      await log(ctx, { operation: "export_books", outcome: "allowed", ref: `rows:${rows.length}` });
+      return { asOf: now().toISOString(), rows };
+    },
   };
 
   function describe(p: StoredProposal) {

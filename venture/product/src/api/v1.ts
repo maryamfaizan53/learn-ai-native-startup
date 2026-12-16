@@ -11,6 +11,7 @@ import { PersonalDetails, type FeedbackStore } from "../feedback/feedback.ts";
 import { may } from "../auth/roles.ts";
 import { z } from "zod";
 import { AuditRefused, type AuditLog } from "../audit/audit.ts";
+import { exportFileName, toCsv } from "../export/csv.ts";
 
 const ImportBody = z.strictObject({ csv: z.string().max(100_000), confirmBatch: z.string().regex(/^[0-9a-f]{16}$/).optional() });
 
@@ -44,6 +45,13 @@ export async function apiV1(deps: ApiDeps, req: Request): Promise<Response> {
     }
     // Step 33: the company's audit log, for its owner only (the log re-checks the role).
     if (req.method === "GET" && url.pathname === "/api/v1/audit" && deps.audit) return json(200, { entries: await deps.audit.list(ctx) });
+    // Step 33: the shop's books as a CSV, for its owner (the door re-checks the role). Never without an audit entry.
+    if (req.method === "GET" && url.pathname === "/api/v1/export.csv") {
+      if (!deps.audit) return json(503, { error: "export unavailable" });
+      const { asOf, rows } = await deps.door.exportBooks(ctx);
+      await deps.audit.record({ companyId: ctx.companyId, actor: ctx.userId }, "export", { via: "api", rows: rows.length });
+      return new Response(toCsv(rows), { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${exportFileName(asOf.slice(0, 10))}"`, "cache-control": "no-store" } });
+    }
     return json(404, { error: "not found" });
   } catch (e) {
     if (e instanceof AuditRefused) return json(403, { error: "not allowed" });

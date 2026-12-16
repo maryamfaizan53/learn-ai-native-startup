@@ -18,6 +18,7 @@ import { openUdhaarWorker } from "../pi/udhaar-worker.ts";
 import { closeId, isLastDayInKarachi, karachiPeriod, runUdhaarClose, type CloseParams } from "../process/udhaar-close.ts";
 import { karachiDay, reminderId, runMorningReminder } from "../process/morning-reminder.ts";
 import { dailyListRoute, listDayFor, runDailyList } from "../process/daily-list.ts";
+import { EXPORT_IDENTITY, exportRoute } from "../export/admin.ts";
 import { createNeonOwnerMessages } from "../process/owner-messages.ts";
 import { createNeonCaseFile } from "../ssor/case-file-neon.ts";
 import { Coordinator as CoordinatorLogic, type Kv } from "../coordinator/coordinator.ts";
@@ -129,7 +130,7 @@ export class WorkerCoordinator extends DurableObject<Env> {
 const TEST_SHOP = "test-shop-1"; // made-up (npm run seed creates it, with its owner, in Better Auth's tables)
 const WALLET_ACCOUNTS: Record<string, string> = { "test-wallet-1": TEST_SHOP }; // made-up; moves to Neon with real wallets
 // Scheduled processes are roles set here in code, never from input. People's roles come from Better Auth's member table.
-const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system", "system:access-review": "system" });
+const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system", "system:access-review": "system", "system:export": "system" });
 
 /** Every company that has signed up (Better Auth organizations). Read as the owner role: a list of ids only. */
 async function allShops(env: Env): Promise<string[]> {
@@ -397,6 +398,14 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         await audit.record({ companyId: shop, actor: "founder:admin" }, "admin_action", { route: "/admin/daily-list", day });
         return r;
       }, () => allShops(env), req);
+    }
+    if (url.pathname === "/admin/export") {
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const authority = authorityFor(db);
+      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+      const audit = createAuditLog(db, authority);
+      return exportRoute(env.ADMIN_TOKEN, (companyId) => door.exportBooks({ companyId, userId: EXPORT_IDENTITY }),
+        (companyId, detail) => audit.record({ companyId, actor: "founder:admin" }, "export", detail), req);
     }
     if (url.pathname === "/admin/forget-conversations") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
