@@ -52,6 +52,8 @@ import { createNeonConnectRules, mayConnect } from "../tenant/connect-rules.ts";
 import { createNeonShopRulesStore } from "../skills/shop-rules.ts";
 import { createOutreachStore } from "../outreach/outreach.ts";
 import { outreachRoute } from "../outreach/admin.ts";
+import { lastWeekStart, weeklyBrief } from "../ops/weekly-brief.ts";
+import { sameSecret } from "../deletion/forget-route.ts";
 import type { Door } from "../dsor/door.ts";
 import { ownsJob, type Jobs, type JobStatus } from "../process/jobs.ts";
 import { createNeonUsageLog, usageDelta } from "../usage/usage.ts";
@@ -111,6 +113,8 @@ export interface Env {
   WHATSAPP_GRAPH_VERSION: string; // e.g. the version shown in Meta's app dashboard; never guessed in code
   /** Step 41: name of the Meta-approved outreach template. Unset: no outreach is sent. */
   WHATSAPP_OUTREACH_TEMPLATE?: string;
+  /** Step 42: the founder's own WhatsApp number for the weekly brief, a SECRET. Unset: the brief is only logged. */
+  FOUNDER_WA_ID?: string;
   SIGNUP_ALLOWLIST?: string; // step 24 F5: pilot owners' emails, comma-separated, a SECRET (never in the repo)
   MCP_SEAL_KEY: string;
   ADMIN_TOKEN?: string; // step 30: founder-only deletion of conversations; a secret, 32+ characters; unset = route off // step 23: seals confirmation state; 32+ characters, a secret
@@ -183,6 +187,19 @@ async function sendOutreachTemplate(env: Env, to: string, template: string) {
     body: JSON.stringify({ messaging_product: "whatsapp", to, type: "template", template: { name: template, language: { code: "ur" } } }),
   });
   if (!r.ok) throw new Error(`whatsapp template send failed: ${r.status}`);
+}
+
+/** Step 42: the weekly brief's inputs, read as the database owner across shops (counts only leave this function). */
+async function buildWeeklyBrief(env: Env, weekStart: string) {
+  return withOwnerQuery(env, async (q) => {
+    const since = new Date(Date.parse(`${weekStart}T00:00:00Z`) - 8 * 86400_000).toISOString();
+    const rows = (await q(`SELECT company_id, kind, outcome, cost_usd, duration_ms, created_at FROM usage_events WHERE created_at >= $1`, [since])).rows
+      .map((r: any) => ({ companyId: r.company_id, kind: r.kind, outcome: r.outcome, costUsd: Number(r.cost_usd), durationMs: r.duration_ms ?? undefined, createdAt: new Date(r.created_at).toISOString() }));
+    const payments = (await q(`SELECT amount::text AS amount, paid_at FROM payments WHERE paid_at >= $1`, [since])).rows
+      .map((r: any) => ({ amount: r.amount, paidAt: new Date(r.paid_at).toISOString() }));
+    const funnel = await createOutreachStore(q).funnel().catch(() => ({}));
+    return weeklyBrief({ weekStart, rows, payments, funnel });
+  });
 }
 
 /** Month-end udhaar close (founder's choice 2-d). Started by the Cron below with a stable id. */
@@ -453,6 +470,12 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       return exportRoute(env.ADMIN_TOKEN, (companyId) => door.exportBooks({ companyId, userId: EXPORT_IDENTITY }),
         (companyId, detail) => audit.record({ companyId, actor: "founder:admin" }, "export", detail), req);
     }
+    if (url.pathname === "/admin/weekly-brief") {
+      // Step 42: the same brief on demand, ADMIN_TOKEN only. Counts, no names.
+      if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 32) return new Response("not found", { status: 404 });
+      if (req.method !== "POST" || !(await sameSecret(req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "", env.ADMIN_TOKEN))) return new Response("refused", { status: 401 });
+      return new Response((await buildWeeklyBrief(env, lastWeekStart(new Date()))).text, { headers: { "content-type": "text/plain; charset=utf-8" } });
+    }
     if (url.pathname === "/admin/outreach") {
       return withOwnerQuery(env, (q) => outreachRoute(env.ADMIN_TOKEN, () => createOutreachStore(q), req));
     }
@@ -573,6 +596,13 @@ export default {
     const at = new Date(controller.scheduledTime);
     const coordinator = env.COORDINATOR.get(env.COORDINATOR.idFromName("udhaar-worker"));
     if (!(await coordinator.mayStart()).ok) return; // the stop switch halts new work
+    // Step 42: every Monday at 8 AM Karachi, the weekly brief goes to the founder's WhatsApp (FOUNDER_WA_ID, a
+    // secret). Free text works only inside WhatsApp's 24-hour window, so a failure is logged, never retried here.
+    if (controller.cron === "0 3 * * *" && at.getUTCDay() === 1) {
+      const brief = await buildWeeklyBrief(env, lastWeekStart(at));
+      console.log(JSON.stringify({ at: "weekly-brief", activeShops: brief.thisWeek.activeShops, entries: brief.thisWeek.entries }));
+      if (env.FOUNDER_WA_ID) await sendWhatsApp(env, env.FOUNDER_WA_ID, brief.text).catch((e) => console.log(JSON.stringify({ at: "weekly-brief", sent: false, error: String(e) })));
+    }
     // Step 41: at 8 AM Karachi, send what the founder approved, as approved templates. Without the template's
     // name configured, nothing is sent (and staging has no Cron at all).
     if (controller.cron === "0 3 * * *" && env.WHATSAPP_OUTREACH_TEMPLATE) {
