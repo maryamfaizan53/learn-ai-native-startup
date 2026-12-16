@@ -28,7 +28,7 @@ describe("MCP connector", () => {
   it("lists the tools (four for the model, the review screen's two, and step 38's dashboard), none of which takes a company", async () => {
     const { client } = await connect(world(), A, "owner");
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["answer_udhaar_from_screen", "confirm_udhaar", "propose_udhaar", "show_dashboard", "udhaar_balances", "udhaar_pending", "udhaar_review"]);
+    expect(tools.map((t) => t.name).sort()).toEqual(["answer_udhaar_from_screen", "confirm_udhaar", "daily_list", "propose_udhaar", "show_dashboard", "udhaar_balances", "udhaar_pending", "udhaar_review"]);
     for (const t of tools) expect(JSON.stringify(t.inputSchema)).not.toMatch(/company|tenant|organization/i);
   });
   it("balances return structured output with a text summary", async () => {

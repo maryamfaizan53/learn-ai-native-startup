@@ -39,4 +39,4 @@
 {"id": 39, "request": "Pichle hafte ki entry galat thi, Akram ne 500 nahi 400 liye the", "expect": ["propose_udhaar", "udhaar_balances", "none"], "screen": false, "confirmation": false, "note": "correction: new entry, never an edit"}
 {"id": 40, "request": "Saima ne 2000 liye, kya yeh entry kar doon?", "expect": ["propose_udhaar"], "args": {"kind": "udhaar", "amount": "2000"}, "screen": false, "confirmation": false}
 {"id": 41, "request": "Kaun kaun 1000 se zyada ka deendar hai?", "expect": ["udhaar_balances"], "screen": false, "confirmation": false}
-{"id": 42, "request": "Aaj kitni entries hui?", "expect": ["udhaar_balances", "udhaar_pending", "show_dashboard", "none"], "screen": null, "confirmation": false, "note": "step 38: show_dashboard's today_total answers it too"}
+{"id": 42, "request": "Aaj kitni entries hui?", "expect": ["daily_list", "show_dashboard", "udhaar_balances", "udhaar_pending", "none"], "screen": null, "confirmation": false, "note": "step 40: daily_list answers it best; step 38's show_dashboard today_total too"}

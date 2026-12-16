@@ -72,13 +72,27 @@ export function buildMcpServer(deps: McpDeps) {
     }
   }
 
+  // Step 40 (founder's "12.a": the plugin's /aaj-ki-list): the end-of-day list over MCP, read-only, the same
+  // door call the 12 o'clock WhatsApp list uses. Owner and staff may read it (role table: daily_list).
+  server.registerTool("daily_list", {
+    title: "Aaj ki list (one day's entries)",
+    description: "One Karachi calendar day's posted udhaar and repayment entries with exact totals, and how many entries still wait for the owner's yes. Default: today. Read-only.",
+    inputSchema: z.strictObject({ day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("YYYY-MM-DD; leave out for today") }),
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  }, async ({ day }) => guarded("daily_list", "daily_list", async () => {
+    const d = await door.dailyList(tenant.ctx, day ? { day } : {});
+    const lines = d.entries.map((e, i) => `${i + 1}. ${e.name}: ${e.kind === "udhaar" ? "udhaar" : "wapsi"} Rs ${e.amount}`);
+    const t = `Aaj ki list, ${d.day} (Karachi):\n${lines.join("\n") || "Koi entry nahi."}\n\nTotal udhaar Rs ${d.totals.udhaar}, wapsi Rs ${d.totals.repayment}. Pakki hone ka intezar: ${d.waiting}.`;
+    return { content: [text(t)], structuredContent: d };
+  }));
+
   const balanceOut = z.object({ asOf: z.string(), balances: z.array(z.object({ name: z.string(), balance: z.string(), currency: z.literal("PKR"), entries: z.number(), entryKeys: z.array(z.string()) })) });
   server.registerTool("udhaar_balances", {
     title: "Udhaar balances",
     description: tools.udhaar_balances.description + " Use for 'kis ka kitna baaki hai', 'who owes me', a customer's balance. Not for adding an entry. It does not send messages or reminders to customers.",
     inputSchema: tools.udhaar_balances.input,
     outputSchema: balanceOut,
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   }, async () => guarded("udhaar_balances", "udhaar_balances", async () => {
     const r = await tools.udhaar_balances.run(tenant.ctx, {});
     const lines = r.balances.map((b) => `${b.name}: Rs ${b.balance} (${b.entries} entries)`);
@@ -90,7 +104,7 @@ export function buildMcpServer(deps: McpDeps) {
     title: "Entries waiting for the owner",
     description: "Entries prepared but not yet confirmed by the owner, oldest first. Read-only.",
     inputSchema: z.strictObject({}),
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   }, async () => guarded("udhaar_pending", "udhaar_pending", async () => {
     const p = await door.pending(tenant.ctx);
     return { content: [text(p.map((x, i) => `${i + 1}. ${x.question} (id ${x.proposalId})`).join("\n") || "Nothing is waiting.")], structuredContent: { pending: p } };
@@ -100,7 +114,7 @@ export function buildMcpServer(deps: McpDeps) {
     title: "Prepare an udhaar entry",
     description: tools.propose_udhaar.description + " Use when the owner says a customer took goods on credit or paid back. Then call confirm_udhaar so the owner can say if it is right.",
     inputSchema: tools.propose_udhaar.input,
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false }, // stores a waiting proposal; posts nothing (step 40: directory reviewers check the hint matches)
   }, async (args) => guarded("propose_udhaar", "propose_udhaar", async () => {
     const r = await tools.propose_udhaar.run(tenant.ctx, args);
     return { content: [text(`${r.question} (id ${r.proposalId}). Nothing is posted until the owner confirms.`)], structuredContent: r };
@@ -110,7 +124,7 @@ export function buildMcpServer(deps: McpDeps) {
     title: "Ask the owner to confirm an entry",
     description: "Asks the owner, in the app, whether a prepared entry is right, and posts it once only if they say yes. You cannot answer for the owner.",
     inputSchema: z.strictObject({ proposalId: z.string().min(1) }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   }, async ({ proposalId }, ctx) => guarded("confirm_udhaar", "confirm_udhaar", async () => {
     const waiting = (await door.pending(tenant.ctx)).find((p) => p.proposalId === proposalId);
     if (!waiting) return { isError: true, content: [text("That entry is not waiting for confirmation (wrong id, another shop's, or already done).")] };
@@ -130,7 +144,7 @@ export function buildMcpServer(deps: McpDeps) {
     title: "Review udhaar",
     description: "Show the owner the entries waiting for a yes and who owes what, on a screen where they can answer each entry. Also returns the same as text.",
     inputSchema: z.strictObject({}),
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     _meta: { ui: { resourceUri: REVIEW_URI } },
   }, async () => guarded("udhaar_review", "udhaar_pending", async () => {
     const [pending, b] = await Promise.all([door.pending(tenant.ctx), tools.udhaar_balances.run(tenant.ctx, {})]);
@@ -152,7 +166,7 @@ export function buildMcpServer(deps: McpDeps) {
     title: "Answer an entry from the review screen",
     description: "Called only by the review screen when the owner presses Haan or Nahi. A Haan is asked once more in the app's own form, so a model can never press it for the owner.",
     inputSchema: z.strictObject({ proposalId: z.string().min(1).max(200), answer: z.enum(["yes", "no"]) }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: { ui: { resourceUri: REVIEW_URI, visibility: ["app"] } },
   }, async ({ proposalId, answer }, ctx) => guarded("answer_udhaar_from_screen", "confirm_udhaar", async () => {
     // F12, the founder's "14a" (13 Dec 2026): a Nahi posts nothing, so it needs no second question; a Haan
@@ -181,7 +195,7 @@ export function buildMcpServer(deps: McpDeps) {
     title: "Show the shop's dashboard",
     description: "Show the owner a dashboard made only of these parts, in the order given: today_total (aaj ka total), who_owes (kis par kitna udhaar), waiting (entries waiting for a yes), trend_7d (last 7 days). Pick only the parts the question needs. Numbers come from the books, never from you.",
     inputSchema: Layout,
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     _meta: { ui: { resourceUri: DASHBOARD_URI } },
   }, async (layout) => guarded("show_dashboard", "udhaar_balances", async () => {
     const d = await buildDashboard(door, tenant, layout, deps.now?.() ?? new Date());
@@ -207,7 +221,7 @@ function registerSkills(server: McpServer, deps: McpDeps, guarded: <T>(tool: str
     title: "Write the shop's own rules (draft)",
     description: "Saves the owner's udhaar limit and rules as a new DRAFT version of this shop's skill. A draft is not used until the owner approves it with approve_shop_rules.",
     inputSchema: ShopRulesInput,
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   }, async (input) => guarded("set_shop_rules", "set_shop_rules", async () => {
     try { checkRules(input); } catch (e) { if (e instanceof NotPersonal) return { isError: true, content: [text(e.message)] }; throw e; }
     const d = await sk.store.draft(tenant.ctx, input);
@@ -218,7 +232,7 @@ function registerSkills(server: McpServer, deps: McpDeps, guarded: <T>(tool: str
     title: "Approve the shop's rules",
     description: "Asks the owner, in the app's own form, to approve a draft version of the shop's rules. Only after their yes is it served to the shop's AI apps. You cannot answer for the owner.",
     inputSchema: z.strictObject({ version: z.number().int().positive() }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   }, async ({ version }, ctx) => guarded("approve_shop_rules", "approve_shop_rules", async () => {
     const draft = await sk.store.latestDraft(tenant.ctx.companyId);
     if (!draft || draft.version !== version) return { isError: true, content: [text("That version is not the latest draft (wrong number, already approved, or a newer draft exists).")] };
@@ -245,7 +259,7 @@ function registerLongWork(server: McpServer, deps: McpDeps, guarded: <T>(tool: s
     title: "Start the month's udhaar close",
     description: "Starts closing one month's udhaar book. Returns a job id at once; the work runs in the background and later asks the owner to confirm. Starting the same month twice returns the same job.",
     inputSchema: z.strictObject({ period }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   }, async ({ period: p }) => guarded("start_close", "start_close", async () => {
     const r = await lw.jobs.startClose(tenant.ctx, p);
     return { content: [text(`Started. Job id ${r.jobId}. I will need the owner's confirmation when the summary is ready; ask me for its status any time.`)], structuredContent: r };
@@ -255,7 +269,7 @@ function registerLongWork(server: McpServer, deps: McpDeps, guarded: <T>(tool: s
     title: "Status of a job",
     description: "The status of a job this shop started (running, waiting for the owner, complete, or failed). No record contents.",
     inputSchema: z.strictObject({ jobId }),
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   }, async ({ jobId: id }) => guarded("get_job_status", "get_job_status", async () => {
     const st = ownsJob(tenant.ctx, id) ? await lw.jobs.status(tenant.ctx, id) : null;
     if (!st) return { isError: true, content: [text("No such job for this shop.")] };
@@ -266,7 +280,7 @@ function registerLongWork(server: McpServer, deps: McpDeps, guarded: <T>(tool: s
     title: "Owner confirms the month's udhaar summary",
     description: "Asks the owner to confirm the month's udhaar summary for a waiting close. The owner answers in the app's own form, or through a signed link if the app has no forms. You cannot confirm for the owner.",
     inputSchema: z.strictObject({ jobId }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   }, async ({ jobId: id }, ctx) => guarded("approve_close", "approve_close", async () => {
     const st = ownsJob(tenant.ctx, id) ? await lw.jobs.status(tenant.ctx, id) : null;
     if (!st) return { isError: true, content: [text("No such job for this shop.")] };
