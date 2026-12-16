@@ -5,3 +5,7 @@ node_modules/
 
 # Step 33: CSV exports hold a customer's data; never commit them
 exports/
+
+# Tail logs from wrangler hold IP addresses and request details; never commit them
+mcp-log.txt
+*.log.txt
