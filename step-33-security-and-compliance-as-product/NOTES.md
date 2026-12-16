@@ -34,3 +34,43 @@ Then: `security-page.md`, `subprocessors.md`, `questionnaire.md`, the deploy.md 
    - **Her decision (16 Dec):** "script abhi bana lo taake gap khatam hojai". Built the same day, tests first: `src/export/csv.ts`, `src/export/admin.ts`, `scripts/export-books.ts` (`npm run export-books -- <companyId> "<request ref>"`), `GET /api/v1/export.csv` for the owner, `export_books` in the role contract (owner, plus the one named identity `system:export` used only by her admin route), every export audited as `export`, `exports/` git-ignored. 8 tests in `test/export/export.test.ts`; full suite 261 passed, 18 skipped; typecheck clean. Not deployed yet.
 3. *Co-founder as the purchase officer:* "Who at Ledger Desk can see my client's entries? And does your AI learn or train on my data?" **Her answer:** "sirf owner dekh sakta hai / nahi train nahi hoga".
    - *Co-founder's honest check:* in the product, yes, only the owner (staff see balances). But the founder herself can see the data (database console, the admin export, and her own WhatsApp during the pilot), so the questionnaire says so. On training: our own code trains nothing, but Groq's terms on training and retention have **not been read yet**, so "nahi train hoga" can't be promised until they are; the questionnaire keeps that row as a Gap.
+4. *Co-founder as the purchase officer:* "Do your staff accounts have 2-step sign-in? And if data leaks, within how many hours will you tell me?" **Her answer:** "han, 1 ghantay me".
+   - *Co-founder's honest check:* the sign-in code has no two-factor yet, so "han" can't go in the questionnaire; it stays a Gap until built. "1 ghantay me" is recorded as her promise; it isn't written as a procedure yet (who checks, how she finds out at night).
+- **Groq terms, read 16 Dec 2026 at her request ("websearch krlain"), by the co-founder:** Services Agreement (last modified 22 June 2026) s.4.2, "Groq is not permitted to use Inputs or Outputs for training or fine-tuning any AI Model Services"; "Your Data" page, "By default, Groq does not retain customer data for inference requests", abuse and reliability logs "up to 30 days", stored in Google Cloud in the US; Zero Data Retention is a console setting. Her "nahi train nahi hoga" now has a source. The DPA is still unread.
+- **Her follow-ups (16 Dec):** two-factor later ("abhi sign in ko bilkul simple rkha jai bacuse abhi sub cheezain nw hain to then hum is me 2 step bhi add kardenge aage chal kar"); leak notice changed to "24 ghantay"; production password rotated ("ji badal diya hai"). Both decisions are in the decision log. Groq Zero Data Retention: her answer "no" (left off). Worker secret re-set after the rotation: "haan".
+5 to 7. *Co-founder as the purchase officer:* backups; no certificate; what if the founder stops. The co-founder drafted suggested answers at her request ("iske answer mjhe suggest karain"); **her final answers, in her words:**
+   - **5.** "Agar zaroorat pade to hum database ko pichhle 6 ghanton ke kisi bhi point par restore kar sakte hain, aur is process mein lagbhag 2 ghante lagne chahiye. Lekin sach yeh hai ke humne abhi tak restore karke test nahi kiya. Free plan mein 6 ghante se purana data bhi recover nahi ho sakta. Yeh hamari ek limitation hai."
+   - **6.** "Abhi hamare paas ISO ya SOC 2 certification nahi hai, kyunke hum ek nayi aur chhoti company hain. Lekin aap hamara security page, subprocessors ki list aur yeh questionnaire dekh sakte hain, jahan humne apne security measures aur limitations dono clearly bataye hain. Har shop ka data alag aur secure rehta hai, aur aap jab chahein apna data CSV mein export kar sakte hain."
+   - **7.** "Aapke data ki ownership hamesha aapki rahegi. Agar kabhi service band karni padi, to hum har shop ko 30 din pehle inform karenge, unka data CSV mein provide karenge aur uske baad data delete kar denge. Filhaal yeh commitment officially documented nahi hai. Agar hum is policy ko adopt karte hain, to ise security page par bhi clearly mention karenge."
+
+## Closing the gaps (16 Dec 2026, her "gaps ko commplete karlain?")
+
+Done by the co-founder the same day:
+- **Restore drill** (her answer 5 said "abhi tak test nahi kiya"): dev restored to 12:45 UTC on a new branch with Neon's point-in-time restore; ready in about 7 seconds; every count matched dev (1 shop, 31 customers, 102 entries, total 53,271.90, 15 migrations). Branch deleted afterwards. Answer 5's "not tested" is now out of date.
+- **Shutdown promise** (her answer 7): taken as adopted by her "gaps ko commplete karlain"; now on `security-page.md` and in the questionnaire. She can still change it.
+- **Incident response:** `venture/docs/security/incident-response.md`, a one-person procedure around her 24-hour promise, with a log (first row: the leaked password, rotated).
+- **Encryption at rest:** each provider's statement quoted and linked in the questionnaire (Neon AES-256; Durable Objects; R2; Groq DPA Annex II).
+- **Groq DPA read:** breach notice to us "within 72 hours"; deletion on request within 180 days; data may be processed in the US and other countries.
+
+Still open, honestly (ranked by what an accountant asks first):
+1. **The legal period for keeping books**: needs an accountant or tax adviser in each customer's country.
+2. **Nobody but the founder** can reach the data or act if she can't (her answer 7). Only a second trusted person or a written handover fixes this.
+3. **Two-factor sign-in**: her choice, later.
+4. **Who changed a role** isn't recorded (Better Auth's hook doesn't give the actor), and Neon console reads aren't audited.
+5. **The CSV export isn't deployed yet**: needs her "haan" to deploy.
+
+## Practice questions
+
+*(Answered by me without AI, before opening the answers.)*
+
+- Date:
+- Score: __ / 11 (deferred by her on 16 Dec: "practice questions abhi rehne do")
+- Domains of the ones I missed:
+
+## Reflection (her words, 16 Dec 2026; final lines sent after the co-founder's feedback on her first draft)
+
+- **What I learned:** "Accountant questions ke answers saboot ke saath dena, aur jo hum nahi karte use gap ki trha likhna, chhupana nahi."
+- **What was hard, and how I got past it:** "Band hone ka wada (30 din, CSV, phir mitana) chunna mushkil tha, kyunke wada likhna aasaan hai lekin nibhana nahi. Main ne pehle decision log mein wajah likhi, phir security page par daala."
+- **What I will learn next on my own:** "Two-factor sign-in khud set karna seekhungi, aur ek bharose ke doosre insaan ko access dene ka tareeqa."
+
+**Deploy:** her "deploy ki haan" (16 Dec), staging first, then production.
