@@ -6,7 +6,7 @@ Draft by the co-founder (16 Dec 2026), built to the founder's answers **"10.a"**
 
 | Skill | URI | Served when | Approved by |
 | --- | --- | --- | --- |
-| `using-ledger-desk` (shared) | `skill://ledger-desk/using-ledger-desk/SKILL.md` | **Not yet**: a draft until the founder reads it and says yes | The founder (a product guide, not a domain rule) |
+| `using-ledger-desk` (shared) | `skill://ledger-desk/using-ledger-desk/SKILL.md` | **Yes**, from the next deploy: approved by the founder, 16 Dec 2026 ("1, haan") | The founder (a product guide, not a domain rule) |
 | `business-or-personal` (shared) | `skill://ledger-desk/business-or-personal/SKILL.md` | **Not yet**: the founding partner approved the text (11 Dec); no qualified accountant has signed it, and that is an academy rail | A qualified accountant (CA, ACCA or ICMA) |
 | `shop-rules` (per shop) | `skill://ledger-desk/shop/shop-rules/SKILL.md` | The shop's latest **approved** version, only to that shop | The shop's owner, in the app's own form; audited |
 
@@ -31,6 +31,6 @@ Draft by the co-founder (16 Dec 2026), built to the founder's answers **"10.a"**
 
 - Which AI apps load skills from a server: hers to check against the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) and to record in `NOTES.md` with `skills.png`.
 - Migration 018 must run on dev and production (`npm run migrate`) before this code is deployed.
-- Both shared skills are drafts, so today a shop sees only its own approved rules.
+- `business-or-personal` stays a draft until a qualified accountant signs it.
 
 Sources: [SEP-2640 Skills Extension](https://modelcontextprotocol.io/seps/2640-skills-extension), [MCP extensions overview](https://modelcontextprotocol.io/extensions/overview).

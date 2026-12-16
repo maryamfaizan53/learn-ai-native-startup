@@ -30,10 +30,11 @@ const RULES = { udhaarLimit: "5000", rules: ["Naye customer ko 1000 se zyada udh
 
 describe("shared skills", () => {
   it("a shared skill that is a draft (not signed or not approved) is never served", async () => {
-    expect(SHARED_SKILLS.every((s) => s.approved === null)).toBe(true); // true today: nothing shared is approved yet
+    // Today: using-ledger-desk is approved by the founder; business-or-personal waits for an accountant's signature.
+    expect(SHARED_SKILLS.find((s) => s.path === "business-or-personal")!.approved).toBeNull();
     const { skills } = await connect(createMemoryShopRulesStore(), A, "owner");
     expect(skills.supported).toBe(true);
-    expect((await skills.list()).skills).toEqual([]);
+    expect((await skills.list()).skills.map((s) => s.uri)).toEqual(["skill://ledger-desk/using-ledger-desk/SKILL.md"]);
   });
   it("once approved, a shared skill is listed and its file verifies against the digest", async () => {
     const shared = [{ ...SHARED_SKILLS[0]!, approved: { by: "founder" as const, on: "2026-12-16" } }];
@@ -52,16 +53,16 @@ describe("the shop's own rules", () => {
     const { client, skills } = await connect(store, A, "owner", { form: "yes", audits });
     const d: any = await client.callTool({ name: "set_shop_rules", arguments: RULES });
     expect(d.structuredContent).toEqual({ version: 1, state: "draft" });
-    expect((await skills.list()).skills).toEqual([]);
+    expect((await skills.list()).skills.map((s) => s.uri)).not.toContain(SHOP_RULES_URI);
     const ok: any = await client.callTool({ name: "approve_shop_rules", arguments: { version: 1 } });
     expect(ok.structuredContent).toEqual({ version: 1, state: "approved" });
     expect(audits).toEqual([{ companyId: "shop-a", actor: "owner-a", detail: { what: "skill", skill: "shop-rules", version: 1 } }]);
     const listing = await skills.list();
-    expect(listing.skills.map((s) => s.uri)).toEqual([SHOP_RULES_URI]);
+    expect(listing.skills.map((s) => s.uri)).toContain(SHOP_RULES_URI);
     // Caching: on protocol 2025-11-25 (what this SDK negotiates) a listing carries no cache fields, so nothing may
     // reuse it; on 2026-07-28 the extension sends the hint we set: ttlMs 0, cacheScope "private" (src/skills/source.ts).
     expect(listing.cacheScope === undefined || listing.cacheScope === "private").toBe(true);
-    const file = await skills.read(listing.skills[0]!);
+    const file = await skills.read(listing.skills.find((s) => s.uri === SHOP_RULES_URI)!);
     expect(file.text).toMatch(/Rs 5000\.00/);
     expect(file.text).toMatch(/Naye customer ko 1000 se zyada udhaar nahi/);
   });
@@ -71,7 +72,7 @@ describe("the shop's own rules", () => {
     await client.callTool({ name: "set_shop_rules", arguments: RULES });
     await client.callTool({ name: "approve_shop_rules", arguments: { version: 1 } });
     expect(await store.latestApproved("shop-a")).toBeUndefined();
-    expect((await skills.list()).skills).toEqual([]);
+    expect((await skills.list()).skills.map((s) => s.uri)).not.toContain(SHOP_RULES_URI);
   });
   it("a newer draft doesn't replace what is served until it is approved", async () => {
     const store = createMemoryShopRulesStore();
@@ -79,7 +80,7 @@ describe("the shop's own rules", () => {
     await client.callTool({ name: "set_shop_rules", arguments: RULES });
     await client.callTool({ name: "approve_shop_rules", arguments: { version: 1 } });
     await client.callTool({ name: "set_shop_rules", arguments: { udhaarLimit: "9000", rules: [] } });
-    const file = await skills.read((await skills.list()).skills[0]!);
+    const file = await skills.read((await skills.list()).skills.find((s) => s.uri === SHOP_RULES_URI)!);
     expect(file.text).toMatch(/version 1/);
     expect(file.text).not.toMatch(/9000/);
   });
@@ -112,11 +113,11 @@ describe("Tenant isolation: one shop's skill is never listed or served to anothe
     await a.client.callTool({ name: "set_shop_rules", arguments: RULES });
     await a.client.callTool({ name: "approve_shop_rules", arguments: { version: 1 } });
     const b = await connect(store, B, "owner", { form: "yes" });
-    expect((await b.skills.list()).skills).toEqual([]);
+    expect((await b.skills.list()).skills.map((s) => s.uri)).not.toContain(SHOP_RULES_URI);
     await expect(b.client.readResource({ uri: SHOP_RULES_URI })).rejects.toThrow();
     await b.client.callTool({ name: "set_shop_rules", arguments: { udhaarLimit: "300", rules: [] } });
     await b.client.callTool({ name: "approve_shop_rules", arguments: { version: 1 } });
-    const fileB = await b.skills.read((await b.skills.list()).skills[0]!);
+    const fileB = await b.skills.read((await b.skills.list()).skills.find((s) => s.uri === SHOP_RULES_URI)!);
     expect(fileB.text).toMatch(/Rs 300\.00/);
     expect(fileB.text).not.toMatch(/5000|Naye customer/);
   });
