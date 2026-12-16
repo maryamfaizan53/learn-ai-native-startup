@@ -64,7 +64,7 @@ Still open, honestly (ranked by what an accountant asks first):
 *(Answered by me without AI, before opening the answers.)*
 
 - Date:
-- Score: __ / 11
+- Score: __ / 11 (deferred by her on 16 Dec: "practice questions abhi rehne do")
 - Domains of the ones I missed:
 
 ## Reflection (her words)

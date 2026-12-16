@@ -62,3 +62,4 @@ Each one is set with `npx wrangler secret put <NAME> --env production` (or `--en
 
 **Open after the first production deploy (16 Dec):** password rotated and `DATABASE_URL` set again (done); decide whether preview URLs stay on (`preview_urls: false` in `env.production` would turn them off); no pilot shop is signed up in production yet, so the 12:30 list is empty until one is.
 - 16 Dec 2026: production and dev have migrations 001 to 015 (checked in Neon). The production owner password was pasted into a chat by mistake: rotated by the founder the same day ("ji badal diya hai").
+- 16 Dec 2026: dev owner password rotated too (it had the same leaked value); new `DATABASE_URL` set in her `.env` and on `ledger-desk-staging` (her "database string change wala kaam hogaya hai").
