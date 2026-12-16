@@ -21,4 +21,4 @@
 
 | Date | What | Shops affected | Told within | Fixed by |
 | --- | --- | --- | --- | --- |
-| 2026-12-16 | Production database password pasted into a chat by the founder (twice that week) | none (no shop on production yet) | n/a | not rotated: the founder chose not to ("password ka masla nhi hai mjhe change nahi karna", 16 Dec 2026). The same password is on dev and staging |
+| 2026-12-16 | Production database password pasted into a chat by the founder (twice that week) | none (no shop on production yet) | n/a | **rotated 16 Dec 2026** after she changed her mind ("badal dete hun passwords"): Neon shows production's owner role changed 15:33 UTC and dev's 15:34 UTC; new `DATABASE_URL` set on `ledger-desk-prod` and `ledger-desk-staging` (checked by the co-founder) |
