@@ -45,9 +45,10 @@ import { qboConnectRoute } from "../dsor/qbo-connect-route.ts";
 import { dailyCount, monthlyFinance, type Escalation } from "../ops/internal-workers.ts";
 import { resetSandbox } from "../ops/sandbox.ts";
 import { chooseShopPage, consentPage, signInPage } from "../auth/oauth-pages.ts";
+import { discoveryPath } from "../auth/well-known.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
-import { poolTracker } from "../db/with-db.ts";
+import { poolTracker, whenBodyDone } from "../db/with-db.ts";
 import { forgetConversations } from "../deletion/forget-route.ts";
 import { limitBody } from "./body-limit.ts";
 import { verifyMetaSignature } from "../channels/whatsapp/verify.ts";
@@ -637,8 +638,11 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     }
     // Step 40: OAuth discovery for AI apps (RFC 9728 protected-resource metadata, RFC 8414 server metadata) and the
     // three small pages of the connect flow. Better Auth's plugins answer the /.well-known paths themselves.
-    if (url.pathname.startsWith("/.well-known/oauth-protected-resource") || url.pathname.startsWith("/.well-known/oauth-authorization-server") || url.pathname.startsWith("/.well-known/openid-configuration"))
-      return pools.track(createAuth(env)).handler(req);
+    const discovery = discoveryPath(url.pathname);
+    if (discovery) {
+      const target = new URL(url); target.pathname = discovery;
+      return pools.track(createAuth(env)).handler(new Request(target, req));
+    }
     if (url.pathname.startsWith("/connect/quickbooks")) {
       if (!qboConfigured(env)) return new Response("not found", { status: 404 });
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
@@ -662,6 +666,14 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     if (req.method === "GET" && url.pathname === "/consent") return consentPage();
     if (req.method === "GET" && url.pathname === "/choose-shop") return chooseShopPage();
     if (url.pathname === "/mcp") {
+      // Diagnostics for AI-app connections: the JSON-RPC method and our HTTP status, never ids, tokens or content.
+      const started = Date.now();
+      const method = req.method === "POST" ? await req.clone().json().then((b: any) => (Array.isArray(b) ? b.map((x) => x?.method).join(",") : b?.method) ?? "?", () => "unparsed") : req.method;
+      const res = await mcpRoute();
+      console.log(JSON.stringify({ at: "mcp-http", method, status: res.status, bearer: (req.headers.get("authorization") ?? "").startsWith("Bearer "), ms: Date.now() - started, type: res.headers.get("content-type") }));
+      return res;
+    }
+    async function mcpRoute(): Promise<Response> {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const auth = pools.track(createAuth(env));
@@ -672,7 +684,10 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       // Without one, the 401 names our protected-resource metadata so Claude or ChatGPT can start the sign-in.
       return requireMcpAuth(auth, async (r, claims) => {
         const t = await tenantFromAccessToken(authority, claims as { sub?: unknown; company_id?: unknown });
-        if (!t.ok) return new Response(t.reason, { status: t.status });
+        if (!t.ok) {
+          console.log(JSON.stringify({ at: "mcp-auth", status: t.status, reason: t.reason })); // no ids, no token
+          return new Response(t.reason, { status: t.status });
+        }
         return serveMcp(t.tenant, r);
       }, { resource: mcpResource(env) })(req);
     }
@@ -762,11 +777,17 @@ export default {
     const limited = await limitBody(req); // D10: never read a body past 256 KB
     if (limited instanceof Response) return limited;
     const pools = poolTracker();
+    let res: Response;
     try {
-      return await route(limited, env, pools);
-    } finally {
+      res = await route(limited, env, pools);
+    } catch (e) {
       ctx.waitUntil(pools.endAll());
+      throw e;
     }
+    // A streamed body (an MCP answer) may still be querying Neon: end the pools only once it has been sent.
+    const { response, finished } = whenBodyDone(res);
+    ctx.waitUntil(finished.then(() => pools.endAll()));
+    return response;
   },
   // Two Cron Triggers (wrangler.jsonc; the Free plan allows 5 per account, so one expression fires twice):
   // "0,30 18,19 * * *": 18:00 UTC = 11 PM Karachi (month-end close, only on the last day) and 19:30 UTC =

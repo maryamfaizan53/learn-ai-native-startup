@@ -48,3 +48,27 @@ describe("D1: the Worker's fetch ends every pool a request opened", () => {
     expect(t.size).toBe(0);
   });
 });
+
+describe("pools end after a streamed body, not before (OAuth connector fix)", () => {
+  it("resolves only when the stream has been read to the end, and passes it through unchanged", async () => {
+    const { whenBodyDone } = await import("../../src/db/with-db.ts");
+    let push!: (s: string) => void; let close!: () => void;
+    const body = new ReadableStream<Uint8Array>({ start(c) { push = (s) => c.enqueue(new TextEncoder().encode(s)); close = () => c.close(); } });
+    const { response, finished } = whenBodyDone(new Response(body, { status: 200, headers: { "content-type": "text/event-stream" } }));
+    let ended = false; finished.then(() => { ended = true; });
+    const reading = response.text();
+    push("event: message\n"); await new Promise((r) => setTimeout(r, 10));
+    expect(ended).toBe(false); // the tool is still running: its pool must stay open
+    push("data: {}\n\n"); close();
+    expect(await reading).toBe("event: message\ndata: {}\n\n");
+    await finished; expect(ended).toBe(true);
+    expect(response.headers.get("content-type")).toBe("text/event-stream");
+  });
+  it("resolves when the client cancels, and at once for a response with no body", async () => {
+    const { whenBodyDone } = await import("../../src/db/with-db.ts");
+    const { response, finished } = whenBodyDone(new Response(new ReadableStream({ pull() {} })));
+    await response.body!.cancel();
+    await finished;
+    await whenBodyDone(new Response(null, { status: 204 })).finished;
+  });
+});

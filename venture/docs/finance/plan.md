@@ -9,7 +9,7 @@
 | Paying shops at the start (Jan 2027) | 1 | **measured** | `evidence/payments/payments.md` (16 Dec) |
 | Price per shop per month | Rs 500 | **measured** | the one payment; a pilot price (`pricing.md`) |
 | Variable cost per shop per month (model + runtime + her review) | ⏳ Rs 1,000 | assumed | `unit-economics.md`: model and runtime Rs 0 on free plans; her review time Rs 1,000 (5 min a day × Rs 400/h, her estimate) |
-| New shops per month | ⏳ | assumed | **the founder's number**; no channel has a measured rate yet (`channel.md`) |
+| New shops per month | open | assumed | **kept open by the founder until there are clients** ("2", 16 Dec); no channel has a measured rate yet |
 | Monthly churn | ⏳ | assumed | no shop has stayed a month yet |
 | Fixed costs per month | ⏳ | assumed | hosting Rs 0 (free plans), tools Rs 0, the expert's review time ⏳, founders' pay ⏳ |
 | Starting cash | ⏳ | assumed | her own |

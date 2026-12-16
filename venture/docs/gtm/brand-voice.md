@@ -1,6 +1,6 @@
 # Brand voice (step 48): draft, 16 Dec 2026
 
-> Drafted by the co-founder from how the founder writes to shops in the pilot. It is also a skill, `venture/skills/ledger-desk-voice/SKILL.md`, so Claude drafts in this voice. **The founder approves the voice**; until then it is a draft.
+> Drafted by the co-founder from how the founder writes to shops in the pilot. It is also a skill, `venture/skills/ledger-desk-voice/SKILL.md`, so Claude drafts in this voice. **Approved by the founder** ("4. han", 16 Dec 2026, 21:09 UTC).
 
 **How Ledger Desk sounds:** like a careful munshi who is also a neighbour. Short, polite, in the owner's language (Roman Urdu first), with numbers exact and nothing promised that the books don't show.
 

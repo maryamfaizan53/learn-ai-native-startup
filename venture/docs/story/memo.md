@@ -1,6 +1,6 @@
 # Memo (step 50): draft, 16 Dec 2026
 
-> Drafted by the co-founder. **Who it is for is the founder's choice** (⏳: an investor, or a partner such as an accountant or a supplier). Since she chose to bootstrap, a partner is the likelier reader. Every claim links to its evidence; Dr. Gilsdorf rounds and a second AI's review are hers to run.
+> Drafted by the co-founder. **For a partner** (the founder's choice, "3, partner", 16 Dec 2026), such as an accountant or a wholesale supplier. Every claim links to its evidence; Dr. Gilsdorf rounds and a second AI's review are hers to run.
 
 **Ledger Desk keeps a kiryana shop's udhaar book from the WhatsApp messages the owner already sends.**
 
@@ -16,4 +16,4 @@
 
 **The team.** A builder founder and a founding partner who knows the market and introduced every pilot shop ([founders](../founders.md)). No accountant yet signs the rules.
 
-**What we ask.** ⏳ (for a partner: introductions, or signing the rules; for an investor: nothing now).
+**What we ask.** ⏳ (the founder's words: for example, an accountant to review and sign the rules, or a supplier to introduce shops).

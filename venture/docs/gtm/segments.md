@@ -11,4 +11,4 @@
 
 **Honest reading:** one segment, five shops, one introducer. Before a second segment is chosen, the first should show a shop staying a full paid month (mid-January 2027) and one referral the founder didn't ask for (`channel.md`).
 
-**The founder's choice:** ⏳ (which segment(s) to pursue in the next quarter, and why).
+**The founder's choice (16 Dec 2026, 21:30 UTC, changed from her 21:18 choice of another kind of shop):** "a) Wahi kiryana dukaanen jahan mera partner logon ko jaanta hai. Abhi tak test inhi par hua hai." (the kiryana shops the partner knows; the only segment tested so far).
