@@ -122,7 +122,11 @@ export function createAuth(env: AuthEnv, pool: PoolLike = new Pool({ connectionS
         // nothing: the person still signs in and approves on /consent, and the shop's connect rules still apply.
         allowDynamicClientRegistration: true,
         allowUnauthenticatedClientRegistration: true,
-        clientRegistrationDefaultScopes: ["openid", "offline_access", LEDGER_SCOPE],
+        // ChatGPT asks for "openid email offline_access ledger" (seen on staging, 17 Dec 2026); a client registered
+        // without "email" was refused with invalid_scope and ChatGPT never showed the sign-in. The token still carries
+        // only the person and the shop; the shop's data needs the ledger scope and the role check on every call.
+        clientRegistrationDefaultScopes: ["openid", "profile", "email", "offline_access", LEDGER_SCOPE],
+        clientRegistrationAllowedScopes: ["openid", "profile", "email", "offline_access", LEDGER_SCOPE],
         clientRegistrationDefaultApplicationType: "infer",
         postLogin: {
           page: "/choose-shop",

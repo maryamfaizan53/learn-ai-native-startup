@@ -48,6 +48,20 @@ export type McpDeps = {
 const text = (t: string) => ({ type: "text" as const, text: t });
 const confirmAnswer = z.object({ answer: z.enum(["yes", "no", "new_customer"]).describe("haan = yes, nahi = no, new_customer = yeh koi aur shakhs hai") });
 
+/**
+ * Whether this request's client can show the owner a form (MCP elicitation). In the 2026-07-28 protocol each
+ * request carries its own client capabilities; older clients declared them once at initialize. Claude.ai (Dec
+ * 2026) declares none, so a confirmation there must not be asked as a form, and the model must never answer it.
+ */
+function canElicit(server: McpServer, ctx: unknown): boolean {
+  const envelope = (ctx as { mcpReq?: { envelope?: Record<string, any>; _meta?: Record<string, any> } })?.mcpReq;
+  const caps = envelope?.envelope?.["io.modelcontextprotocol/clientCapabilities"] ?? envelope?._meta?.["io.modelcontextprotocol/clientCapabilities"];
+  if (caps) return !!caps.elicitation;
+  return !!(server as any).getClientCapabilities?.()?.elicitation || !!(server as any).server?.getClientCapabilities?.()?.elicitation;
+}
+const NO_FORM = "This AI app can't show the owner a yes/no form, so nothing was posted and the entry is still waiting. " +
+  "Only the owner can confirm it: not you. Tell the owner it is waiting; they can confirm it in Ledger Desk's WhatsApp chat or in an AI app that shows forms.";
+
 export function buildMcpServer(deps: McpDeps) {
   const { door, tenant } = deps;
   const tools = udhaarTools(door);
@@ -129,6 +143,7 @@ export function buildMcpServer(deps: McpDeps) {
     const waiting = (await door.pending(tenant.ctx)).find((p) => p.proposalId === proposalId);
     if (!waiting) return { isError: true, content: [text("That entry is not waiting for confirmation (wrong id, another shop's, or already done).")] };
     const said = acceptedContent(ctx.mcpReq.inputResponses, "confirm", confirmAnswer);
+    if (!said && !canElicit(server, ctx)) return { content: [text(NO_FORM)], structuredContent: { status: "waiting", proposalId, reason: "no_form_in_this_app" } };
     if (!said) return inputRequired({ inputRequests: { confirm: inputRequired.elicit({ message: waiting.question, requestedSchema: confirmAnswer }) } });
     const r = await tools.confirm_udhaar.run(tenant.ctx, { proposalId, answer: said.answer });
     return { content: [text(r.status === "posted" ? "Recorded." : r.status === "discarded" ? "Not recorded." : `Status: ${r.status}`)], structuredContent: r };
@@ -175,6 +190,7 @@ export function buildMcpServer(deps: McpDeps) {
       const waiting = (await door.pending(tenant.ctx)).find((p) => p.proposalId === proposalId);
       if (!waiting) return { isError: true, content: [text("That entry is not waiting for confirmation.")] };
       const said = acceptedContent(ctx.mcpReq.inputResponses, "confirm", confirmAnswer);
+      if (!said && !canElicit(server, ctx)) return { content: [text(NO_FORM)], structuredContent: { status: "waiting", proposalId, reason: "no_form_in_this_app" } };
       if (!said) return inputRequired({ inputRequests: { confirm: inputRequired.elicit({ message: waiting.question, requestedSchema: confirmAnswer }) } });
       if (said.answer !== "yes") {
         const r = await tools.confirm_udhaar.run(tenant.ctx, { proposalId, answer: said.answer });

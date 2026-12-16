@@ -6,7 +6,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 import { buildMcpServer } from "../../src/mcp/server.ts";
 import { A, world } from "../tenant/helpers.ts";
 
-async function connectOver(mode: "auto" | "legacy") {
+async function connectOver(mode: "auto" | "legacy", caps: Record<string, unknown> = {}) {
   const w = world();
   const h = createMcpHandler((c: any) => buildMcpServer({ door: w.door, tenant: c.authInfo.extra.tenant, log: () => {} }), { route: "/mcp" });
   const ai = { authInfo: { token: "t", clientId: "c", scopes: [], extra: { tenant: { ctx: A, role: "owner" } } } } as any;
@@ -15,10 +15,10 @@ async function connectOver(mode: "auto" | "legacy") {
     if (init?.body) methods.push(JSON.parse(String(init.body)).method);
     return h.fetch(new Request(url, init), ai);
   };
-  const client = new Client({ name: "era-test", version: "1" }, { versionNegotiation: { mode } } as any);
+  const client = new Client({ name: "era-test", version: "1" }, { versionNegotiation: { mode }, capabilities: caps } as any);
   await client.connect(new StreamableHTTPClientTransport(new URL("https://example.test/mcp"), { fetch: fetchFn as any }));
   const { tools } = await client.listTools();
-  return { methods, tools };
+  return { methods, tools, client, w };
 }
 
 describe("MCP over HTTP, both protocol eras", () => {
@@ -33,4 +33,19 @@ describe("MCP over HTTP, both protocol eras", () => {
     expect(r.methods[0]).toBe("initialize");
     expect(r.tools.length).toBeGreaterThan(0);
   });
+});
+
+describe("confirming where the app can't show a form (Claude.ai, Dec 2026)", () => {
+  for (const mode of ["auto", "legacy"] as const) {
+    it(`${mode}: confirm_udhaar posts nothing, keeps the entry waiting, and says only the owner can confirm`, async () => {
+      const { client, w } = await connectOver(mode);
+      const p: any = await client.callTool({ name: "propose_udhaar", arguments: { messageId: `m-${mode}`, customerName: "Customer Aye", kind: "udhaar", amount: "500" } });
+      const id = p.structuredContent.proposalId;
+      const r: any = await client.callTool({ name: "confirm_udhaar", arguments: { proposalId: id } });
+      expect(r.isError).toBeFalsy();
+      expect(r.structuredContent).toMatchObject({ status: "waiting", reason: "no_form_in_this_app" });
+      expect(r.content[0].text).toMatch(/only the owner can confirm/i);
+      expect((await w.door.pending(A)).map((x: any) => x.proposalId)).toContain(id);
+    });
+  }
 });
