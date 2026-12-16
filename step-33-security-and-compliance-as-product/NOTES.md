@@ -23,7 +23,7 @@ Then: `security-page.md`, `subprocessors.md`, `questionnaire.md`, the deploy.md 
 ## Migrations and deploys (16 Dec)
 
 - Dev: `npm run migrate` ran 001 to 014 ("Ran now"; dev had never recorded its hand-applied migrations, so all ran again; they are written to be safe to re-run). Checked by the co-founder through the Neon connection afterwards: 14 recorded, `audit_log` exists, the dev data is intact (102 movements, 1 shop).
-- Production: the migrate failed (the placeholder text was typed instead of the connection string), so production has 13 migrations and **no `audit_log`** while the new code is deployed (`6978117e`). Production has no shop signed up yet, so nothing is affected; the sign-in hook only logs its failure. ⏳ To run: 014 and 015 on production.
+- Production: the migrate failed (the placeholder text was typed instead of the connection string), so production has 13 migrations and **no `audit_log`** while the new code is deployed (`6978117e`). Production has no shop signed up yet, so nothing is affected; the sign-in hook only logs its failure. **Update (16 Dec, checked by the co-founder in Neon):** production now has all 15 migrations recorded (the last applied 10:26 UTC), `audit_log` and `retention_purge` exist; dev has both too. Her later `npm run migrate` runs on both said "Ran now: none", as expected. The production password was pasted into the chat afterwards, so it must be rotated (see deploy.md).
 - Staging deployed `2f219bb3`.
 
 ## Procurement rehearsal (talk it through)
