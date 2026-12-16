@@ -41,6 +41,8 @@ const PLAN: Plan[] = [
   { store: "whatsapp_link_codes", count: "SELECT count(*) FROM whatsapp_link_codes WHERE company_id = $1", run: "DELETE FROM whatsapp_link_codes WHERE company_id = $1", action: "deleted" },
   { store: "whatsapp_links", count: "SELECT count(*) FROM whatsapp_links WHERE company_id = $1", run: "DELETE FROM whatsapp_links WHERE company_id = $1", action: "deleted", note: "phone numbers unlinked" },
   // Step 43: what the worker learned about this shop (memory first: it points at its candidate).
+  { store: "name_releases", count: "SELECT count(*) FROM name_releases WHERE company_id = $1", run: "DELETE FROM name_releases WHERE company_id = $1", action: "deleted" },
+  { store: "dream_runs", count: "SELECT count(*) FROM dream_runs WHERE company_id = $1", run: "DELETE FROM dream_runs WHERE company_id = $1", action: "deleted" },
   { store: "memory", count: "SELECT count(*) FROM memory WHERE company_id = $1", run: "DELETE FROM memory WHERE company_id = $1", action: "deleted" },
   { store: "lesson_candidates", count: "SELECT count(*) FROM lesson_candidates WHERE company_id = $1", run: "DELETE FROM lesson_candidates WHERE company_id = $1", action: "deleted" },
   { store: "experience", count: "SELECT count(*) FROM experience WHERE company_id = $1", run: "DELETE FROM experience WHERE company_id = $1", action: "deleted" },

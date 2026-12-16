@@ -22,6 +22,7 @@ export type Experience = {
   correction?: Record<string, unknown> | null;
   costUsd?: number | null;
   createdAt?: string;
+  release?: number;
 };
 export type Candidate = { id: string; text: string; evidence: string[]; proposedBy: string; state: CandidateState; gate?: GateResult | null };
 export type CandidateState = "proposed" | "passed" | "failed" | "needs_expert" | "approved" | "rejected";
@@ -49,8 +50,8 @@ export function createLearningStore(db: TenantDb) {
   return {
     async recordExperience(ctx: TenantContext, e: Experience): Promise<void> {
       await db.withTenant(ctx.companyId, (q) => q(
-        `INSERT INTO experience (company_id, id, kind, input, outcome, correction, cost_usd) VALUES ($1, $2, $3, $4::jsonb, $5, $6::jsonb, $7) ON CONFLICT DO NOTHING`,
-        [ctx.companyId, e.id, e.kind, JSON.stringify(e.input), e.outcome, e.correction ? JSON.stringify(e.correction) : null, e.costUsd ?? null]));
+        `INSERT INTO experience (company_id, id, kind, input, outcome, correction, cost_usd, release_version) VALUES ($1, $2, $3, $4::jsonb, $5, $6::jsonb, $7, $8) ON CONFLICT DO NOTHING`,
+        [ctx.companyId, e.id, e.kind, JSON.stringify(e.input), e.outcome, e.correction ? JSON.stringify(e.correction) : null, e.costUsd ?? null, e.release ?? null]));
     },
     async recentExperience(ctx: TenantContext, sinceIso: string): Promise<Experience[]> {
       return db.withTenant(ctx.companyId, async (q) => (await q(

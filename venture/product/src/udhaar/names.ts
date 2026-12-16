@@ -1,6 +1,6 @@
 // Is a new name probably an existing customer spelled another way? (Ahmed / Ahmad)
 // Conservative: when in doubt the worker asks the owner; it never merges on its own.
-function norm(s: string) {
+export function norm(s: string) {
   return s.toLowerCase().normalize("NFKD").replace(/[^a-z؀-ۿ ]/g, "").replace(/\s+/g, " ").trim();
 }
 function skeleton(s: string) {

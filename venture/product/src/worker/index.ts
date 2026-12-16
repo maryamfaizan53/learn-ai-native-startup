@@ -33,9 +33,11 @@ import { runAccessReview } from "../audit/access-review.ts";
 import { conversationExpired, conversationExpiresAt, runRetention } from "../retention/retention.ts";
 import { betterAuthSessions, createAuth, mcpResource } from "../auth/better-auth.ts";
 import { requireMcpAuth } from "@better-auth/mcp";
-import { createLearningStore, outcomeOf, weeklyLearning, type Complete } from "../learning/learning.ts";
+import { createLearningStore, outcomeOf } from "../learning/learning.ts";
 import type { ExperienceSink } from "../dsor/door.ts";
 import { lessonsRoute } from "../learning/admin.ts";
+import { createReleaseStore } from "../learning/release.ts";
+import { learningRun, type MeteredComplete } from "../learning/run.ts";
 import { chooseShopPage, consentPage, signInPage } from "../auth/oauth-pages.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
@@ -202,12 +204,12 @@ function experienceSink(db: ReturnType<typeof neonTenantDb>): ExperienceSink {
   const store = createLearningStore(db);
   return async (ctx, e) => {
     const { outcome, correction } = outcomeOf(e.match, e.answer);
-    await store.recordExperience(ctx, { id: e.id, kind: "udhaar_proposal", input: { name: e.name, kind: e.kind, amount: e.amount, match: e.match }, outcome, correction });
+    await store.recordExperience(ctx, { id: e.id, kind: "udhaar_proposal", input: { name: e.name, kind: e.kind, amount: e.amount, match: e.match }, outcome, correction, release: e.release });
   };
 }
 
 /** Step 43: one model call through Groq's OpenAI-compatible API (the key is a Worker secret). */
-function groqComplete(env: Env): Complete {
+function groqComplete(env: Env): MeteredComplete {
   return async (model, system, user) => {
     const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
@@ -215,7 +217,8 @@ function groqComplete(env: Env): Complete {
       body: JSON.stringify({ model, temperature: 0, max_tokens: 400, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
     });
     if (!r.ok) throw new Error(`model call failed: ${r.status}`);
-    return ((await r.json()) as any).choices?.[0]?.message?.content ?? "";
+    const j = (await r.json()) as any;
+    return { text: j.choices?.[0]?.message?.content ?? "", inputTokens: j.usage?.prompt_tokens ?? 0, outputTokens: j.usage?.completion_tokens ?? 0 };
   };
 }
 
@@ -281,8 +284,7 @@ export class Dream extends WorkflowEntrypoint<Env, { companyId: string; day: str
       const db = neonTenantDb(this.env.DATABASE_URL);
       try {
         const ctx = { companyId: event.payload.companyId, userId: "system:dream" };
-        const r = await weeklyLearning(ctx, createLearningStore(db), groqComplete(this.env), learningModels(this.env as any), new Date(`${event.payload.day}T00:00:00Z`));
-        return { proposed: r.proposed, skipped: r.skipped ?? null, gated: r.gated };
+        return await learningRun(ctx, { learning: createLearningStore(db), releases: createReleaseStore(db), complete: groqComplete(this.env) }, learningModels(this.env as any), event.payload.day);
       } finally {
         await db.end(); // D1
       }
@@ -363,7 +365,7 @@ export class Conversation extends DurableObject<Env> {
     models.setProvider(groqProvider());
     const db = neonTenantDb(this.env.DATABASE_URL);
     const port = createNativeNeonUdhaarPort(db);
-    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db), experience: experienceSink(db) });
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
     this.#ctx = tenant;
     this.#worker = await openUdhaarWorker({
       storage: await openDurableObjectSqliteStorage(this.ctx.storage),
@@ -536,7 +538,8 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       return lessonsRoute(env.ADMIN_TOKEN, {
         store: () => createLearningStore(db),
         audit: (companyId, detail) => audit.record({ companyId, actor: "founder:admin" }, "approval", detail),
-        runNow: (companyId, day) => weeklyLearning({ companyId, userId: "system:dream" }, createLearningStore(db), groqComplete(env), learningModels(env as any), new Date(`${day}T00:00:00Z`)),
+        runNow: (companyId, day) => learningRun({ companyId, userId: "system:dream" }, { learning: createLearningStore(db), releases: createReleaseStore(db), complete: groqComplete(env) }, learningModels(env as any), day),
+        releases: () => createReleaseStore(db),
       }, req);
     }
     if (url.pathname === "/admin/outreach") {
@@ -555,7 +558,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     if (url.pathname.startsWith("/api/v1/")) {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db) });
+      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
       return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority), connectRules: createNeonConnectRules(db) }, req);
     }
     // Step 40: OAuth discovery for AI apps (RFC 9728 protected-resource metadata, RFC 8414 server metadata) and the
@@ -587,7 +590,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       // Step 39 (founder's "11.a"): the shop's owner decides who may connect; the default is the owner only.
       if (!mayConnect(await createNeonConnectRules(db).rolesFor(t.tenant.ctx.companyId), t.tenant.role))
         return new Response("Your shop's owner has not allowed your role to connect Ledger Desk to an AI app.", { status: 403 });
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db) });
+      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
       const audit = createAuditLog(db, authority);
       const skills = {
         store: createNeonShopRulesStore(db),
@@ -622,7 +625,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         allow: (waId: string, kind: "message" | "invite") => createNeonRateLimit(db, { message: DAILY_MESSAGES, invite: DAILY_INVITES })(waId, kind),
         balancesText: async (t: TenantContext) => {
           const port = createNativeNeonUdhaarPort(db);
-    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db), experience: experienceSink(db) });
+    const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
           const b = await door.balances(t); // the door re-checks the role
           return b.balances.map((x) => `${x.name}: Rs ${x.balance}`).join("\n") || "Koi udhaar baaki nahi.";
         },

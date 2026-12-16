@@ -3,6 +3,7 @@
 // fresh state -> controls -> decision recorded (refusals too) -> intent before any side effect -> port.
 // It follows the DSoR specification's section 21 ideas; it is not a conformance claim.
 // Proposals, decisions and replies live in a DoorStore (Neon in production), so a restart loses nothing.
+import { matchWithRules, type NameRules } from "../udhaar/name-tool.ts";
 import { fromPaisa, rupees, toPaisa } from "../money.ts";
 import { matchName } from "../udhaar/names.ts";
 import { batchIdOf, parseOpeningBalances } from "../import/opening-balances.ts";
@@ -24,9 +25,12 @@ export const karachiDate = (at: Date) => new Date(at.getTime() + 5 * 3600 * 1000
 export type PaidGate = (ctx: TenantContext, today: string) => Promise<unknown>;
 
 /** Step 43: told what the owner did with each answered proposal, to record as experience. Never blocks the answer. */
-export type ExperienceSink = (ctx: TenantContext, e: { id: string; name: string; kind: string; amount: string; match: { kind: "exact" | "similar" | "none"; name?: string }; answer: "yes" | "no" | "new_customer" }) => Promise<void>;
+export type ExperienceSink = (ctx: TenantContext, e: { id: string; name: string; kind: string; amount: string; match: { kind: "exact" | "similar" | "none"; name?: string }; answer: "yes" | "no" | "new_customer"; release?: number }) => Promise<void>;
 
-export function createDoor(opts: { port: UdhaarPort; authority: Authority; store?: DoorStore; now?: () => Date; paid?: PaidGate; experience?: ExperienceSink }) {
+/** Step 44: the shop's name rules for one assignment (the released ones, or the canary's for about one in ten). */
+export type NameRulesSource = { rulesFor(ctx: TenantContext, key: string): Promise<{ version: number; rules: NameRules }> };
+
+export function createDoor(opts: { port: UdhaarPort; authority: Authority; store?: DoorStore; now?: () => Date; paid?: PaidGate; experience?: ExperienceSink; names?: NameRulesSource }) {
   const { port, authority } = opts;
   const store = opts.store ?? createMemoryDoorStore();
   const now = opts.now ?? (() => new Date());
@@ -69,7 +73,9 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
       }
       const seen = await store.getByMessage(ctx, input.messageId); // idempotency: same message, same proposal
       if (seen) return describe(seen);
-      const match = matchName(input.customerName, await port.listCustomers(ctx)); // fresh state
+      const customers = await port.listCustomers(ctx); // fresh state
+      // Step 44: the typed name tool with the shop's own rules when a release exists; no model either way.
+      const match = opts.names ? matchWithRules(input.customerName, customers, (await opts.names.rulesFor(ctx, input.messageId)).rules) : matchName(input.customerName, customers);
       const p: StoredProposal = { id: `${ctx.companyId}:${input.messageId}`, messageId: input.messageId, name: input.customerName.trim(), kind: input.kind, amount, match, state: "pending" };
       if (!(await store.putProposal(ctx, p))) return describe((await store.getByMessage(ctx, input.messageId))!);
       await log(ctx, { operation: "propose_udhaar", outcome: "allowed", ref: p.id });
@@ -89,7 +95,8 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
       const learn = async () => {
         if (!opts.experience) return;
         const match = p.match.kind === "new" ? { kind: "none" as const } : { kind: p.match.kind, name: (p.match as { name?: string }).name };
-        try { await opts.experience(ctx, { id: p.id, name: p.name, kind: p.kind, amount: p.amount, match, answer: input.answer }); }
+        const release = opts.names ? (await opts.names.rulesFor(ctx, p.messageId)).version : undefined;
+        try { await opts.experience(ctx, { id: p.id, name: p.name, kind: p.kind, amount: p.amount, match, answer: input.answer, release }); }
         catch (e) { console.error("experience record failed", (e as Error).message); } // a lesson log never blocks the books
       };
       if (input.answer === "no") {
