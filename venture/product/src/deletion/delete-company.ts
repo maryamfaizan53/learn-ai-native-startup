@@ -41,6 +41,8 @@ const PLAN: Plan[] = [
   { store: "whatsapp_link_codes", count: "SELECT count(*) FROM whatsapp_link_codes WHERE company_id = $1", run: "DELETE FROM whatsapp_link_codes WHERE company_id = $1", action: "deleted" },
   { store: "whatsapp_links", count: "SELECT count(*) FROM whatsapp_links WHERE company_id = $1", run: "DELETE FROM whatsapp_links WHERE company_id = $1", action: "deleted", note: "phone numbers unlinked" },
   // Step 43: what the worker learned about this shop (memory first: it points at its candidate).
+  // Step 45: the shop's QuickBooks connection (sealed tokens). Its books in QuickBooks are the shop's own and stay there.
+  { store: "vendor_connections", count: "SELECT count(*) FROM vendor_connections WHERE company_id = $1", run: "DELETE FROM vendor_connections WHERE company_id = $1", action: "deleted", note: "the shop should also disconnect Ledger Desk in QuickBooks; its QuickBooks records are its own" },
   { store: "name_releases", count: "SELECT count(*) FROM name_releases WHERE company_id = $1", run: "DELETE FROM name_releases WHERE company_id = $1", action: "deleted" },
   { store: "dream_runs", count: "SELECT count(*) FROM dream_runs WHERE company_id = $1", run: "DELETE FROM dream_runs WHERE company_id = $1", action: "deleted" },
   { store: "memory", count: "SELECT count(*) FROM memory WHERE company_id = $1", run: "DELETE FROM memory WHERE company_id = $1", action: "deleted" },

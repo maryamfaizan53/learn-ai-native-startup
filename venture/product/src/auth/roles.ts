@@ -27,6 +27,7 @@ export const ROLE_CONTRACT = {
   approve_shop_rules: ["owner"],
   // Step 39 (founder's "11.a"): who may connect the Claude/ChatGPT connector is the owner's choice.
   set_connect_rules: ["owner"],
+  connect_quickbooks: ["owner"], // step 45: connect the shop's QuickBooks and switch the adapter (needs the founder's yes on this row)
   send_feedback: ["owner", "staff"], // step 26: feedback intake // step 26: a pilot shop's existing records, through the door
 } as const satisfies Record<string, readonly Role[]>;
 

@@ -58,6 +58,10 @@
 | SSoR (tracks) | Later: a case file per shop per month |
 | DSoR (acts) | The only way to write an udhaar entry: checks the shop and the owner, records the decision first, and never posts twice |
 
+## External books: what we mirror, what we read live (step 45)
+
+When a shop switches its books to QuickBooks Online (`src/dsor/quickbooks.ts`, chosen per company in `vendor_connections`), **QuickBooks is the truth**. The adapter reads it live before every write (an entry with our document number already there is a duplicate, never a second posting), because the shop's accountant may change records there directly. Ledger Desk keeps in Neon only what it needs to work and prove itself: the audit log and door decisions of every action, the outbox events, the experience and lessons (step 43), the sealed connection, and golden-set fixtures. It does **not** keep a copy of the QuickBooks ledger to answer from. Not built yet: a mirror for search by meaning (step 32) refreshed from Intuit's change notifications plus a nightly check, with a "last synced" time and anything older than a day marked stale. Isolation here rests on the connection, not row-level security: the realm comes only from the verified company's own sealed row, customer ids carry their realm, and a post into another realm is refused before any call (contract test "cross-tenant").
+
 ## Flags from Claude
 
 1. **Question: does each udhaar entry need the owner's yes?** The company rail says nothing is posted without the owner's yes. Step 13 chose (b), "a daily summary for the owner's yes". So by default an entry is held as pending until the owner says yes to the evening summary. Is that right?

@@ -116,7 +116,11 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
         await log(ctx, { operation: "confirm_udhaar", outcome: r.status === "posted" ? "posted" : "duplicate", ref: p.id });
         if (r.status === "posted") await learn();
         return { status: r.status === "posted" ? ("posted" as const) : ("already_posted" as const) };
-      } catch {
+      } catch (e) {
+        if ((e as { nothingPosted?: boolean })?.nothingPosted) { // the books said "not now" before posting anything
+          await log(ctx, { operation: "confirm_udhaar", outcome: "refused", reason: (e as Error).message.slice(0, 200), ref: p.id });
+          throw new Refused((e as Error).message);
+        }
         await store.setState(ctx, p.id, "unknown");
         await log(ctx, { operation: "confirm_udhaar", outcome: "outcome_unknown", ref: p.id });
         return { status: "OUTCOME_UNKNOWN" as const };

@@ -38,6 +38,10 @@ import type { ExperienceSink } from "../dsor/door.ts";
 import { lessonsRoute } from "../learning/admin.ts";
 import { createReleaseStore } from "../learning/release.ts";
 import { learningRun, type MeteredComplete } from "../learning/run.ts";
+import { createQuickBooksUdhaarPort } from "../dsor/quickbooks.ts";
+import { createNeonEvents, createQboConnections, createRoutedUdhaarPort } from "../dsor/qbo-connections.ts";
+import { intuitAuthorizeUrl, intuitExchange, intuitRefresh, qboFetchHttp } from "../dsor/qbo-http.ts";
+import { qboConnectRoute } from "../dsor/qbo-connect-route.ts";
 import { chooseShopPage, consentPage, signInPage } from "../auth/oauth-pages.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
@@ -102,6 +106,11 @@ export interface Env {
   GROQ_API_KEY: string; // read by pi-ai from process.env (nodejs_compat)
   DREAM?: Workflow<{ companyId: string; day: string }>; // step 43: weekly learning (optional until its binding is deployed)
   DREAM_MODEL_ID?: string;
+  // Step 45: QuickBooks Online (all four set, or the adapter stays off and every shop uses native-neon)
+  INTUIT_CLIENT_ID?: string;
+  INTUIT_CLIENT_SECRET?: string;
+  QBO_SEAL_KEY?: string;
+  QBO_ENV?: "sandbox" | "production";
   JUDGE_MODEL_ID?: string;
   MODEL_ID: string; // e.g. openai/gpt-oss-120b
   UDHAAR_CLOSE: Workflow<CloseParams>;
@@ -199,6 +208,21 @@ async function sendOutreachTemplate(env: Env, to: string, template: string) {
   if (!r.ok) throw new Error(`whatsapp template send failed: ${r.status}`);
 }
 
+/** Step 45: the udhaar port for this request: native-neon, or per company QuickBooks once that shop switched it on. */
+function qboConfigured(env: Env) {
+  return !!(env.INTUIT_CLIENT_ID && env.INTUIT_CLIENT_SECRET && env.QBO_SEAL_KEY && env.QBO_SEAL_KEY.length >= 32);
+}
+function qboConnectionsFor(env: Env, db: ReturnType<typeof neonTenantDb>) {
+  return createQboConnections(db, { sealKey: env.QBO_SEAL_KEY!, refresh: intuitRefresh(env.INTUIT_CLIENT_ID!, env.INTUIT_CLIENT_SECRET!) });
+}
+function udhaarPortFor(env: Env, db: ReturnType<typeof neonTenantDb>) {
+  const native = createNativeNeonUdhaarPort(db);
+  if (!qboConfigured(env)) return native;
+  const connections = qboConnectionsFor(env, db);
+  const quickbooks = createQuickBooksUdhaarPort({ connections: connections.source(), http: qboFetchHttp(env.QBO_ENV ?? "sandbox"), events: createNeonEvents(db, native) });
+  return createRoutedUdhaarPort({ "native-neon": native, quickbooks }, (c) => connections.adapterOf(c));
+}
+
 /** Step 43: each answered proposal becomes one row of the company's experience (inside its own tenant transaction). */
 function experienceSink(db: ReturnType<typeof neonTenantDb>): ExperienceSink {
   const store = createLearningStore(db);
@@ -245,7 +269,7 @@ export class UdhaarClose extends WorkflowEntrypoint<Env, CloseParams> {
   async run(event: Readonly<WorkflowEvent<CloseParams>>, step: WorkflowStep) {
     const db = neonTenantDb(this.env.DATABASE_URL);
     const authority = authorityFor(db);
-    const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+    const door = createDoor({ port: udhaarPortFor(this.env, db), store: createNeonDoorStore(db), authority });
     const env = this.env;
     // The owner confirms through a signed link (step 20). Minted once inside the step, so a replay reuses it.
     const approvalLink = async (companyId: string, instanceId: string) => {
@@ -296,7 +320,7 @@ export class Dream extends WorkflowEntrypoint<Env, { companyId: string; day: str
 async function dailyListFor(env: Env, companyId: string, day: string) {
   const db = neonTenantDb(env.DATABASE_URL);
   try {
-    return await runDailyList({ door: createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) }), notify: createNeonOwnerMessages(db).notify }, { companyId, day });
+    return await runDailyList({ door: createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority: authorityFor(db) }), notify: createNeonOwnerMessages(db).notify }, { companyId, day });
   } finally {
     await db.end(); // D1
   }
@@ -364,7 +388,7 @@ export class Conversation extends DurableObject<Env> {
     const models = createModels();
     models.setProvider(groqProvider());
     const db = neonTenantDb(this.env.DATABASE_URL);
-    const port = createNativeNeonUdhaarPort(db);
+    const port = udhaarPortFor(this.env, db);
     const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
     this.#ctx = tenant;
     this.#worker = await openUdhaarWorker({
@@ -521,7 +545,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     if (url.pathname === "/admin/export") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+      const door = createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority });
       const audit = createAuditLog(db, authority);
       return exportRoute(env.ADMIN_TOKEN, (companyId) => door.exportBooks({ companyId, userId: EXPORT_IDENTITY }),
         (companyId, detail) => audit.record({ companyId, actor: "founder:admin" }, "export", detail), req);
@@ -558,13 +582,32 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     if (url.pathname.startsWith("/api/v1/")) {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
+      const door = createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
       return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority), connectRules: createNeonConnectRules(db) }, req);
     }
     // Step 40: OAuth discovery for AI apps (RFC 9728 protected-resource metadata, RFC 8414 server metadata) and the
     // three small pages of the connect flow. Better Auth's plugins answer the /.well-known paths themselves.
     if (url.pathname.startsWith("/.well-known/oauth-protected-resource") || url.pathname.startsWith("/.well-known/oauth-authorization-server") || url.pathname.startsWith("/.well-known/openid-configuration"))
       return pools.track(createAuth(env)).handler(req);
+    if (url.pathname.startsWith("/connect/quickbooks")) {
+      if (!qboConfigured(env)) return new Response("not found", { status: 404 });
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const authority = authorityFor(db);
+      const connections = qboConnectionsFor(env, db);
+      const audit = createAuditLog(db, authority);
+      const redirectUri = `${env.BETTER_AUTH_URL}/connect/quickbooks/callback`;
+      return qboConnectRoute({
+        tenant: (r) => resolveTenant(betterAuthSessions(pools.track(createAuth(env))), authority, r),
+        secret: env.APPROVAL_LINK_SECRET,
+        clientId: env.INTUIT_CLIENT_ID!,
+        redirectUri,
+        authorizeUrl: (state) => intuitAuthorizeUrl(env.INTUIT_CLIENT_ID!, redirectUri, state),
+        exchange: (code) => intuitExchange(env.INTUIT_CLIENT_ID!, env.INTUIT_CLIENT_SECRET!, code, redirectUri),
+        save: (t, c) => connections.save(t.ctx, c),
+        activate: (t, itemId) => connections.activate(t.ctx, itemId),
+        audit: (t, detail) => audit.record({ companyId: t.ctx.companyId, actor: t.ctx.userId }, "approval", detail),
+      }, req);
+    }
     if (req.method === "GET" && url.pathname === "/sign-in") return signInPage();
     if (req.method === "GET" && url.pathname === "/consent") return consentPage();
     if (req.method === "GET" && url.pathname === "/choose-shop") return chooseShopPage();
@@ -590,7 +633,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       // Step 39 (founder's "11.a"): the shop's owner decides who may connect; the default is the owner only.
       if (!mayConnect(await createNeonConnectRules(db).rolesFor(t.tenant.ctx.companyId), t.tenant.role))
         return new Response("Your shop's owner has not allowed your role to connect Ledger Desk to an AI app.", { status: 403 });
-      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
+      const door = createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
       const audit = createAuditLog(db, authority);
       const skills = {
         store: createNeonShopRulesStore(db),
@@ -624,7 +667,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         send: (to: string, text: string) => sendWhatsApp(env, to, text),
         allow: (waId: string, kind: "message" | "invite") => createNeonRateLimit(db, { message: DAILY_MESSAGES, invite: DAILY_INVITES })(waId, kind),
         balancesText: async (t: TenantContext) => {
-          const port = createNativeNeonUdhaarPort(db);
+          const port = udhaarPortFor(env, db);
     const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
           const b = await door.balances(t); // the door re-checks the role
           return b.balances.map((x) => `${x.name}: Rs ${x.balance}`).join("\n") || "Koi udhaar baaki nahi.";
