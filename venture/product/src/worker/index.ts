@@ -677,7 +677,11 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const auth = pools.track(createAuth(env));
-      const session = await resolveTenant(betterAuthSessions(auth), authority, req);
+      // An AI app's OAuth access token is a JWT (three dot-separated parts): skip the session lookup for it, one
+      // round trip fewer. Anything else (a Better Auth session cookie or bearer) still goes through the session.
+      const bearer = req.headers.get("authorization")?.match(/^Bearer\s+(\S+)$/i)?.[1] ?? "";
+      const isJwt = bearer.split(".").length === 3;
+      const session = isJwt ? { ok: false as const, status: 401, reason: "token" } : await resolveTenant(betterAuthSessions(auth), authority, req);
       if (session.ok) return serveMcp(session.tenant, req, db);
       if (session.status === 403) return new Response(session.reason, { status: 403 });
       // No Better Auth session: an AI app's OAuth access token, verified against our own keys, issuer and audience.
