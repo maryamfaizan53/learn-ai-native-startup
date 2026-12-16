@@ -45,6 +45,7 @@ import { qboConnectRoute } from "../dsor/qbo-connect-route.ts";
 import { dailyCount, monthlyFinance, type Escalation } from "../ops/internal-workers.ts";
 import { resetSandbox } from "../ops/sandbox.ts";
 import { chooseShopPage, consentPage, signInPage } from "../auth/oauth-pages.ts";
+import { discoveryPath } from "../auth/well-known.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
 import { poolTracker } from "../db/with-db.ts";
@@ -637,8 +638,11 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     }
     // Step 40: OAuth discovery for AI apps (RFC 9728 protected-resource metadata, RFC 8414 server metadata) and the
     // three small pages of the connect flow. Better Auth's plugins answer the /.well-known paths themselves.
-    if (url.pathname.startsWith("/.well-known/oauth-protected-resource") || url.pathname.startsWith("/.well-known/oauth-authorization-server") || url.pathname.startsWith("/.well-known/openid-configuration"))
-      return pools.track(createAuth(env)).handler(req);
+    const discovery = discoveryPath(url.pathname);
+    if (discovery) {
+      const target = new URL(url); target.pathname = discovery;
+      return pools.track(createAuth(env)).handler(new Request(target, req));
+    }
     if (url.pathname.startsWith("/connect/quickbooks")) {
       if (!qboConfigured(env)) return new Response("not found", { status: 404 });
       const db = pools.track(neonTenantDb(env.DATABASE_URL));

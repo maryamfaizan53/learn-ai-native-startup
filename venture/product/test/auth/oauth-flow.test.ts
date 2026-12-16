@@ -5,6 +5,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { requireMcpAuth } from "@better-auth/mcp";
 import { createAuth, mcpResource, LEDGER_SCOPE } from "../../src/auth/better-auth.ts";
 import { tenantFromAccessToken } from "../../src/tenant/tenant.ts";
+import { discoveryPath } from "../../src/auth/well-known.ts";
 import { pgliteTenantDb } from "../contract/pglite-db.ts";
 import { pglitePool } from "./pglite-pool.ts";
 
@@ -161,3 +162,19 @@ describe("tenant from a verified access token", () => {
     expect(await tenantFromAccessToken(authority("owner"), { sub: "u1" })).toMatchObject({ ok: false, status: 403 });
   });
 });
+
+describe("discovery paths an AI app may try", () => {
+  it("answers the root and OpenID forms too, with the same issuer; other paths are not ours", async () => {
+    for (const p of ["/.well-known/oauth-authorization-server", "/.well-known/oauth-authorization-server/api/auth", "/.well-known/openid-configuration", "/.well-known/openid-configuration/api/auth", "/.well-known/oauth-authorization-server/"]) {
+      const r = await call(discoveryPath(p)!);
+      expect(r.status, p).toBe(200);
+      expect((await r.json() as any).issuer, p).toBe(`${BASE}/api/auth`);
+    }
+    for (const p of ["/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/mcp"]) {
+      expect(((await (await call(discoveryPath(p)!)).json()) as any).resource, p).toBe(`${BASE}/mcp`);
+    }
+    expect(discoveryPath("/.well-known/security.txt")).toBeNull();
+    expect(discoveryPath("/mcp")).toBeNull();
+  });
+});
+
