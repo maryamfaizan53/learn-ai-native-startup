@@ -13,6 +13,10 @@ export const ROLE_CONTRACT = {
   daily_list: ["owner", "staff", "system"],
   read_audit: ["owner"], // step 33: the audit log and access reviews are for the company's owner only
   udhaar_history: ["owner"],
+  // Step 33 (founder, 16 Dec 2026: "script abhi bana lo taake gap khatam hojai"): the shop's books as a CSV.
+  // The owner downloads it; "system" is the one named identity system:export, used only by the founder's
+  // admin route (ADMIN_TOKEN) to answer a shop's written request. Every export is audited as "export".
+  export_books: ["owner", "system"],
   start_close: ["owner", "system"],
   approve_close: ["owner"],
   get_job_status: ["owner"],

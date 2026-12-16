@@ -18,6 +18,7 @@ import { openUdhaarWorker } from "../pi/udhaar-worker.ts";
 import { closeId, isLastDayInKarachi, karachiPeriod, runUdhaarClose, type CloseParams } from "../process/udhaar-close.ts";
 import { karachiDay, reminderId, runMorningReminder } from "../process/morning-reminder.ts";
 import { dailyListRoute, listDayFor, runDailyList } from "../process/daily-list.ts";
+import { EXPORT_IDENTITY, exportRoute } from "../export/admin.ts";
 import { createNeonOwnerMessages } from "../process/owner-messages.ts";
 import { createNeonCaseFile } from "../ssor/case-file-neon.ts";
 import { Coordinator as CoordinatorLogic, type Kv } from "../coordinator/coordinator.ts";
@@ -26,6 +27,7 @@ import { createNeonAcceptOnce } from "../events/accept-once-neon.ts";
 import { createNeonAuthority } from "../tenant/authority-neon.ts";
 import { createAuditLog } from "../audit/audit.ts";
 import { runAccessReview } from "../audit/access-review.ts";
+import { conversationExpired, conversationExpiresAt, runRetention } from "../retention/retention.ts";
 import { betterAuthSessions, createAuth } from "../auth/better-auth.ts";
 import { apiV1 } from "../api/v1.ts";
 import { createNeonFeedbackStore } from "../feedback/feedback.ts";
@@ -128,7 +130,7 @@ export class WorkerCoordinator extends DurableObject<Env> {
 const TEST_SHOP = "test-shop-1"; // made-up (npm run seed creates it, with its owner, in Better Auth's tables)
 const WALLET_ACCOUNTS: Record<string, string> = { "test-wallet-1": TEST_SHOP }; // made-up; moves to Neon with real wallets
 // Scheduled processes are roles set here in code, never from input. People's roles come from Better Auth's member table.
-const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system", "system:access-review": "system" });
+const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system", "system:access-review": "system", "system:export": "system" });
 
 /** Every company that has signed up (Better Auth organizations). Read as the owner role: a list of ids only. */
 async function allShops(env: Env): Promise<string[]> {
@@ -214,6 +216,16 @@ async function accessReviewFor(env: Env, companyId: string, month: string) {
   }
 }
 
+/** Deletes one company's expired data (queued messages, audit rows, feedback) and records that it ran. */
+async function retentionFor(env: Env, companyId: string, now: Date) {
+  const db = neonTenantDb(env.DATABASE_URL);
+  try {
+    await runRetention({ db, audit: createAuditLog(db, authorityFor(db)) }, { companyId, now });
+  } finally {
+    await db.end(); // D1
+  }
+}
+
 /** Create a workflow instance with a stable id; a second start finds the first and does nothing. */
 async function startOnce<P>(wf: Workflow<P>, id: string, params: P) {
   try {
@@ -275,7 +287,10 @@ export class Conversation extends DurableObject<Env> {
   }
 
   override async alarm(): Promise<void> {
-    if (!this.#worker) { await this.ctx.storage.deleteAlarm(); return; }
+    // Step 33 retention (the founder's 90 days): a conversation with no message for 90 days deletes itself.
+    const pinned = await this.ctx.storage.get<TenantContext>("tenant");
+    if (pinned && conversationExpired(await this.ctx.storage.get<number>("lastActive"), Date.now())) { await this.forget(pinned); return; }
+    if (!this.#worker) { await this.#arm({ active: false } as Wake); return; }
     await this.#arm({ ...this.#worker.harness.wake(), active: true });
     this.#worker.resume();
   }
@@ -287,6 +302,7 @@ export class Conversation extends DurableObject<Env> {
     } else if (this.#ctx.companyId !== tenant.companyId || this.#ctx.userId !== tenant.userId) {
       throw new Error("this conversation belongs to another member");
     }
+    await this.ctx.storage.put("lastActive", Date.now());
     await this.#arm({ ...this.#worker!.harness.wake(), active: true });
     const totals = async () => {
       const m = Object.values((await this.#worker!.usage()).models ?? {})[0] as { input?: number; output?: number; cost?: { total?: number } } | undefined;
@@ -339,7 +355,9 @@ export class Conversation extends DurableObject<Env> {
 
   async #arm(wake: Wake): Promise<void> {
     const heartbeat = wake.active ? Date.now() + 60_000 : undefined;
-    const at = heartbeat === undefined || wake.at === undefined ? (heartbeat ?? wake.at) : Math.min(heartbeat, wake.at);
+    const lastActive = await this.ctx.storage.get<number>("lastActive");
+    const expiry = lastActive === undefined ? undefined : conversationExpiresAt(lastActive); // step 33: 90 days idle
+    const at = [heartbeat, wake.at, expiry].filter((x): x is number => x !== undefined).reduce<number | undefined>((m, x) => (m === undefined ? x : Math.min(m, x)), undefined);
     if (at === undefined) await this.ctx.storage.deleteAlarm();
     else await this.ctx.storage.setAlarm(at);
   }
@@ -380,6 +398,14 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         await audit.record({ companyId: shop, actor: "founder:admin" }, "admin_action", { route: "/admin/daily-list", day });
         return r;
       }, () => allShops(env), req);
+    }
+    if (url.pathname === "/admin/export") {
+      const db = pools.track(neonTenantDb(env.DATABASE_URL));
+      const authority = authorityFor(db);
+      const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority });
+      const audit = createAuditLog(db, authority);
+      return exportRoute(env.ADMIN_TOKEN, (companyId) => door.exportBooks({ companyId, userId: EXPORT_IDENTITY }),
+        (companyId, detail) => audit.record({ companyId, actor: "founder:admin" }, "export", detail), req);
     }
     if (url.pathname === "/admin/forget-conversations") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
@@ -493,6 +519,8 @@ export default {
       if (controller.cron === "0 3 * * *") await startOnce(env.MORNING_REMINDER, reminderId(shop, at), { companyId: shop, day: karachiDay(at) });
       // Step 33: the monthly access review, on the 1st at 8 AM Karachi, for the month that is starting.
       if (controller.cron === "0 3 * * *" && karachiDay(at).endsWith("-01")) await accessReviewFor(env, shop, karachiDay(at).slice(0, 7));
+      // Step 33: retention, every day at 8 AM Karachi (the founder's periods, fixed in migrations/015).
+      if (controller.cron === "0 3 * * *") await retentionFor(env, shop, at);
     }
   },
 } satisfies ExportedHandler<Env>;
