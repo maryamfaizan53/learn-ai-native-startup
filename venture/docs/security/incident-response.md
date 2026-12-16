@@ -21,4 +21,4 @@
 
 | Date | What | Shops affected | Told within | Fixed by |
 | --- | --- | --- | --- | --- |
-| 2026-12-16 | Production database password pasted into a chat by the founder (twice that week) | none (no shop on production yet) | n/a | password rotated the same day |
+| 2026-12-16 | Production database password pasted into a chat by the founder (twice that week) | none (no shop on production yet) | n/a | not rotated: the founder chose not to ("password ka masla nhi hai mjhe change nahi karna", 16 Dec 2026). The same password is on dev and staging |

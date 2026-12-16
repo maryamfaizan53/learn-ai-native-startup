@@ -19,6 +19,7 @@ import { closeId, isLastDayInKarachi, karachiPeriod, runUdhaarClose, type CloseP
 import { karachiDay, reminderId, runMorningReminder } from "../process/morning-reminder.ts";
 import { dailyListRoute, listDayFor, runDailyList } from "../process/daily-list.ts";
 import { EXPORT_IDENTITY, exportRoute } from "../export/admin.ts";
+import { statusPage } from "../ops/status.ts";
 import { createNeonOwnerMessages } from "../process/owner-messages.ts";
 import { createNeonCaseFile } from "../ssor/case-file-neon.ts";
 import { Coordinator as CoordinatorLogic, type Kv } from "../coordinator/coordinator.ts";
@@ -302,7 +303,8 @@ export class Conversation extends DurableObject<Env> {
     } else if (this.#ctx.companyId !== tenant.companyId || this.#ctx.userId !== tenant.userId) {
       throw new Error("this conversation belongs to another member");
     }
-    await this.ctx.storage.put("lastActive", Date.now());
+    const startedAt = Date.now();
+    await this.ctx.storage.put("lastActive", startedAt);
     await this.#arm({ ...this.#worker!.harness.wake(), active: true });
     const totals = async () => {
       const m = Object.values((await this.#worker!.usage()).models ?? {})[0] as { input?: number; output?: number; cost?: { total?: number } } | undefined;
@@ -337,8 +339,8 @@ export class Conversation extends DurableObject<Env> {
     const d = usageDelta(before, await totals());
     await coordinator.record(day, tenant.companyId, d.tokensIn + d.tokensOut);
     const kind = created.length > 0 ? "entry" : d.tokensIn === 0 ? "answer" : "question";
-    await createNeonUsageLog(this.#db!).record(tenant, { jobId: messageId, correlationId, kind, model: d.tokensIn ? this.env.MODEL_ID : null, ...d });
-    console.log(JSON.stringify({ at: "job", companyId: tenant.companyId, correlationId, kind }));
+    await createNeonUsageLog(this.#db!).record(tenant, { jobId: messageId, correlationId, kind, model: d.tokensIn ? this.env.MODEL_ID : null, ...d, durationMs: Date.now() - startedAt });
+    console.log(JSON.stringify({ at: "job", companyId: tenant.companyId, correlationId, kind, ms: Date.now() - startedAt }));
     return reply;
   }
 
@@ -398,6 +400,13 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         await audit.record({ companyId: shop, actor: "founder:admin" }, "admin_action", { route: "/admin/daily-list", day });
         return r;
       }, () => allShops(env), req);
+    }
+    if (url.pathname === "/status" && req.method === "GET") {
+      return statusPage(async () => {
+        const { Pool } = await import("@neondatabase/serverless");
+        const pool = pools.track(new Pool({ connectionString: env.DATABASE_URL }));
+        await pool.query("SELECT 1");
+      }, (env as any).CF_VERSION_METADATA?.id ?? "unknown");
     }
     if (url.pathname === "/admin/export") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
