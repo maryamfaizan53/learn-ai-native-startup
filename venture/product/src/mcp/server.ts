@@ -33,6 +33,9 @@ export type McpDeps = {
   };
   /** The clock for read-only views (step 38's dashboard); tests pin it. */
   now?: () => Date;
+  /** Founder's "a" (16 Dec 2026): where the AI app shows no yes/no form, a signed link for this one entry, for the
+   *  signed-in person only. Opening it needs their own sign-in in a browser; the model can't press it. */
+  entryLink?: (ctx: { companyId: string; userId: string }, proposalId: string) => Promise<string>;
   /** Step 23 (long work). Without these, the long-work tools are not offered. */
   longWork?: {
     jobs: Jobs;
@@ -65,6 +68,13 @@ const NO_FORM = "This AI app can't show the owner a yes/no form, so nothing was 
 export function buildMcpServer(deps: McpDeps) {
   const { door, tenant } = deps;
   const tools = udhaarTools(door);
+  // No form in this AI app: post nothing, and give the owner a link of their own where one can be made.
+  const noForm = async (proposalId: string) => {
+    let link: string | undefined;
+    if (deps.entryLink && may(tenant.role, "confirm_udhaar")) link = await deps.entryLink(tenant.ctx, proposalId);
+    const say = link ? `${NO_FORM} The owner can also open this link, sign in and press Haan or Nahi (it works once, for 24 hours, only for them): ${link}` : NO_FORM;
+    return { content: [text(say)], structuredContent: { status: "waiting", proposalId, reason: "no_form_in_this_app", ...(link ? { link } : {}) } };
+  };
   const server = new McpServer({ name: "ledger-desk", version: "0.1.0" }, { instructions: "Ledger Desk keeps a small shop's udhaar (credit) book. Every entry is prepared first and posted only after the owner says it is right." });
   const cid = deps.correlationId ?? (() => crypto.randomUUID());
 
@@ -143,7 +153,7 @@ export function buildMcpServer(deps: McpDeps) {
     const waiting = (await door.pending(tenant.ctx)).find((p) => p.proposalId === proposalId);
     if (!waiting) return { isError: true, content: [text("That entry is not waiting for confirmation (wrong id, another shop's, or already done).")] };
     const said = acceptedContent(ctx.mcpReq.inputResponses, "confirm", confirmAnswer);
-    if (!said && !canElicit(server, ctx)) return { content: [text(NO_FORM)], structuredContent: { status: "waiting", proposalId, reason: "no_form_in_this_app" } };
+    if (!said && !canElicit(server, ctx)) return await noForm(proposalId);
     if (!said) return inputRequired({ inputRequests: { confirm: inputRequired.elicit({ message: waiting.question, requestedSchema: confirmAnswer }) } });
     const r = await tools.confirm_udhaar.run(tenant.ctx, { proposalId, answer: said.answer });
     return { content: [text(r.status === "posted" ? "Recorded." : r.status === "discarded" ? "Not recorded." : `Status: ${r.status}`)], structuredContent: r };
@@ -190,7 +200,7 @@ export function buildMcpServer(deps: McpDeps) {
       const waiting = (await door.pending(tenant.ctx)).find((p) => p.proposalId === proposalId);
       if (!waiting) return { isError: true, content: [text("That entry is not waiting for confirmation.")] };
       const said = acceptedContent(ctx.mcpReq.inputResponses, "confirm", confirmAnswer);
-      if (!said && !canElicit(server, ctx)) return { content: [text(NO_FORM)], structuredContent: { status: "waiting", proposalId, reason: "no_form_in_this_app" } };
+      if (!said && !canElicit(server, ctx)) return await noForm(proposalId);
       if (!said) return inputRequired({ inputRequests: { confirm: inputRequired.elicit({ message: waiting.question, requestedSchema: confirmAnswer }) } });
       if (said.answer !== "yes") {
         const r = await tools.confirm_udhaar.run(tenant.ctx, { proposalId, answer: said.answer });
