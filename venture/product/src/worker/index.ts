@@ -50,6 +50,8 @@ import { createPrivacy, PrivacyUnavailable } from "../privacy/privacy.ts";
 import { resolveTenant, type Tenant } from "../tenant/tenant.ts";
 import { createNeonConnectRules, mayConnect } from "../tenant/connect-rules.ts";
 import { createNeonShopRulesStore } from "../skills/shop-rules.ts";
+import { createOutreachStore } from "../outreach/outreach.ts";
+import { outreachRoute } from "../outreach/admin.ts";
 import type { Door } from "../dsor/door.ts";
 import { ownsJob, type Jobs, type JobStatus } from "../process/jobs.ts";
 import { createNeonUsageLog, usageDelta } from "../usage/usage.ts";
@@ -107,6 +109,8 @@ export interface Env {
   WHATSAPP_TOKEN: string; // Cloud API access token
   WHATSAPP_PHONE_NUMBER_ID: string;
   WHATSAPP_GRAPH_VERSION: string; // e.g. the version shown in Meta's app dashboard; never guessed in code
+  /** Step 41: name of the Meta-approved outreach template. Unset: no outreach is sent. */
+  WHATSAPP_OUTREACH_TEMPLATE?: string;
   SIGNUP_ALLOWLIST?: string; // step 24 F5: pilot owners' emails, comma-separated, a SECRET (never in the repo)
   MCP_SEAL_KEY: string;
   ADMIN_TOKEN?: string; // step 30: founder-only deletion of conversations; a secret, 32+ characters; unset = route off // step 23: seals confirmation state; 32+ characters, a secret
@@ -162,6 +166,23 @@ async function sendWhatsApp(env: Env, to: string, text: string) {
     body: JSON.stringify({ messaging_product: "whatsapp", to, type: "text", text: { body: text } }),
   });
   if (!r.ok) throw new Error(`whatsapp send failed: ${r.status}`); // the status only; never log the message text
+}
+
+/** Step 41: the founder's outreach tracker runs as the database owner (its tables have no company and no app-role access). */
+async function withOwnerQuery<T>(env: Env, work: (q: (t: string, p?: unknown[]) => Promise<{ rows: any[] }>) => Promise<T>): Promise<T> {
+  const { Pool } = await import("@neondatabase/serverless");
+  const pool = new Pool({ connectionString: env.DATABASE_URL });
+  try { return await work((t, p) => pool.query(t, p as any[])); } finally { await pool.end(); }
+}
+
+/** Step 41: outreach goes out only as a Meta-approved template (outside the 24-hour window free text is refused). */
+async function sendOutreachTemplate(env: Env, to: string, template: string) {
+  const r = await fetch(`https://graph.facebook.com/${env.WHATSAPP_GRAPH_VERSION}/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.WHATSAPP_TOKEN}`, "content-type": "application/json" },
+    body: JSON.stringify({ messaging_product: "whatsapp", to, type: "template", template: { name: template, language: { code: "ur" } } }),
+  });
+  if (!r.ok) throw new Error(`whatsapp template send failed: ${r.status}`);
 }
 
 /** Month-end udhaar close (founder's choice 2-d). Started by the Cron below with a stable id. */
@@ -432,6 +453,9 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       return exportRoute(env.ADMIN_TOKEN, (companyId) => door.exportBooks({ companyId, userId: EXPORT_IDENTITY }),
         (companyId, detail) => audit.record({ companyId, actor: "founder:admin" }, "export", detail), req);
     }
+    if (url.pathname === "/admin/outreach") {
+      return withOwnerQuery(env, (q) => outreachRoute(env.ADMIN_TOKEN, () => createOutreachStore(q), req));
+    }
     if (url.pathname === "/admin/forget-conversations") {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const audit = createAuditLog(db, authorityFor(db));
@@ -496,7 +520,13 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
           return b.balances.map((x) => `${x.name}: Rs ${x.balance}`).join("\n") || "Koi udhaar baaki nahi.";
         },
       };
-      for (const m of parseInbound(JSON.parse(raw))) await handleInbound(deps, m);
+      const inbound = parseInbound(JSON.parse(raw));
+      // Step 41: a reply from an outreach contact stops its follow-ups ("stop" ends them for good). No-op for others.
+      if (inbound.some((m) => m.kind === "text")) await withOwnerQuery(env, async (q) => {
+        const o = createOutreachStore(q);
+        for (const m of inbound) if (m.kind === "text") await o.markReply(m.from, m.text ?? "");
+      }).catch(() => {}); // never block the shop's own message on the tracker
+      for (const m of inbound) await handleInbound(deps, m);
       return new Response("ok"); // 200 quickly, or Meta redelivers; duplicates are handled once anyway
     }
     if (url.pathname === "/approve") {
@@ -543,6 +573,13 @@ export default {
     const at = new Date(controller.scheduledTime);
     const coordinator = env.COORDINATOR.get(env.COORDINATOR.idFromName("udhaar-worker"));
     if (!(await coordinator.mayStart()).ok) return; // the stop switch halts new work
+    // Step 41: at 8 AM Karachi, send what the founder approved, as approved templates. Without the template's
+    // name configured, nothing is sent (and staging has no Cron at all).
+    if (controller.cron === "0 3 * * *" && env.WHATSAPP_OUTREACH_TEMPLATE) {
+      const template = env.WHATSAPP_OUTREACH_TEMPLATE;
+      const r = await withOwnerQuery(env, (q) => createOutreachStore(q).sendApproved((to) => sendOutreachTemplate(env, to, template)));
+      console.log(JSON.stringify({ at: "outreach", ...r }));
+    }
     for (const shop of await allShops(env)) {
       const evening = controller.cron === "0,30 18,19 * * *";
       if (evening && at.getUTCHours() === 19 && at.getUTCMinutes() === 30) await dailyListFor(env, shop, listDayFor(at));
