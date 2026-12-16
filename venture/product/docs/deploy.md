@@ -21,6 +21,7 @@
 6. `npm audit`: no high or critical.
 7. `npm run typecheck` (src, screens, tests and scripts; D12).
 8. `npm run test:neon` on her laptop against the **dev** branch: the 18 live Neon tests pass (D13, her "a": not in CI, run by her before every deploy).
+9. Step 33: does this change affect `venture/docs/security/security-page.md`, `subprocessors.md` or `questionnaire.md` (a new provider, data class, role, retention or gap closed)? If yes, update them in the same commit.
 
 ## Secrets (names only; values on her screen)
 
