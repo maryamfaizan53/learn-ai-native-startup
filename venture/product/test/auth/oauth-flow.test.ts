@@ -178,3 +178,17 @@ describe("discovery paths an AI app may try", () => {
   });
 });
 
+
+describe("ChatGPT's scopes", () => {
+  it("a client that registers without scopes may still ask for openid email offline_access ledger, and is sent to sign in", async () => {
+    const RED = "https://chatgpt.com/connector_platform_oauth_redirect";
+    const reg: any = await (await call("/api/auth/oauth2/register", { method: "POST", headers: json, body: JSON.stringify({ client_name: "ChatGPT", redirect_uris: [RED], token_endpoint_auth_method: "none" }) })).json();
+    const u = new URL(`${BASE}/api/auth/oauth2/authorize`);
+    for (const [k, v] of Object.entries({ response_type: "code", client_id: reg.client_id, redirect_uri: RED, scope: "openid email offline_access ledger", state: "s", code_challenge: createHash("sha256").update("v".repeat(43)).digest("base64url"), code_challenge_method: "S256", resource: `${BASE}/mcp` })) u.searchParams.set(k, v);
+    const r = await auth.handler(new Request(u));
+    expect(r.status).toBe(302);
+    const loc = r.headers.get("location")!;
+    expect(loc).not.toContain("error=");
+    expect(new URL(loc, BASE).pathname).toBe("/sign-in");
+  });
+});
