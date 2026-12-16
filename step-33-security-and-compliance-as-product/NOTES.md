@@ -15,7 +15,7 @@ Tests first, each seen failing before the code existed (`test/audit/audit.test.t
 ## Waiting for the founder
 
 1. ~~Done when~~ (written). 2. ~~Framework~~: (d), no formal standard yet, only the questions accountants ask (her answer).
-3. A retention period for each data class (then the retention job and its test). How long the books must be kept by law is for an accountant or tax adviser to confirm.
-4. Run `014_audit.sql` on dev and production (`npm run migrate`), then a deploy: **her yes given** ("han chala jai", 16 Dec).
+3. ~~Retention periods~~: the co-founder's draft, which she accepted ("i agree for all"): books while a customer, then step 30's deletion (1 year after leaving, her 40a); AI conversations 90 days idle; queued messages 30 days after sending; audit 1 year; feedback 1 year. **Built** (`migrations/015_retention.sql`, `src/retention/retention.ts`, 4 tests, seen failing first): a daily job at 8 AM Karachi; the periods are fixed in the database function so the app can't ask it to delete more; only the company set in the transaction; the books untouched. Conversations: the Durable Object sets an alarm 90 days after the last message and deletes itself. ⚠️ How long the books must be kept by law: an accountant or tax adviser must confirm. ❓ Her "faislon ka record, 1 saal": `door_decisions` and `case_records` are kept with the books for now, because deleting them after 1 year would leave older entries without their approval proof; her choice.
+4. Run `014_audit.sql` and `015_retention.sql` on dev and production (`npm run migrate`), then a deploy: **her yes given** ("han chala jai", 16 Dec).
 
 Then: `security-page.md`, `subprocessors.md`, `questionnaire.md`, the deploy.md line, the procurement rehearsal.
