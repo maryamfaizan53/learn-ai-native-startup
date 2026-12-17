@@ -20,6 +20,7 @@ Draft by the co-founder (16 Dec 2026), built to the founder's answers **"10.a"**
 - `set_shop_rules` (owner only) saves `{ udhaarLimit, rules[] }` as a new **draft** version. Rules with a phone, email or ID number are refused.
 - `approve_shop_rules` (owner only) asks in the app's own form; on "yes" it re-reads the person's role from the database, approves, and writes `approval {what: skill, skill: shop-rules, version}` to the audit log.
 - A newer draft never replaces the served version until it is approved.
+- `show_shop_rules` (owner only, read-only; the founder's choice, 18 Dec 2026): returns the latest **approved** version as text, or "no approved rules yet". Added because in her test neither Claude nor ChatGPT read skills over the extension.
 - **Honest limit:** the udhaar limit is guidance the skill gives the AI app (warn the owner, the owner decides). The door does not enforce it. Making it a control would be a KSoR rule the expert approves.
 
 ## Who may connect
@@ -29,7 +30,7 @@ Draft by the co-founder (16 Dec 2026), built to the founder's answers **"10.a"**
 
 ## Not done yet (honest)
 
-- Which AI apps load skills from a server: hers to check against the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) and to record in `NOTES.md` with `skills.png`.
+- Which AI apps load skills from a server: checked by the founder on 18 Dec 2026 on staging; neither Claude nor ChatGPT showed it (step 39 `NOTES.md`, with screenshots).
 - Migration 018 must run on dev and production (`npm run migrate`) before this code is deployed.
 - `business-or-personal` stays a draft until a qualified accountant signs it.
 
