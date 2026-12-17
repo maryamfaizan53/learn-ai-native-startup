@@ -8,7 +8,10 @@
 - **The number that would prove it wrong (her words):** Agar 0 ya 1 nayi dukaan message kare.
 - **Dates:** sent on WhatsApp 17 Dec 2026, before 21:44 PKT (16:44 UTC, when she reported it sent). End: **19 Dec 2026** (her choice, 17 Dec, 16:55 UTC: "19 rakhna hai"). Her hypothesis was written for 7 days; it is judged on the shorter window.
 - **What I did (exactly, with the message text):** sent to the pilot owners on WhatsApp; message text ⏳ (to paste, without names or numbers)
-- **Numbers (counts only, no names):** asked ⏳ / wrote to us ⏳ / demo ⏳ / started pilot ⏳ / paid ⏳
+- **Numbers (counts only, no names), founder-reported:**
+  - 17 Dec: new shops that wrote in on their own: **1**; demo given: **1** (her words: "1 nayi dukaan ne message kiya, 1 ko demo diya = total 2 hue"). Started pilot 0 / paid 0.
+  - Attribution (the new shops' answers, as she relayed them, names removed): one said shop B told them by message ("ledger desk app hai is se easily hisab kitab or udhaar k record rakha jata hai"); one said shop E told them in person ("ye app try karna record wagera k lye").
+  - **Co-founder's note:** neither answer mentions the free first month, which is the one thing this experiment changed. So these 2 count as referrals, but not as proof that the free month worked. Against the hypothesis (at least 2 write in): 1 wrote in, 1 was a demo; judged on 19 Dec.
 - **Cost:** ⏳ minutes (hers) × Rs 200 an hour + Rs ⏳ spent
 - **What I learned, and what I will change:** ⏳ after it ends
 

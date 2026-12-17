@@ -8,7 +8,10 @@
 - **The number that would prove it wrong (her words):** Agar 0 ya 1 nayi dukaan message kare.
 - **Dates:** sent on WhatsApp 17 Dec 2026, before 21:44 PKT (16:44 UTC, when she reported it sent). End: **19 Dec 2026** (her choice, 17 Dec, 16:55 UTC: "19 rakhna hai"). Her hypothesis was written for 7 days; it is judged on the shorter window.
 - **What I did (exactly, with the message text):** sent to the pilot owners on WhatsApp; message text ⏳ (to paste, without names or numbers)
-- **Numbers (counts only, no names):** asked ⏳ / wrote to us ⏳ / demo ⏳ / started pilot ⏳ / paid ⏳
+- **Numbers (counts only, no names), founder-reported:**
+  - 17 Dec: new shops that wrote in: **2**. One said shop B sent a voice note; one said shop A sent a screenshot of the app.
+  - 18 Dec: new shops that wrote in: **1**; it said shop B referred it by voice note and asked to be told about the app.
+  - Total so far: **3** wrote in, each naming the voice note or screenshot (the thing this experiment changed). Demo, started pilot, paid: 0 recorded yet. Against the hypothesis (at least 2): **met so far (3)**; judged on 19 Dec.
 - **Cost:** ⏳ minutes (hers) × Rs 200 an hour + Rs ⏳ spent
 - **What I learned, and what I will change:** ⏳ after it ends
 
