@@ -50,7 +50,7 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line, after the interviews)*
+(founder, 18 Dec 2026, her words) Main 10 ke 10 interviews complete karti, sab ke real notes rakhti aur pitch ke baad wale sawal bhi zaroor poochti.
 
 ## Reflection
 

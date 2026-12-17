@@ -133,7 +133,7 @@ What would change my mind: if the partner reviews 50 real entries and the model 
 
 ## Which model I would choose, and why
 
-*(founder writes, after the real run)*
+(founder, 18 Dec 2026, her words) Agar dobara model choose karti to gpt-oss-20b hi leti, kyunke is ne kam resources mein zyada accurate results diye, lekin doosri family ke model se bhi testing karti.
 
 ## Second AI review (ChatGPT, 11 December 2026)
 

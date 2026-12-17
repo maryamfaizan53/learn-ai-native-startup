@@ -26,9 +26,9 @@ Round 1 (co-founder's grade, 17 Dec 2026): **6/10**: screen built and seen in Ch
 Practice: 8 of 11 (founder, without AI, 14 to 15 Dec 2026; `venture/docs/practice-scores.md`)
 Missed: 1, 3, 4 (D4, D4, D4)
 
-## What I would do differently *(yours)*
+## What I would do differently (founder, 18 Dec 2026, her words)
 
-⏳
+Agli baar dashboard asli dukaandaron ko dikhaungi aur mobile ki chhoti screen par bhi test karungi.
 
 ## Reflection *(yours, three lines, your own words)*
 

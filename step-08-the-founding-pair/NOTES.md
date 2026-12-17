@@ -54,7 +54,7 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+(founder, 18 Dec 2026, her words) Main partner ke saath shuru mein hi roles aur business rules clear karti aur un se written approval leti.
 
 ## Reflection
 

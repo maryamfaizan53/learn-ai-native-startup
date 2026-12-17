@@ -30,9 +30,9 @@ The two misses, both "Aaj kitni entries hui?" (#42, and #119 "... screen par"): 
 Practice: 8 of 11 (founder, without AI, 14 to 15 Dec 2026; `venture/docs/practice-scores.md`)
 Missed: 1, 2, 3 (D4, D4, D4)
 
-## What I would do differently *(yours)*
+## What I would do differently (founder, 18 Dec 2026, her words)
 
-⏳
+Agli baar Claude API par connector banaungi aur eval ke 62 sawalon ko dobara chala kar 100% result ki koshish karungi.
 
 ## Reflection (founder, 17 Dec 2026, her words)
 

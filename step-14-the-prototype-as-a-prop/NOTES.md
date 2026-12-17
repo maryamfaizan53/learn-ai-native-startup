@@ -45,7 +45,7 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+(founder, 18 Dec 2026, her words) Main prototype par sessions karte waqt users ko khud tasks karne deti aur unki confusion observe karti, bina unki help kiye.
 
 ## Reflection (founder, 16 Dec 2026, her words)
 
