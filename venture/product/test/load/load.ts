@@ -18,14 +18,23 @@ async function call(path: string, body?: unknown) {
 }
 const pct = (xs: number[], p: number) => xs.length ? [...xs].sort((a, b) => a - b)[Math.min(xs.length - 1, Math.floor((p / 100) * xs.length))] : 0;
 
+// Setup calls only (sign-in, finding the shop) try again on 503: on the Free plan a Worker that passes its CPU
+// limit answers 503, and sign-in's password check is the heaviest call. The measured entries never retry.
+async function setup(path: string, body?: unknown) {
+  let r = await call(path, body);
+  for (let i = 0; i < 3 && r.status === 503; i++) { await new Promise((ok) => setTimeout(ok, 3000)); r = await call(path, body); }
+  return r;
+}
+
 async function main() {
-  const s = await call("/api/auth/sign-in/email", { email: EMAIL, password: PASSWORD });
+  const s = await setup("/api/auth/sign-in/email", { email: EMAIL, password: PASSWORD });
   if (!token && s.json?.token) token = s.json.token;
   if (!token) { console.log(`Sign-in failed (HTTP ${s.status}). Run npm run staging-smoke once first.`); return; }
-  const orgs = await call("/api/auth/organization/list");
-  const org = (orgs.json ?? []).find((o: any) => o.slug === "staging-test-shop");
+  const orgs = await setup("/api/auth/organization/list");
+  if (orgs.status !== 200) { console.log(`Could not list the shops (HTTP ${orgs.status}). Wait a minute and run it again.`); return; }
+  const org = (Array.isArray(orgs.json) ? orgs.json : []).find((o: any) => o.slug === "staging-test-shop");
   if (!org) { console.log("No made-up shop yet: run npm run staging-smoke once first."); return; }
-  await call("/api/auth/organization/set-active", { organizationId: org.id });
+  await setup("/api/auth/organization/set-active", { organizationId: org.id });
 
   const run = `load-${Date.now()}`;
   const times: number[] = []; const errors: Record<string, number> = {};
