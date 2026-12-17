@@ -10,4 +10,4 @@ The decision (**go on to Scale** or **stay in Launch**) is the founder's, made i
 
 **Missing before Defence 6:** experiments 2 and 3 (hypothesis first), CAC in `funnel.md`, the audit sorted into automate, delegate and founder-only, the runbook drill, a second AI's review of this file, and her decision with the strongest case against it.
 
-**The co-founder's honest reading (not her decision): stay in Launch.** The product and the pilot are real; the channel has one day of data.
+**Her decision (17 Dec 2026, 16:44 UTC): stay in Launch** ("stay rakhte hain"). The co-founder's reading was the same: The product and the pilot are real; the channel has one day of data.
