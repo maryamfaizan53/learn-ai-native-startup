@@ -27,13 +27,8 @@ Missed: 1, 2 (D7, D7)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 17 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- Why do shopkeepers trust each other more than an ad?
-- What number would make you drop this channel?
-- What did you learn from sending the message yourself?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Mujhe lagta hai ke dukandaar advertisements ke muqable mein doosre dukandaar ki recommendation par zyada bharosa karte hain, kyunke woh ek doosre ke business aur problems ko samajhte hain.
+- **What was hard, and how I got past it:** Main 24 December tak referrals ka result dekhungi. Agar sirf 0 ya 1 referral aata hai to mujhe yeh channel dobara evaluate karna hoga.
+- **What I will learn next on my own:** Khud paanch pilot owners ko message karne se mujhe seekhne ko mila ke referrals lane ke liye sirf system banana kaafi nahi, customers se directly baat karna aur unhein motivate karna bhi zaroori hai.
