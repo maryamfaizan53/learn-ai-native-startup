@@ -22,9 +22,23 @@
 
 10. Retake: Retake policy abhi sirf proposed hai: doosri attempt se pehle 14 din aur teesri se pehle 30 din wait karna hoga. 12 mahine mein maximum 3 attempts hongi. Panaversity final rule aur credential validity confirm karegi. Booking, fee aur exam delivery ki details har sitting ke saath publish hongi; na milne par GitHub Issues mein pooch sakti hoon.
 
+## Added after the check (founder, 18 Dec 2026, her words, from the guide)
+
+- Choose one: takreeban 97
+- Choose two: takreeban 5
+- Exhibit: takreeban 11
+- Calculation: takreeban 8
+- Sequence: takreeban 4
+
+2. Ghalat jawab aur domain score: Ghalat jawab par number nahi katta. Har domain mein minimum score ki zaroorat nahi, lekin result mein har domain ki percentage dikhayi jati hai.
+
+3. Break: Break lene par bhi exam ka clock nahi rukta.
+
+4. Exam ke do tareeqe: Online proctor ke saath ya Panaversity ke exam centre mein.
+
 ## Check against the guide (co-founder, 18 Dec 2026)
 
-Every figure above matches the guide (sections 1, 6, 8 and 10). Missing, for her to add herself:
+Every figure above matches the guide (sections 1, 6, 8 and 10). The four items below were missing; she added them herself (above), and they match the guide:
 
 - **Item 4:** the step asks roughly how many of each type. The guide's section 6 gives a share for each type.
 - **Scoring:** the guide's section 8 says whether anything is deducted for a wrong answer, and whether there is a minimum per domain.

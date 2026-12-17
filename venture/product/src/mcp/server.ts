@@ -277,6 +277,8 @@ function registerSkills(server: McpServer, deps: McpDeps, guarded: <T>(tool: str
     if (!draft || draft.version !== version) return { isError: true, content: [text("That version is not the latest draft (wrong number, already approved, or a newer draft exists).")] };
     const said = acceptedContent(ctx.mcpReq.inputResponses, "approve", approveAnswer);
     const summary = `Shop rules version ${version}: limit ${draft.udhaarLimit ? `Rs ${draft.udhaarLimit}` : "none"}, ${draft.rules.length} rule(s). Approve?`;
+    // An app that can't show a form (Claude.ai, 18 Dec 2026) got an HTTP 400 here; now it gets a plain answer and nothing is approved.
+    if (!said && !canElicit(server, ctx)) return { content: [text(`This AI app can't show the owner a yes/no form, so version ${version} was not approved and stays a draft. Approve it in an app that shows the form.`)], structuredContent: { version, state: "draft", reason: "no_form_in_this_app" } };
     if (!said) return inputRequired({ inputRequests: { approve: inputRequired.elicit({ message: summary, requestedSchema: approveAnswer }) } });
     if (said.answer !== "yes") return { content: [text("Not approved. The draft stays a draft.")] };
     if (!may((await sk.currentRole(tenant.ctx.companyId, tenant.ctx.userId)) as any, "approve_shop_rules")) return { isError: true, content: [text("Not allowed: only the shop's owner can do this.")] };

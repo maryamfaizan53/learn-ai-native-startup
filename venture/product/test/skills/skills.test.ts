@@ -84,6 +84,15 @@ describe("the shop's own rules", () => {
     expect(file.text).toMatch(/version 1/);
     expect(file.text).not.toMatch(/9000/);
   });
+  it("in an app that can't show a form, approving says so plainly and approves nothing (no HTTP error)", async () => {
+    const store = createMemoryShopRulesStore();
+    const { client } = await connect(store, A, "owner");
+    await client.callTool({ name: "set_shop_rules", arguments: RULES });
+    const r: any = await client.callTool({ name: "approve_shop_rules", arguments: { version: 1 } });
+    expect(r.structuredContent).toEqual({ version: 1, state: "draft", reason: "no_form_in_this_app" });
+    expect(r.content[0].text).toMatch(/can't show the owner a yes\/no form/);
+    expect(await store.latestApproved("shop-a")).toBeUndefined();
+  });
   it("staff can't write or approve; an owner demoted since connecting can't approve", async () => {
     const store = createMemoryShopRulesStore();
     const staff = await connect(store, A_STAFF, "staff", { form: "yes" });
