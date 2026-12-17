@@ -19,7 +19,7 @@ Round 1 (co-founder's grade, 17 Dec 2026): **6/10**: screen built and seen in Ch
 
 ## Intent eval score
 
-⏳ from the step 34 run (ids 101 to 120).
+**19/20 (95%)** from the founder's step 34 run, 17 Dec 2026 (ids 101 to 120). The one miss is #119 "Aaj kitni entries hui? screen par": the model wrote a broken tool call (Groq 400 `tool_use_failed`), counted as a miss. Whole set: 60/62 (97%), target 90%.
 
 ## Practice
 

@@ -21,7 +21,9 @@ Round 1 (co-founder's grade, 17 Dec 2026): **6/10**: no recorded live score yet;
 
 ## Latest eval score
 
-⏳ after `npm run connector-eval` finishes (target 90%).
+**60/62 (97%), target 90%: passed.** Live run by the founder, 17 Dec 2026, Groq free plan, made-up shop; her terminal output, report at `venture/product/evals/reports/connector-2026-12-17.md` (on her machine until she commits it).
+
+The two misses, both "Aaj kitni entries hui?" (#42, and #119 "... screen par"): the model wrote a broken tool call every time (Groq answered 400 `tool_use_failed`). Since commit bf98cf6 the script counts that as a miss (`invalid_tool_call`) instead of a script failure, so the score isn't flattered. Not yet fixed: the tool descriptions for a "how many entries today" question.
 
 ## Practice
 
