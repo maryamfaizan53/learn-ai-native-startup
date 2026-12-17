@@ -60,3 +60,7 @@ Qualifying runs: see the dated sections at the end of this file.
 | openai/gpt-oss-120b | HTTP 429 (Groq free-plan rate limit) |
 
 No result yet. Changed in 9344e07: the script lists the models her key can use and picks the first served judge from a preference list; a 429 waits and retries up to 6 times. Run 3 to follow.
+
+## Qualifying run 3 (18 Dec 2026, about 01:00 PKT)
+
+Her key could use: gpt-oss-20b, gpt-oss-120b, gpt-oss-safeguard-20b, qwen3.8-27b, allam-2-7b and speech or guard models. No Llama chat model was available, so the script fell back to **gpt-oss-120b as the judge**, and gpt-oss-120b answered 429 ten times (Groq asked for long waits, most likely the free plan's daily limit after the day's connector eval). **No result.** Changed: Qwen 3.8 27B is now preferred as the judge (a different family from the gpt-oss proposer, which also answers the step 6 caveat), Qwen's thinking is hidden from its answer, and a 429 that asks for more than 2 minutes stops at once with a clear message. Run 4 after Groq's daily limit resets.
