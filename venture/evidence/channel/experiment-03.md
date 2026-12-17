@@ -6,7 +6,7 @@
 - **What changes from experiment 01:** Pilot owner ko ek short voice note ya screenshot diya jayega, jo woh apne kisi dukandaar dost ko forward karega. Offer pehle jaisa rahega. (her words)
 - **Hypothesis (with a number), written before results (founder, 17 Dec 2026, her words):** 7 din mein kam az kam 2 nayi dukaanen message karengi.
 - **The number that would prove it wrong (her words):** Agar 0 ya 1 nayi dukaan message kare.
-- **Dates:** sent on WhatsApp 17 Dec 2026, before 21:44 PKT (16:44 UTC, when she reported it sent). End: ⏳ her hypothesis says 7 days (24 Dec), but she shortened the window to 19 Dec earlier the same day; she is asked which applies.
+- **Dates:** sent on WhatsApp 17 Dec 2026, before 21:44 PKT (16:44 UTC, when she reported it sent). End: **19 Dec 2026** (her choice, 17 Dec, 16:55 UTC: "19 rakhna hai"). Her hypothesis was written for 7 days; it is judged on the shorter window.
 - **What I did (exactly, with the message text):** sent to the pilot owners on WhatsApp; message text ⏳ (to paste, without names or numbers)
 - **Numbers (counts only, no names):** asked ⏳ / wrote to us ⏳ / demo ⏳ / started pilot ⏳ / paid ⏳
 - **Cost:** ⏳ minutes (hers) × Rs 200 an hour + Rs ⏳ spent
