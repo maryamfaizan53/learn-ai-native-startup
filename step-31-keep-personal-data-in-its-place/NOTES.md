@@ -19,10 +19,8 @@
 - **The accepted limit:** a new customer's first mention, or a misspelling, reaches the model unmasked.
 - Names in log lines: logs carry no message text (checked), so there is nothing to mask there.
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 17 Dec 2026, her words)
 
-> Added as a scaffold by the co-founder, 17 Dec 2026: the three lines are the founder's.
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Mujhe samajh aaya ke customers ka personal data AI tak nahi jana chahiye. Phone number, CNIC aur email jaisi information private rehni chahiye, is liye data filter karna zaroori hai.
+- **What was hard, and how I got past it:** Mere liye free rehne aur complete privacy protection ke darmiyan choice karna mushkil tha. Paid container afford na karne ki wajah se main ne free option choose kiya aur us ka risk accept kiya. Mujhe pata hai ke naye ya ghalat spelling wale customer names kabhi filter se miss ho sakte hain.
+- **What I will learn next on my own:** Main aage seekhna chahti hoon ke privacy filter kitna accurate hai, kitni personal information sahi pakarta hai aur kitni miss kar deta hai, taake is risk ko kam kiya ja sake.
