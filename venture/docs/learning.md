@@ -51,3 +51,12 @@ Qualifying runs: see the dated sections at the end of this file.
 | openai/gpt-oss-120b | 0 (model answer was not valid JSON lessons) | 0/0 | none |
 
 **No model qualified.** Likely cause (the co-founder's diagnosis, not yet confirmed by a rerun): gpt-oss models reason before answering and that reasoning counts against the 400-token limit, so the JSON was cut off or empty. Changed in commit 4a85f07: 2000 tokens and low reasoning effort for gpt-oss, a bad lesson is dropped instead of the whole answer, the script prints the start of a failed answer, and the 404 model is removed from the default list. Run 2 to follow.
+
+## Qualifying run 2 (17 Dec 2026, after 4a85f07)
+
+| model | result |
+| --- | --- |
+| openai/gpt-oss-20b | proposed lessons and reached the gate, then the judge `llama-3.3-70b-versatile` answered HTTP 404 (not served to her key) |
+| openai/gpt-oss-120b | HTTP 429 (Groq free-plan rate limit) |
+
+No result yet. Changed in 9344e07: the script lists the models her key can use and picks the first served judge from a preference list; a 429 waits and retries up to 6 times. Run 3 to follow.
