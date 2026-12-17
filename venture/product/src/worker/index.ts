@@ -3,6 +3,7 @@
 // API (/api/v1/*), the WhatsApp webhook (/webhook/whatsapp) and signed approval links (/approve).
 // The company always comes from the verified session or the linked WhatsApp number, never from input.
 // Deploying needs the founder's yes.
+import { groqBody } from "../learning/groq-body.ts";
 import { DurableObject, WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { createModels } from "@earendil-works/pi-ai";
@@ -248,7 +249,7 @@ function groqComplete(env: Env): MeteredComplete {
     const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: { authorization: `Bearer ${env.GROQ_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({ model, temperature: 0, max_tokens: 400, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
+      body: JSON.stringify(groqBody(model, system, user)),
     });
     if (!r.ok) throw new Error(`model call failed: ${r.status}`);
     const j = (await r.json()) as any;

@@ -2,22 +2,27 @@
 // experience (synthetic, no real customer) and keeps the cheapest model whose proposals are valid JSON, cite only
 // real evidence, pass the code checks and pass the full gate (5 of 5 held-out, a different judge).
 // Run on the founder's machine: npm run dream-qualify   (needs GROQ_API_KEY in .env; costs a few cents at most)
+import { groqBody } from "../src/learning/groq-body.ts";
 import { codeChecks, dream, runGate, createLearningStore, type Complete, type Experience } from "../src/learning/learning.ts";
 import { pgliteTenantDb } from "../test/contract/pglite-db.ts";
 
-const CANDIDATES = (process.env.DREAM_CANDIDATES ?? "llama-3.1-8b-instant,openai/gpt-oss-20b,openai/gpt-oss-120b").split(",");
+const CANDIDATES = (process.env.DREAM_CANDIDATES ?? "openai/gpt-oss-20b,openai/gpt-oss-120b").split(",");
 const WORKER = process.env.MODEL_ID ?? "openai/gpt-oss-120b";
 const JUDGE = process.env.JUDGE_MODEL_ID ?? "llama-3.3-70b-versatile";
 const ctx = { companyId: "made-up-shop", userId: "qualify" };
 const now = new Date();
 
+let lastAnswer = "";
 const complete: Complete = async (model, system, user) => {
   const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST", headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({ model, temperature: 0, max_tokens: 400, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
+    body: JSON.stringify(groqBody(model, system, user)),
   });
-  if (!r.ok) throw new Error(`${model}: ${r.status}`);
-  return ((await r.json()) as any).choices?.[0]?.message?.content ?? "";
+  if (!r.ok) throw new Error(`${model}: HTTP ${r.status}${r.status === 404 ? " (Groq doesn't serve this model to this key)" : ""}`);
+  const j: any = await r.json();
+  lastAnswer = j.choices?.[0]?.message?.content ?? "";
+  if (!lastAnswer) lastAnswer = `(empty answer, finish_reason ${j.choices?.[0]?.finish_reason})`;
+  return lastAnswer;
 };
 
 const e = (id: string, written: string, guessed: string, same: boolean): Experience =>
@@ -41,6 +46,7 @@ for (const model of CANDIDATES) {
     const verdicts = [];
     for (const c of cands) verdicts.push((await runGate(ctx, store, c, complete, { worker: WORKER, judge: JUDGE }, now)).verdict);
     console.log(`${model} | ${d.proposed}${d.skipped ? ` (${d.skipped})` : ""} | ${codeOk}/${cands.length} | ${verdicts.join(", ") || "none"}`);
+    if (d.skipped) console.log(`  its answer began: ${JSON.stringify(lastAnswer.slice(0, 200))}`); // made-up shop only, safe to show
   } catch (err) {
     console.log(`${model} | error: ${(err as Error).message}`);
   }

@@ -110,7 +110,10 @@ export type LearningStore = ReturnType<typeof createLearningStore>;
 
 // ---------------------------------------------------------------- Dream: propose, never write memory
 
-const Proposed = z.array(z.object({ text: z.string().min(10).max(300), evidence: z.array(z.string()).min(1).max(10) })).max(5);
+const ProposedLesson = z.object({ text: z.string().min(10).max(300), evidence: z.array(z.string()).min(1).max(10) });
+// One bad item (too long, no evidence) is dropped, not the whole answer; at most 5 are kept.
+const Proposed = z.array(z.unknown()).transform((xs) =>
+  xs.flatMap((x) => { const r = ProposedLesson.safeParse(x); return r.success ? [r.data] : []; }).slice(0, 5));
 
 const DREAM_SYSTEM = `You review one small shop's udhaar (credit book) entries where the owner corrected or accepted the assistant's
 guess about which existing customer a written name means. Propose at most 5 short lessons that would help the assistant
