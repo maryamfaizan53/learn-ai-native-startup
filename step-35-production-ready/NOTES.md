@@ -33,7 +33,7 @@ Missed: 1, 4 (D4, D4)
 
 ## What I would do differently (founder, 18 Dec 2026, her words)
 
-Agli baar staging ke saath production-jaisi environment mein bhi load test karunga aur partner ke saath runbook drill zaroor karunga.
+Agli baar staging ke saath production-jaisi environment mein bhi load test karungi aur partner ke saath runbook drill zaroor karungi.
 
 ## Reflection (founder, 17 Dec 2026, her words)
 

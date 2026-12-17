@@ -28,7 +28,7 @@ Missed: 1, 2 (D4, D4)
 
 ## What I would do differently (founder, 18 Dec 2026, her words)
 
-Agli baar skills ko sirf code mein test nahi karunga, balkay Claude aur ChatGPT dono mein chala kar screenshots bhi loonga.
+Agli baar skills ko sirf code mein test nahi karungi, balkay Claude aur ChatGPT dono mein chala kar screenshots bhi loongi.
 
 ## Reflection (founder, 17 Dec 2026, her words)
 

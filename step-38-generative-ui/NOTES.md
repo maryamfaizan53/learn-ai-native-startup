@@ -28,7 +28,7 @@ Missed: 1, 3, 4 (D4, D4, D4)
 
 ## What I would do differently (founder, 18 Dec 2026, her words)
 
-Agli baar dashboard asli dukaandaron ko dikhaunga aur mobile ki chhoti screen par bhi test karunga.
+Agli baar dashboard asli dukaandaron ko dikhaungi aur mobile ki chhoti screen par bhi test karungi.
 
 ## Reflection *(yours, three lines, your own words)*
 

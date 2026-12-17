@@ -25,7 +25,7 @@ Missed: 3, 4 (D7, D7)
 
 ## What I would do differently (founder, 18 Dec 2026, her words)
 
-Agli baar pilot ke darmiyan payment lene ke bajaye pehle hi pricing aur payment terms clear karunga.
+Agli baar pilot ke darmiyan payment lene ke bajaye pehle hi pricing aur payment terms clear karungi.
 
 ## Reflection (founder, 17 Dec 2026, her words)
 

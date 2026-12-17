@@ -32,7 +32,7 @@ Missed: 1, 2, 3 (D4, D4, D4)
 
 ## What I would do differently (founder, 18 Dec 2026, her words)
 
-Agli baar Claude API par connector banaunga aur eval ke 62 sawalon ko dobara chala kar 100% result ki koshish karunga.
+Agli baar Claude API par connector banaungi aur eval ke 62 sawalon ko dobara chala kar 100% result ki koshish karungi.
 
 ## Reflection (founder, 17 Dec 2026, her words)
 
