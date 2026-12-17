@@ -39,6 +39,6 @@
 
 > Added as a scaffold by the co-founder, 17 Dec 2026: the three lines are the founder's.
 
-- What I learned: ⏳ (her line arrived written before the co-founder's correction that shop A paid PKR 500 on 16 Dec; held until she says whether to revise it)
+- **What I learned** (founder, 17 Dec 2026, her words): Mujhe samajh aaya ke business ki actual performance sirf customers ki tadaad se nahi, balkay revenue aur expenses se pata chalti hai. Jab revenue zero ho aur har dukaan par cost aa rahi ho, to business abhi profitable nahi hai.
 - **What was hard, and how I got past it** (founder, 17 Dec 2026, her words): Apne waqt ki value Rs 200 per hour rakhna aur har dukaan ka review cost calculate karna thora challenging tha. Bills verify karte waqt bhi mujhe sirf free-plan screenshots par depend karna pada, actual usage ka complete proof available nahi tha.
 - **What I will learn next on my own** (founder, 17 Dec 2026, her words): 2 January ko main December ke actual numbers check karungi aur dekhungi ke paying customers aane ke baad per-shop contribution kab positive hoti hai aur business apni cost cover karna kab start karta hai.

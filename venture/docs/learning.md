@@ -41,3 +41,13 @@ Qualifying run (paste the table here with the date): *not run yet.*
 - No real lesson exists yet: it needs real corrections from pilot shops.
 - `npm run dream-qualify` and the Promptfoo draft (`product/evals/lessons/`) have not been run.
 - Lessons are not yet read by the WhatsApp worker when it guesses a name. That is step 44's typed name-matching tool, which will take the shop's active lessons as input.
+
+## Qualifying run 1 (17 Dec 2026, founder's machine, made-up shop, Groq free plan)
+
+| model | proposed | code ok | gate |
+| --- | --- | --- | --- |
+| llama-3.1-8b-instant | error: HTTP 404 (Groq didn't serve the model to her key) | | |
+| openai/gpt-oss-20b | 0 (model answer was not valid JSON lessons) | 0/0 | none |
+| openai/gpt-oss-120b | 0 (model answer was not valid JSON lessons) | 0/0 | none |
+
+**No model qualified.** Likely cause (the co-founder's diagnosis, not yet confirmed by a rerun): gpt-oss models reason before answering and that reasoning counts against the 400-token limit, so the JSON was cut off or empty. Changed in commit 4a85f07: 2000 tokens and low reasoning effort for gpt-oss, a bad lesson is dropped instead of the whole answer, the script prints the start of a failed answer, and the 404 model is removed from the default list. Run 2 to follow.

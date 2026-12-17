@@ -38,5 +38,5 @@ Questions to help you write them (delete these when done):
 - What would you take off the screen?
 
 - **What I learned** (founder, 17 Dec 2026, her words): Mujhe samajh aaya ke dashboard aur charts se dukandaar apne business ka data ek hi jagah dekh sakta hai.
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What was hard, and how I got past it** (founder, 17 Dec 2026, her words): Dashboard banana aur ChatGPT mein display karna theek raha, lekin mujhe yeh dekhna hai ke mobile ki chhoti screen par dukandaar charts aasani se samajh sakta hai ya nahi.
+- **What I will learn next on my own** (founder, 17 Dec 2026, her words): Main dashboard ko real dukandaar ke perspective se test karna chahti hoon aur dekhna chahti hoon ke kaunsi information screen par sab se zyada useful hai.
