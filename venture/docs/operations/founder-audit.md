@@ -1,6 +1,6 @@
 # Founder audit (step 42)
 
-**Started 17 Dec 2026 (day 1 of 14; ends 30 Dec).** The task lines for 17 Dec were listed by the co-founder from what she reported that day; **the minutes are hers** (given 17 Dec, 14:50 UTC; the load test first given as 10, corrected by her to about 190 after the co-founder asked). The co-founder can't write it in advance. Log each task as it happens; sort it at the end of the two weeks.
+**Started 17 Dec 2026 (day 1 of 3; ends 19 Dec, shortened from 30 Dec by the founder on 17 Dec, 16:33 UTC; the step asks for two weeks, see the decision log).** The task lines for 17 Dec were listed by the co-founder from what she reported that day; **the minutes are hers** (given 17 Dec, 14:50 UTC; the load test first given as 10, corrected by her to about 190 after the co-founder asked). The co-founder can't write it in advance. Log each task as it happens; sort it at the end of the two weeks.
 
 | Date | Task (what I handled) | Minutes | Automate / delegate / founder-only | What I will do about it |
 | --- | --- | --- | --- | --- |
