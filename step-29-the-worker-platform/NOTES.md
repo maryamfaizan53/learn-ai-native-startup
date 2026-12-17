@@ -12,3 +12,11 @@
 - Date:
 - Score: __ / 10
 - Domains of the ones I missed:
+
+## Reflection *(yours, three lines, your own words)*
+
+> Added as a scaffold by the co-founder, 17 Dec 2026: the three lines are the founder's.
+
+- What I learned: ⏳
+- What was hard, and how I got past it: ⏳
+- What I will learn next on my own: ⏳

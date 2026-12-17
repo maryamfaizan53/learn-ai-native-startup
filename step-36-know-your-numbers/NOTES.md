@@ -34,3 +34,11 @@
 | Groq | [Billing page](bills/groq-plan-2026-12.png): **Free is the current plan**, $0 (plan page, not usage; the earlier screenshot of a different service, with personal details, was not saved) | $0 | Yes |
 
 **No difference over five percent:** all three providers are on free plans with no payment method or paid plan, matching the statement's Rs 0 cash cost for December. Weakness: Neon and Groq show plan pages, not usage pages.
+
+## Reflection *(yours, three lines, your own words)*
+
+> Added as a scaffold by the co-founder, 17 Dec 2026: the three lines are the founder's.
+
+- What I learned: ⏳
+- What was hard, and how I got past it: ⏳
+- What I will learn next on my own: ⏳
