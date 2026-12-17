@@ -21,11 +21,11 @@ A way of working that recurs (a procedure, or anything that sounds like an accou
 
 ## Models
 
-- Proposer: the cheapest model that passes `npm run dream-qualify` (default `llama-3.1-8b-instant` until that run says otherwise). **Not run yet**: needs her Groq key.
+- Proposer: the cheapest model that passes `npm run dream-qualify` (the old default `llama-3.1-8b-instant` returned 404 on 17 Dec). Run 1 on 17 Dec: no model qualified; see below.
 - Worker: `MODEL_ID` (the same model that serves shops).
 - Judge: `llama-3.3-70b-versatile` by default, which must differ from the proposer.
 
-Qualifying run (paste the table here with the date): *not run yet.*
+Qualifying runs: see the dated sections at the end of this file.
 
 ## Who decides
 
@@ -39,7 +39,7 @@ Qualifying run (paste the table here with the date): *not run yet.*
 ## Evidence still needed (honest gaps)
 
 - No real lesson exists yet: it needs real corrections from pilot shops.
-- `npm run dream-qualify` and the Promptfoo draft (`product/evals/lessons/`) have not been run.
+- `npm run dream-qualify` has run once without a qualifying model (17 Dec); the Promptfoo draft (`product/evals/lessons/`) have not been run.
 - Lessons are not yet read by the WhatsApp worker when it guesses a name. That is step 44's typed name-matching tool, which will take the shop's active lessons as input.
 
 ## Qualifying run 1 (17 Dec 2026, founder's machine, made-up shop, Groq free plan)
