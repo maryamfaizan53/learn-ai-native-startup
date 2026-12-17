@@ -18,3 +18,11 @@
 4. `evals/retrieval.jsonl`: 20 questions with the passage each should find, 5 of them unanswerable. Her target for recall and abstention comes first.
 5. **The KSoR publish job:** `venture/ksor/build.lock.json` admits no document yet (the partner hasn't signed r01 to r13). The expert table stays empty until he does, which is the correct behaviour.
 6. On Neon, run `npm run migrate` on dev to apply 013.
+
+## Reflection *(yours, three lines, your own words)*
+
+> Added as a scaffold by the co-founder, 17 Dec 2026: the three lines are the founder's.
+
+- What I learned: ⏳
+- What was hard, and how I got past it: ⏳
+- What I will learn next on my own: ⏳

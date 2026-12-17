@@ -16,6 +16,12 @@
 | 2026-12-16 | Grocer D | 2 | 1 | 1 | | after the pilot window; reported by the founder, 16 Dec 18:34 PKT |
 | 2026-12-16 | Grocer E | 4 | 4 | 0 | | after the pilot window; reported by the founder, 16 Dec 18:34 PKT |
 | 2026-12-16 | **Total** | **13** | **11** | **2** | | all 5 shops still sending (her step 27 reversal condition: stop if 3 shops stop) |
+| 2026-12-17 | Grocer A | 3 | 2 | 1 | | after the pilot window; reported by the founder, 17 Dec 19:31 PKT |
+| 2026-12-17 | Grocer B | 3 | 3 | 0 | | after the pilot window; reported by the founder, 17 Dec 19:31 PKT |
+| 2026-12-17 | Grocer C | 3 | 2 | 1 | | after the pilot window; reported by the founder, 17 Dec 19:31 PKT |
+| 2026-12-17 | Grocer D | 3 | 2 | 1 | | after the pilot window; reported by the founder, 17 Dec 19:31 PKT |
+| 2026-12-17 | Grocer E | 4 | 4 | 0 | | after the pilot window; reported by the founder, 17 Dec 19:31 PKT |
+| 2026-12-17 | **Total** | **16** | **13** | **3** | | all 5 shops still sending |
 | 2026-12-15 | Grocer B | 2 | 2 | 0 | | unprompted; reported by the founder, 15 Dec |
 | 2026-12-15 | Grocer C | 3 | 3 | 0 | | unprompted; reported by the founder, 15 Dec |
 | 2026-12-15 | Grocer D | 1 | 0 | 1 | | unprompted; reported by the founder, 15 Dec |

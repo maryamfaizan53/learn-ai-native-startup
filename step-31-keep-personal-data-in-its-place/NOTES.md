@@ -18,3 +18,11 @@
 - **No measured filter.** There is no precision or recall on 100 texts, because route (c) has no model to measure. A grader will ask about this, so Defence 5 should state it.
 - **The accepted limit:** a new customer's first mention, or a misspelling, reaches the model unmasked.
 - Names in log lines: logs carry no message text (checked), so there is nothing to mask there.
+
+## Reflection *(yours, three lines, your own words)*
+
+> Added as a scaffold by the co-founder, 17 Dec 2026: the three lines are the founder's.
+
+- What I learned: ⏳
+- What was hard, and how I got past it: ⏳
+- What I will learn next on my own: ⏳

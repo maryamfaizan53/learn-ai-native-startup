@@ -9,3 +9,4 @@ exports/
 # Tail logs from wrangler hold IP addresses and request details; never commit them
 mcp-log.txt
 *.log.txt
+evals/recorded/connector.partial.json
