@@ -11,7 +11,7 @@ import type { Query } from "../db/types.ts";
 export type Template = "first_follow_up" | "second_follow_up";
 export const TEMPLATES: Record<Template, { waitDays: number; text: (label: string) => string }> = {
   // Drafts for the founder to edit. A WhatsApp template with the same words must be approved by Meta before use.
-  first_follow_up: { waitDays: 2, text: () => "Assalam o alaikum! Aap ne Ledger Desk ke baare mein poocha tha. Kya hum aap ki dukaan ka udhaar ek hafte free rakh kar dikhayein? Jawab mein 'haan' likhein, ya 'stop' agar aap nahi chahte." },
+  first_follow_up: { waitDays: 2, text: () => "Assalam o alaikum! Aap ne Ledger Desk ke baare mein poocha tha. Kya hum aap ki dukaan ka udhaar ek mahina free rakh kar dikhayein? Jawab mein 'haan' likhein, ya 'stop' agar aap nahi chahte." },
   second_follow_up: { waitDays: 5, text: () => "Ledger Desk: aakhri yaad-dihani. Agar aap udhaar ka hisaab WhatsApp par rakhna chahein to 'haan' likhein. 'stop' likhein to hum dobara message nahi karenge." },
 };
 
