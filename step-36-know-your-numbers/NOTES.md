@@ -12,7 +12,7 @@
 
 - **The pilot is run by hand.** Owners send entries to the founder's WhatsApp and the counts are in `venture/evidence/pilots/log.md`. So the product's `usage_events` table has no pilot rows. For now, the statement can only be built from the founder-reported counts, which is weaker than usage rows.
 - `usage_events` has no `worker` or runtime column. The worker comes from `kind` (entry, answer → udhaar; close → close), and runtime is Rs 0 on Cloudflare's free plan.
-- Revenue is Rs 0 (no shop has paid; the 5 agreements are conditional). Every contribution will be negative, and that is the honest result.
+- ~~Revenue is Rs 0 (no shop has paid; the 5 agreements are conditional). Every contribution will be negative, and that is the honest result.~~ **Corrected 17 Dec 2026 by the co-founder:** this line was written on 15 Dec and went stale. Shop A paid PKR 500 on 16 Dec, 01:50 Karachi (`venture/evidence/payments/payments.md`, redacted screenshot, founder-reported). The statement in `venture/docs/unit-economics.md` already counts it: revenue Rs 500, Contribution I Rs 0 with her time at Rs 200 an hour (+Rs 500 in cash). The other 4 shops have paid nothing; their contribution stays negative. One early payment from a shop that came through the founder and partner may be a favour; a second month's payment is the stronger test.
 - Review minutes: the founder's own time per shop, which she has to measure or estimate and label as such.
 - The bills (Cloudflare, Neon, Groq) are likely Rs 0 on free plans. They still have to be downloaded and checked, not assumed.
 
