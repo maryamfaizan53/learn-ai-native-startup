@@ -8,7 +8,7 @@ Hours: 5 hours (founder, 17 Dec 2026)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
-> **Still to do (18 Dec 2026):** `show_shop_rules` is built and tested but **not deployed** yet; staging deploy approved by the founder ("han"), waiting for her to run it and test it in Claude.
+> **Still to do (18 Dec 2026):** `show_shop_rules` deployed to staging by the founder, 18 Dec 2026 (version 54e4aaf3); she reports it now works in Claude ("ab theek hai"). Production not yet.
 
 ## What I did *(yours: rewrite from these facts)*
 
