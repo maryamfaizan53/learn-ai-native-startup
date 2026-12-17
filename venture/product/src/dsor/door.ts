@@ -179,9 +179,12 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
       const [customers, movements] = await Promise.all([port.listCustomers(ctx), port.listMovements(ctx)]);
       await log(ctx, { operation: "udhaar_balances", outcome: "allowed" });
       const asOf = now().toISOString();
+      // One pass over the entries (was one pass per customer). Every entry is still read: each balance cites its entries.
+      const byCustomer = new Map<string, typeof movements>();
+      for (const m of movements) (byCustomer.get(m.customerId) ?? byCustomer.set(m.customerId, []).get(m.customerId)!).push(m);
       const balances = customers
         .map((c) => {
-          const mine = movements.filter((m) => m.customerId === c.id);
+          const mine = byCustomer.get(c.id) ?? [];
           const total = mine.reduce((s, m) => s + (m.kind === "udhaar" ? toPaisa(m.amount) : -toPaisa(m.amount)), 0n);
           return { name: c.name, balance: fromPaisa(total), currency: "PKR" as const, entries: mine.length, entryKeys: mine.map((m) => m.key) };
         })
@@ -196,10 +199,13 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
      */
     async dailyList(ctx: TenantContext, opts: { day?: string } = {}) {
       await admit(ctx, "daily_list");
-      const [customers, movements, waiting] = await Promise.all([port.listCustomers(ctx), port.listMovements(ctx), store.listPending(ctx)]);
-      await log(ctx, { operation: "daily_list", outcome: "allowed" });
       const at = now();
       const day = opts.day ?? karachiDate(at);
+      // Only that Karachi day from the books (UTC+5, no daylight saving); the filter below stays as a check.
+      const start = new Date(`${day}T00:00:00+05:00`);
+      const range = { from: start.toISOString(), to: new Date(start.getTime() + 24 * 3600 * 1000).toISOString() };
+      const [customers, movements, waiting] = await Promise.all([port.listCustomers(ctx), port.listMovements(ctx, range), store.listPending(ctx)]);
+      await log(ctx, { operation: "daily_list", outcome: "allowed" });
       const nameOf = new Map(customers.map((c) => [c.id, c.name]));
       const entries = movements
         .filter((m) => karachiDate(new Date(m.at)) === day)

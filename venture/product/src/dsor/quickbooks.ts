@@ -15,6 +15,7 @@
 import { createHash } from "node:crypto";
 import { fromPaisa, toPaisa } from "../money.ts";
 import type { Customer, Movement, OutboxEvent, TenantContext, UdhaarPort } from "./types.ts";
+import { inRange } from "./types.ts";
 
 /** What this connector declares, as a DSoR connector contract does (section 35). */
 export const QUICKBOOKS_CONNECTOR = {
@@ -123,7 +124,7 @@ export function createQuickBooksUdhaarPort(deps: { connections: ConnectionSource
       await deps.events.add(ctx, { type: "udhaar.movement_posted", payload: { ...m, amount } });
       return { status: "posted" };
     },
-    async listMovements(ctx) {
+    async listMovements(ctx, range) {
       const c = await conn(ctx);
       const inv = (await query(c, "select * from Invoice where DocNumber like 'LD-%' maxresults 1000")).Invoice ?? [];
       const pay = (await query(c, "select * from Payment maxresults 1000")).Payment ?? [];
@@ -132,7 +133,7 @@ export function createQuickBooksUdhaarPort(deps: { connections: ConnectionSource
         ...inv.filter(mine).map((x: any): Movement => ({ key: x.PrivateNote.slice(NOTE.length), customerId: qboId(c.realmId, x.CustomerRef.value), kind: "udhaar", amount: money(x.TotalAmt), currency: "PKR", at: `${x.TxnDate}T00:00:00Z` })),
         ...pay.filter(mine).map((x: any): Movement => ({ key: x.PrivateNote.slice(NOTE.length), customerId: qboId(c.realmId, x.CustomerRef.value), kind: "repayment", amount: money(x.TotalAmt), currency: "PKR", at: `${x.TxnDate}T00:00:00Z` })),
       ];
-      return out.sort((a, b) => (a.at === b.at ? 0 : a.at < b.at ? -1 : 1));
+      return out.filter((m) => inRange(m.at, range)).sort((a, b) => (a.at === b.at ? 0 : a.at < b.at ? -1 : 1)); // QBO dates are whole days
     },
     unsentEvents: (ctx) => deps.events.unsent(ctx),
     markSent: (ctx, ids) => deps.events.markSent(ctx, ids),

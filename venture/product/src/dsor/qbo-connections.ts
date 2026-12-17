@@ -74,7 +74,7 @@ export function createRoutedUdhaarPort(ports: Record<"native-neon" | "quickbooks
     listCustomers: async (ctx) => (await pick(ctx)).listCustomers(ctx),
     addCustomer: async (ctx, name) => (await pick(ctx)).addCustomer(ctx, name),
     postMovement: async (ctx, m) => (await pick(ctx)).postMovement(ctx, m),
-    listMovements: async (ctx) => (await pick(ctx)).listMovements(ctx),
+    listMovements: async (ctx, range) => (await pick(ctx)).listMovements(ctx, range),
     unsentEvents: async (ctx) => (await pick(ctx)).unsentEvents(ctx),
     markSent: async (ctx, ids) => (await pick(ctx)).markSent(ctx, ids),
   };

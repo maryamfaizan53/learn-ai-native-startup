@@ -2,6 +2,7 @@
 import { fromPaisa, toPaisa } from "../money.ts";
 import { randomUUID } from "node:crypto";
 import type { Customer, Movement, OutboxEvent, TenantContext, UdhaarPort } from "./types.ts";
+import { inRange } from "./types.ts";
 
 export function createFakeUdhaarPort(): UdhaarPort {
   const customers = new Map<string, Customer[]>();
@@ -28,8 +29,8 @@ export function createFakeUdhaarPort(): UdhaarPort {
       of(outbox, ctx.companyId).push({ eventId: randomUUID(), type: "udhaar.movement_posted", payload: { ...stored }, sent: false }); // same step as the change
       return { status: "posted" };
     },
-    async listMovements(ctx) {
-      return of(movements, ctx.companyId).map((m) => ({ ...m }));
+    async listMovements(ctx, range) {
+      return of(movements, ctx.companyId).filter((m) => inRange(m.at, range)).map((m) => ({ ...m }));
     },
     async unsentEvents(ctx) {
       return of(outbox, ctx.companyId).filter((e) => !e.sent).map(({ sent: _s, ...e }) => structuredClone(e));

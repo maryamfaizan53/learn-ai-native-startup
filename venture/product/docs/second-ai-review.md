@@ -11,11 +11,11 @@
 | 5 | Error messages written to logs raw (Medium) | True: a WhatsApp or database error message can quote a phone number or a value | **Confirmed** (privacy rule) | **Fixed:** logs keep the error's name only (`errName` in the worker; the door's lesson log) |
 | 6 | Logs carry company ids and correlation ids (Low) | True, intended: ids only, no names, amounts or message text | Accepted | None |
 | 7 | No literal secrets in the code; `.env`, `.dev.vars` and logs ignored | True | Agreed | None |
-| 8 | `listMovements` reads a shop's whole history; `balances` and `dailyList` filter it in code (High) | True. At pilot size (hundreds of entries a shop) it is cheap; it grows with every month. Load run 2 (146 of 150) did not show it yet | **Confirmed, not urgent** | **Founder's decision:** sums in SQL and a date range for the day's list (a port change for every adapter and its contract tests) |
-| 9 | Review screens fetch everything, then show 50 (Medium) | True, same root as 8 | Confirmed | With 8 |
-| 10 | Each conversation (Durable Object) keeps its own Neon pool; `forget` doesn't close it (Medium) | True; untested with many conversations | **Plausible**, not measured | Founder's decision: close the pool on `forget` and after idle time |
+| 8 | `listMovements` reads a shop's whole history; `balances` and `dailyList` filter it in code (High) | True. At pilot size it is cheap; it grows every month | **Confirmed** | **Fixed (founder's "dono")**: every adapter's `listMovements` takes a time range, cut in SQL for Neon (contract test for all adapters); the day's list asks for one Karachi day only; balances now group the entries in one pass (was one pass per customer). Balances still read every entry, because each balance cites the entries behind it: limiting that is a product decision |
+| 9 | Review screens fetch everything, then show 50 (Medium) | True; the waiting list is small, the balances part is finding 8 | Confirmed | Covered by 8 as far as it goes |
+| 10 | Each conversation (Durable Object) keeps its own Neon pool; `forget` doesn't close it (Medium) | True for `forget`. Idle connections already close after 30 s (the Neon driver's default), so a quiet conversation holds no connection | **Partly confirmed** | **Fixed (founder's "dono")**: `forget` ends the pool |
 | 11 | The night jobs loop over shops one by one (Medium) | True; fine for 5 shops, slow for hundreds | Confirmed, not urgent | Later (fan out with Queues) |
 
 **Reviewer's own limits (its words, summarised):** static reading only; no live Neon, concurrency or load run; "not proof that every possible exploit has been ruled out". Claude's checks add the race test and the full suite (448 passed), not a proof either.
 
-**What I changed because of the review:** findings 1 to 3 and 5. Tests: `test/dsor/answer-race.test.ts` (fails on the old code), `claim` in `test/contract/door-store.contract.ts`.
+**What I changed because of the review:** findings 1 to 3 and 5 (rails), then 8 and 10 (founder's "dono", 17 Dec 2026). Tests: `test/dsor/answer-race.test.ts` (fails on the old code), `claim` in `test/contract/door-store.contract.ts`.
