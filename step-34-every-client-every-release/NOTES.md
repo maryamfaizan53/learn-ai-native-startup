@@ -2,7 +2,7 @@ Done when (founder, 17 Dec 2026, her words): Step 34 complete hua jab Ledger Des
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours: 4 hours (founder, 17 Dec 2026)
 
 # Step 34: Every Client, Every Release: Connector Evals and Cross-Client Tests notes
 
