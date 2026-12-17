@@ -1,8 +1,8 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 17 Dec 2026, her words): Step 39 complete hua jab MCP ke through shop rules, connection rules aur Ledger Desk ki voice skill ban gayi aur code mein unke tests bhi pass ho gaye.
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours: 5 hours (founder, 17 Dec 2026)
 
 # Step 39: Skills over MCP notes
 
@@ -30,13 +30,8 @@ Missed: 1, 2 (D4, D4)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 17 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- What is the difference between a skill and a tool, in your own example?
-- Why should the owner decide who may connect?
-- Which app supported skills best?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Mujhe samajh aaya ke tool ek specific kaam karta hai, jabke skill AI worker ko batati hai ke kaam kis tarah aur kin rules ke mutabiq karna hai.
+- **What was hard, and how I got past it:** Connection ki permission owner ke paas rakhna zaroori tha, taake koi bhi bina owner ki ijazat ke shop ka data access na kar sake.
+- **What I will learn next on my own:** Main Claude aur ChatGPT dono mein skills ko practically test karna chahti hoon, taake pata chale ke kaunsi app skills ko behtar support karti hai aur unhein real work mein kaise use karti hai.
