@@ -172,6 +172,8 @@ const WALLET_ACCOUNTS: Record<string, string> = { "test-wallet-1": TEST_SHOP }; 
 // Scheduled processes are roles set here in code, never from input. People's roles come from Better Auth's member table.
 /** Step 37: the paid check for new work (founder: Rs 500 a month, 7 days' grace, then read-only). */
 const paidGate = (db: TenantDb) => (ctx: TenantContext, today: string) => createNeonBilling(db).requirePaid(ctx, today);
+// Code review, 17 Dec 2026: logs carry an error's name only; its message can quote a phone number or a database value.
+const errName = (e: unknown) => (e instanceof Error ? e.name : "Error");
 const authorityFor = (db: TenantDb) => createNeonAuthority(db, { "system:close": "system", "system:wallet": "system", "system:dailylist": "system", "system:access-review": "system", "system:export": "system" });
 
 /** Every company that has signed up (Better Auth organizations). Read as the owner role: a list of ids only. */
@@ -306,7 +308,7 @@ async function buildMonthlyFinance(env: Env, month: string) {
 /** Step 46: sends a report to the founder, and each escalation to the person its contract names (by role). */
 async function deliverReport(env: Env, at: string, report: { text: string; escalations: Escalation[] }) {
   console.log(JSON.stringify({ at, escalations: report.escalations.length }));
-  const send = (to: string | undefined, text: string) => (to ? sendWhatsApp(env, to, text).catch((e) => console.log(JSON.stringify({ at, sent: false, error: String(e) }))) : undefined);
+  const send = (to: string | undefined, text: string) => (to ? sendWhatsApp(env, to, text).catch((e) => console.log(JSON.stringify({ at, sent: false, error: errName(e) }))) : undefined);
   await send(env.FOUNDER_WA_ID, report.text);
   const forPartner = report.escalations.filter((e) => e.to === "founding_partner");
   if (forPartner.length) {
@@ -832,12 +834,12 @@ export default {
     if (controller.cron === "0 3 * * *" && at.getUTCDay() === 1) {
       const brief = await buildWeeklyBrief(env, lastWeekStart(at));
       console.log(JSON.stringify({ at: "weekly-brief", activeShops: brief.thisWeek.activeShops, entries: brief.thisWeek.entries }));
-      if (env.FOUNDER_WA_ID) await sendWhatsApp(env, env.FOUNDER_WA_ID, brief.text).catch((e) => console.log(JSON.stringify({ at: "weekly-brief", sent: false, error: String(e) })));
+      if (env.FOUNDER_WA_ID) await sendWhatsApp(env, env.FOUNDER_WA_ID, brief.text).catch((e) => console.log(JSON.stringify({ at: "weekly-brief", sent: false, error: errName(e) })));
     }
     // Step 46: the company's own workers. Daily count at 00:30 Karachi (for the day that ended), monthly finance
     // on the 1st at 8 AM Karachi (for the month that ended). Both only read counts and message people.
     if (controller.cron === "0,30 18,19 * * *" && at.getUTCHours() === 19 && at.getUTCMinutes() === 30) {
-      await deliverReport(env, "daily-count", await buildDailyCount(env, listDayFor(at), at)).catch((e) => console.log(JSON.stringify({ at: "daily-count", error: String(e) })));
+      await deliverReport(env, "daily-count", await buildDailyCount(env, listDayFor(at), at)).catch((e) => console.log(JSON.stringify({ at: "daily-count", error: errName(e) })));
     }
     if (controller.cron === "0,30 18,19 * * *" && at.getUTCHours() === 19 && at.getUTCMinutes() === 30 && env.SANDBOX_COMPANY_ID && env.SANDBOX_OWNER_ID) {
       // Step 47: the sandbox shop goes back to the same made-up books every night (refused unless its slug is "sandbox-").
@@ -847,11 +849,11 @@ export default {
         const door = createDoor({ port: createNativeNeonUdhaarPort(db), store: createNeonDoorStore(db), authority: authorityFor(db) });
         const r = await withOwnerQuery(env, (q) => resetSandbox(q, door, owner, karachiDay(at)));
         console.log(JSON.stringify({ at: "sandbox-reset", ...r }));
-      } catch (e) { console.log(JSON.stringify({ at: "sandbox-reset", error: String(e) })); } finally { await db.end(); }
+      } catch (e) { console.log(JSON.stringify({ at: "sandbox-reset", error: errName(e) })); } finally { await db.end(); }
     }
     if (controller.cron === "0 3 * * *" && karachiDay(at).endsWith("-01")) {
       const d = new Date(Date.parse(`${karachiDay(at)}T00:00:00Z`) - 86400_000).toISOString().slice(0, 7);
-      await deliverReport(env, "monthly-finance", await buildMonthlyFinance(env, d)).catch((e) => console.log(JSON.stringify({ at: "monthly-finance", error: String(e) })));
+      await deliverReport(env, "monthly-finance", await buildMonthlyFinance(env, d)).catch((e) => console.log(JSON.stringify({ at: "monthly-finance", error: errName(e) })));
     }
     // Step 41: at 8 AM Karachi, send what the founder approved, as approved templates. Without the template's
     // name configured, nothing is sent (and staging has no Cron at all).

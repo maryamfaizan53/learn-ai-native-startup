@@ -32,6 +32,10 @@ export function createNeonDoorStore(db: TenantDb): DoorStore {
       db.withTenant(ctx.companyId, async (q) => {
         await q("UPDATE udhaar_proposals SET state = $2 WHERE id = $1", [id, state]);
       }),
+    claim: (ctx, id, to) =>
+      db.withTenant(ctx.companyId, async (q) =>
+        (await q("UPDATE udhaar_proposals SET state = $2 WHERE id = $1 AND state = 'pending' RETURNING id", [id, to])).rows.length > 0,
+      ),
     listPending: (ctx) =>
       db.withTenant(ctx.companyId, async (q) =>
         (await q(`SELECT ${COLS} FROM udhaar_proposals WHERE state = 'pending' ORDER BY created_at, seq`)).rows.map(row),
