@@ -23,9 +23,9 @@ Round 1 (co-founder's grade, 17 Dec 2026): **7/10**: a real payment, recorded wi
 Practice: 8 of 10 (founder, without AI, 14 to 15 Dec 2026; `venture/docs/practice-scores.md`)
 Missed: 3, 4 (D7, D7)
 
-## What I would do differently *(yours)*
+## What I would do differently (founder, 18 Dec 2026, her words)
 
-⏳
+Agli baar pilot ke darmiyan payment lene ke bajaye pehle hi pricing aur payment terms clear karunga.
 
 ## Reflection (founder, 17 Dec 2026, her words)
 

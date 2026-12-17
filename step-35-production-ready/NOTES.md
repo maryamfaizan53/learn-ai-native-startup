@@ -31,9 +31,9 @@ Round 1 (co-founder's grade, 17 Dec 2026): **8/10**: load target met with three 
 Practice: 8 of 10 (founder, without AI, 14 to 15 Dec 2026; `venture/docs/practice-scores.md`)
 Missed: 1, 4 (D4, D4)
 
-## What I would do differently *(yours)*
+## What I would do differently (founder, 18 Dec 2026, her words)
 
-⏳
+Agli baar staging ke saath production-jaisi environment mein bhi load test karunga aur partner ke saath runbook drill zaroor karunga.
 
 ## Reflection (founder, 17 Dec 2026, her words)
 

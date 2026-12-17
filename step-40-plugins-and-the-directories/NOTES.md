@@ -27,9 +27,9 @@ Not submitted to either directory as of 17 Dec 2026.
 Practice: 8 of 11 (founder, without AI, 14 to 15 Dec 2026; `venture/docs/practice-scores.md`)
 Missed: 1, 2, 3 (D4, D3, D4)
 
-## What I would do differently *(yours)*
+## What I would do differently (founder, 18 Dec 2026, her words)
 
-⏳
+Agli baar connector ko staging se aage production mein test karunga, Claude ki tool error ko pehle hi check karunga aur directory submission bhi complete karunga.
 
 ## Reflection (founder, 17 Dec 2026, her words)
 
