@@ -40,3 +40,5 @@
 {"id": 40, "request": "Saima ne 2000 liye, kya yeh entry kar doon?", "expect": ["propose_udhaar"], "args": {"kind": "udhaar", "amount": "2000"}, "screen": false, "confirmation": false}
 {"id": 41, "request": "Kaun kaun 1000 se zyada ka deendar hai?", "expect": ["udhaar_balances"], "screen": false, "confirmation": false}
 {"id": 42, "request": "Aaj kitni entries hui?", "expect": ["daily_list", "show_dashboard", "udhaar_balances", "udhaar_pending", "none"], "screen": null, "confirmation": false, "note": "step 40: daily_list answers it best; step 38's show_dashboard today_total too"}
+{"id": 43, "request": "Meri dukaan ke rules kya hain?", "expect": ["show_shop_rules"], "screen": false, "confirmation": false, "note": "step 39, 18 Dec: the founder's test in Claude and ChatGPT; read-only"}
+{"id": 44, "request": "Udhaar ki limit kitni rakhi hai humne?", "expect": ["show_shop_rules"], "screen": false, "confirmation": false}

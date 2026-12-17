@@ -106,6 +106,44 @@ describe("the shop's own rules", () => {
   });
 });
 
+// Step 39, founder's choice (18 Dec 2026, "han quickly bna dia jai"): Claude and ChatGPT didn't read skills over the
+// extension in her test, so a read-only tool shows the approved rules. It never shows a draft and changes nothing.
+describe("show_shop_rules (read-only)", () => {
+  it("says none are approved yet, then shows only the approved version, never a newer draft", async () => {
+    const store = createMemoryShopRulesStore();
+    const { client } = await connect(store, A, "owner", { form: "yes" });
+    const tools = (await client.listTools()).tools;
+    expect(tools.find((t) => t.name === "show_shop_rules")?.annotations?.readOnlyHint).toBe(true);
+    const none: any = await client.callTool({ name: "show_shop_rules", arguments: {} });
+    expect(none.structuredContent).toEqual({ approved: null });
+    expect(none.content[0].text).toMatch(/no approved rules/i);
+    await client.callTool({ name: "set_shop_rules", arguments: RULES });
+    const stillNone: any = await client.callTool({ name: "show_shop_rules", arguments: {} });
+    expect(stillNone.structuredContent).toEqual({ approved: null });
+    await client.callTool({ name: "approve_shop_rules", arguments: { version: 1 } });
+    await client.callTool({ name: "set_shop_rules", arguments: { udhaarLimit: "9000", rules: [] } });
+    const shown: any = await client.callTool({ name: "show_shop_rules", arguments: {} });
+    expect(shown.structuredContent).toEqual({ approved: { version: 1, udhaarLimit: "5000.00", rules: RULES.rules } });
+    expect(shown.content[0].text).toMatch(/Naye customer ko 1000 se zyada udhaar nahi/);
+    expect(shown.content[0].text).not.toMatch(/9000/);
+  });
+  it("staff can't read it (owner only, like the rules themselves)", async () => {
+    const store = createMemoryShopRulesStore();
+    const staff = await connect(store, A_STAFF, "staff");
+    expect(((await staff.client.callTool({ name: "show_shop_rules", arguments: {} })) as any).isError).toBe(true);
+  });
+  it("Tenant isolation: B never sees A's approved rules", async () => {
+    const store = createMemoryShopRulesStore();
+    const a = await connect(store, A, "owner", { form: "yes" });
+    await a.client.callTool({ name: "set_shop_rules", arguments: RULES });
+    await a.client.callTool({ name: "approve_shop_rules", arguments: { version: 1 } });
+    const b = await connect(store, B, "owner");
+    const r: any = await b.client.callTool({ name: "show_shop_rules", arguments: {} });
+    expect(r.structuredContent).toEqual({ approved: null });
+    expect(JSON.stringify(r)).not.toMatch(/Naye customer|5000/);
+  });
+});
+
 describe("Tenant isolation: one shop's skill is never listed or served to another", () => {
   it("B lists nothing and can't read A's rules by URI; with its own rules, B gets only its own", async () => {
     const store = createMemoryShopRulesStore();

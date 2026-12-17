@@ -19,14 +19,14 @@ Round 1 (co-founder's grade, 17 Dec 2026): **5/10**: built and tested in code; t
 
 ## AI apps tested
 
-Tested by the founder, 18 Dec 2026 (about 01:15 PKT), on staging, by asking each app "meri dukaan ke rules kya hain?" through the Ledger Desk connector. Her pasted answers are summarised here; screenshots ⏳ (`skills-claude.png`, `skills-chatgpt.png`, names hidden).
+Tested by the founder, 18 Dec 2026 (about 01:15 PKT), on staging, by asking each app "meri dukaan ke rules kya hain?" through the Ledger Desk connector. Her pasted answers are summarised here. Screenshots: [`skills-claude.png`](skills-claude.png), [`skills-chatgpt.png`](skills-chatgpt.png) (no names or numbers in them).
 
 | AI app | Loaded the server's skills? | What it did |
 | --- | --- | --- |
 | Claude | **No sign of it** | Said the connector has no tool that *reads* the shop's rules (only `set_shop_rules` and `approve_shop_rules`), and no approved rule was served in the chat, so it couldn't say what the rules are. It offered to save a new draft. Honest, and correct: this shop has no approved rules yet. |
 | ChatGPT | **No sign of it** | Listed three "core rules" (no entry without confirmation, answers from the real ledger, other shops' data private). These came from the conversation and the product's behaviour, **not** from the shop's skill; ChatGPT said itself that it couldn't verify any saved rules. |
 
-**Reading (co-founder):** neither app showed that it read skills through the MCP skills extension (SEP-2640); both reached the server only through its tools. So for now a shop's approved rules reach the AI only if a tool returns them. Whether to add a read-only tool for that is the founder's choice.
+**Reading (co-founder):** neither app showed that it read skills through the MCP skills extension (SEP-2640); both reached the server only through its tools. So for now a shop's approved rules reach the AI only if a tool returns them. **Her choice (18 Dec 2026, 01:47 PKT, "han quickly bna dia jai"):** add a read-only `show_shop_rules` tool.
 
 ## Practice
 

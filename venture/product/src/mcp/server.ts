@@ -254,6 +254,19 @@ function registerSkills(server: McpServer, deps: McpDeps, guarded: <T>(tool: str
     return { content: [text(`Draft version ${d.version} saved. It is not used until the owner approves it (approve_shop_rules with version ${d.version}).\n\n${renderShopRules(d)}`)], structuredContent: { version: d.version, state: d.state } };
   }));
 
+  // Founder's choice (18 Dec 2026, "han quickly bna dia jai"): in her test Claude and ChatGPT didn't read skills over
+  // the extension, so this read-only tool returns the latest APPROVED version. A draft is never shown.
+  server.registerTool("show_shop_rules", {
+    title: "Show the shop's approved rules",
+    description: "Shows this shop's udhaar limit and the owner's own rules, as last approved by the owner. Use when the owner asks what the shop's rules are, or before proposing udhaar. A draft that isn't approved is never shown.",
+    inputSchema: z.strictObject({}),
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  }, async () => guarded("show_shop_rules", "show_shop_rules", async () => {
+    const r = await sk.store.latestApproved(tenant.ctx.companyId);
+    if (!r) return { content: [text("This shop has no approved rules yet. The owner can write them with set_shop_rules and approve them with approve_shop_rules.")], structuredContent: { approved: null } };
+    return { content: [text(renderShopRules(r))], structuredContent: { approved: { version: r.version, udhaarLimit: r.udhaarLimit, rules: r.rules } } };
+  }));
+
   server.registerTool("approve_shop_rules", {
     title: "Approve the shop's rules",
     description: "Asks the owner, in the app's own form, to approve a draft version of the shop's rules. Only after their yes is it served to the shop's AI apps. You cannot answer for the owner.",
