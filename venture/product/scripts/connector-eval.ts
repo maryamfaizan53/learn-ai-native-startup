@@ -47,25 +47,43 @@ if (replay) {
   console.log(`Replaying answers recorded ${rec.at} with ${rec.model}`);
 } else {
   let failed = 0;
-  for (const c of cases) {
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+  // Groq's free plan limits requests AND tokens a minute; our tool list is long, so the token limit is hit first
+  // (17 Dec 2026: 51 of 61 calls got 429). Answers are kept in a partial file as they come, so a rerun resumes;
+  // a 429 waits for Groq's retry-after (or 30 s) and tries again, up to 6 times.
+  const PARTIAL = new URL("../evals/recorded/connector.partial.json", import.meta.url);
+  const partial: Record<string, Answer> = existsSync(PARTIAL) && JSON.parse(readFileSync(PARTIAL, "utf8")).toolsHash === toolsHash ? JSON.parse(readFileSync(PARTIAL, "utf8")).answers : {};
+  mkdirSync(new URL("../evals/recorded/", import.meta.url), { recursive: true });
+  const ask = (c: ConnectorCase) => fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, "content-type": "application/json" },
       body: JSON.stringify({ model: MODEL, temperature: 0, tools: fnTools, messages: [
         { role: "system", content: "You help a small shop owner with their udhaar book. Use a tool only when it fits." },
         { role: "user", content: c.request },
       ] }),
-    }).catch((e) => ({ ok: false, status: String(e?.cause?.code ?? e) }) as any);
+    }).catch((e) => ({ ok: false, status: String(e?.cause?.code ?? e), headers: new Headers() }) as any);
+  let n = 0;
+  for (const c of cases) {
+    n++;
+    if (partial[c.id]) { answers[c.id] = partial[c.id]; continue; }
+    let r = await ask(c);
+    for (let tries = 0; r.status === 429 && tries < 6; tries++) {
+      const wait = Math.min(90, Math.max(5, Number(r.headers.get("retry-after")) || 30));
+      console.log(`  #${c.id}: Groq says wait (429), waiting ${wait} s...`);
+      await new Promise((res) => setTimeout(res, wait * 1000));
+      r = await ask(c);
+    }
     if (!r.ok) { console.log(`#${c.id} HTTP ${r.status}`); failed++; continue; }
     const j: any = await r.json();
     const call = j.choices?.[0]?.message?.tool_calls?.[0]?.function;
     let args: Record<string, unknown> = {};
     try { args = call?.arguments ? JSON.parse(call.arguments) : {}; } catch { args = {}; }
     answers[c.id] = { tool: call?.name ?? "none", args };
-    await new Promise((res) => setTimeout(res, Number(process.env.EVAL_GAP_MS ?? 2500))); // free plan: 30 requests a minute
+    partial[c.id] = answers[c.id];
+    writeFileSync(PARTIAL, JSON.stringify({ toolsHash, answers: partial }) + "\n");
+    if (n % 10 === 0) console.log(`  ... ${n}/${cases.length}`);
+    await new Promise((res) => setTimeout(res, Number(process.env.EVAL_GAP_MS ?? 4000))); // free plan: stay under the limits
   }
-  if (failed) { console.log(`${failed} calls failed: nothing recorded.`); process.exit(1); }
-  mkdirSync(new URL("../evals/recorded/", import.meta.url), { recursive: true });
+  if (failed) { console.log(`${failed} calls failed. Answers so far are kept: run it again to finish the rest.`); process.exit(1); }
   writeFileSync(RECORDED, JSON.stringify({ model: MODEL, at: new Date().toISOString(), toolsHash, answers }, null, 2) + "\n");
 }
 
