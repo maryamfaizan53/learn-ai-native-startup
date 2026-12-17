@@ -18,6 +18,8 @@
   ],
   "triggers": { "crons": ["0,30 18,19 * * *", "0 3 * * *"] },
   "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" },
+  // The deployed version's id, shown on /status (bindings are not inherited, so each environment repeats it).
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
   // Secrets, never in this file: wrangler secret put <NAME> [--env staging|production] (list in docs/deploy.md)
   "env": {
     "staging": {
@@ -29,7 +31,8 @@
         { "name": "ledger-desk-staging-dream", "binding": "DREAM", "class_name": "Dream" }
       ],
       "triggers": { "crons": [] }, // staging never messages anyone on a schedule
-      "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "60000", "DAILY_TOKEN_CAP_PER_SHOP": "20000" }
+      "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "60000", "DAILY_TOKEN_CAP_PER_SHOP": "20000" },
+      "version_metadata": { "binding": "CF_VERSION_METADATA" }
     },
     "production": {
       "name": "ledger-desk-prod",
@@ -40,7 +43,8 @@
         { "name": "ledger-desk-prod-dream", "binding": "DREAM", "class_name": "Dream" }
       ],
       "triggers": { "crons": ["0,30 18,19 * * *", "0 3 * * *"] },
-      "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" }
+      "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" },
+      "version_metadata": { "binding": "CF_VERSION_METADATA" }
     }
   }
 }
