@@ -1,10 +1,16 @@
 # Founder audit (step 42)
 
-**Not filled in yet: this needs two real weeks of the founder's own work log.** The co-founder can't write it in advance. Log each task as it happens; sort it at the end of the two weeks.
+**Started 17 Dec 2026 (day 1 of 14; ends 30 Dec).** The task lines for 17 Dec were listed by the co-founder from what she reported that day; **the minutes are hers** (⏳ until she gives them). The co-founder can't write it in advance. Log each task as it happens; sort it at the end of the two weeks.
 
 | Date | Task (what I handled) | Minutes | Automate / delegate / founder-only | What I will do about it |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| 17 Dec | Tested the connector in Claude and ChatGPT, saved the screenshots | ⏳ | | |
+| 17 Dec | Production deploys (morning, and after the fixes) and /status checks | ⏳ | | |
+| 17 Dec | Load test: 3 runs on staging, with the tail log | ⏳ | | |
+| 17 Dec | Second AI code review with ChatGPT, and reading the co-founder's verdict | ⏳ | | |
+| 17 Dec | Recorded Defence 5 | ⏳ | | |
+| 17 Dec | Collected and reported the day's pilot entries (16 from 5 shops) | ⏳ | | |
+| 17 Dec | Sent the referral message to the pilot owners (experiment 01) | ⏳ | | |
 
 Things already automated, to name in the audit if they really stop costing her time: the night list, the morning reminder, the weekly brief, outreach follow-ups (after her approval), the access review, retention.
 
