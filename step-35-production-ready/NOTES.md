@@ -1,10 +1,10 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 17 Dec 2026, her words): Step 35 complete hua jab load test 150/150 pass hua, ChatGPT ke review ke 6 points fix hue aur production deployment, runbook, restore drill aur status page ready ho gaye.
 
 Defence video: https://youtu.be/0byCGsqO_xE
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours: 5 hours (founder, 17 Dec 2026)
 
 # Step 35: Production Ready notes
 
@@ -35,13 +35,8 @@ Missed: 1, 4 (D4, D4)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 17 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- What did run 1's failure teach you that a passing test never would?
-- Why did you choose "a" over paying USD 5?
-- Which review finding worried you most, and why?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Pehle load test ki failure ne mujhe samjhaya ke sirf code likhna kaafi nahi, real load par uski performance bhi test karni zaroori hai.
+- **What was hard, and how I got past it:** CPU limit ki wajah se pehle test fail hua. Main ne $5 pay karne ke bajaye code optimize karne ka option choose kiya taake free plan par hi reh sakun.
+- **What I will learn next on my own:** Main aage seekhna chahti hoon ke production system ko monitor aur maintain kaise karte hain, aur partner ke saath runbook drill karke emergency situations ke liye kaise ready raha jaye.

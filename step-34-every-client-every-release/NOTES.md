@@ -1,8 +1,8 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 17 Dec 2026, her words): Step 34 complete hua jab Ledger Desk connector Claude aur ChatGPT dono mein successfully run hua aur 62 test questions ke through tools, arguments, screens aur owner approval verify ho gaye.
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours: 4 hours (founder, 17 Dec 2026)
 
 # Step 34: Every Client, Every Release: Connector Evals and Cross-Client Tests notes
 
@@ -21,7 +21,9 @@ Round 1 (co-founder's grade, 17 Dec 2026): **6/10**: no recorded live score yet;
 
 ## Latest eval score
 
-⏳ after `npm run connector-eval` finishes (target 90%).
+**60/62 (97%), target 90%: passed.** Live run by the founder, 17 Dec 2026, Groq free plan, made-up shop; her terminal output, report at `venture/product/evals/reports/connector-2026-12-17.md` (on her machine until she commits it).
+
+The two misses, both "Aaj kitni entries hui?" (#42, and #119 "... screen par"): the model wrote a broken tool call every time (Groq answered 400 `tool_use_failed`). Since commit bf98cf6 the script counts that as a miss (`invalid_tool_call`) instead of a script failure, so the score isn't flattered. Not yet fixed: the tool descriptions for a "how many entries today" question.
 
 ## Practice
 
@@ -32,13 +34,8 @@ Missed: 1, 2, 3 (D4, D4, D4)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 17 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- Which of the 62 requests surprised you most, and why?
-- Why does the score come from code checks, not from a model judging?
-- What did the 429 failure teach you about free plans?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Code-based scoring se har test ka result clear aur repeatable hota hai. AI judge ke apne opinions ki wajah se scoring change ho sakti hai.
+- **What was hard, and how I got past it:** Groq ki token limit ki wajah se eval beech mein ruk gaya. Is se mujhe seekhne ko mila ke free plans ki limits ko dekh kar testing plan karni chahiye.
+- **What I will learn next on my own:** Main aage Claude API connector ki requirement aur Groq ke free-plan alternative ko samajhna chahti hoon.

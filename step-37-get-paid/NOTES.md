@@ -1,8 +1,8 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 17 Dec 2026, her words): Step 37 complete hua jab ek dukaan se Rs 500 ki actual payment receive hui, payment system mein record ki gayi aur pricing, order form aur terms ready ho gaye.
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours: 6 hours (founder, 17 Dec 2026)
 
 # Step 37: Get Paid notes
 
@@ -27,13 +27,8 @@ Missed: 3, 4 (D7, D7)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 17 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- What did it feel like to ask for money, and what did the owner say?
-- Why Rs 500, and what would make you change it?
-- What will you do when a shop doesn't pay?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Mujhe samajh aaya ke customer se actual payment lena product ke liye interest dikhane se alag hai. Ek dukaan ne Rs 500 diye, jis se mujhe real payment ka experience mila.
+- **What was hard, and how I got past it:** Rs 500 pilot price rakha. Agar future mein product ki cost zyada hoti hai to mujhe pricing dobara review karni hogi.
+- **What I will learn next on my own:** Main seekhna chahti hoon ke paying customers ko kaise retain karna hai aur agar koi dukaan payment nahi karti to uska data remove karke system ko updated kaise rakhna hai.

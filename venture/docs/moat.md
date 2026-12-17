@@ -16,7 +16,7 @@
 
 ## If a well-funded rival copied the product today, would users stay?
 
-Today, honestly, probably not for long: the pilot is days old, no shop has paid yet, and nothing is built on us. What would keep them is the partner's trust in the market, the shop's own learned name rules, and a month-end close they would have to redo elsewhere.
+Today, honestly, probably not for long: the pilot is days old, one shop has paid once (PKR 500 on 16 Dec; updated 17 Dec 2026), and nothing is built on us. What would keep them is the partner's trust in the market, the shop's own learned name rules, and a month-end close they would have to redo elsewhere.
 
 **The feature test:** if a big AI app shipped "keep my udhaar on WhatsApp" next month, a shop would still need someone to own the books' correctness: the per-entry "sahi hai?", the owner-only posting, and a person who answers when something is wrong. That is the expert-in-the-middle position.
 

@@ -1,8 +1,8 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 17 Dec 2026, her words): Step 40 complete hua jab Ledger Desk connector sign-in ke saath Claude aur ChatGPT dono mein staging par successfully chal gaya, secure confirmation links aur plugin bhi ready ho gaye.
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours: 7 hours (founder, 17 Dec 2026)
 
 # Step 40: Plugins and the Directories notes
 
@@ -20,7 +20,7 @@ Round 1 (co-founder's grade, 17 Dec 2026): **6/10**: works in both apps with evi
 
 ## Directory submissions
 
-⏳ dates of submission, or the reason for not submitting yet.
+Not submitted to either directory as of 17 Dec 2026.
 
 ## Practice
 
@@ -31,13 +31,8 @@ Missed: 1, 2, 3 (D4, D3, D4)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 17 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- What broke first when you added the connector, and how was it found?
-- Why a link instead of letting the AI confirm?
-- What would you need before submitting to a directory?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Mujhe samajh aaya ke connector ko different AI apps mein chalane ke liye testing zaroori hai, kyunke har app ka behaviour aur support alag ho sakta hai.
+- **What was hard, and how I got past it:** Claude mein pehle "1 tool failed" ka issue aaya. Is se mujhe samajh aaya ke connector ko sirf successful sign-in se nahi, balkay actual tool calls se bhi test karna chahiye.
+- **What I will learn next on my own:** Main seekhna chahti hoon ke directory mein submit karne se pehle production testing, multiple paying customers aur proper documentation kaise ready ki jati hai.

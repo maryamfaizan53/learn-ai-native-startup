@@ -19,10 +19,8 @@
 5. **The KSoR publish job:** `venture/ksor/build.lock.json` admits no document yet (the partner hasn't signed r01 to r13). The expert table stays empty until he does, which is the correct behaviour.
 6. On Neon, run `npm run migrate` on dev to apply 013.
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 17 Dec 2026, her words)
 
-> Added as a scaffold by the co-founder, 17 Dec 2026: the three lines are the founder's.
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Mujhe samajh aaya ke raqam ke mamle mein closest guess dena khatarnak ho sakta hai. Ghalat amount batane se business ka hisaab kharab ho sakta hai, is liye "darj nahi hai" kehna behtar hai.
+- **What was hard, and how I got past it:** Mere liye yeh decide karna tha ke AI kab jawab de aur kab mana kare. Main ne rule rakha ke sirf confirmed information par jawab diya jaye, warna guess karne ke bajaye "darj nahi hai" kaha jaye.
+- **What I will learn next on my own:** Main aage search ki accuracy test karna chahti hoon, aise sawalon ke through jin ke correct answers pehle se maloom hon, taake pata chale ke search kitni baar sahi information deta hai.
