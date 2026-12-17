@@ -424,7 +424,7 @@ const YES_NO = /^(haan|han|ha|haa|ji|ji haan|yes|nahi|nai|na|no)[.!]?$/i;
 export class Conversation extends DurableObject<Env> {
   #worker?: Awaited<ReturnType<typeof openUdhaarWorker>>;
   #ctx?: TenantContext;
-  #db?: TenantDb;
+  #db?: TenantDb & { end(): Promise<void> }; // its idle connections close after 30 s (the driver's default); forget() ends it
   #door?: Door;
 
   constructor(ctx: DurableObjectState, env: Env) {
@@ -529,7 +529,8 @@ export class Conversation extends DurableObject<Env> {
     if (pinned.companyId !== tenant.companyId || pinned.userId !== tenant.userId) throw new Error("this conversation belongs to another member");
     await this.ctx.storage.deleteAlarm();
     await this.ctx.storage.deleteAll();
-    this.#worker = undefined; this.#ctx = undefined; this.#door = undefined;
+    await this.#db?.end().catch(() => {}); // code review, 17 Dec 2026: don't keep the pool of a forgotten conversation
+    this.#worker = undefined; this.#ctx = undefined; this.#door = undefined; this.#db = undefined;
     return "deleted";
   }
 

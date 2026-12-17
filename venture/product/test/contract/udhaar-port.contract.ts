@@ -24,6 +24,16 @@ export function runUdhaarPortContract(name: string, make: () => Promise<UdhaarPo
       expect(await port.listMovements(shopA)).toHaveLength(1);
     });
 
+    it("lists only a time range when asked (from inclusive, to exclusive)", async () => {
+      const port = await make();
+      const c = await port.addCustomer(shopA, "Customer R");
+      for (const [key, at] of [["r1", "2026-12-12T00:00:00Z"], ["r2", "2026-12-13T00:00:00Z"], ["r3", "2026-12-14T00:00:00Z"], ["r4", "2026-12-15T00:00:00Z"]]) // whole days: QuickBooks keeps dates only
+        await port.postMovement(shopA, { key, customerId: c.id, kind: "udhaar", amount: "10.00", currency: "PKR", at });
+      const day = await port.listMovements(shopA, { from: "2026-12-13T00:00:00.000Z", to: "2026-12-15T00:00:00.000Z" });
+      expect(day.map((m) => m.key)).toEqual(["r2", "r3"]);
+      expect(await port.listMovements(shopA)).toHaveLength(4);
+    });
+
     it("keeps money as exact decimal strings", async () => {
       const port = await make();
       const c = await port.addCustomer(shopA, "Customer Y");

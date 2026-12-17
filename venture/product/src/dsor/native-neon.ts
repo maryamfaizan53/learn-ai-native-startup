@@ -36,13 +36,16 @@ export function createNativeNeonUdhaarPort(db: TenantDb): UdhaarPort {
         return { status: "posted" };
       }),
 
-    listMovements: (ctx) =>
+    listMovements: (ctx, range) =>
       db.withTenant(ctx.companyId, async (q) =>
         (
           await q(
             `SELECT idem_key AS key, customer_id::text AS "customerId", kind, amount::text AS amount, currency,
                     to_char(at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS at
-             FROM udhaar_movements ORDER BY at, idem_key`,
+             FROM udhaar_movements
+             WHERE ($1::timestamptz IS NULL OR at >= $1::timestamptz) AND ($2::timestamptz IS NULL OR at < $2::timestamptz)
+             ORDER BY at, idem_key`,
+            [range?.from ?? null, range?.to ?? null],
           )
         ).rows,
       ),
