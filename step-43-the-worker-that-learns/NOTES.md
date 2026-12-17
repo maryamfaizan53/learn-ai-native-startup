@@ -14,6 +14,8 @@ Hours: ⏳ (yours)
 - Still to come: run 2 output; approving or refusing the first lesson; Done-when, hours, reflection (hers).
 - Tag `step-43-done`: only when the evidence above is in, and all tags at the very end.
 
+> **Still to run (18 Dec 2026, skipped for now by the founder):** dream-qualify run 4, with Qwen 3.8 as the judge, after Groq's daily limit resets.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Learning loop: `venture/docs/learning.md`, `learning-report.md`; the nightly Dream workflow; lessons approved by you only (your "6. ji").

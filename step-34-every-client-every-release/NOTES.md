@@ -8,6 +8,8 @@ Hours: 4 hours (founder, 17 Dec 2026)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+> **Still to run (18 Dec 2026, skipped for now by the founder):** `show_shop_rules` was added (step 39), so the connector eval must be re-recorded with 64 cases (`npm run connector-eval`) once Groq's daily limit allows. The 60/62 score above is for the tool list before that change.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Eval set: `venture/product/evals/connector.jsonl` (42 requests) + `evals/intents.jsonl` (20, from step 38) = 62; scored by code in `src/evals/connector-score.ts` (tool, arguments, screen, confirmation).
