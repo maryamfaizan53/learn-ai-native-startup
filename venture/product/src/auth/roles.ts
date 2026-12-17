@@ -25,8 +25,7 @@ export const ROLE_CONTRACT = {
   // Step 39 (founder's "10.a"): the shop's own skill (udhaar limit and rules). The owner writes and approves it.
   set_shop_rules: ["owner"],
   approve_shop_rules: ["owner"],
-  // Read-only view of the approved rules (founder, 18 Dec 2026). Owner only for now, like the rules themselves;
-  // letting staff read them is her choice to make.
+  // Read-only view of the approved rules. Owner only: the founder's choice, 18 Dec 2026 ("just owner").
   show_shop_rules: ["owner"],
   // Step 39 (founder's "11.a"): who may connect the Claude/ChatGPT connector is the owner's choice.
   set_connect_rules: ["owner"],
