@@ -2,7 +2,7 @@
 
 **Defence 4 video:** https://youtu.be/kaYxcPDEtsA (founder, 16 Dec 2026)
 
-**Done when:** *(founder writes the step's "Done when" sentence)*
+**Done when** (founder, 17 Dec 2026, her words): Step 27 complete hua jab main ne 5 dukaanon ke real responses aur payment commitment ki bunyaad par Ledger Desk ka PMF evaluate kiya aur Launch ka decision liya.
 
 ## Practice questions
 
@@ -15,10 +15,8 @@
 - Score: __ / 10
 - Domains of the ones I missed:
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 17 Dec 2026, her words)
 
-> Added as a scaffold by the co-founder, 17 Dec 2026: the three lines are the founder's.
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Mujhe pata chala ke AI har entry ko sahi classify nahi kar raha tha. 77% accuracy ki main wajah "udhaar" aur "wapas diye" ke darmiyan confusion thi. Is se mujhe samajh aaya ke shopkeepers ke apne alfaaz aur unka context samajhna kitna zaroori hai.
+- **What was hard, and how I got past it:** Sirf 2 din ke data par Launch ka decision lena easy nahi tha. Interest aur payment ke positive signals thay, lekin accuracy target se kam thi. Main ne available evidence ko dekh kar Launch ka decision liya, lekin 20 December ko dobara results check karne ka plan bhi rakha.
+- **What I will learn next on my own:** Ab main seekhna chahti hoon ke customer retention ko properly kaise measure karte hain, aur kaise pata chale ke dukaan wale sirf shuru mein interested hain ya waqai regularly Ledger Desk use kar rahe hain.

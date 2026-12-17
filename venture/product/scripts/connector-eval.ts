@@ -72,6 +72,19 @@ if (replay) {
       await new Promise((res) => setTimeout(res, wait * 1000));
       r = await ask(c);
     }
+    if (r.status === 400) {
+      // Groq answers 400 "tool_use_failed" when the model itself wrote a broken tool call. That is the
+      // model's answer, not a network failure: record it as a miss so the score stays honest.
+      const body = await r.text().catch(() => "");
+      if (/tool_use_failed|failed_generation/.test(body)) {
+        console.log(`  #${c.id}: the model wrote a broken tool call (400 tool_use_failed), counted as a miss`);
+        answers[c.id] = { tool: "invalid_tool_call", args: {} };
+        partial[c.id] = answers[c.id];
+        writeFileSync(PARTIAL, JSON.stringify({ toolsHash, answers: partial }) + "\n");
+        continue;
+      }
+      console.log(`#${c.id} HTTP 400 ${body.slice(0, 200)}`); failed++; continue;
+    }
     if (!r.ok) { console.log(`#${c.id} HTTP ${r.status}`); failed++; continue; }
     const j: any = await r.json();
     const call = j.choices?.[0]?.message?.tool_calls?.[0]?.function;
