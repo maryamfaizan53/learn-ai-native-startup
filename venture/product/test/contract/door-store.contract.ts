@@ -20,6 +20,15 @@ export function runDoorStoreContract(name: string, make: () => Promise<DoorStore
       expect((await s.getById(a, "shop-a:m1"))?.name).toBe("Customer One");
     });
 
+    it("claims a pending proposal once: the second answer loses, another shop can't claim it", async () => {
+      const s = await make();
+      await s.putProposal(a, prop());
+      expect(await s.claim(b, "shop-a:m1", "unknown")).toBe(false);
+      const [x, y] = await Promise.all([s.claim(a, "shop-a:m1", "unknown"), s.claim(a, "shop-a:m1", "discarded")]);
+      expect([x, y].filter(Boolean)).toHaveLength(1);
+      expect((await s.getById(a, "shop-a:m1"))?.state).toBe(x ? "unknown" : "discarded");
+    });
+
     it("lists pending proposals oldest first and updates state", async () => {
       const s = await make();
       await s.putProposal(a, prop());

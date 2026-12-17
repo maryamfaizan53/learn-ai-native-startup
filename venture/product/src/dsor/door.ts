@@ -97,14 +97,22 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
         const match = p.match.kind === "new" ? { kind: "none" as const } : { kind: p.match.kind, name: (p.match as { name?: string }).name };
         const release = opts.names ? (await opts.names.rulesFor(ctx, p.messageId)).version : undefined;
         try { await opts.experience(ctx, { id: p.id, name: p.name, kind: p.kind, amount: p.amount, match, answer: input.answer, release }); }
-        catch (e) { console.error("experience record failed", (e as Error).message); } // a lesson log never blocks the books
+        catch (e) { console.error("experience record failed", (e as Error).name); } // a lesson log never blocks the books; the name only, as a database message can quote values
+      };
+      // Code review, 17 Dec 2026: two answers at once (two links, WhatsApp and an AI app) both saw "pending". Now
+      // each answer must move the proposal out of pending in one database step; the one that loses gets the result.
+      const settled = async () => {
+        const now_ = (await store.getById(ctx, p.id))!.state;
+        return { status: now_ === "posted" ? ("already_posted" as const) : now_ === "discarded" ? ("discarded" as const) : ("OUTCOME_UNKNOWN" as const) };
       };
       if (input.answer === "no") {
-        await store.setState(ctx, p.id, "discarded");
+        if (!(await store.claim(ctx, p.id, "discarded"))) return settled();
         await log(ctx, { operation: "confirm_udhaar", outcome: "discarded", ref: p.id });
         await learn();
         return { status: "discarded" as const };
       }
+      // "unknown" while posting: if this request dies half way, a person settles it (never a blind retry).
+      if (!(await store.claim(ctx, p.id, "unknown"))) return settled();
       await log(ctx, { operation: "confirm_udhaar", outcome: "intent", ref: p.id }); // intent before any side effect
       try {
         let customerId: string;
@@ -118,6 +126,7 @@ export function createDoor(opts: { port: UdhaarPort; authority: Authority; store
         return { status: r.status === "posted" ? ("posted" as const) : ("already_posted" as const) };
       } catch (e) {
         if ((e as { nothingPosted?: boolean })?.nothingPosted) { // the books said "not now" before posting anything
+          await store.setState(ctx, p.id, "pending"); // nothing was posted: it waits again
           await log(ctx, { operation: "confirm_udhaar", outcome: "refused", reason: (e as Error).message.slice(0, 200), ref: p.id });
           throw new Refused((e as Error).message);
         }

@@ -20,6 +20,8 @@ export interface DoorStore {
   getByMessage(ctx: TenantContext, messageId: string): Promise<StoredProposal | undefined>;
   getById(ctx: TenantContext, id: string): Promise<StoredProposal | undefined>;
   setState(ctx: TenantContext, id: string, state: ProposalState): Promise<void>;
+  /** Moves a proposal from pending to `to` in one step; false if it was no longer pending (someone else answered). */
+  claim(ctx: TenantContext, id: string, to: Exclude<ProposalState, "pending">): Promise<boolean>;
   listPending(ctx: TenantContext): Promise<StoredProposal[]>;
   appendDecision(ctx: TenantContext, d: Decision): Promise<void>;
   listDecisions(ctx: TenantContext): Promise<Decision[]>;
@@ -52,6 +54,12 @@ export function createMemoryDoorStore(): DoorStore {
     async setState(ctx, id, state) {
       const p = proposals.get(ctx.companyId)?.find((x) => x.id === id);
       if (p) p.state = state;
+    },
+    async claim(ctx, id, to) {
+      const p = proposals.get(ctx.companyId)?.find((x) => x.id === id);
+      if (!p || p.state !== "pending") return false;
+      p.state = to; // no await between the check and the change: one answer wins
+      return true;
     },
     async listPending(ctx) {
       return (proposals.get(ctx.companyId) ?? []).filter((p) => p.state === "pending").map(copy);
