@@ -1,6 +1,6 @@
 # PCSF-F blueprint: my evidence for each objective (Part I, Domains 1 to 8)
 
-> Table drafted by the co-founder on 18 Dec 2026 from `docs/pcsf-f-skills-map.md` (step 52, instruction 3). Each evidence path was checked to exist; **open each one yourself** before you rate. *My rating* is the founder's own (18 Dec 2026): 9 confident, 24 shaky, 1 not practised.
+> Table drafted by the co-founder on 18 Dec 2026 from `docs/pcsf-f-skills-map.md` (step 52, instruction 3). Each evidence path was checked to exist; **open each one yourself** before you rate. *My rating* is the founder's own (18 Dec 2026): 11 confident, 22 shaky, 1 not practised.
 
 | Objective | Domain (questions) | Steps | Evidence in my fork | Note | My rating |
 | --- | --- | --- | --- | --- | --- |
