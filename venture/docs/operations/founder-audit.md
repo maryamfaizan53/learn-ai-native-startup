@@ -6,10 +6,10 @@
 | --- | --- | --- | --- | --- |
 | 17 Dec | Tested the connector in Claude and ChatGPT, saved the screenshots | 10 | *proposed:* automate | connector eval across clients runs in CI (`npm run connector-eval`); screenshots only at release |
 | 17 Dec | Production deploys (morning, and after the fixes) and /status checks | 5 | founder-only (rail) | keep; /status check could be scheduled |
-| 17 Dec | Load test: 3 runs on staging, with the tail log | about 190 | *proposed:* automate | one scripted run before each release; most of the 190 minutes was a one-off fix |
+| 17 Dec | Load test: 3 runs on staging, with the tail log | about 190 | automate (her yes, 17 Dec 19:20 UTC: "load test haan") | one scripted run before each release; most of the 190 minutes was a one-off fix |
 | 17 Dec | Second AI code review with ChatGPT, and reading the co-founder's verdict | 5 | founder-only | the method asks the founder to run it |
 | 17 Dec | Recorded Defence 5 | 5 | founder-only | |
-| 17 Dec | Collected and reported the day's pilot entries (16 from 5 shops) | 15 | *proposed:* automate | the WhatsApp channel (built in step 20) takes entries itself once the real number is approved by Meta; until then, the partner could collect them (delegate) |
+| 17 Dec | Collected and reported the day's pilot entries (16 from 5 shops) | 15 | founder-only for now (her "entries na": not delegated to the partner) | automate later through the WhatsApp channel (step 20) once the real number is approved by Meta |
 | 17 Dec | Sent the referral message to the pilot owners (experiment 01) | 2 | founder-only (rail: a message to a real person) | follow-ups automated after her approval of each batch |
 | 18 Dec | ⏳ (her tasks and minutes) | | | |
 

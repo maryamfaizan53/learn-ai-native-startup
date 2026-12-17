@@ -21,7 +21,8 @@ These rates come from a warm introduction by a trusted partner; a referral chann
 | Pilot owners asked | 5 | 5 (same owners) | 5 (same owners) | 5 owners |
 | New shops that wrote in on their own | 1 | 1 | 3 | **5** |
 | Demo given | 0 | 1 | 0 | 1 |
-| Started pilot | 0 | 0 | 0 | ⏳ 18 Dec |
+| Sent an entry (started pilot) | | | | **2** (founder, 18 Dec; which experiment not yet split) |
+| Said they will pay | | | | 1 (a promise, not a payment) |
 | Paid | 0 | 0 | 0 | 0 |
 
 Rate from "wrote in" to "paid": not known yet. Attribution is from what each new shop said brought it.
@@ -30,6 +31,6 @@ Rate from "wrote in" to "paid": not known yet. Attribution is from what each new
 
 CAC = (money spent + her minutes on outreach × Rs 200 an hour) / shops **won** (paying) through the channel.
 
-- Spent: Rs 0. Her outreach minutes: exp 01, 2 minutes (hers); exps 02 and 03 ⏳ (hers); guiding the new shops ⏳ (hers).
-- Shops won (paying): **0**, so **CAC can't be computed yet** (dividing by zero). Cost per shop that wrote in, so far: about Rs 7 / 5 = Rs 1.40 plus the ⏳ minutes; this is not CAC.
+- Spent: Rs 0. Her minutes (her words, 18 Dec: "mssage bhejne me 5 minute lage or guide karne me almost 10 minutes each"): exp 01, 2; exps 02 and 03, 5; guiding about 10 per new shop × 5 = about 50. Total about **57 minutes ≈ Rs 190** at Rs 200 an hour.
+- Shops won (paying): **0**, so **CAC can't be computed yet**. If the one shop that promised pays, CAC would be about **Rs 190** (all channel time / 1 shop), against a price of Rs 500 a month: payback inside the first month. Cost per shop that wrote in: about Rs 38; this is not CAC.
 - Her time is valued at her own rate (Rs 200 an hour, not measured).
