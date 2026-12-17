@@ -14,15 +14,23 @@ Counts only, no names. Draft by the co-founder from the evidence files; **CAC ne
 
 These rates come from a warm introduction by a trusted partner; a referral channel will convert differently. They are not a forecast.
 
-## Referral channel (from the tracker, once it runs)
+## Referral channel (experiments 01 to 03, founder-reported, to 18 Dec 2026)
 
-| Stage | Count | Rate |
-| --- | --- | --- |
-| Wrote to us (opted in) | _from `funnel`_ | — |
-| Demo | | |
-| Pilot | | |
-| Paying | | |
+| Stage | Exp 01 (ask) | Exp 02 (free month) | Exp 03 (voice note or screenshot) | Total |
+| --- | --- | --- | --- | --- |
+| Pilot owners asked | 5 | 5 (same owners) | 5 (same owners) | 5 owners |
+| New shops that wrote in on their own | 1 | 1 | 3 | **5** |
+| Demo given | 0 | 1 | 0 | 1 |
+| Sent an entry (started pilot) | | | | **2** (founder, 18 Dec; which experiment not yet split) |
+| Said they will pay | | | | 1 (a promise, not a payment) |
+| Paid | 0 | 0 | 0 | 0 |
+
+Rate from "wrote in" to "paid": not known yet. Attribution is from what each new shop said brought it.
 
 ## CAC for the channel
 
-CAC = (money spent + her hours x her hourly rate) / shops won through the channel. **Not computed:** her hours on outreach and her hourly rate are not recorded yet (same gap as `docs/unit-economics.md`).
+CAC = (money spent + her minutes on outreach × Rs 200 an hour) / shops **won** (paying) through the channel.
+
+- Spent: Rs 0. Her minutes (her words, 18 Dec: "mssage bhejne me 5 minute lage or guide karne me almost 10 minutes each"): exp 01, 2; exps 02 and 03, 5; guiding about 10 per new shop × 5 = about 50. Total about **57 minutes ≈ Rs 190** at Rs 200 an hour.
+- Shops won (paying): **0**, so **CAC can't be computed yet**. If the one shop that promised pays, CAC would be about **Rs 190** (all channel time / 1 shop), against a price of Rs 500 a month: payback inside the first month. Cost per shop that wrote in: about Rs 38; this is not CAC.
+- Her time is valued at her own rate (Rs 200 an hour, not measured).

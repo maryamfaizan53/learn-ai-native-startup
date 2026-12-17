@@ -1,6 +1,6 @@
 # Experiment 01: referral when asked
 
-- **Dates:** messages sent 17 Dec 2026 (before 19:30 PKT); counting ends 24 Dec 2026.
+- **Dates:** messages sent 17 Dec 2026 (before 19:30 PKT); counting ends **18 Dec 2026** (moved from 19 Dec by the founder, 18 Dec 00:13 PKT: "faisle ki tareekh badal ka 18 kar di jai") (shortened from 24 Dec by the founder on 17 Dec, 16:33 UTC, after day 1; see the decision log). The hypothesis "kam az kam 3 ... within 7 days" is now judged on 3 days.
 - **Hypothesis (with a number):** "kam az kam 3": of the 5 pilot owners asked, at least 3 neighbours write to Ledger Desk themselves within 7 days (founder, 17 Dec 2026, 14:35 UTC). Written after the messages went out but **before any reply** came in.
 - **What I did (exactly, with the message text):** asked the pilot owners, once, from my own WhatsApp, to tell one neighbouring shopkeeper, who writes to Ledger Desk first. Message text (hers): "Assalam o alaikum, agar Ledger Desk se aap ka hisaab aasaan hua hai to apne ek padosi dukaandar ko bata dein. Woh khud is number par message kar de."
 - **Numbers (counts only, no names):** asked 5 (the pilot owners) / wrote to us 0 so far / demo 0 / started pilot 0 / paid 0

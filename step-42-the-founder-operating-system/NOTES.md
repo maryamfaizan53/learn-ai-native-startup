@@ -12,7 +12,7 @@ Hours: ⏳ (yours)
 
 ## Status (17 Dec 2026): **running**
 
-- Where it stands: founder audit day 1 of 14, ends **30 Dec**; then sorting the minutes, the launch-gate decision and Defence 6.
+- Where it stands: founder audit 17 and 18 Dec, ends **18 Dec** (shortened by her, 17 Dec; the step asks for two weeks); then sorting the minutes, the launch-gate decision and Defence 6.
 - Still to come: daily audit minutes; the launch-gate decision; Defence 6 video (hers).
 - Tag `step-42-done`: only when the evidence above is in, and all tags at the very end.
 

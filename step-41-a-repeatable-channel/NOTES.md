@@ -10,8 +10,8 @@ Hours: ⏳ (yours)
 
 ## Status (17 Dec 2026): **running**
 
-- Where it stands: experiment 1 counts to **24 Dec** (day 1: 3 owners told others, 1 shop wrote in on its own); experiments 2 and 3 not started; CAC after 24 Dec.
-- Still to come: Done-when and hours after 24 Dec; experiments 2 and 3 (hers).
+- Where it stands: experiments 01 to 03 judged on **18 Dec** (shortened by her, 17 Dec) (day 1: 3 owners told others, 1 shop wrote in on its own); experiments 2 and 3 not started; CAC after 24 Dec.
+- Still to come: Done-when and hours after 18 Dec; experiments 2 and 3 (hers).
 - Tag `step-41-done`: only when the evidence above is in, and all tags at the very end.
 
 ## What I did *(yours: rewrite from these facts)*
