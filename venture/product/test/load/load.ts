@@ -10,8 +10,11 @@ if (!URL_ || !EMAIL || !PASSWORD) { console.log("Add STAGING_URL, STAGING_EMAIL 
 if (/prod/i.test(URL_)) { console.log("This looks like production. Refusing."); process.exit(1); }
 
 let token = "";
-async function call(path: string, body?: unknown) {
-  const r = await fetch(`${URL_}${path}`, { method: body === undefined ? "GET" : "POST", headers: { "content-type": "application/json", origin: URL_!, ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
+async function call(path: string, body?: unknown): Promise<{ status: number; json: any }> {
+  try { return await callOnce(path, body); } catch (e) { return { status: 0, json: { error: (e as Error).name === "TimeoutError" ? "timeout 30s" : "network" } }; }
+}
+async function callOnce(path: string, body?: unknown) {
+  const r = await fetch(`${URL_}${path}`, { signal: AbortSignal.timeout(30_000), method: body === undefined ? "GET" : "POST", headers: { "content-type": "application/json", origin: URL_!, ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
   const t = r.headers.get("set-auth-token"); if (t) token = t;
   let json: any = null; try { json = await r.json(); } catch { /* not json */ }
   return { status: r.status, json };
@@ -47,6 +50,8 @@ async function main() {
       const p = await call("/api/v1/udhaar/propose", { messageId: `${run}-${i}`, customerName: `Load Customer ${i % 20}`, kind: i % 3 ? "udhaar" : "repayment", amount: "10" });
       const c = p.json?.proposalId ? await call("/api/v1/udhaar/confirm", { proposalId: p.json.proposalId, answer: "yes" }) : p;
       const ok = c.status === 200 && c.json?.status === "posted";
+      const done = times.length + Object.values(errors).reduce((a, b) => a + b, 0) + 1;
+      if (done % 10 === 0) console.log(`  ... ${done}/${N} done (${((Date.now() - started) / 1000).toFixed(0)} s)`);
       if (ok) times.push(Date.now() - t0); else errors[`HTTP ${c.status} ${c.json?.status ?? c.json?.error ?? ""}`.trim()] = (errors[`HTTP ${c.status} ${c.json?.status ?? c.json?.error ?? ""}`.trim()] ?? 0) + 1;
     }
   }
@@ -58,4 +63,5 @@ async function main() {
   console.log(`Failures: ${Object.keys(errors).length ? JSON.stringify(errors) : "none"}`);
   console.log(`Balances read after: HTTP ${b.status}, ${(b.json?.balances ?? []).length} customers`);
 }
-await main();
+console.log(`Load test: ${N} entries, ${C} at a time, on ${new URL(URL_).host}. Progress every 10 entries; this can take several minutes.`);
+await main().catch((e) => console.log(`Stopped: ${(e as Error).message}`));
