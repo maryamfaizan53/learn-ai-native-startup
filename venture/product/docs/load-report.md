@@ -1,10 +1,10 @@
 # Load report (step 35)
 
-> **Run 1 done (17 Dec 2026); the cause is not confirmed yet.** The founder runs `npm run load-test` on staging (10x pilot volume: 150 entries in one burst, 5 at a time, made-up shop only), pastes the output here, and notes what broke first and what was changed. Cost: no model calls (the API path), so Groq tokens are 0; Neon and Cloudflare free plans.
+> **Run 1 done (17 Dec 2026); cause confirmed the same day: the Free plan's CPU limit.** The founder runs `npm run load-test` on staging (10x pilot volume: 150 entries in one burst, 5 at a time, made-up shop only), pastes the output here, and notes what broke first and what was changed. Cost: no model calls (the API path), so Groq tokens are 0; Neon and Cloudflare free plans.
 
 | Run | Entries | Time | p50 | p95 | Failures | What broke first | What changed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 (17 Dec, 11:15 UTC, staging, founder's run) | 26 of 150 posted, 5 at a time | 133.8 s (0.2 a second) | 11,732 ms | 12,509 ms (max 12,682) | 124 × HTTP 503; the balances read afterwards was also 503 | **Cloudflare answered 503 from the 1st minute.** Most likely the Free plan's CPU limit per request; not yet confirmed with `wrangler tail` | Nothing yet. Next: rerun with `wrangler tail --env staging` open to see the reason, and with 1 at a time to compare |
+| 1 (17 Dec, 11:15 UTC, staging, founder's run) | 26 of 150 posted, 5 at a time | 133.8 s (0.2 a second) | 11,732 ms | 12,509 ms (max 12,682) | 124 × HTTP 503; the balances read afterwards was also 503 | **Cloudflare answered 503 from the 1st minute.** The Free plan's CPU limit per request, confirmed with `wrangler tail` | Nothing yet: the fix is the founder's decision (below) |
 
 ## What run 1 means (17 Dec 2026)
 
@@ -12,3 +12,16 @@
 - Nothing was posted wrongly: a failed propose or confirm posts nothing, and the one-time message ids stop a retry from posting twice.
 - The 503 comes from Cloudflare, not from Ledger Desk's code (it never answers 503 on these routes). On the Free plan, a Worker that uses too much CPU in one request gets 503 ("exceeded resource limits"). Each entry signs the bearer token, opens a Neon connection and runs the door's checks, which may pass the limit when 5 arrive together.
 - Options, to decide after the cause is confirmed (the founder's choice): (a) make each request lighter (one Neon connection per request, cache the session check); (b) Workers Paid (USD 5 a month, much higher CPU limit), which ends "everything stays free"; (c) accept a lower load target for the pilot, written with its reason.
+
+## Cause confirmed (17 Dec 2026, about 16:02 Karachi)
+
+`wrangler tail --env staging` during a run showed `POST /api/v1/udhaar/confirm - Exceeded CPU Limit` and `GET /api/v1/balances - Exceeded CPU Limit`, each with "Error: Worker exceeded CPU time limit". Some confirms in the same second were `Ok`. So even a single read of the balances can pass the Free plan's CPU limit when requests come close together. A second run with 1 at a time did not finish: the founder's connection was reset (`fetch failed`, `ECONNRESET`) before any result, so there is no number for it.
+
+The decision between (a), (b) and (c) above is the founder's, and is recorded in the decision log when she makes it.
+
+## Change 1 (17 Dec 2026, founder's "a")
+
+- Measured locally: a new Better Auth instance used **20 to 40 ms of CPU** on its first session check; a reused one about **2 ms**. The Worker built a new one on every request.
+- Now one Better Auth instance lives for the isolate. Each request still uses its own database pool: the instance sends queries to the pool of the request it runs in (`requestAuth` in `src/auth/better-auth.ts`, test `test/auth/request-auth.test.ts`).
+- `/api/v1` and `/mcp` now use one pool per request for both Better Auth and the books (was two).
+- Not yet measured on Cloudflare: run 2 after the staging deploy.
