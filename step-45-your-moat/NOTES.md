@@ -8,6 +8,12 @@ Hours: ⏳ (yours)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+## Status (17 Dec 2026): **running**
+
+- Where it stands: QuickBooks adapter passes the contract with a fake; `npm run qbo-sandbox` waits for her free Intuit sandbox account.
+- Still to come: sandbox run; Done-when, hours, reflection (hers).
+- Tag `step-45-done`: only when the evidence above is in, and all tags at the very end.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Moat: `venture/docs/moat.md`; the QuickBooks adapter behind the same DSoR contract (`src/dsor/quickbooks.ts`); `connect_quickbooks` owner only (your "5 han").

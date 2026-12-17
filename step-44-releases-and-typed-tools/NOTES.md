@@ -8,6 +8,12 @@ Hours: ⏳ (yours)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+## Status (17 Dec 2026): **running**
+
+- Where it stands: releases and typed tools built and tested; the next deploy (step 43's model change) is the first release to watch as a canary.
+- Still to come: Done-when, hours, reflection (hers).
+- Tag `step-44-done`: only when the evidence above is in, and all tags at the very end.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Releases with a canary and a budget (your "7. theek"); typed tools; release store in `src/`.

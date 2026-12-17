@@ -10,6 +10,12 @@ Hours: ⏳ (yours)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+## Status (17 Dec 2026): **running**
+
+- Where it stands: the Scale gate waits on the Launch gate (after 30 Dec), the week away and Defence 7.
+- Still to come: Scale exit test line, next 90 days, Defence 7 video; Done-when, hours, reflection (hers).
+- Tag `step-51-done`: only when the evidence above is in, and all tags at the very end.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Scale gate draft: `venture/docs/scale-gate.md` (all three parts not passed yet; the decision is yours).

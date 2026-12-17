@@ -10,6 +10,12 @@ Hours: ⏳ (yours)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+## Status (17 Dec 2026): **running**
+
+- Where it stands: founder audit day 1 of 14, ends **30 Dec**; then sorting the minutes, the launch-gate decision and Defence 6.
+- Still to come: daily audit minutes; the launch-gate decision; Defence 6 video (hers).
+- Tag `step-42-done`: only when the evidence above is in, and all tags at the very end.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Launch gate draft: `venture/docs/launch-gate.md` (decision yours, in Defence 6).

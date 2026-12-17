@@ -8,6 +8,12 @@ Hours: ⏳ (yours)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+## Status (17 Dec 2026): **running**
+
+- Where it stands: dream-qualify run 1 (17 Dec): no model qualified; fixed in 4a85f07; **run 2 on her machine**. If a model passes, the worker's proposer changes with a deploy she approved on 17 Dec ("deploy han"); no lesson approved yet.
+- Still to come: run 2 output; approving or refusing the first lesson; Done-when, hours, reflection (hers).
+- Tag `step-43-done`: only when the evidence above is in, and all tags at the very end.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Learning loop: `venture/docs/learning.md`, `learning-report.md`; the nightly Dream workflow; lessons approved by you only (your "6. ji").

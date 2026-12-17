@@ -8,6 +8,12 @@ Hours: ⏳ (yours)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+## Status (17 Dec 2026): **running**
+
+- Where it stands: memo and data room drafted; the case study waits for a client's written approval.
+- Still to come: a client's written approval; review; Done-when, hours, reflection (hers).
+- Tag `step-50-done`: only when the evidence above is in, and all tags at the very end.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Memo for a partner (your "3, partner"): `venture/docs/story/memo.md`; data room `data-room.md`; portfolio; case study outline (waits for a client's written approval).
