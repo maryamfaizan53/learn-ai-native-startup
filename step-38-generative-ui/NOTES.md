@@ -1,4 +1,4 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 17 Dec 2026, her words): Step 38 complete hua jab Ledger Desk ka dashboard aur charts ChatGPT mein successfully display hue aur screenshot ke through verify bhi ho gaye.
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
@@ -37,6 +37,6 @@ Questions to help you write them (delete these when done):
 - What did the dashboard show in ChatGPT that surprised you?
 - What would you take off the screen?
 
-- What I learned: ⏳
+- **What I learned** (founder, 17 Dec 2026, her words): Mujhe samajh aaya ke dashboard aur charts se dukandaar apne business ka data ek hi jagah dekh sakta hai.
 - What was hard, and how I got past it: ⏳
 - What I will learn next on my own: ⏳
