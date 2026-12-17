@@ -45,7 +45,7 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+(founder, 18 Dec 2026, her words) Main price decide karne se pehle interviews aur WhatsApp ke actual costs check karti, taake pricing realistic hoti.
 
 ## Reflection
 

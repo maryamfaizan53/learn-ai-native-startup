@@ -49,7 +49,7 @@ Not taken. I chose to skip the practice questions for now.
 
 ## What I would do differently
 
-*(founder writes one line)*
+(founder, 18 Dec 2026, her words) Main free pilot shuru karne se pehle chaaron gates ke evidence ko properly complete karti, taake decision sirf apne confidence par na hota.
 
 ## Reflection (founder, 16 Dec 2026, her words)
 
