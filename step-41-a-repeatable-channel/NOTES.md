@@ -8,6 +8,12 @@ Hours: ⏳ (yours)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+## Status (17 Dec 2026): **running**
+
+- Where it stands: experiment 1 counts to **24 Dec** (day 1: 3 owners told others, 1 shop wrote in on its own); experiments 2 and 3 not started; CAC after 24 Dec.
+- Still to come: Done-when and hours after 24 Dec; experiments 2 and 3 (hers).
+- Tag `step-41-done`: only when the evidence above is in, and all tags at the very end.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Channel chosen: shop-to-shop referral (your "14.b"): `venture/docs/channel.md`.

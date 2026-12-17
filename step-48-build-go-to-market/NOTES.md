@@ -8,6 +8,12 @@ Hours: ⏳ (yours)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+## Status (17 Dec 2026): **drafted**
+
+- Where it stands: segments and messages from real quotes; the pipeline has 1 inbound shop (17 Dec).
+- Still to come: review; Done-when, hours, reflection (hers).
+- Tag `step-48-done`: only when the evidence above is in, and all tags at the very end.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Segments (your final "a": the kiryana shops your partner knows): `venture/docs/gtm/segments.md`.

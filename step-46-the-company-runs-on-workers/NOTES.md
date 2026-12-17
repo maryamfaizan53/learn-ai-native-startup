@@ -8,6 +8,12 @@ Hours: ⏳ (yours)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
+## Status (17 Dec 2026): **running**
+
+- Where it stands: the week away hasn't happened; it comes after the audit ends on 30 Dec, on dates she picks.
+- Still to come: the week away and its log; Done-when, hours, reflection (hers).
+- Tag `step-46-done`: only when the evidence above is in, and all tags at the very end.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Escalation times (your "8. han"); the company's routine on workers (night list, reminders, weekly brief): `venture/docs/operations/`.
