@@ -20,7 +20,7 @@ Round 1 (co-founder's grade, 17 Dec 2026): **6/10**: works in both apps with evi
 
 ## Directory submissions
 
-⏳ dates of submission, or the reason for not submitting yet.
+Not submitted to either directory as of 17 Dec 2026.
 
 ## Practice
 
