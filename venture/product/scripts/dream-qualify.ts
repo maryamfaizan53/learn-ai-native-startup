@@ -10,7 +10,7 @@ const CANDIDATES = (process.env.DREAM_CANDIDATES ?? "openai/gpt-oss-20b,openai/g
 const WORKER = process.env.MODEL_ID ?? "openai/gpt-oss-120b";
 // The judge must be a different model from the proposer. Groq's list changes (llama-3.1-8b-instant and
 // llama-3.3-70b-versatile answered 404 to her key on 17 Dec), so the judge is the first of these that the key can use.
-const JUDGE_PREFERENCE = ["llama-3.3-70b-versatile", "meta-llama/llama-4-maverick-17b-128e-instruct", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-32b", "moonshotai/kimi-k2-instruct", "openai/gpt-oss-120b"];
+const JUDGE_PREFERENCE = ["llama-3.3-70b-versatile", "meta-llama/llama-4-maverick-17b-128e-instruct", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3.8-27b", "qwen/qwen3-32b", "moonshotai/kimi-k2-instruct", "openai/gpt-oss-120b"];
 if (!process.env.GROQ_API_KEY) { console.error("GROQ_API_KEY missing in .env"); process.exit(1); }
 const served: string[] = await fetch("https://api.groq.com/openai/v1/models", { headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}` } })
   .then(async (r) => r.ok ? ((await r.json()) as any).data.map((m: any) => String(m.id)) : []).catch(() => []);
@@ -27,7 +27,9 @@ const ask = (model: string, system: string, user: string) => fetch("https://api.
 const complete: Complete = async (model, system, user) => {
   let r = await ask(model, system, user);
   for (let tries = 0; r.status === 429 && tries < 6; tries++) { // free plan: wait as Groq asks, then try again
-    const wait = Math.min(90, Math.max(5, Number(r.headers.get("retry-after")) || 30));
+    const asked = Number(r.headers.get("retry-after")) || 30;
+    if (asked > 120) throw new Error(`${model}: HTTP 429, Groq asks to wait ${Math.round(asked / 60)} minutes (likely the free plan's daily limit for this model); run again later`);
+    const wait = Math.min(90, Math.max(5, asked));
     console.log(`  ${model}: Groq says wait (429), waiting ${wait} s...`);
     await new Promise((res) => setTimeout(res, wait * 1000));
     r = await ask(model, system, user);
