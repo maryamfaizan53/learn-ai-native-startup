@@ -3,7 +3,7 @@
 import { Pool } from "@neondatabase/serverless";
 import type { TenantDb } from "./types.ts";
 
-export function neonTenantDb(connectionString: string): TenantDb & { end(): Promise<void> } {
+export function neonTenantDb(connectionString: string): TenantDb & { end(): Promise<void>; pool: Pool } {
   const pool = new Pool({ connectionString });
   return {
     async withTenant(companyId, work) {
@@ -25,5 +25,7 @@ export function neonTenantDb(connectionString: string): TenantDb & { end(): Prom
       }
     },
     end: () => pool.end(),
+    /** The same pool, for Better Auth in the same request: one connection set per request, not two. */
+    pool,
   };
 }

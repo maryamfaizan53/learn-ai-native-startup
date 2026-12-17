@@ -31,7 +31,7 @@ import { createNeonAuthority } from "../tenant/authority-neon.ts";
 import { createAuditLog } from "../audit/audit.ts";
 import { runAccessReview } from "../audit/access-review.ts";
 import { conversationExpired, conversationExpiresAt, runRetention } from "../retention/retention.ts";
-import { betterAuthSessions, createAuth, mcpResource } from "../auth/better-auth.ts";
+import { betterAuthSessions, mcpResource, requestAuth } from "../auth/better-auth.ts";
 import { requireMcpAuth } from "@better-auth/mcp";
 import { createLearningStore, outcomeOf } from "../learning/learning.ts";
 import type { ExperienceSink } from "../dsor/door.ts";
@@ -630,19 +630,19 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         return r;
       }, req);
     }
-    if (url.pathname.startsWith("/api/auth/")) return pools.track(createAuth(env)).handler(req);
+    if (url.pathname.startsWith("/api/auth/")) return pools.track(requestAuth(env)).handler(req);
     if (url.pathname.startsWith("/api/v1/")) {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
       const door = createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
-      return apiV1({ door, authority, sessions: betterAuthSessions(pools.track(createAuth(env))), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority), connectRules: createNeonConnectRules(db) }, req);
+      return apiV1({ door, authority, sessions: betterAuthSessions(requestAuth(env, db.pool as any)), links: createNeonLinkStore(db), feedback: createNeonFeedbackStore(db), audit: createAuditLog(db, authority), connectRules: createNeonConnectRules(db) }, req);
     }
     // Step 40: OAuth discovery for AI apps (RFC 9728 protected-resource metadata, RFC 8414 server metadata) and the
     // three small pages of the connect flow. Better Auth's plugins answer the /.well-known paths themselves.
     const discovery = discoveryPath(url.pathname);
     if (discovery) {
       const target = new URL(url); target.pathname = discovery;
-      return pools.track(createAuth(env)).handler(new Request(target, req));
+      return pools.track(requestAuth(env)).handler(new Request(target, req));
     }
     if (url.pathname.startsWith("/connect/quickbooks")) {
       if (!qboConfigured(env)) return new Response("not found", { status: 404 });
@@ -652,7 +652,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       const audit = createAuditLog(db, authority);
       const redirectUri = `${env.BETTER_AUTH_URL}/connect/quickbooks/callback`;
       return qboConnectRoute({
-        tenant: (r) => resolveTenant(betterAuthSessions(pools.track(createAuth(env))), authority, r),
+        tenant: (r) => resolveTenant(betterAuthSessions(pools.track(requestAuth(env))), authority, r),
         secret: env.APPROVAL_LINK_SECRET,
         clientId: env.INTUIT_CLIENT_ID!,
         redirectUri,
@@ -677,7 +677,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
     async function mcpRoute(): Promise<Response> {
       const db = pools.track(neonTenantDb(env.DATABASE_URL));
       const authority = authorityFor(db);
-      const auth = pools.track(createAuth(env));
+      const auth = requestAuth(env, db.pool as any); // the request's own pool, ended with db
       // An AI app's OAuth access token is a JWT (three dot-separated parts): skip the session lookup for it, one
       // round trip fewer. Anything else (a Better Auth session cookie or bearer) still goes through the session.
       const bearer = req.headers.get("authorization")?.match(/^Bearer\s+(\S+)$/i)?.[1] ?? "";
@@ -687,14 +687,14 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
       if (session.status === 403) return new Response(session.reason, { status: 403 });
       // No Better Auth session: an AI app's OAuth access token, verified against our own keys, issuer and audience.
       // Without one, the 401 names our protected-resource metadata so Claude or ChatGPT can start the sign-in.
-      return requireMcpAuth(auth, async (r, claims) => {
+      return auth.inScope(() => requireMcpAuth(auth, async (r, claims) => {
         const t = await tenantFromAccessToken(authority, claims as { sub?: unknown; company_id?: unknown });
         if (!t.ok) {
           console.log(JSON.stringify({ at: "mcp-auth", status: t.status, reason: t.reason })); // no ids, no token
           return new Response(t.reason, { status: t.status });
         }
         return serveMcp(t.tenant, r, db);
-      }, { resource: mcpResource(env) })(req);
+      }, { resource: mcpResource(env) })(req));
     }
     async function serveMcp(tenant: Tenant, req: Request, reuse?: ReturnType<typeof neonTenantDb>): Promise<Response> {
       // One pool per request: each new Neon connection costs several round trips.
@@ -765,7 +765,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         const door = createDoor({ port: udhaarPortFor(env, db), store: createNeonDoorStore(db), authority, paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
         const deps: EntryLinkDeps = {
           secret: env.APPROVAL_LINK_SECRET,
-          sessions: betterAuthSessions(pools.track(createAuth(env))),
+          sessions: betterAuthSessions(pools.track(requestAuth(env))),
           authority,
           pending: (c) => door.pending(c),
           confirm: (c, proposalId, answer) => door.confirmUdhaar(c, { proposalId, answer }),
@@ -787,7 +787,7 @@ async function route(req: Request, env: Env, pools: ReturnType<typeof poolTracke
         const db = pools.track(neonTenantDb(env.DATABASE_URL));
         const r = await useApprovalLink({
           secret: env.APPROVAL_LINK_SECRET,
-          sessions: betterAuthSessions(pools.track(createAuth(env))),
+          sessions: betterAuthSessions(pools.track(requestAuth(env))),
           authority: authorityFor(db),
           useOnce: async (companyId, nonce) => (await createNeonAcceptOnce(db).handle({ companyId, userId: "system:approval" }, "approval-link", nonce, async () => {})) === "handled",
           approve: async (c) => {

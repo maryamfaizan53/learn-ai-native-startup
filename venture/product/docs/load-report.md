@@ -18,3 +18,10 @@
 `wrangler tail --env staging` during a run showed `POST /api/v1/udhaar/confirm - Exceeded CPU Limit` and `GET /api/v1/balances - Exceeded CPU Limit`, each with "Error: Worker exceeded CPU time limit". Some confirms in the same second were `Ok`. So even a single read of the balances can pass the Free plan's CPU limit when requests come close together. A second run with 1 at a time did not finish: the founder's connection was reset (`fetch failed`, `ECONNRESET`) before any result, so there is no number for it.
 
 The decision between (a), (b) and (c) above is the founder's, and is recorded in the decision log when she makes it.
+
+## Change 1 (17 Dec 2026, founder's "a")
+
+- Measured locally: a new Better Auth instance used **20 to 40 ms of CPU** on its first session check; a reused one about **2 ms**. The Worker built a new one on every request.
+- Now one Better Auth instance lives for the isolate. Each request still uses its own database pool: the instance sends queries to the pool of the request it runs in (`requestAuth` in `src/auth/better-auth.ts`, test `test/auth/request-auth.test.ts`).
+- `/api/v1` and `/mcp` now use one pool per request for both Better Auth and the books (was two).
+- Not yet measured on Cloudflare: run 2 after the staging deploy.

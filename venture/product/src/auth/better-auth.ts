@@ -6,6 +6,7 @@ import { bearer, jwt, organization } from "better-auth/plugins";
 import { mcp } from "@better-auth/mcp";
 import { sso } from "@better-auth/sso";
 import { Pool } from "@neondatabase/serverless";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { APIError } from "better-auth/api";
 import type { SessionSource } from "../tenant/tenant.ts";
 import { checkDetail, type AuditAction } from "../audit/audit.ts";
@@ -147,8 +148,42 @@ export function createAuth(env: AuthEnv, pool: PoolLike = new Pool({ connectionS
   }), { end: () => pool.end() }); // D1: the caller ends the pool after the request
 }
 
+// Load test, 17 Dec 2026 (founder's "a karte hain lakin fastly": make each request lighter, stay on the Free plan).
+// A fresh Better Auth instance costs 20 to 40 ms of CPU on its first call (it builds its adapter, schema and routes);
+// a reused one about 2 ms. The Free plan allows about 10 ms a request, so building one per request failed with
+// "Worker exceeded CPU time limit". Now ONE instance lives per isolate, and its database is a stand-in that sends
+// every query to the pool of the request it runs in (AsyncLocalStorage), so no connection is shared between requests.
+const requestPool = new AsyncLocalStorage<PoolLike>();
+function poolOfThisRequest(): PoolLike {
+  const p = requestPool.getStore();
+  if (!p) throw new Error("Better Auth was used outside a request's database scope");
+  return p;
+}
+const viaRequestPool: PoolLike = {
+  connect: () => poolOfThisRequest().connect(),
+  query: (text, params) => poolOfThisRequest().query(text, params),
+  end: async () => {}, // each request ends its own pool
+};
+let shared: { key: string; auth: ReturnType<typeof createAuth> } | undefined;
+
+/** Better Auth for one request: the isolate's shared instance, working on this request's own pool. */
+export function requestAuth(env: AuthEnv, pool: PoolLike = new Pool({ connectionString: env.DATABASE_URL }) as unknown as PoolLike) {
+  const key = JSON.stringify([env.DATABASE_URL, env.BETTER_AUTH_URL, env.BETTER_AUTH_SECRET, env.SIGNUP_ALLOWLIST ?? ""]);
+  if (!shared || shared.key !== key) shared = { key, auth: createAuth(env, viaRequestPool) };
+  const auth = shared.auth;
+  const inScope = <T>(work: () => T): T => requestPool.run(pool, work);
+  const api = new Proxy(auth.api, {
+    get(target, name) {
+      const v = (target as Record<string | symbol, unknown>)[name];
+      return typeof v === "function" ? (...args: unknown[]) => inScope(() => (v as (...a: unknown[]) => unknown).apply(target, args)) : v;
+    },
+  }) as typeof auth.api;
+  // options and $context let requireMcpAuth verify AI apps' tokens; run it inside inScope (it reads the keys).
+  return { api, handler: (req: Request) => inScope(() => auth.handler(req)), inScope, options: auth.options, $context: auth.$context, end: () => pool.end() };
+}
+
 /** The tenant module's session source, backed by Better Auth. */
-export function betterAuthSessions(auth: ReturnType<typeof createAuth>): SessionSource {
+export function betterAuthSessions(auth: { api: ReturnType<typeof createAuth>["api"] }): SessionSource {
   return {
     async verify(req) {
       const s = await auth.api.getSession({ headers: req.headers });
