@@ -14,6 +14,12 @@ Hours: ⏳ (yours)
 - Still to come: review of the drafts; Done-when, hours, reflection (hers).
 - Tag `step-47-done`: only when the evidence above is in, and all tags at the very end.
 
+## Founder's review (19 Dec 2026)
+
+- Gap analysis (`venture/docs/enterprise/gap-analysis.md`): "47-1 haan".
+- Subprocessors (`venture/docs/security/subprocessors.md`): "sahi".
+- ⏳ Demo walkthrough run; ⏳ her one-line enterprise decision.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Enterprise: SSO and a sandbox (your "9, han"): `venture/docs/enterprise/` (gap analysis, demo walkthrough, service levels, support playbook); security pages `venture/docs/security/`.
