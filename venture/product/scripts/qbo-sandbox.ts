@@ -1,12 +1,30 @@
 // Step 45: run the SAME port contract against Intuit's QuickBooks sandbox, by hand (needs the network and counts
 // against Intuit's rate limits, so never on every push). Made-up sandbox company only.
 // .env (never committed): QBO_SANDBOX_REALM, QBO_SANDBOX_TOKEN (a sandbox access token from Intuit's OAuth playground),
-// QBO_SANDBOX_ITEM (an item id in that sandbox company).  Run: npm run qbo-sandbox
+// QBO_SANDBOX_ITEM (an item id in that sandbox company).  Run: npm run qbo-sandbox (checks the .env shape first, then one read)
 import { createQuickBooksUdhaarPort, createMemoryEvents, docNumberFor } from "../src/dsor/quickbooks.ts";
-import { qboFetchHttp } from "../src/dsor/qbo-http.ts";
+import { INTUIT, qboFetchHttp } from "../src/dsor/qbo-http.ts";
+import { checkQboEnv } from "./qbo-env-check.ts";
 
 const realm = process.env.QBO_SANDBOX_REALM, token = process.env.QBO_SANDBOX_TOKEN, item = process.env.QBO_SANDBOX_ITEM;
 if (!realm || !token || !item) { console.error("Set QBO_SANDBOX_REALM, QBO_SANDBOX_TOKEN and QBO_SANDBOX_ITEM in .env"); process.exit(1); }
+const shape = checkQboEnv(process.env);
+for (const l of shape.lines) console.log(l);
+if (!shape.ok) { console.error("Fix .env first (the token itself is never printed)."); process.exit(1); }
+
+// One read-only call first, so a refusal shows Intuit's own reason and trace id (never the token).
+const probe = await fetch(`${INTUIT.api.sandbox}/v3/company/${encodeURIComponent(realm)}/companyinfo/${encodeURIComponent(realm)}?minorversion=${INTUIT.minorVersion}`,
+  { headers: { authorization: `Bearer ${token}`, accept: "application/json" } });
+console.log(`probe companyinfo: HTTP ${probe.status}, intuit_tid ${probe.headers.get("intuit_tid") ?? "-"}`);
+if (probe.status !== 200) {
+  const why = probe.headers.get("www-authenticate");
+  if (why) console.log(`Intuit says: ${why}`);
+  console.error(probe.status === 401
+    ? "401: the token is expired, from Production keys instead of Development, or for another company than this Realm ID. Get a new one in the OAuth Playground with the sandbox company selected."
+    : probe.status === 403 ? "403: the app or token lacks the accounting scope for this company." : "QuickBooks refused the read; see the status above.");
+  process.exit(1);
+}
+
 const ctx = { companyId: "sandbox-made-up-shop", userId: "founder" };
 const port = createQuickBooksUdhaarPort({ connections: { forCompany: async () => ({ realmId: realm, accessToken: token, itemId: item }) }, http: qboFetchHttp("sandbox"), events: createMemoryEvents() });
 const run = `${Date.now()}`;
