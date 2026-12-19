@@ -12,6 +12,7 @@
   - 17 Dec: new shops that wrote in on their own: **1**; demo given: **1** (her words: "1 nayi dukaan ne message kiya, 1 ko demo diya = total 2 hue"). Started pilot 0 / paid 0.
   - Attribution (the new shops' answers, as she relayed them, names removed): one said shop B told them by message ("ledger desk app hai is se easily hisab kitab or udhaar k record rakha jata hai"); one said shop E told them in person ("ye app try karna record wagera k lye").
   - **Co-founder's note:** neither answer mentions the free first month, which is the one thing this experiment changed. So these 2 count as referrals, but not as proof that the free month worked. Against the hypothesis (at least 2 write in): 1 wrote in, 1 was a demo; judged on 18 Dec.
+  - **Reported 19 Dec 2026 (date received ⏳):** one more shop wrote in, saying shop A told them about Ledger Desk; it watched a demo and said it would try it and reply (her relay: "mjhe shopkeeper a ne app ledger desk ka btaya hai mai isko use karna chaunga kia mjhe iska demo dikha skte ho, demo dekha mai isko try kar k phir apko btata hun"). **Not added to the total yet:** ⏳ the date it came (inside the window only if by 18 Dec), and whether it is a new shop or one already counted. Like the others, it doesn't mention the free month.
 - **Cost:** ⏳ minutes (hers) × Rs 200 an hour + Rs ⏳ spent
 - **What I learned, and what I will change:** ⏳ after it ends
 

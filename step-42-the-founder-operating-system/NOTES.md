@@ -1,6 +1,6 @@
 Done when: ⏳ (your sentence, in your words: what is true when this step is done)
 
-Defence video: ⏳ Defence 6
+Defence video: https://youtu.be/xdm6TWlKdyM (Defence 6, founder, 19 Dec 2026)
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
