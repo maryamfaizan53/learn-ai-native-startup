@@ -11,7 +11,7 @@
 | 17 Dec | Recorded Defence 5 | 5 | founder-only | |
 | 17 Dec | Collected and reported the day's pilot entries (16 from 5 shops) | 15 | founder-only for now (her "entries na": not delegated to the partner) | automate later through the WhatsApp channel (step 20) once the real number is approved by Meta |
 | 17 Dec | Sent the referral message to the pilot owners (experiment 01) | 2 | founder-only (rail: a message to a real person) | follow-ups automated after her approval of each batch |
-| 18 Dec | Sent the 13 rules to the partner and collected a yes on each (r01 to r13) | 30 | delegate (her label) | approval lines and `ksor build` by her |
+| 18 Dec | Sent the 13 rules to the partner and collected a yes on each (r01 to r13) | 30 | delegate (her label); her clarification, 19 Dec: "rules ka text bhejne ka kaam delegate hoga aur haan mai khud lungi" | approval lines and `ksor build` by her |
 | 18 Dec | Runbook drill: the partner followed the runbook on a fake "entry recorded twice" | 15 (hers; the partner's 5 on top) | founder-only (her label) | runbook row 6 drafted from what the drill found |
 | 18 Dec | Replied to new shops from the referral experiments, one demo | 20 | delegate (her label) | a saved reply and a demo video could cut the minutes |
 | 18 Dec | Collected the day's pilot entries | 10 | automate (her label) | as 17 Dec |
