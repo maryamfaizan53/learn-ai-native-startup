@@ -2,12 +2,11 @@
 type: Document
 title: Check the bill or parchi first; ask when it isn't clear
 description: Before classing a payment, look at its bill or parchi; if it is still unclear whether it is for the shop or the home, ask the owner.
-status: stable
+status: draft
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
 ksor:
   audience: [team]
   owner: human:expert
-  approval: { by: "human:expert", at: 2026-12-18T12:00:00Z }
 sources:
   - id: partner-whatsapp-2026-12-10
     title: Founding partner's WhatsApp review of the business-or-personal rules (step 4)
@@ -16,6 +15,8 @@ sources:
     title: Co-founder interview with the founding partner (step 1)
     resource: "Interview with human:expert (founding partner, 16 years keeping kiryana books), 2026-12-09, conducted by human:founder; notes in step-01-your-founder-workspace/interview-with-cofounder.md"
 ---
+
+> **Draft, not approved.** Drafted by Claude from the founder's notes of conversations with the founding partner; not yet read or approved by the partner. Not signed by a qualified accountant.
 
 ## The rule, in the partner's words
 

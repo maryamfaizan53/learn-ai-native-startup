@@ -25,5 +25,5 @@
 
 ## Fix
 
-- **Draft row 6 added to the runbook** (19 Dec 2026, co-founder's draft, ⏳ the founder's yes): how to find a duplicate, stop it, fix it with a correcting entry (never a delete, partner rule r13) and tell the shop.
+- **Draft row 6 added to the runbook** (19 Dec 2026, co-founder's draft; the founder's yes the same day): how to find a duplicate, stop it, fix it with a correcting entry (never a delete, partner rule r13) and tell the shop.
 - ⏳ Re-run the drill on row 6 with the partner, and record the time here, to show the fix works.
