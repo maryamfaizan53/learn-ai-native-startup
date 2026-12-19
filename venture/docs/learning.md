@@ -64,3 +64,14 @@ No result yet. Changed in 9344e07: the script lists the models her key can use a
 ## Qualifying run 3 (18 Dec 2026, about 01:00 PKT)
 
 Her key could use: gpt-oss-20b, gpt-oss-120b, gpt-oss-safeguard-20b, qwen3.8-27b, allam-2-7b and speech or guard models. No Llama chat model was available, so the script fell back to **gpt-oss-120b as the judge**, and gpt-oss-120b answered 429 ten times (Groq asked for long waits, most likely the free plan's daily limit after the day's connector eval). **No result.** Changed: Qwen 3.8 27B is now preferred as the judge (a different family from the gpt-oss proposer, which also answers the step 6 caveat), Qwen's thinking is hidden from its answer, and a 429 that asks for more than 2 minutes stops at once with a clear message. Run 4 after Groq's daily limit resets.
+
+## Qualifying run 4 (19 Dec 2026, about 15:12 PKT)
+
+Her terminal output, relayed 19 Dec. Worker gpt-oss-120b, **judge qwen/qwen3.8-27b** (the first time a judge other than the worker was served). gpt-oss-120b answered 429 many times, but the script waited and finished.
+
+| model | proposed | code ok | gate |
+| --- | --- | --- | --- |
+| openai/gpt-oss-20b | 5 | 5/5 | failed, failed, proposed, failed, proposed |
+| openai/gpt-oss-120b | 5 | 5/5 | proposed, proposed, failed, failed, proposed |
+
+**Result: no model qualifies.** Both models proposed five lessons that passed the code checks, but no lesson reached "passed" at the gate (3 failed and 2 stayed proposed for 20b; 2 failed and 3 stayed proposed for 120b). The rule is "the cheapest model with a 'passed' lesson qualifies", so step 43's dream stays switched off. This is a real result, not a missing one: the run completed.
