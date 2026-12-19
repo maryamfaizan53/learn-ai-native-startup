@@ -2,20 +2,17 @@
 type: Document
 title: What is owed to each supplier is tracked per supplier
 description: Purchases on credit are recorded against the supplier, so the shop knows what it owes each one.
-status: draft
+status: stable
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
 ksor:
   audience: [team]
   owner: human:expert
+  approval: { by: "human:expert", at: 2026-12-18T12:00:00Z }
 sources:
   - id: partner-interview-2026-12-09
     title: Co-founder interview with the founding partner (step 1)
     resource: "Interview with human:expert (founding partner, 16 years keeping kiryana books), 2026-12-09, conducted by human:founder; notes in step-01-your-founder-workspace/interview-with-cofounder.md"
 ---
-
-> **Draft, not approved.** Drafted by Claude from the founder's notes of conversations with the founding partner; not yet read or approved by the partner. Not signed by a qualified accountant.
-
-> **Implied rule.** The partner described this as how the work is done today; they did not state it as a rule. Confirm it is a rule before approving.
 
 ## The rule, in the partner's words
 
@@ -27,7 +24,7 @@ A shop with 8 to 10 regular suppliers (milk, cold drinks, grocery items): some p
 
 ## Open questions for the partner
 
-- Open question: Is a supplier's account kept today, or only the bills?
-- Open question: How is a part payment to a supplier written?
+- Resolved: Keep a separate account for each supplier, recording every credit purchase, payment and outstanding balance. Retain the supplier's bill or payment proof with the entry.
+- Resolved: Record a part payment against that supplier's account on the payment date. Reduce the outstanding balance by the amount paid and leave the unpaid amount as the remaining balance.
 
 [^partner-interview-2026-12-09]: Co-founder interview with the founding partner (step 1).
