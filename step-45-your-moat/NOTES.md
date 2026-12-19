@@ -23,6 +23,8 @@ Hours: ⏳ (yours)
 
 Round 1 (co-founder's grade, 17 Dec 2026): **5/10**: adapter passes the contract with a fake; no sandbox run; moat is still a plan, not measured. Round 2: ⏳ after you close a gap.
 
+**19 Dec 2026:** the QuickBooks adapter passed Intuit's sandbox, 7/7, on the founder's laptop (`venture/docs/integration-audit.md`).
+
 ## Practice
 
 Practice: 9 of 12 (founder, without AI, 14 to 15 Dec 2026; `venture/docs/practice-scores.md`)
