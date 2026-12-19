@@ -1,6 +1,6 @@
 {
   "model": "openai/gpt-oss-120b",
-  "at": "2026-12-17T15:37:08.866Z",
+  "at": "2026-12-19T10:02:45.243Z",
   "toolsHash": "282915c651a3e2c0",
   "answers": {
     "1": {
@@ -234,6 +234,14 @@
     },
     "42": {
       "tool": "invalid_tool_call",
+      "args": {}
+    },
+    "43": {
+      "tool": "none",
+      "args": {}
+    },
+    "44": {
+      "tool": "none",
       "args": {}
     },
     "101": {

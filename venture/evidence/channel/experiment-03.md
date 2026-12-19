@@ -12,7 +12,8 @@
   - 17 Dec: new shops that wrote in: **2**. One said shop B sent a voice note; one said shop A sent a screenshot of the app.
   - 18 Dec: new shops that wrote in: **1**; it said shop B referred it by voice note and asked to be told about the app.
   - Total so far: **3** wrote in, each naming the voice note or screenshot (the thing this experiment changed). Demo, started pilot, paid: 0 recorded yet. Against the hypothesis (at least 2): **met so far (3)**; judged on 18 Dec.
-  - **Reported 19 Dec 2026 (date received ⏳):** a shop asked to see the app, saying shop B's voice message told them it makes hisaab easier, and that it would pay if it liked it (her relay: "madam kia mai app dekhlun, mjhe shop b ka voice message jis me wo bta rhe the k hisab wagera me asani ho jati hai, mai iske lye pay bhi karunga agar mjhe acha laga"). **Not added to the total yet:** ⏳ whether this is the 18 Dec shop (also referred by shop B's voice note) writing again, or a new one, and its date. "Would pay if I like it" is a statement, not a payment or a promise.
+  - **18 Dec, second shop (founder confirmed 19 Dec: came 18 Dec, a new shop, not the earlier one):** a shop asked to see the app, saying shop B's voice message told them it makes hisaab easier, and that it would pay if it liked it (her relay: "madam kia mai app dekhlun, mjhe shop b ka voice message jis me wo bta rhe the k hisab wagera me asani ho jati hai, mai iske lye pay bhi karunga agar mjhe acha laga"). **Not added to the total yet:** ⏳ whether this is the 18 Dec shop (also referred by shop B's voice note) writing again, or a new one, and its date. "Would pay if I like it" is a statement, not a payment or a promise.
+  - **Total to 18 Dec (updated 19 Dec):** **4** new shops wrote in, each naming the voice note or screenshot. Against the hypothesis (at least 2): **met (4)**.
 - **Cost:** ⏳ minutes (hers) × Rs 200 an hour + Rs ⏳ spent
 - **What I learned, and what I will change:** ⏳ after it ends
 

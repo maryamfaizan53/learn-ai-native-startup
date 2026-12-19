@@ -8,7 +8,9 @@ Hours: 4 hours (founder, 17 Dec 2026)
 
 > **Scaffold by the co-founder, 17 Dec 2026.** Facts and links come from the repo. Every ⏳ and every section marked *yours* must be written by the founder in her own words; the co-founder's grade is labelled as the co-founder's.
 
-> **Still to run (18 Dec 2026, skipped for now by the founder):** `show_shop_rules` was added (step 39), so the connector eval must be re-recorded with 64 cases (`npm run connector-eval`) once Groq's daily limit allows. The 60/62 score above is for the tool list before that change.
+> **Re-recorded 19 Dec 2026 (founder's run, 64 cases): 60/64 (94%), target 90%: passed.** Misses: 42 and 119 (invalid tool call, as before) and the two new rules cases, 43 "Meri dukaan ke rules kya hain?" and 44 "Udhaar ki limit kitni rakhi hai humne?", where the model called no tool instead of `show_shop_rules`. Report `venture/product/evals/reports/connector-2026-12-19.md` (on her laptop).
+>
+> *Earlier note:* `show_shop_rules` was added (step 39), so the connector eval must be re-recorded with 64 cases (`npm run connector-eval`) once Groq's daily limit allows. The 60/62 score above is for the tool list before that change.
 
 ## What I did *(yours: rewrite from these facts)*
 

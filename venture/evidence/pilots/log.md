@@ -22,6 +22,19 @@
 | 2026-12-17 | Grocer D | 3 | 2 | 1 | | after the pilot window; reported by the founder, 17 Dec 19:31 PKT |
 | 2026-12-17 | Grocer E | 4 | 4 | 0 | | after the pilot window; reported by the founder, 17 Dec 19:31 PKT |
 | 2026-12-17 | **Total** | **16** | **13** | **3** | | all 5 shops still sending |
+| 2026-12-18 | Grocer A | 3 | 3 | 0 | | after the pilot window; reported by the founder, 19 Dec 15:12 PKT (corrected: her first 18 Dec paste repeated 17 Dec's numbers) |
+| 2026-12-18 | Grocer B | 3 | 2 | 1 | | after the pilot window; reported by the founder, 19 Dec 15:12 PKT (corrected: her first 18 Dec paste repeated 17 Dec's numbers) |
+| 2026-12-18 | Grocer C | 3 | 3 | 0 | | after the pilot window; reported by the founder, 19 Dec 15:12 PKT (corrected: her first 18 Dec paste repeated 17 Dec's numbers) |
+| 2026-12-18 | Grocer D | 3 | 3 | 0 | | after the pilot window; reported by the founder, 19 Dec 15:12 PKT (corrected: her first 18 Dec paste repeated 17 Dec's numbers) |
+| 2026-12-18 | Grocer E | 4 | 2 | 2 | | after the pilot window; reported by the founder, 19 Dec 15:12 PKT (corrected: her first 18 Dec paste repeated 17 Dec's numbers) |
+| 2026-12-18 | Grocer F | 2 | 1 | 1 | | after the pilot window; reported by the founder, 19 Dec 15:12 PKT (corrected: her first 18 Dec paste repeated 17 Dec's numbers) |
+| 2026-12-18 | **Total** | **18** | **14** | **4** | | Grocer F is a new shop that came by referral (founder, 19 Dec: "ye new hai"); its first entries |
+| 2026-12-19 | Grocer A | 3 | 3 | 0 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | Grocer B | 3 | 2 | 1 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | Grocer C | 3 | 3 | 0 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | Grocer D | 3 | 2 | 1 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | Grocer E | 4 | 4 | 0 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | **Total** | **16** | **14** | **2** | | all 5 shops still sending. Same day she reported: "Aaj referral message ke zariye ek aur nayi shop se rabta hua aur usne pilot mein dilchaspi dikhayi" (interest only; which experiment brought it ⏳). Founder, 19 Dec: this new shop came through experiment 02 (shop D told it on WhatsApp). |
 | 2026-12-15 | Grocer B | 2 | 2 | 0 | | unprompted; reported by the founder, 15 Dec |
 | 2026-12-15 | Grocer C | 3 | 3 | 0 | | unprompted; reported by the founder, 15 Dec |
 | 2026-12-15 | Grocer D | 1 | 0 | 1 | | unprompted; reported by the founder, 15 Dec |
