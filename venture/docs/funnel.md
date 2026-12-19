@@ -19,11 +19,13 @@ These rates come from a warm introduction by a trusted partner; a referral chann
 | Stage | Exp 01 (ask) | Exp 02 (free month) | Exp 03 (voice note or screenshot) | Total |
 | --- | --- | --- | --- | --- |
 | Pilot owners asked | 5 | 5 (same owners) | 5 (same owners) | 5 owners |
-| New shops that wrote in on their own | 1 | 1 | 3 | **5** |
-| Demo given | 0 | 1 | 0 | 1 |
+| New shops that wrote in on their own | 1 | 2 | 4 | **7** |
+| Demo given | 0 | 2 | 0 | 2 |
 | Sent an entry (started pilot) | | | | **2** (founder, 18 Dec; which experiment not yet split) |
 | Said they will pay | | | | 1 (a promise, not a payment) |
 | Paid | 0 | 0 | 0 | 0 |
+
+After the 18 Dec end (not in the table): 19 Dec, one more new shop via exp 02 (shop D told it on WhatsApp). Updated 19 Dec after the founder confirmed two late replies came on 18 Dec and were new shops.
 
 Rate from "wrote in" to "paid": not known yet. Attribution is from what each new shop said brought it.
 
