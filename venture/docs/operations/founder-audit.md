@@ -11,13 +11,13 @@
 | 17 Dec | Recorded Defence 5 | 5 | founder-only | |
 | 17 Dec | Collected and reported the day's pilot entries (16 from 5 shops) | 15 | founder-only for now (her "entries na": not delegated to the partner) | automate later through the WhatsApp channel (step 20) once the real number is approved by Meta |
 | 17 Dec | Sent the referral message to the pilot owners (experiment 01) | 2 | founder-only (rail: a message to a real person) | follow-ups automated after her approval of each batch |
-| 18 Dec | Sent the 13 rules to the partner and collected a yes on each (r01 to r13) | ⏳ | founder-only (rail: the expert approves rules) | approval lines and `ksor build` by her |
-| 18 Dec | Runbook drill: the partner followed the runbook on a fake "entry recorded twice" | 5 (the partner's time) + ⏳ hers | founder-only for now | runbook row 6 drafted from what the drill found |
-| 18 Dec | Replied to new shops from the referral experiments, one demo | ⏳ | *proposed:* founder-only (a message to a real person) | a saved reply and a demo video could cut the minutes |
-| 18 Dec | Collected the day's pilot entries | ⏳ | founder-only for now (her "entries na") | as 17 Dec |
-| 18 Dec | Recorded Defence 6 | ⏳ | founder-only | |
+| 18 Dec | Sent the 13 rules to the partner and collected a yes on each (r01 to r13) | 30 | delegate (her label) | approval lines and `ksor build` by her |
+| 18 Dec | Runbook drill: the partner followed the runbook on a fake "entry recorded twice" | 15 (hers; the partner's 5 on top) | founder-only (her label) | runbook row 6 drafted from what the drill found |
+| 18 Dec | Replied to new shops from the referral experiments, one demo | 20 | delegate (her label) | a saved reply and a demo video could cut the minutes |
+| 18 Dec | Collected the day's pilot entries | 10 | automate (her label) | as 17 Dec |
+| 18 Dec | Recorded Defence 6 | 10 | founder-only (her label) | |
 
-> 18 Dec tasks listed by the co-founder from what she reported on 18 and 19 Dec; ⏳ minutes are hers to add. Mock B (115 minutes) was exam preparation, not company work, so it isn't counted here.
+> 18 Dec tasks listed by the co-founder from what she reported; minutes and labels are hers (19 Dec 2026), 85 minutes in all. Co-founder's note on "delegate" for the rules: someone else may carry the messages, but the yes itself stays the partner's own (a rail); and the new shops' replies are delegated to a person, never sent by the AI on her behalf. Mock B (115 minutes) was exam preparation, not company work, so it isn't counted here.
 
 > The sorting column for 17 Dec is the **co-founder's proposal**, marked *proposed* where it isn't a rail; she confirms or changes each.
 
