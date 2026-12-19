@@ -22,6 +22,12 @@
 | 2026-12-17 | Grocer D | 3 | 2 | 1 | | after the pilot window; reported by the founder, 17 Dec 19:31 PKT |
 | 2026-12-17 | Grocer E | 4 | 4 | 0 | | after the pilot window; reported by the founder, 17 Dec 19:31 PKT |
 | 2026-12-17 | **Total** | **16** | **13** | **3** | | all 5 shops still sending |
+| 2026-12-19 | Grocer A | 3 | 3 | 0 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | Grocer B | 3 | 2 | 1 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | Grocer C | 3 | 3 | 0 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | Grocer D | 3 | 2 | 1 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | Grocer E | 4 | 4 | 0 | | after the pilot window; reported by the founder, 19 Dec 15:07 PKT |
+| 2026-12-19 | **Total** | **16** | **14** | **2** | | all 5 shops still sending. Same day she reported: "Aaj referral message ke zariye ek aur nayi shop se rabta hua aur usne pilot mein dilchaspi dikhayi" (interest only; which experiment brought it ⏳). 18 Dec rows held until she confirms they weren't 17 Dec's pasted again. |
 | 2026-12-15 | Grocer B | 2 | 2 | 0 | | unprompted; reported by the founder, 15 Dec |
 | 2026-12-15 | Grocer C | 3 | 3 | 0 | | unprompted; reported by the founder, 15 Dec |
 | 2026-12-15 | Grocer D | 1 | 0 | 1 | | unprompted; reported by the founder, 15 Dec |
