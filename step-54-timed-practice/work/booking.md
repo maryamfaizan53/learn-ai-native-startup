@@ -10,3 +10,10 @@ Readiness gate (likha: 16 Dec 2026, Mock B se pehle):
 
 \- Mock B: 18 Dec ya us ke baad
 
+
+
+## Booking decision (founder, 19 Dec 2026, her words)
+
+"abhi book karungi"
+
+On her own marking the Part I readiness gate is met (Mock A 90/105, Mock B 90/105, lowest domain 71%, 115 minutes). The co-founder's note: the academy's last gate before booking is Part II's, on the full 125-question mocks, which cover Domain 9 (20 questions) that Part I doesn't teach.

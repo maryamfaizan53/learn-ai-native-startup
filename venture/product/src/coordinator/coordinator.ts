@@ -17,7 +17,9 @@ export function memoryKv(): Kv {
 }
 
 export class Coordinator {
-  constructor(private kv: Kv, private opts: { dailyCap: number; perCompanyCap?: number }) {}
+  private kv: Kv;
+  private opts: { dailyCap: number; perCompanyCap?: number };
+  constructor(kv: Kv, opts: { dailyCap: number; perCompanyCap?: number }) { this.kv = kv; this.opts = opts; }
 
   /**
    * D2 (step 28, founder's "41a"): before a model call, may this shop use the model today? Refused when the

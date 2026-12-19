@@ -31,7 +31,8 @@ export const QUICKBOOKS_CONNECTOR = {
 } as const;
 
 export class OutcomeUnknown extends Error {
-  constructor(public readonly key: string, cause: string) { super(`QuickBooks did not confirm entry ${key}: ${cause}. Not retried; reconcile looks it up.`); }
+  readonly key: string; // a plain field, not a parameter property: Node's strip-only mode refuses those (19 Dec)
+  constructor(key: string, cause: string) { super(`QuickBooks did not confirm entry ${key}: ${cause}. Not retried; reconcile looks it up.`); this.key = key; }
 }
 export class RateLimited extends Error {
   readonly nothingPosted = true; // the door keeps the entry waiting instead of marking it unknown

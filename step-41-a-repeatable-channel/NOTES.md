@@ -1,8 +1,8 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 19 Dec 2026, her words): Step 41 complete hua jab 3 referral experiments kiye, WhatsApp template approve hua aur naye shops se referrals aaye.
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours (founder, 19 Dec 2026, her words): 4 ghante
 
 # Step 41: A Repeatable Channel notes
 
@@ -33,7 +33,13 @@ Missed: 1, 2 (D7, D7)
 
 ⏳
 
-## Reflection (founder, 17 Dec 2026, her words)
+## Reflection (founder, 19 Dec 2026, her words)
+
+- **What I learned:** Referral se shops aa sakti hain, lekin free month ka zikr karna zaroori nahi ke har koi kare.
+- **What was hard, and how I got past it:** Referrals ko track karna mushkil tha. Maine har experiment ke results alag record kiye.
+- **What I will learn next on my own:** Referral se aane wali shops ko paying customers mein convert karna seekhungi.
+
+## Earlier reflection (founder, 17 Dec 2026, her words)
 
 - **What I learned:** Mujhe lagta hai ke dukandaar advertisements ke muqable mein doosre dukandaar ki recommendation par zyada bharosa karte hain, kyunke woh ek doosre ke business aur problems ko samajhte hain.
 - **What was hard, and how I got past it:** Main 24 December tak referrals ka result dekhungi. Agar sirf 0 ya 1 referral aata hai to mujhe yeh channel dobara evaluate karna hoga.

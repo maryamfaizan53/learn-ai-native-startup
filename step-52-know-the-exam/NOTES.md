@@ -1,6 +1,6 @@
-Done when: ⏳ (your sentence, in your words)
+Done when (founder, 19 Dec 2026, her words): Step 52 complete hua jab exam facts aur blueprint banaye aur practice mein 406/540, diagnostic mein 35/35 aur sample questions mein 7/7 score kiya.
 
-Hours: ⏳ (yours)
+Hours (founder, 19 Dec 2026, her words): 5 ghante
 
 # Step 52: Know the Exam notes
 
@@ -8,7 +8,7 @@ Hours: ⏳ (yours)
 
 ## What I did *(yours)*
 
-⏳ The step asks for its work in `step-52-know-the-exam/exam/` (diagnostic score by domain, blueprint notes). That folder is **not in the repo**; if you sat the diagnostic, add its score by domain here and to `step-54-timed-practice/work/sittings.md`.
+Work in `step-52-know-the-exam/exam/`: exam facts, blueprint with her ratings, scorer, readiness, diagnostic 1 and the sample questions (results below).
 
 ## Results (co-founder's record, 19 Dec 2026)
 
@@ -16,8 +16,8 @@ Hours: ⏳ (yours)
 - Exam guide section 7 sample questions: **7 of 7** (`exam/sample-questions.md`).
 - Practice-question baseline: 406/540 (75%) (`exam/readiness.md`).
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 19 Dec 2026, her words)
 
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Exam ka format aur question types samajhne se preparation focused rehti hai.
+- **What was hard, and how I got past it:** Mukhtalif question types samajhna mushkil tha. Maine blueprint aur practice questions se tayyari ki.
+- **What I will learn next on my own:** Weak topics ko identify karke un par mazeed practice karungi.
