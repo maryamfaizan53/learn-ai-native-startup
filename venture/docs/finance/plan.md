@@ -8,24 +8,25 @@
 | --- | --- | --- | --- |
 | Paying shops at the start (Jan 2027) | 1 | **measured** | `evidence/payments/payments.md` (16 Dec) |
 | Price per shop per month | Rs 500 | **measured** | the one payment; a pilot price (`pricing.md`) |
-| Variable cost per shop per month (model + runtime + her review) | ⏳ Rs 500 | assumed | `unit-economics.md`: model and runtime Rs 0 on free plans; her review time Rs 500 (5 min a day × Rs 200/h; Rs 400/h until 17 Dec, her change) |
-| New shops per month | open | assumed | **kept open by the founder until there are clients** ("2", 16 Dec); no channel has a measured rate yet |
-| Monthly churn | ⏳ | assumed | no shop has stayed a month yet |
-| Fixed costs per month | ⏳ | assumed | hosting Rs 0 (free plans), tools Rs 0, the expert's review time ⏳, founders' pay ⏳ |
-| Starting cash | ⏳ | assumed | her own |
+| Variable cost per shop per month (model + runtime + her review) | Rs 1,500 | assumed | her review: "15 min" a day per shop (20 Dec; ⏳ measured or estimated?) × 30 days × Rs 200 an hour; model and runtime Rs 0 on free plans |
+| New shops per month | 1 / 3 / 5 (slow / expected / fast) | assumed | her "andaza" for each, 20 Dec 2026 |
+| Monthly churn | 10% / 5% / 2% (slow / expected / fast) | assumed | her "andaza" for each, 20 Dec 2026; no shop has stayed a month yet |
+| Fixed costs per month | Rs 0 | assumed | her "0 kharcha" (20 Dec): hosting and tools on free plans, no founder pay, the partner's time not paid |
+| Starting cash | Rs 0 in the model | assumed | her words: "dekhungi k kitni need hai utna paisa laga dungi"; modelled as 0 |
 
-## What the model already says, whatever the growth number
+## What the model says (run 20 Dec 2026, Jan to Dec 2027, `reports/financial-model.ts`)
 
-- **With her review time counted, each shop loses Rs 500 a month** (500 − 1,000), so `breakEvenShops` is **none**: more shops means more loss. Break-even needs her minutes per shop to fall (the worker sending the "sahi hai?" itself) or a higher price (`unit-economics.md`: Rs 2,000 for a 50% margin).
-- **In cash only** (her time not paid), each shop adds Rs 500, and fixed cash costs are Rs 0 on free plans: the business doesn't burn cash, it burns her hours.
+**Her time counted (Rs 1,500 a shop):** each shop earns Rs 500 and costs Rs 1,500 of her review time, so **each shop loses Rs 1,000 a month** and there is no break-even: more shops means more loss.
 
-## Three scenarios (to run once she sets the ⏳ inputs)
-
-| Scenario | New shops a month | Churn | Price | Runway | Shops at month 12 |
+| Scenario | New shops a month | Churn | Shops at month 12 | Month 12 result | 12 months in all |
 | --- | --- | --- | --- | --- | --- |
-| Slow | ⏳ | ⏳ | Rs 500 | ⏳ | ⏳ |
-| Expected | ⏳ | ⏳ | Rs 500 | ⏳ | ⏳ |
-| Fast | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| Slow | 1 | 10% | 1 | − Rs 1,000 | − Rs 12,000 |
+| Expected | 3 | 5% | 22 | − Rs 22,000 | − Rs 143,000 |
+| Fast | 5 | 2% | 45 | − Rs 45,000 | − Rs 276,000 |
+
+**In cash only (her time not paid):** fixed costs are Rs 0 and nothing else is spent, so the business never runs out of cash. It brings in Rs 6,000 (slow), Rs 71,500 (expected) or Rs 138,000 (fast) over the year. The "loss" above is her hours, not rupees out of pocket: 22 shops at 15 minutes each is about 5.5 hours of review every day.
+
+**What would change it:** review time under **5 minutes a day a shop** (the point where Rs 1,500 becomes Rs 500), or a price above Rs 1,500. Her decision (20 Dec): keep the price for now, "c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange". The slow scenario sits at 1 shop because the model rounds shops down each month (1 × 90% = 0, plus 1 new).
 
 ## Earning routes and timing
 

@@ -14,6 +14,13 @@ Hours: ⏳ (yours)
 - Still to come: review; Done-when, hours, reflection (hers).
 - Tag `step-49-done`: only when the evidence above is in, and all tags at the very end.
 
+## Founder's inputs (20 Dec 2026, her words)
+
+- Review time per shop: "15 min" a day; decision "c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange".
+- Fixed costs: "0 kharcha". Starting money: "dekhungi k kitni need hai utna paisa laga dungi".
+- Scenarios (all "andaza"): slow 1 shop a month, 10% churn; expected 3, 5%; fast 5, 2%.
+- Model result: `venture/docs/finance/plan.md`.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Financial model: `product/reports/financial-model.ts` (every input labelled measured or assumed); `venture/docs/finance/plan.md`, `raising.md`, `fleet-and-price.md`.
