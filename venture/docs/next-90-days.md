@@ -13,4 +13,10 @@ What the evidence leaves open:
 
 Founder's note (20 Dec 2026, her words): "whatsapp business number mai jald le lungi or isko automate kar dungi".
 
-**Her plan:** ⏳
+**Her plan (founder, 20 Dec 2026, her words):**
+
+1. "15 tak: WhatsApp Business number lagana aur 'sahi hai?' automate karna." (⏳ which month: January?)
+2. "31 Jan tak: dekhna kitni dukaanen doosra mahina pay karti hain."
+3. "28 Feb tak: 10 paying dukaanen, sirf jab review 5 minute se kam ho jaye."
+
+(Her first third item was "ledger desk ko ek professional app bnana or sell karna zada se zada"; she replaced it with the measurable one above.)
