@@ -4,6 +4,7 @@ title: What is owed to each supplier is tracked per supplier
 description: Purchases on credit are recorded against the supplier, so the shop knows what it owes each one.
 status: stable
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
+verified: [{ by: "human:accountant", at: 2026-12-20T02:16:00Z }]
 ksor:
   audience: [team]
   owner: human:expert

@@ -4,6 +4,7 @@ title: Goods taken home are recorded at the purchase rate
 description: When the family takes goods from the shop's shelf, record them as personal at the price the shop paid, not the selling price.
 status: stable
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
+verified: [{ by: "human:accountant", at: 2026-12-20T02:16:00Z }]
 ksor:
   audience: [team]
   owner: human:expert

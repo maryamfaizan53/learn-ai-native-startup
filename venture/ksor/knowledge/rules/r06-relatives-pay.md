@@ -4,6 +4,7 @@ title: A relative's pay is a wage only if they work in the shop regularly
 description: Pay to a son or relative is a shop wage if they work in the shop regularly; otherwise it may be a household cost.
 status: stable
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
+verified: [{ by: "human:accountant", at: 2026-12-20T02:16:00Z }]
 ksor:
   audience: [team]
   owner: human:expert

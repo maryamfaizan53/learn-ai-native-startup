@@ -4,6 +4,7 @@ title: Udhaar is kept in a separate record, per customer
 description: What each credit customer owes is kept in a separate udhaar record, one account per customer.
 status: stable
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
+verified: [{ by: "human:accountant", at: 2026-12-20T02:16:00Z }]
 ksor:
   audience: [team]
   owner: human:expert

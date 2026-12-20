@@ -4,6 +4,7 @@ title: Hard tax and accounting decisions go to the accountant
 description: When a decision is a tax or accounting question beyond day-to-day bookkeeping, the accountant decides.
 status: stable
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
+verified: [{ by: "human:accountant", at: 2026-12-20T02:16:00Z }]
 ksor:
   audience: [team]
   owner: human:expert

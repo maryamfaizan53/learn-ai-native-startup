@@ -34,7 +34,7 @@
 **r01 to r13: the partner said yes to all 13, on 18 Dec 2026.** The founder's report, verbatim (19 Dec 2026): "rule 1 se 13 sub pe haan hai tareekh 18/12/26" and "ssare answers partner ne approve kye hain haan kaha hai". The rules' text was sent from `partner-pack.md` (the 13 rules as written, one "haan / badlao" per rule).
 - *How it was given*: WhatsApp, 18 Dec (founder's words, added 20 Dec 2026).
 - Done: the founder wrote the approval lines (`human:expert`) in all 13 rule files herself and ran `ksor build` (her commit 2efbe14, kept on this branch in 3f12e48).
-- Not yet: a qualified accountant's signature. The partner's yes approves the rules of the work; it isn't an accountant's sign-off.
+- Done (20 Dec 2026): an ACCA qualified accountant reviewed all 13 rules on WhatsApp and confirmed them; the founder added the `verified: human:accountant` lines and rebuilt (13 of 13 admitted, her commits 2dc6292 and dcb170a). Redacted screenshot: `venture/evidence/ksor/accountant-signoff-redacted.jpg`.
 
 ## Agreed with the partner (WhatsApp, 11 December 2026)
 
