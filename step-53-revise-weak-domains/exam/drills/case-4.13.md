@@ -19,6 +19,7 @@ Exhibit: release log
 
 ## My diagnosis (written before I opened the answer)
 
+<<<<<<< HEAD
 ⏳
 
 ## After opening the answer
@@ -26,3 +27,20 @@ Exhibit: release log
 - What I got right: ⏳
 - What I missed: ⏳
 - Did I fall for the harmless detail? ⏳
+=======
+## My diagnosis
+
+Mere khayal mein founder ki sab se bari ghalti yeh hai ke usne eval pass hone ke baad lesson ko khud edit kiya aur us mein “mark it urgent” bhi add kar diya. Lekin edited version par dobara evaluation nahi hui. Jo 5/5 result mila tha, woh sirf original lesson ke liye tha, edited version ke liye nahi.
+
+Canary aur automatic rollback achhe safety steps hain, lekin yeh fresh evaluation ka replacement nahi. Founder ko edited lesson par dobara eval gate chalana chahiye, phir approved version ko canary par test karna chahiye. Uske baad hi sab firms ke liye release karna chahiye.
+
+## After opening the answer
+
+## After opening the answer
+
+- **What I got right:** Maine sahi pakra ke founder ko edited lesson dobara evaluate karna chahiye. Canary aur rollback ko bhi fresh evaluation ka replacement nahi samjha.
+
+- **What I missed:** Maine yeh point clearly nahi likha ke edit karne ke baad L-7 ek naya candidate ban gaya tha. Pehle 5/5 eval original lesson par hua tha, edited version par nahi. Release ko immutable rakhna bhi zaroori tha.
+
+- **Did I fall for the harmless detail?** Nahi. Maine 5% canary, 48 hours aur 20% rollback threshold ko ghalti nahi samjha. Yeh normal safety setup tha. Asal problem yeh thi ke untested edited lesson sab firms tak release kar diya gaya.
+>>>>>>> origin/main
