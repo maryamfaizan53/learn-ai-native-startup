@@ -11,4 +11,6 @@ What the evidence leaves open:
 5. An accountant to sign the rules.
 6. Test 1 of the five: the connector working in real Claude and ChatGPT.
 
+Founder's note (20 Dec 2026, her words): "whatsapp business number mai jald le lungi or isko automate kar dungi".
+
 **Her plan:** ⏳
