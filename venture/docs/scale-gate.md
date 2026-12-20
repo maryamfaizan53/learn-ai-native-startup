@@ -10,4 +10,4 @@
 
 **The strongest case that the company is not ready to run without her:** every shop's entries still pass through her phone and her minutes; the worker has not served a real shop end to end; one introducer brought every paying shop (referral brought 8 shops that wrote in, 1 in pilot, 0 paying); and the accountant's sign-off (20 Dec) is new, covering the 13 rules as written, not yet any rule added later.
 
-**The founder's decision:** ⏳ (for example "stay in Launch", "go back", or "park", with what would change it).
+**The founder's decision (20 Dec 2026, her words):** "Abhi Scale nahi, Launch mein rahungi, kyunke har entry abhi bhi mere through guzarti hai, sirf ek payment hui hai, review ka actual waqt measure nahi hua aur abhi tak week-away test bhi complete nahi hua. Partner aur accountant (ACCA, 20 December 2026) dono ne 13 rules approve karke sign kar diye hain. Scale gate dobara tab present karungi jab 5 dukaanen doosra mahina pay karein, WhatsApp Business number ke baad daily review 5 minute se kam ho aur main ek hafta business se door rahun aur operations successfully chalte rahein."
