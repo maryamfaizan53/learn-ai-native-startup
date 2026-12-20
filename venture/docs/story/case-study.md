@@ -4,8 +4,8 @@
 
 - **Who:** "Shop A", an owner-run kiryana shop (anonymized unless the owner agrees to be named).
 - **The problem:** ⏳ in the owner's words, with their permission.
-- **What we did:** ⏳ (dates, what the worker did, what the owner did).
-- **The result in numbers:** ⏳ (for example minutes a night before and after; entries confirmed first time; udhaar recovered). Only numbers from the pilot log or usage rows.
+- **What we did (draft from the pilot log, ⏳ her check):** 14 to 19 Dec 2026, the owner of Grocer A sent each udhaar or payment on WhatsApp; the worker wrote back "sahi hai?" and posted only after the owner's "haan"; wrong ones were corrected, never deleted.
+- **The result in numbers (from `evidence/pilots/log.md`, Grocer A):** 19 entries in 6 days, 15 confirmed on the first "haan" (79%), 4 corrected; kept sending every day after the pilot window; paid Rs 500 for a month on 16 Dec. ⏳ Minutes a night before and after: only if the owner gives them. Was: (for example minutes a night before and after; entries confirmed first time; udhaar recovered). Only numbers from the pilot log or usage rows.
 - **Approval:** ⏳ the owner's written "haan" to this text, redacted screenshot in `evidence/`.
 
 **Earliest honest date:** after the shop's first full paid month (mid-January 2027).

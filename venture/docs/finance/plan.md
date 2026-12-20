@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | Paying shops at the start (Jan 2027) | 1 | **measured** | `evidence/payments/payments.md` (16 Dec) |
 | Price per shop per month | Rs 500 | **measured** | the one payment; a pilot price (`pricing.md`) |
-| Variable cost per shop per month (model + runtime + her review) | Rs 1,500 | assumed | her review: "15 min" a day per shop (20 Dec; ⏳ measured or estimated?) × 30 days × Rs 200 an hour; model and runtime Rs 0 on free plans |
+| Variable cost per shop per month (model + runtime + her review) | Rs 1,500 | assumed | her review: "15 min" a day per shop (20 Dec; her "andaza", an estimate, not measured; she adds it "bht less ho skta hai roz k 5 min") × 30 days × Rs 200 an hour; model and runtime Rs 0 on free plans |
 | New shops per month | 1 / 3 / 5 (slow / expected / fast) | assumed | her "andaza" for each, 20 Dec 2026 |
 | Monthly churn | 10% / 5% / 2% (slow / expected / fast) | assumed | her "andaza" for each, 20 Dec 2026; no shop has stayed a month yet |
 | Fixed costs per month | Rs 0 | assumed | her "0 kharcha" (20 Dec): hosting and tools on free plans, no founder pay, the partner's time not paid |
@@ -26,7 +26,7 @@
 
 **In cash only (her time not paid):** fixed costs are Rs 0 and nothing else is spent, so the business never runs out of cash. It brings in Rs 6,000 (slow), Rs 71,500 (expected) or Rs 138,000 (fast) over the year. The "loss" above is her hours, not rupees out of pocket: 22 shops at 15 minutes each is about 5.5 hours of review every day.
 
-**What would change it:** review time under **5 minutes a day a shop** (the point where Rs 1,500 becomes Rs 500), or a price above Rs 1,500. Her decision (20 Dec): keep the price for now, "c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange". The slow scenario sits at 1 shop because the model rounds shops down each month (1 × 90% = 0, plus 1 new).
+**What would change it:** review time under **5 minutes a day a shop** (the point where Rs 1,500 becomes Rs 500), or a price above Rs 1,500. Her decision (20 Dec): first (c), keep the price for now ("c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange"); then changed to (b), "review ka waqt 5 minute tak laana". At 5 minutes each shop breaks even (Rs 500 against Rs 500); profit needs less than 5 minutes or a higher price. The slow scenario sits at 1 shop because the model rounds shops down each month (1 × 90% = 0, plus 1 new).
 
 ## Earning routes and timing
 
