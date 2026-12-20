@@ -14,6 +14,12 @@ Hours: ⏳ (yours)
 - Still to come: review; Done-when, hours, reflection (hers).
 - Tag `step-48-done`: only when the evidence above is in, and all tags at the very end.
 
+## Founder's review (20 Dec 2026, her words)
+
+- Pipeline counts: "48-1 sahi". Her minutes for the 5 partner-introduced shops: "30 min" (CAC about Rs 100 of her time for the 1 paying shop).
+- Segments and messages: "48-3 haan".
+- Channel for next month: "partner ke introductions par after success for these shops or shops pe move karainge".
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Segments (your final "a": the kiryana shops your partner knows): `venture/docs/gtm/segments.md`.

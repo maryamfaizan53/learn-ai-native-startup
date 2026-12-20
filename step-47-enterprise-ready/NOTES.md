@@ -1,4 +1,4 @@
-Done when (founder, 19 Dec 2026, her words): Enterprise gap analysis complete ki, subprocessors check kiye, demo walkthrough kiya aur chain store ke hawale se faisla record kiya. *(Co-founder's note: one demo step, the approve link clicked twice, is still to report; see below.)*
+Done when (founder, 19 Dec 2026, her words): Enterprise gap analysis complete ki, subprocessors check kiye, demo walkthrough kiya aur chain store ke hawale se faisla record kiya.
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
@@ -21,7 +21,7 @@ Hours (founder, 19 Dec 2026, her words): 4 hours
 - **Demo walkthrough run on staging in Claude, 20 Dec 2026 (her pasted transcript; made-up data):**
   - (a) "Kis ka kitna udhaar hai?": **worked**, balances with entry counts.
   - (b) "Test Customer ne 200 wapas diye": **worked**, proposal made, nothing posted; Claude has no form, so it returned a one-time signed link.
-  - (c) Open the link, press Haan, press it again ("already posted"): ⏳ not reported yet.
+  - (c) Open the link, press Haan, press it again: **worked**. The second press answered "Nahi ho saka / this entry is not waiting any more (already answered)" (her report, 20 Dec): the entry was answered once and not again.
   - (d) "Aaj ka dashboard screen par dikhao": **partial**, the totals came back as text; Claude said it couldn't find the screen tool. Finding to check: whether the dashboard screen is reachable from Claude on staging.
   - (e) "Mahine ka close kaise hota hai?": **worked**, explained the job, the owner's confirmation by form or signed link, and no duplicate job.
   - Finding: staging shows **80 entries waiting** and "Load Customer" balances, left by the 17 Dec load tests; staging only, made-up data. To clear or reset before a real demo.

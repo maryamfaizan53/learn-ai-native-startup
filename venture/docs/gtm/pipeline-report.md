@@ -4,7 +4,7 @@
 
 ## Week 2026-W51 (14 to 20 Dec)
 
-> Counts filled by the co-founder on 20 Dec 2026 from `evidence/pilots/log.md`, `evidence/channel/experiment-0*.md` and `funnel.md`; ⏳ the founder's check.
+> Counts filled by the co-founder on 20 Dec 2026 from `evidence/pilots/log.md`, `evidence/channel/experiment-0*.md` and `funnel.md`; the founder checked them: "48-1 sahi" (20 Dec 2026).
 
 | Segment | Contacted | Replied | Demo | Pilot | Paying | Lost |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -13,7 +13,7 @@
 
 | Channel | Leads | Won | Minutes | Cost | CAC |
 | --- | --- | --- | --- | --- | --- |
-| introducer (the founding partner) | 5 | 1 | ⏳ her minutes | ⏳ | ⏳ |
+| introducer (the founding partner) | 5 | 1 | 30 (hers, 20 Dec) | Rs 0 spent; about Rs 100 of her time | about **Rs 100** per paying shop (her time only; the partner's time not counted) |
 | shop-to-shop referral (step 41) | 8 | 0 paying (1 in pilot) | about 57 (her words, `funnel.md`) | Rs 0 spent; about Rs 190 of her time | none yet (0 paying) |
 
 ## The content and outbound pipeline
