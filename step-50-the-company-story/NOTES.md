@@ -14,6 +14,13 @@ Hours: ⏳ (yours)
 - Still to come: a client's written approval; review; Done-when, hours, reflection (hers).
 - Tag `step-50-done`: only when the evidence above is in, and all tags at the very end.
 
+## Founder's answers (relayed 20 Dec 2026, her words)
+
+- Shop A owner, on the case study: "haan bta skte hain .. register me hisab likhna kabhi kbhi bhool jate the..." ⏳ when and how it came.
+- Case study numbers: "50-2 sahi".
+- Partner as a reference, by role: "ji ho skta hai". ⏳ when and how it came.
+- ⏳ "What we ask" in the memo: still open.
+
 ## What I did *(yours: rewrite from these facts)*
 
 - Memo for a partner (your "3, partner"): `venture/docs/story/memo.md`; data room `data-room.md`; portfolio; case study outline (waits for a client's written approval).
