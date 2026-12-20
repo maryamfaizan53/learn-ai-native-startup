@@ -18,15 +18,11 @@ Two more facts: she showed every parent a clickable Figma prototype, and none of
 
 ## My diagnosis (written before I opened the answer)
 
-<<<<<<< HEAD
-⏳
-=======
 ## My diagnosis
 
 Meri main weakness yeh hai ke kabhi kabhi main question ke asal point ke bajaye us option ko choose kar leti hoon jo zyada complete ya convincing lagta hai. Customer discovery mein future interest ko actual buying behaviour samajhne ki ghalti hui. Worker safety mein release gate, evaluations aur security controls ke farq ko poori tarah apply nahi kar payi. Unit economics mein payback aur failure cost calculate karte waqt numbers ko sahi tarah use nahi kiya.
 
 Is liye maine revision ke liye objectives 2.4, 4.13 aur 7.2 select kiye. Financial model ka objective 7.4 abhi alag gap hai, kyunke mere inputs zyada tar assumptions par based hain, actual evidence par nahi.
->>>>>>> origin/main
 
 ## After opening the answer
 
