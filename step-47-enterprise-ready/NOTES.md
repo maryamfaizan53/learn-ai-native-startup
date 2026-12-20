@@ -1,8 +1,8 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 19 Dec 2026, her words): Enterprise gap analysis complete ki, subprocessors check kiye, demo walkthrough kiya aur chain store ke hawale se faisla record kiya. *(Co-founder's note: one demo step, the approve link clicked twice, is still to report; see below.)*
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours (founder, 19 Dec 2026, her words): 4 hours
 
 # Step 47: Enterprise Ready notes
 
@@ -18,11 +18,20 @@ Hours: ⏳ (yours)
 
 - Gap analysis (`venture/docs/enterprise/gap-analysis.md`): "47-1 haan".
 - Subprocessors (`venture/docs/security/subprocessors.md`): "sahi".
-- ⏳ Demo walkthrough run; ⏳ her one-line enterprise decision.
+- **Demo walkthrough run on staging in Claude, 20 Dec 2026 (her pasted transcript; made-up data):**
+  - (a) "Kis ka kitna udhaar hai?": **worked**, balances with entry counts.
+  - (b) "Test Customer ne 200 wapas diye": **worked**, proposal made, nothing posted; Claude has no form, so it returned a one-time signed link.
+  - (c) Open the link, press Haan, press it again ("already posted"): ⏳ not reported yet.
+  - (d) "Aaj ka dashboard screen par dikhao": **partial**, the totals came back as text; Claude said it couldn't find the screen tool. Finding to check: whether the dashboard screen is reachable from Claude on staging.
+  - (e) "Mahine ka close kaise hota hai?": **worked**, explained the job, the owner's confirmation by form or signed link, and no duplicate job.
+  - Finding: staging shows **80 entries waiting** and "Load Customer" balances, left by the 17 Dec load tests; staging only, made-up data. To clear or reset before a real demo.
+- **Enterprise decision (her words, 20 Dec 2026):** "faisla , A / abhi nahi phele 10 paying shops". ⏳ Letter check: in the options sent, "abhi nahi, pehle 10 paying kiryana shops" was (b), and (a) was "yes, through a paid pilot"; her words are recorded as the decision.
 
-## What I did *(yours: rewrite from these facts)*
+## What I did (founder, 19 Dec 2026, her words)
 
-- Enterprise: SSO and a sandbox (your "9, han"): `venture/docs/enterprise/` (gap analysis, demo walkthrough, service levels, support playbook); security pages `venture/docs/security/`.
+Maine research ki ke badi companies software select karte waqt kya requirements rakhti hain, jaise SSO, audit logs, data security aur data ki location. Phir in requirements ka Ledger Desk ki existing capabilities ke saath comparison kiya.
+
+Facts behind it: `venture/docs/enterprise/` (gap analysis, demo walkthrough, service levels, support playbook); security pages `venture/docs/security/`.
 
 ## Dr. Gilsdorf rounds
 
@@ -37,13 +46,8 @@ Missed: 1, 2 (D5, D5)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 19 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- Why would a bigger shop or chain ask for SSO?
-- What is still missing for a security questionnaire?
-- Is enterprise right for you this year?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Maine seekha ke enterprise customer ko sirf achhe features nahi chahiye hote. Woh security, privacy, contracts aur written evidence bhi dekhte hain, taake unhein apne data aur system par bharosa ho.
+- **What was hard, and how I got past it:** SSO, DPA aur subprocessor jaise technical aur legal terms samajhna mushkil tha. Maine har term ka basic meaning aur Ledger Desk par us ka practical impact samajh kar gap analysis mein likha.
+- **What I will learn next on my own:** Main DPA, subprocessor agreements aur enterprise contracts ki basic requirements seekhna chahti hoon, taake future customers ke security aur legal sawalon ko behtar samajh sakoon.
