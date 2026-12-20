@@ -4,6 +4,7 @@ title: Household spending is personal, kept apart from the shop
 description: Spending for the home, even when paid from the galla, is recorded as personal (drawings), never as a shop expense.
 status: stable
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
+verified: [{ by: "human:accountant", at: 2026-12-20T02:16:00Z }]
 ksor:
   audience: [team]
   owner: human:expert

@@ -4,6 +4,7 @@ title: Check the bill or parchi first; ask when it isn't clear
 description: Before classing a payment, look at its bill or parchi; if it is still unclear whether it is for the shop or the home, ask the owner.
 status: stable
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
+verified: [{ by: "human:accountant", at: 2026-12-20T02:16:00Z }]
 ksor:
   audience: [team]
   owner: human:expert

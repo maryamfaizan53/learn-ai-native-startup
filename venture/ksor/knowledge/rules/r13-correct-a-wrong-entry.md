@@ -4,6 +4,7 @@ title: A wrong entry can be corrected, and the owner sees it
 description: The owner must be able to correct a wrong entry.
 status: stable
 generated: { by: "claude/opus-5.5", at: 2026-12-10T03:30:00Z }
+verified: [{ by: "human:accountant", at: 2026-12-20T02:16:00Z }]
 ksor:
   audience: [team]
   owner: human:expert
