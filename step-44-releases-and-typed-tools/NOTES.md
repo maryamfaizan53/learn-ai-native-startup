@@ -1,8 +1,8 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 20 Dec 2026, her words): Immutable releases, canary deployment, automatic rollback aur shop-wise release isolation implement hui. 456 tests pass hue aur typecheck clear raha.
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours (founder, 20 Dec 2026, her words): 3 ghantay
 
 # Step 44: Releases and Typed Tools notes
 
@@ -11,10 +11,14 @@ Hours: ⏳ (yours)
 ## Status (17 Dec 2026): **running**
 
 - Where it stands: releases and typed tools built and tested; the next deploy (step 43's model change) is the first release to watch as a canary.
-- Still to come: Done-when, hours, reflection (hers).
+- Done-when, hours, What I did and reflection written by the founder, 20 Dec.
 - Tag `step-44-done`: only when the evidence above is in, and all tags at the very end.
 
-## What I did *(yours: rewrite from these facts)*
+## What I did (founder, 20 Dec 2026, her words)
+
+Release system banaya jismein nayi release pehle canary par test hoti hai. Owner ki corrections barhne par system automatically previous release par rollback kar sakta hai.
+
+Facts behind it (co-founder):
 
 - Releases with a canary and a budget (your "7. theek"); typed tools; release store in `src/`.
 - Deploy history in `venture/product/docs/deploy.md`.
@@ -32,13 +36,6 @@ Missed: 2, 3 (D4, D4)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 20 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- Why release to a few shops first?
-- What tells you a release is bad?
-- What did a typed tool catch that a loose one would miss?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+Maine seekha ke production mein sirf naya feature launch karna kaafi nahi. Agar release mein problem aaye toh customer ko nuqsan se bachane ke liye reliable rollback bhi zaroori hai.
