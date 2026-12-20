@@ -1,8 +1,8 @@
-Done when: ⏳ (your sentence, in your words: what is true when this step is done)
+Done when (founder, 20 Dec 2026, her words): Financial model banaya, har input ko “naapa” ya “andaza” mark kiya, slow, expected aur fast ke teen scenarios banaye aur faisla kiya ke filhal price nahi badhaungi.
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours: ⏳ (hers; her draft said "[Apne actual hours likhein]")
 
 # Step 49: The Financial Model notes
 
@@ -16,15 +16,16 @@ Hours: ⏳ (yours)
 
 ## Founder's inputs (20 Dec 2026, her words)
 
-- Review time per shop: "15 min" a day; decision "c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange".
+- Review time per shop: "15 min" a day ("andaza tha"; and "exactly review ka time bht less ho skta hai roz k 5 min"); decision "c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange".
 - Fixed costs: "0 kharcha". Starting money: "dekhungi k kitni need hai utna paisa laga dungi".
 - Scenarios (all "andaza"): slow 1 shop a month, 10% churn; expected 3, 5%; fast 5, 2%.
 - Model result: `venture/docs/finance/plan.md`.
 
-## What I did *(yours: rewrite from these facts)*
+## What I did (founder, 20 Dec 2026, her words)
 
-- Financial model: `product/reports/financial-model.ts` (every input labelled measured or assumed); `venture/docs/finance/plan.md`, `raising.md`, `fleet-and-price.md`.
-- Growth, churn, fixed costs kept open by you ("2") until there are clients; your time Rs 200 an hour from 17 Dec.
+Partner ke review time, founders ki salary, tools aur hosting ke kharche dekhe. Shuru ki investment aur monthly new shops aur churn ke teen scenarios banaye.
+
+Facts behind it: `product/reports/financial-model.ts`; `venture/docs/finance/plan.md` (run 20 Dec).
 
 ## Dr. Gilsdorf rounds
 
@@ -39,13 +40,8 @@ Missed: 2, 3, 4 (D7, D7, D7)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 20 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- Which single number moves the model most?
-- Why keep growth open instead of guessing?
-- When would you raise money, if ever?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Business mein mera apna waqt bhi ek kharcha hai. Sirf customers ki tadaad nahi, unko serve karne mein lagne wala waqt bhi calculate karna zaroori hai.
+- **What was hard, and how I got past it:** Asal measured numbers aur estimates mein farq karna mushkil tha. Is liye jahan actual measurement nahi thi, wahan andaza likha aur numbers ko confirmed data nahi dikhaya.
+- **What I will learn next on my own:** Review ka waqt kam karne ke tareeqe seekhungi, taake entries check karne mein kam waqt lage aur business ka kharcha control mein rahe.
