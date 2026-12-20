@@ -16,7 +16,7 @@ Hours (founder, 20 Dec 2026, her words): 2
 
 ## Founder's inputs (20 Dec 2026, her words)
 
-- Review time per shop: "15 min" a day ("andaza tha"; and "exactly review ka time bht less ho skta hai roz k 5 min"); decision "c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange".
+- Review time per shop: "15 min" a day ("andaza tha"; and "exactly review ka time bht less ho skta hai roz k 5 min"); decision "c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange", then changed to "(b) review ka waqt 5 minute tak laana" (break-even at 5 minutes).
 - Fixed costs: "0 kharcha". Starting money: "dekhungi k kitni need hai utna paisa laga dungi".
 - Scenarios (all "andaza"): slow 1 shop a month, 10% churn; expected 3, 5%; fast 5, 2%.
 - Model result: `venture/docs/finance/plan.md`.

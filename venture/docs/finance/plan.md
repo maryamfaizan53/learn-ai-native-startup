@@ -26,7 +26,7 @@
 
 **In cash only (her time not paid):** fixed costs are Rs 0 and nothing else is spent, so the business never runs out of cash. It brings in Rs 6,000 (slow), Rs 71,500 (expected) or Rs 138,000 (fast) over the year. The "loss" above is her hours, not rupees out of pocket: 22 shops at 15 minutes each is about 5.5 hours of review every day.
 
-**What would change it:** review time under **5 minutes a day a shop** (the point where Rs 1,500 becomes Rs 500), or a price above Rs 1,500. Her decision (20 Dec): keep the price for now, "c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange". The slow scenario sits at 1 shop because the model rounds shops down each month (1 × 90% = 0, plus 1 new).
+**What would change it:** review time under **5 minutes a day a shop** (the point where Rs 1,500 becomes Rs 500), or a price above Rs 1,500. Her decision (20 Dec): first (c), keep the price for now ("c abhi aese hi rehne dain jab cleint fixed hojainge then price update kardiange"); then changed to (b), "review ka waqt 5 minute tak laana". At 5 minutes each shop breaks even (Rs 500 against Rs 500); profit needs less than 5 minutes or a higher price. The slow scenario sits at 1 shop because the model rounds shops down each month (1 × 90% = 0, plus 1 new).
 
 ## Earning routes and timing
 
