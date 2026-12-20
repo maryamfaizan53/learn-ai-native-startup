@@ -2,7 +2,7 @@ Done when (founder, 20 Dec 2026, her words): Financial model banaya, har input k
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (hers; her draft said "[Apne actual hours likhein]")
+Hours (founder, 20 Dec 2026, her words): 2
 
 # Step 49: The Financial Model notes
 
