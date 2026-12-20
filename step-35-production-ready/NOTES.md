@@ -22,7 +22,7 @@ Hours: 5 hours (founder, 17 Dec 2026)
 
 Round 1 (co-founder's grade, 17 Dec 2026): **8/10**: load target met with three honest runs and a found cause; second AI review done and weighed; missing: the runbook drill with a real person (`incident-drill.md`). Round 2: ⏳ after you close a gap.
 
-Incident drill (19 Dec 2026 update): run on 18 Dec 2026 with the partner following the runbook alone; 5 minutes; stuck because no row covered a duplicate entry. Recorded in `venture/product/docs/incident-drill.md`; draft row 6 added to the runbook; the founder said yes to it on 19 Dec (⏳ a re-run of the drill on row 6).
+Incident drill (19 Dec 2026 update): run on 18 Dec 2026 with the partner following the runbook alone; 5 minutes; stuck because no row covered a duplicate entry. Recorded in `venture/product/docs/incident-drill.md`; draft row 6 added to the runbook; the founder said yes to it on 19 Dec. Second drill on row 6, 19 Dec over WhatsApp: **3 minutes** (was 5), the partner gave both safe steps (ask the owner first; a correcting entry, never a delete); paused briefly at confirming the duplicate.
 
 ## Second AI review
 

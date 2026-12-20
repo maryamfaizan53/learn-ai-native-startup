@@ -2,7 +2,7 @@ Done when (founder, 19 Dec 2026, her words): Sandbox par adapter ke tamam 7 chec
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (her draft line, 19 Dec: "Keys banane, token lene aur errors solve karne mein taqreeban [apne actual hours] ghante lage"; the number is still hers to give)
+Hours (founder, 19 Dec 2026, her words): 5 hours
 
 # Step 45: Your Moat notes
 
@@ -11,7 +11,7 @@ Hours: ⏳ (her draft line, 19 Dec: "Keys banane, token lene aur errors solve ka
 ## Status (17 Dec 2026): **running**
 
 - Where it stands: QuickBooks adapter passes the contract with a fake; `npm run qbo-sandbox` waits for her free Intuit sandbox account.
-- Done: sandbox run 7/7 (19 Dec); Done-when, What I did and reflection (hers, 19 Dec). Still to come: hours (hers).
+- Done: sandbox run 7/7 (19 Dec); Done-when, What I did and reflection (hers, 19 Dec). Hours: 5 (hers).
 - Tag `step-45-done`: only when the evidence above is in, and all tags at the very end.
 
 ## What I did (founder, 19 Dec 2026, her words)

@@ -26,4 +26,21 @@
 ## Fix
 
 - **Draft row 6 added to the runbook** (19 Dec 2026, co-founder's draft; the founder's yes the same day): how to find a duplicate, stop it, fix it with a correcting entry (never a delete, partner rule r13) and tell the shop.
-- ⏳ Re-run the drill on row 6 with the partner, and record the time here, to show the fix works.
+- Re-run done (below): 3 minutes, against 5 before.
+
+## Second drill, on row 6 (19 Dec 2026)
+
+> Founder's summary of the partner's WhatsApp reply, sent 19 Dec 2026 (her words, unchanged). Held over WhatsApp: she sent the problem, "Ek entry do baar aa gayi lagti hai, kya karenge?", and the partner answered from the runbook.
+
+| | |
+| --- | --- |
+| Date | 19 December 2026 |
+| Who | the founding partner (`human:expert`), without help |
+| Time | 3 minutes (first drill: 5) |
+| Where they paused | "Shuru mein duplicate entry confirm karne ke process par thora ruke." |
+| Correcting entry instead of a delete | Haan |
+| Asked the owner first | Haan |
+
+**Result (her words):** "Partner ne bina madad ke sahi process bataya: pehle owner se poochna hai ke entry do baar bheji thi ya nahi. Owner ki haan ke baad duplicate delete nahi karni, balkay correcting entry post karni hai."
+
+**Co-founder's reading:** row 6 closed the gap the first drill found (the partner now had a row to follow and gave both safe steps). The pause at "confirming the duplicate" suggests row 6's *How you find it* could say more plainly how to spot one; a possible later edit, not done.
