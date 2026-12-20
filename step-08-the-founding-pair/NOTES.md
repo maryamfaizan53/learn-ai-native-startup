@@ -33,7 +33,7 @@
 
 **r01 to r13: the partner said yes to all 13, on 18 Dec 2026.** The founder's report, verbatim (19 Dec 2026): "rule 1 se 13 sub pe haan hai tareekh 18/12/26" and "ssare answers partner ne approve kye hain haan kaha hai". The rules' text was sent from `partner-pack.md` (the 13 rules as written, one "haan / badlao" per rule).
 - *How it was given*: WhatsApp, 18 Dec (founder's words, added 20 Dec 2026).
-- ⏳ The approval lines in the 13 rule files are written by the founder, not Claude, then `ksor build` (see `expert-session-guide.md`, Part 3). Until then the rules stay `draft` in the record.
+- Done: the founder wrote the approval lines (`human:expert`) in all 13 rule files herself and ran `ksor build` (her commit 2efbe14, kept on this branch in 3f12e48).
 - Not yet: a qualified accountant's signature. The partner's yes approves the rules of the work; it isn't an accountant's sign-off.
 
 ## Agreed with the partner (WhatsApp, 11 December 2026)
