@@ -25,7 +25,7 @@ Hours (founder, 19 Dec 2026, her words): 4 hours
   - (d) "Aaj ka dashboard screen par dikhao": **partial**, the totals came back as text; Claude said it couldn't find the screen tool. Finding to check: whether the dashboard screen is reachable from Claude on staging.
   - (e) "Mahine ka close kaise hota hai?": **worked**, explained the job, the owner's confirmation by form or signed link, and no duplicate job.
   - Finding: staging shows **80 entries waiting** and "Load Customer" balances, left by the 17 Dec load tests; staging only, made-up data. To clear or reset before a real demo.
-- **Enterprise decision (her words, 20 Dec 2026):** "faisla , A / abhi nahi phele 10 paying shops". ⏳ Letter check: in the options sent, "abhi nahi, pehle 10 paying kiryana shops" was (b), and (a) was "yes, through a paid pilot"; her words are recorded as the decision.
+- **Enterprise decision (her words, 20 Dec 2026):** "faisla , A / abhi nahi phele 10 paying shops". (Option (a) in the list she was shown was "not now, first 10 paying shops", so her letter and her words match.)
 
 ## What I did (founder, 19 Dec 2026, her words)
 
