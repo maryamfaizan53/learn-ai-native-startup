@@ -12,7 +12,7 @@
 ## The team
 - **Founder (builder):** builds the AI Workers; about 12 hours a week. Every decision and every commit is the founder's.
 - **Founding partner (domain expert):** runs a kiryana shop; 16 years keeping books; not a qualified accountant.
-- **Accountant:** none yet. A qualified accountant (CA, ACCA or ICMA) must sign any accounting or tax rule before a customer relies on it.
+- **Accountant:** an ACCA-qualified accountant (role only, external) confirmed the 13 rules r01 to r13 in writing on 20 Dec 2026. Any new or changed accounting or tax rule still needs a qualified accountant's sign-off before a customer relies on it.
 
 ## Rules every session follows
 - Never run git commit, git push or git tag. The founder commits, tags and pushes after reading the diff.
