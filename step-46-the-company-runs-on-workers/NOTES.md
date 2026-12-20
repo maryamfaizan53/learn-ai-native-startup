@@ -10,7 +10,7 @@ Hours: ⏳ (yours)
 
 ## Status (17 Dec 2026): **running**
 
-- Where it stands: the week away hasn't happened; it comes after the audit ends on 30 Dec, on dates she picks.
+- Where it stands: the week away hasn't happened; on dates she picks (the founder audit was shortened to 17 to 19 Dec, decision log 17 Dec, so it no longer waits on 30 Dec).
 - Still to come: the week away and its log; Done-when, hours, reflection (hers).
 - Tag `step-46-done`: only when the evidence above is in, and all tags at the very end.
 
