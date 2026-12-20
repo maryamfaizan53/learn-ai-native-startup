@@ -13,7 +13,7 @@
 
 | Channel | Leads | Won | Minutes | Cost | CAC |
 | --- | --- | --- | --- | --- | --- |
-| introducer (the founding partner) | 5 | 1 | 30 (hers, 20 Dec) | Rs 0 spent; about Rs 100 of her time | about **Rs 100** per paying shop (her time only; the partner's time not counted) |
+| introducer (the founding partner) | 5 | 1 | 100 to 150 (hers, 20 Dec: 20 to 30 minutes a shop × 5) | Rs 0 spent; about Rs 333 to Rs 500 of her time | about **Rs 333 to Rs 500** per paying shop (1 paying; her time only, the partner's not counted); at Rs 500 a month, paid back in about the first month |
 | shop-to-shop referral (step 41) | 8 | 0 paying (1 in pilot) | about 57 (her words, `funnel.md`) | Rs 0 spent; about Rs 190 of her time | none yet (0 paying) |
 
 ## The content and outbound pipeline
