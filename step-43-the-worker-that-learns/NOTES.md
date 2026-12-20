@@ -11,10 +11,10 @@ Hours: ⏳ (yours)
 ## Status (17 Dec 2026): **running**
 
 - Where it stands: dream-qualify run 1 (17 Dec): no model qualified; fixed in 4a85f07; **run 2 on her machine**. If a model passes, the worker's proposer changes with a deploy she approved on 17 Dec ("deploy han"); no lesson approved yet.
-- Still to come: run 2 output; approving or refusing the first lesson; Done-when, hours, reflection (hers).
+- Done: runs 1 to 4 (no model qualified). Still to come: Done-when, hours, reflection (hers).
 - Tag `step-43-done`: only when the evidence above is in, and all tags at the very end.
 
-> **Still to run (18 Dec 2026, skipped for now by the founder):** dream-qualify run 4, with Qwen 3.8 as the judge, after Groq's daily limit resets.
+> **Run 4 done (19 Dec 2026, her laptop, Qwen 3.8 as the judge):** both models proposed 5 lessons that passed the code checks, but none reached "passed" at the gate, so **no model qualifies and no lesson can be approved**; the dream stays off (`venture/docs/learning.md`). An honest result: the gate refused unproven lessons, which is what it is for.
 
 ## What I did *(yours: rewrite from these facts)*
 

@@ -1,10 +1,10 @@
 Done when: ⏳ (your sentence, in your words: what is true when this step is done)
 
-Defence video: ⏳ Defence 7 (Demo Day, up to 10 minutes)
+Defence video: https://youtu.be/dafDU399Xyw (Defence 7, founder, 20 Dec 2026)
 
 Production: https://ledger-desk-prod.kiryana-ai.workers.dev   Staging: https://ledger-desk-staging.kiryana-ai.workers.dev
 Route: On my own
-Hours: ⏳ (yours)
+Hours (founder, 20 Dec 2026, her words): 1.5
 
 # Step 51: Capstone, Demo Day notes
 
@@ -13,13 +13,16 @@ Hours: ⏳ (yours)
 ## Status (17 Dec 2026): **running**
 
 - Where it stands: the Scale gate waits on the Launch gate (after 30 Dec), the week away and Defence 7.
-- Still to come: Scale exit test line, next 90 days, Defence 7 video; Done-when, hours, reflection (hers).
+- Done 20 Dec: gate decision (stay in Launch, with conditions), next 90 days, ChatGPT review, accountant sign-off, Defence 7, hours, reflection. Still to come: Done-when (hers).
 - Tag `step-51-done`: only when the evidence above is in, and all tags at the very end.
 
-## What I did *(yours: rewrite from these facts)*
+## What I did (founder, 20 Dec 2026, her words)
 
-- Scale gate draft: `venture/docs/scale-gate.md` (all three parts not passed yet; the decision is yours).
-- Evidence trail `evidence-trail.md`; three questions `three-questions.md`; Universal AI Application tests `universal-ai-application.md` (test 1 passed on staging, 17 Dec); next 90 days `next-90-days.md` (yours).
+Maine 51 steps ka saboot ek jagah jama kiya aur review kiya ke Ledger Desk abhi mere baghair chal sakta hai ya nahi. ChatGPT se apne Scale decision ke khilaf daleel li aur accountant se 13 rules verify karwaye.
+
+**Gate decision:** "Abhi Scale nahi, Launch mein rahungi, kyunke har entry abhi bhi mere through guzarti hai, sirf ek payment hui hai, review ka actual waqt measure nahi hua aur abhi tak week-away test bhi complete nahi hua. Partner aur accountant (ACCA, 20 December 2026) dono ne 13 rules approve karke sign kar diye hain. Scale gate dobara tab present karungi jab 5 dukaanen doosra mahina pay karein, WhatsApp Business number ke baad daily review 5 minute se kam ho aur main ek hafta business se door rahun aur operations successfully chalte rahein."
+
+Facts behind it: `venture/docs/scale-gate.md`, `scale-gate-review.md`, `next-90-days.md`, `evidence-trail.md`.
 
 ## Dr. Gilsdorf rounds
 
@@ -38,13 +41,8 @@ Missed: 2, 7 (D5, D7)
 
 ⏳
 
-## Reflection *(yours, three lines, your own words)*
+## Reflection (founder, 20 Dec 2026, her words)
 
-Questions to help you write them (delete these when done):
-- What has changed in what you sell since step 7?
-- Which of the five tests is weakest, and what would fix it?
-- What will you do in the next 90 days, in order?
-
-- What I learned: ⏳
-- What was hard, and how I got past it: ⏳
-- What I will learn next on my own: ⏳
+- **What I learned:** Maine seekha ke har business ko jaldi scale karna zaroori nahi. Jab saboot poori tarah saath na de rahe hon, toh abhi rukna bhi ek samajhdari ka faisla hai. Apna waqt bhi business ka ek kharcha hai.
+- **What was hard, and how I got past it:** Apne project ki kamzoriyan maanna mushkil tha. Maine har decision ko available evidence ke saath check kiya aur doosri AI se independent review karwaya.
+- **What I will learn next on my own:** WhatsApp automation par kaam karungi, founder dependency kam karungi aur measurable conditions poori hone ke baad Scale gate dobara present karungi.
