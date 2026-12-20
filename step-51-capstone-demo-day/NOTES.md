@@ -32,7 +32,7 @@ Round 1 (co-founder's grade, 17 Dec 2026): **4/10**: the capstone waits on the L
 
 ## Scale exit test and required reading
 
-⏳ which service, to whom, at what price per result, and how that changed since step 7.
+Scale exit test (founder, 20 Dec 2026, her words): Ledger Desk kiryana dukandaron ko WhatsApp ke zariye udhaar ka hisaab rakhne mein madad deta hai. Har entry owner ki tasdeeq ke baad hoti hai. Abhi ek dukaan Rs 500 mahina pay kar rahi hai. Step 7 mein sirf idea tha, lekin ab 6 dukaanon ke saath pilot chal raha hai aur ek customer paying hai.
 
 ## Practice
 
