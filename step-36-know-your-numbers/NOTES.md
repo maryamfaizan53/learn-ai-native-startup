@@ -1,3 +1,5 @@
+**Waiting on time:** the statement on a full month of December data, checked against December's bills. It needs the month to end and the providers to issue their December usage and bills, so it can't be done now. Ready **mid-January 2027** (founder's date, 20 Dec 2026). Nothing in this step is estimated or back-dated.
+
 # Step 36 notes
 
 **Done when** (founder, 16 Dec 2026, her words): "Kaam tab hoga hai jab har har shop ka monthly expanse aur profit sahi se calcluate ho , mera daily ka review time bhi count kia jaye, aur saare tests pass hon. iske ilawa asli bills se milana.aur NOTES mein baaqi kaam bacha hua  imaandari se likha ho."

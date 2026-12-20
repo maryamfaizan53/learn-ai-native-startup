@@ -7,6 +7,8 @@ Before the week (her checklist):
 2. `USD_TO_PKR` set to the rate she chooses, so the 1st-of-month report can run.
 3. Tell the partner, by role, what they may be asked and how fast (a quiet shop: within 48 hours).
 
+Planned (founder, 20 Dec 2026): **18 to 24 January 2027**, after the WhatsApp Business number is set up.
+
 | Dates | Who was reachable for what (by role) |
 | --- | --- |
 | | |
