@@ -16,4 +16,4 @@
 
 **The team.** A builder founder and a founding partner who knows the market and introduced every pilot shop ([founders](../founders.md)). No accountant yet signs the rules.
 
-**What we ask.** ⏳ (the founder's words: for example, an accountant to review and sign the rules, or a supplier to introduce shops).
+**What we ask (the founder's words, 20 Dec 2026).** "ek accountant jo hamare 13 rules check kar ke sign kare"
